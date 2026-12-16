@@ -1670,140 +1670,13 @@ const DEFAULT_GEAR = [
   { id:'gear_basket2',  cat:'바스켓', name:'알리키스 고수율 바스켓', memo:'고수율' }
 ];
 
-/* 푸어 단계: add = 이번에 붓는 양(g), pour = 붓는 시간(s), wait = 대기(s), flow = 목표 유량(g/s)
-   새 형식: label · handling · kettleHeight · targetCumulativeG · startTimeSec · endTimeSec */
-const DEFAULT_RECIPES = [
-  {
-    id:'recipe_pebble_kichi',
-    kind:'pour',
-    name:'조약돌 / 키치 + 티스 토르트',
-    beanName:'조약돌 키치 + 티스 토르트',
-    beanNo:'',
-    roast:'중배전',
-    dripper:'오리가미 드리퍼 M',
-    grinder:'타임모어 휘리 01S',
-    grind:'1.8 (54클릭)',
-    grindUm:751,
-    temp:92, dose:20, water:120, ice:0,
-    targetTimeSec:170,
-    memo:'20g → 120g · 2:50 · 뜸 35초 후 써클 → 센터 → 드로다운',
-    steps:[
-      { label:'뜸들이기', handling:'뜸들이기', add:40, pour:10, wait:25, flow:4.0, targetCumulativeG:40, startTimeSec:0, endTimeSec:35, kettleHeight:'4~5cm' },
-      { label:'1차 푸어', handling:'써클 푸어', add:40, pour:10, wait:20, flow:4.0, targetCumulativeG:80, startTimeSec:35, endTimeSec:65, kettleHeight:'4~5cm' },
-      { label:'2차 푸어', handling:'센터 푸어', add:40, pour:10, wait:20, flow:4.0, targetCumulativeG:120, startTimeSec:65, endTimeSec:95, kettleHeight:'3~4cm' },
-      { label:'드로다운', handling:'드로다운', add:0, pour:0, wait:75, flow:0, targetCumulativeG:120, startTimeSec:95, endTimeSec:170, kettleHeight:'—' }
-    ]
-  },
-  {
-    id:'recipe_decaf_ice',
-    kind:'pour',
-    name:'#17 디카페인 아이스 20:180+110',
-    beanNo:'17',
-    dripper:'칼리타 웨이브 185 (스틸)',
-    grinder:'타임모어 휘리 01S',
-    grind:'휘리 1.8 (54클릭)',
-    grindUm:740,
-    temp:87, dose:20, water:180, ice:110,
-    drawdownSec:30,
-    memo:'디카페인 · 87℃ · 아이스 110g',
-    steps:[
-      { label:'뜸', add:40, pour:10, wait:30, flow:4.5 },
-      { label:'1차', add:55, pour:12, wait:8,  flow:5.0 },
-      { label:'2차', add:50, pour:12, wait:6,  flow:5.0 },
-      { label:'3차', add:35, pour:8,  wait:0,  flow:4.5 }
-    ]
-  },
-  {
-    id:'recipe_city_single',
-    kind:'pour',
-    name:'시티 싱글오리진 20:300',
-    beanNo:'01',
-    dripper:'칼리타 웨이브 185 (스틸)',
-    grinder:'타임모어 휘리 01S',
-    grind:'휘리 2.0 (60클릭)',
-    grindUm:810,
-    temp:91, dose:20, water:300, ice:0,
-    drawdownSec:30,
-    memo:'시티 배전 · 91℃ · 산미를 눌러 단맛 중심',
-    steps:[
-      { label:'뜸', add:45, pour:10, wait:35, flow:4.5 },
-      { label:'1차', add:75, pour:15, wait:10, flow:5.0 },
-      { label:'2차', add:80, pour:15, wait:15, flow:5.0 },
-      { label:'3차', add:100, pour:18, wait:0, flow:4.5 }
-    ]
-  },
-  {
-    id:'recipe_fullcity_sweet',
-    kind:'pour',
-    name:'풀시티 단맛 중심 20:280',
-    beanNo:'06',
-    dripper:'칼리타 웨이브 185 (스틸)',
-    grinder:'타임모어 휘리 01S',
-    grind:'휘리 2.1 (63클릭)',
-    grindUm:840,
-    temp:88, dose:20, water:280, ice:0,
-    drawdownSec:30,
-    memo:'풀시티 · 88℃ · 묵직한 바디',
-    steps:[
-      { label:'뜸', add:50, pour:12, wait:30, flow:4.5 },
-      { label:'1차', add:70, pour:15, wait:10, flow:5.0 },
-      { label:'2차', add:80, pour:15, wait:10, flow:5.0 },
-      { label:'3차', add:80, pour:16, wait:0, flow:4.5 }
-    ]
-  },
-  {
-    id:'recipe_geisha_vector',
-    kind:'pour',
-    name:'게이샤 내추럴 15:240 (백터+델타)',
-    beanNo:'02',
-    dripper:'타임모어 백터 + 델타 스위치',
-    grinder:'타임모어 휘리 01S',
-    grind:'휘리 1.9 (58클릭)',
-    grindUm:775,
-    temp:90, dose:15, water:240, ice:0,
-    drawdownSec:30,
-    memo:'향 보존 · 낮은 유량으로 천천히',
-    steps:[
-      { label:'뜸', add:40, pour:10, wait:40, flow:4.0 },
-      { label:'1차', add:60, pour:15, wait:10, flow:4.5 },
-      { label:'2차', add:70, pour:15, wait:10, flow:4.5 },
-      { label:'3차', add:70, pour:15, wait:0, flow:4.0 }
-    ]
-  }
+/* 기본 샘플 레시피는 더 이상 배포하지 않는다. */
+const SEED_RECIPES = [];
+/* 이전 버전이 기본 제공했던 샘플 레시피 id — 기기에 저장된 것은 한 번만 정리한다. */
+const LEGACY_SAMPLE_RECIPE_IDS = [
+  'recipe_pebble_kichi', 'recipe_decaf_ice', 'recipe_city_single', 'recipe_fullcity_sweet', 'recipe_geisha_vector',
+  'recipe_esp_choco', 'recipe_esp_orange', 'recipe_esp_cherry'
 ];
-
-/* 에스프레소 레시피 — 압력은 기록하지 않고 목표 추출량·시간만 쓴다 */
-const ESPRESSO_RECIPES = [
-  {
-    id:'recipe_esp_choco', kind:'espresso',
-    name:'꼬소 초콜렛 18.5 → 35.5', beanNo:'E1',
-    machine:'아이카프 알카이드 i9', basket:'IMS 빅뱅 18~20g',
-    grinder:'말코닉 X64 SD', grind:'',
-    temp:89.5, dose:18.5, water:35.5, ice:0,
-    duration:31, flow:1.4,
-    memo:'89.5℃ · 1:1.9 · 약 31초', steps: []
-  },
-  {
-    id:'recipe_esp_orange', kind:'espresso',
-    name:'오렌지 코코넛카라멜 18.5 → 36.0', beanNo:'E2',
-    machine:'아이카프 알카이드 i9', basket:'IMS 빅뱅 18~20g',
-    grinder:'말코닉 X64 SD', grind:'',
-    temp:90, dose:18.5, water:36, ice:0,
-    duration:30, flow:1.4,
-    memo:'90℃ · 1:1.9 · 오렌지·코코넛이 살게', steps: []
-  },
-  {
-    id:'recipe_esp_cherry', kind:'espresso',
-    name:'체리 카라멜 18.5 → 34.0', beanNo:'E3',
-    machine:'아이카프 알카이드 i9', basket:'알리키스 고수율 바스켓',
-    grinder:'말코닉 X64 SD', grind:'',
-    temp:90, dose:18.5, water:34, ice:0,
-    duration:28, flow:1.5,
-    memo:'90℃ · 1:1.8 · 단맛 위주 짧은 샷', steps: []
-  }
-];
-DEFAULT_RECIPES.forEach(function(r){ if (!r.kind) r.kind = 'pour'; });
-ESPRESSO_RECIPES.forEach(function(r){ DEFAULT_RECIPES.push(r); });
 
 const FLAVOR_GROUPS = [
   { group:'초콜릿·카라멜', items:['밀크초콜릿','다크초콜릿','카라멜','흑설탕','꿀','시럽'] },
@@ -1833,7 +1706,8 @@ function defaultPrefs(){
   return {
     flow:4, flowPour:4, flowEsp:1.4, virtual:true, parseMode:'auto',
     beanId:null, recipeId:null, pourRecipeId:null, espRecipeId:null, mode:'pour',
-    layout:'auto', sound:true, autoTare:true, espAutoStart:true, waterName:'', waterTds:''
+    layout:'auto', sound:true, autoTare:true, espAutoStart:true, waterName:'', waterTds:'',
+    seedClearedV1:false
   };
 }
 
@@ -1848,6 +1722,19 @@ function normalizeDB(raw){
     out.prefs = Object.assign(defaultPrefs(), raw.prefs);
   }
   return out;
+}
+
+/* 예전 버전이 기본으로 심어 둔 샘플 레시피를 저장본에서 한 번만 걷어낸다. */
+function clearLegacySampleRecipes(){
+  if (DB.prefs.seedClearedV1) return 0;
+  const before = DB.recipes.length;
+  DB.recipes = DB.recipes.filter(function(r){ return !(r && LEGACY_SAMPLE_RECIPE_IDS.indexOf(r.id) >= 0); });
+  const removed = before - DB.recipes.length;
+  ['pourRecipeId', 'espRecipeId', 'recipeId'].forEach(function(k){
+    if (DB.prefs[k] && !recipeById(DB.prefs[k])) DB.prefs[k] = null;
+  });
+  DB.prefs.seedClearedV1 = true;
+  return removed;
 }
 
 let storageOK = true;
@@ -1870,9 +1757,12 @@ function loadDB(){
     DB.beans = parsed.beans; DB.gear = parsed.gear; DB.recipes = parsed.recipes;
     DB.logs = parsed.logs; DB.prefs = parsed.prefs;
   } catch (e){ seedDB(); return; }
+  if (!DB.prefs.seedClearedV1){
+    clearLegacySampleRecipes();
+    saveDB();
+  }
   if (!DB.beans.length) DB.beans = clone(DEFAULT_BEANS);
   if (!DB.gear.length) DB.gear = clone(DEFAULT_GEAR);
-  if (!DB.recipes.length) DB.recipes = clone(DEFAULT_RECIPES);
   /* 예전 버전의 단일 recipeId → 모드별로 이관 */
   if (!DB.prefs.pourRecipeId && DB.prefs.recipeId){
     const oldR = recipeById(DB.prefs.recipeId);
@@ -1891,9 +1781,10 @@ function loadDB(){
 function seedDB(){
   DB.beans = clone(DEFAULT_BEANS);
   DB.gear = clone(DEFAULT_GEAR);
-  DB.recipes = clone(DEFAULT_RECIPES);
+  DB.recipes = clone(SEED_RECIPES);
   DB.logs = [];
   DB.prefs = defaultPrefs();
+  DB.prefs.seedClearedV1 = true;
   saveDB();
 }
 
@@ -3179,11 +3070,6 @@ function recipeRoast(r){
     if (bi.beanId) b = beanById(bi.beanId);
   }
   if (b && b.roast && String(b.roast).trim()) return String(b.roast).trim();
-  /* 예전에 저장된(default roast 필드가 없던) 기본 레시피는 기본값에서 배전도를 찾는다 */
-  for (let i = 0; i < DEFAULT_RECIPES.length; i++){
-    const d = DEFAULT_RECIPES[i];
-    if (d && d.roast && (d.id === r.id || (d.name && d.name === r.name))) return String(d.roast).trim();
-  }
   return '';
 }
 
@@ -3211,10 +3097,15 @@ function renderAllRecipeSelects(){
   const es = $('#espRecipeSelect');
   if (es){
     const list = DB.recipes.filter(function(r){ return recipeKind(r) === 'espresso'; });
-    es.innerHTML = list.map(function(r){
-      return '<option value="' + r.id + '">' + escapeHtml(r.name) + '</option>';
-    }).join('');
-    if (currentRecipeId && recipeKind(recipeById(currentRecipeId)) === 'espresso') es.value = currentRecipeId;
+    if (!list.length){
+      es.innerHTML = '<option value="">에스프레소 레시피 없음</option>';
+      es.value = '';
+    } else {
+      es.innerHTML = list.map(function(r){
+        return '<option value="' + r.id + '">' + escapeHtml(r.name) + '</option>';
+      }).join('');
+      es.value = (currentRecipeId && recipeKind(recipeById(currentRecipeId)) === 'espresso') ? currentRecipeId : list[0].id;
+    }
   }
 }
 function beanOptionsForMode(mode, selectedId){
@@ -3332,17 +3223,25 @@ function applyRecipe(id, silent){
   if (!silent) toast(r.name);
 }
 function selectNoRecipe(silent){
+  const mode = brewMode;
   currentRecipeId = null;
-  DB.prefs.pourRecipeId = null;
+  if (mode === 'espresso') DB.prefs.espRecipeId = null;
+  else DB.prefs.pourRecipeId = null;
   DB.prefs.recipeId = null;
   resetSessionKeepRecipe();
   reloadPlan();
   saveDB();
   renderAllRecipeSelects();
   renderRecipeMetaAll();
-  updateReadouts();
-  updatePourState(dispWeight());
-  drawProfileChart();
+  renderEspressoSteps();
+  if (mode === 'espresso'){
+    renderEspressoAll();
+    drawEspChart();
+  } else {
+    updateReadouts();
+    updatePourState(dispWeight());
+    drawProfileChart();
+  }
   if (!silent) toast('레시피 없음');
 }
 
@@ -4842,7 +4741,11 @@ function renderHistory(){
   const cnt = $('#logCount');
   if (cnt) cnt.textContent = DB.logs.length;
   if (!DB.logs.length){
-    list.innerHTML = '<div class="card"><div class="empty">아직 기록이 없습니다.<br>추출을 시작하고 마치면 프로파일이 자동 저장됩니다.</div></div>';
+    if (!DB.recipes.length){
+      list.innerHTML = '<div class="card"><div class="empty">저장된 레시피가 없습니다.<br>위의 <b>+ 새 레시피 작성</b>으로 첫 레시피를 만들어 보세요.<br>추출을 마치면 기록도 여기에 자동 저장됩니다.</div></div>';
+    } else {
+      list.innerHTML = '<div class="card"><div class="empty">아직 기록이 없습니다.<br>추출을 시작하고 마치면 프로파일이 자동 저장됩니다.</div></div>';
+    }
     return;
   }
   list.innerHTML = DB.logs.map(function(l){
@@ -5113,8 +5016,6 @@ function deleteCurrentRecipe(){
   const r = recipeById(editingRecipeId);
   if (!r) return;
   const wasEsp = recipeKind(r) === 'espresso';
-  const sameKind = DB.recipes.filter(function(x){ return recipeKind(x) === (wasEsp ? 'espresso' : 'pour'); });
-  if (sameKind.length <= 1){ toast('레시피가 하나는 남아 있어야 합니다'); return; }
   if (!confirm('레시피 "' + r.name + '"를 삭제할까요?')) return;
   DB.recipes = DB.recipes.filter(function(x){ return x.id !== editingRecipeId; });
   saveDB();
@@ -5123,6 +5024,7 @@ function deleteCurrentRecipe(){
     if (brewMode !== 'espresso') setMode('espresso', true);
     const list = DB.recipes.filter(function(x){ return recipeKind(x) === 'espresso'; });
     if (list.length) applyRecipe(list[0].id, true);
+    else selectNoRecipe(true);
   } else {
     if (brewMode !== 'pour') setMode('pour', true);
     selectNoRecipe(true);
@@ -5810,7 +5712,7 @@ function bindEvents(){
     if (!e.target.value) selectNoRecipe();
     else applyRecipe(e.target.value);
   });
-  $('#espRecipeSelect').addEventListener('change', function(e){ if (e.target.value) applyRecipe(e.target.value); });
+  $('#espRecipeSelect').addEventListener('change', function(e){ if (!e.target.value) selectNoRecipe(); else applyRecipe(e.target.value); });
   function onBeanChange(e){
     selectedBeanId = e.target.value;
     DB.prefs.beanId = selectedBeanId;
@@ -5841,7 +5743,10 @@ function bindEvents(){
     openRecipeSheet('edit');
   });
   const enew = $('#espBtnRecipeNew'); if (enew) enew.addEventListener('click', function(){ openRecipeSheet('new'); });
-  const eedit = $('#espBtnRecipeEdit'); if (eedit) eedit.addEventListener('click', function(){ openRecipeSheet('edit'); });
+  const eedit = $('#espBtnRecipeEdit'); if (eedit) eedit.addEventListener('click', function(){
+    if (!currentRecipeId || recipeKind(currentRecipe()) !== 'espresso'){ toast('편집할 레시피를 먼저 선택하세요'); return; }
+    openRecipeSheet('edit');
+  });
 
   /* 시작 · 컷 (추출 중에는 원형 링을 누르면 수동 컷) */
   $('#btnStart').addEventListener('click', onStartButton);
