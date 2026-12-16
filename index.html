@@ -3466,15 +3466,29 @@ const POUR_RESUME_OVER_G = 10.0;
 const AUTO_TARE_STABLE_MS = 1500;
 const AUTO_TARE_COOLDOWN_MS = 2500;
 const AUTO_TARE_MIN_G = 0.3;
+/* 추출이 시작되면 저울에 흐르는 유량 — 이 값 넘게 흐르는 동안은 유휴가 아니다
+   (에스프레소 첫 방울 0.8~8 g/s 를 '안정'으로 오인해 영점을 걸면 추출 도중 무게가 0으로 튄다) */
+const AUTO_TARE_MAX_FLOW_GPS = 0.5;
+/* 안정 구간 시작 대비 이만큼 밀리면 '안정'이 아니다 — 100ms 틱의 0.25g 흔들림 허용만으로는
+   2.5 g/s 짜리 느린 증가가 안정으로 통과한다 */
+const AUTO_TARE_DRIFT_G = 0.5;
 const autoTareState = {
   lastW: null,
   stableSince: 0,
+  stableW: null,
   lastTareAt: 0,
   statusUntil: 0,
   waiting: false,
   count: 0,
   lastReason: ''
 };
+/* 자동 영점이 도는 화면 — 브루잉과 에스프레소 모두 유휴 중에는 0점을 맞춘다 (#8251) */
+function autoTareViewActive(){ return currentView === 'brew' || currentView === 'espresso'; }
+/* 에스프레소 샷이 살아 있거나 막 끝난 상태(phase !== 'idle')에서는 영점하지 않는다 —
+   막 내린 샷의 무게를 0으로 지우지 않기 위해서다 */
+function autoTareEspBusy(){
+  return !!(brewMode === 'espresso' && currentView === 'espresso' && espState.phase !== 'idle');
+}
 
 /* ---------------- 공통 UI ---------------- */
 function toast(msg, ms){
@@ -4774,6 +4788,7 @@ function resetSessionKeepRecipe(){
   });
   const overlay = $('#cutOverlay'); if (overlay) overlay.classList.add('hidden');
   autoTareState.stableSince = 0;
+  autoTareState.stableW = null;
   autoTareState.lastW = null;
   autoTareState.waiting = false;
 }
@@ -4819,6 +4834,7 @@ async function doTare(){
   brew.prevMeasureAt = Date.now();
   autoTareState.lastTareAt = Date.now();
   autoTareState.stableSince = 0;
+  autoTareState.stableW = null;
   autoTareState.lastW = null;
   autoTareState.waiting = false;
   autoTareState.statusUntil = Date.now() + 1500;
@@ -4834,7 +4850,7 @@ function updateAutoTareIndicator(now){
   now = (now == null) ? Date.now() : now;
   const el = $('#autoTareStatus');
   if (!el) return;
-  const active = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && currentView === 'brew' && !brew.running && !brew.armed && !brew.pouring && !pourState.cutOpen);
+  const active = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && autoTareViewActive() && !brew.running && !brew.armed && !brew.pouring && !pourState.cutOpen && !autoTareEspBusy());
   el.classList.toggle('hidden', !active);
   if (!active){
     el.textContent = '';
@@ -4857,6 +4873,7 @@ async function performAutoTare(reason, now){
   now = (now == null) ? Date.now() : now;
   autoTareState.lastTareAt = now;
   autoTareState.stableSince = 0;
+  autoTareState.stableW = null;
   autoTareState.lastW = null;
   autoTareState.waiting = false;
   autoTareState.statusUntil = now + 2000;
@@ -4878,56 +4895,75 @@ async function performAutoTare(reason, now){
   brew.prevMeasureAt = Date.now();
   chartDirty = true;
   if (reason === 'start') toast('시작 전 영점을 맞췄습니다');
+  /* 에스프레소 화면의 자동 영점 표시줄(#autoTareStatus)은 브루잉 화면 안에만 있다 —
+     같은 사실을 샷잔 아래 상태줄에 잠깐 보여 준다 (#8251) */
+  if (reason === 'idle' && currentView === 'espresso' && typeof showEspAutoNotice === 'function') showEspAutoNotice('0점 맞춤 · 자동 영점');
   updateAutoTareIndicator(now);
   if (brewMode === 'pour') updatePourState(dispWeight()); else updateReadouts();
   return true;
 }
 function autoTareTick(now, weight){
   now = (now == null) ? Date.now() : now;
+  const resetStable = function(){
+    autoTareState.stableSince = 0;
+    autoTareState.stableW = null;
+    autoTareState.lastW = null;
+    autoTareState.waiting = false;
+  };
   /* 추출 중·푸어 중에는 절대 자동 영점을 잡지 않는다 — 추출 도중 영점이 걸리면
      표시 무게가 0으로 튀어 마스터가 유량을 읽을 수 없다 (#7628) */
   if (brew.running || brew.pouring || brew.armed){
-    autoTareState.stableSince = 0;
-    autoTareState.lastW = null;
-    autoTareState.waiting = false;
+    resetStable();
     updateAutoTareIndicator(now);
     return false;
   }
-  const eligible = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && currentView === 'brew' && !brew.running && !brew.armed && !brew.pouring && !pourState.cutOpen);
+  const eligible = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && autoTareViewActive() && !brew.running && !brew.armed && !brew.pouring && !pourState.cutOpen && !autoTareEspBusy());
   if (!eligible){
-    autoTareState.stableSince = 0;
-    autoTareState.lastW = null;
-    autoTareState.waiting = false;
+    resetStable();
     updateAutoTareIndicator(now);
     return false;
   }
   const w = (weight == null) ? dispWeight() : weight;
   if (Math.abs(w) < AUTO_TARE_MIN_G){
     autoTareState.stableSince = 0;
+    autoTareState.stableW = null;
     autoTareState.lastW = w;
     autoTareState.waiting = false;
+    updateAutoTareIndicator(now);
+    return false;
+  }
+  /* 저울에 물이 흐르는 동안은 유휴가 아니다 — 에스프레소 첫 방울(0.8~8 g/s)에 영점이 걸리면 안 된다 (#8251) */
+  if (currentView === 'espresso' && Math.abs(num(brew.flow, 0)) > AUTO_TARE_MAX_FLOW_GPS){
+    resetStable();
     updateAutoTareIndicator(now);
     return false;
   }
   /* 쿨다운: 마지막 영점 후 2.5초 동안은 다시 영점하지 않는다 */
   if (autoTareState.lastTareAt && (now - autoTareState.lastTareAt) < AUTO_TARE_COOLDOWN_MS){
     autoTareState.stableSince = 0;
+    autoTareState.stableW = null;
     autoTareState.lastW = w;
     autoTareState.waiting = true;
     updateAutoTareIndicator(now);
     return false;
   }
   autoTareState.waiting = true;
-  /* 무게가 0.25g 넘게 흔들리면 안정 타이머 리셋 */
-  if (autoTareState.lastW == null || Math.abs(w - autoTareState.lastW) > 0.25){
+  /* 무게가 0.25g 넘게 흔들리거나, 안정 구간 시작 대비 0.5g 넘게 밀리면 안정 타이머 리셋 */
+  if (autoTareState.lastW == null || Math.abs(w - autoTareState.lastW) > 0.25
+      || (autoTareState.stableW != null && Math.abs(w - autoTareState.stableW) > AUTO_TARE_DRIFT_G)){
     autoTareState.lastW = w;
+    autoTareState.stableW = w;
     autoTareState.stableSince = now;
     updateAutoTareIndicator(now);
     return false;
   }
-  if (!autoTareState.stableSince) autoTareState.stableSince = now;
+  if (!autoTareState.stableSince){
+    autoTareState.stableSince = now;
+    autoTareState.stableW = w;
+  }
   if (now - autoTareState.stableSince >= AUTO_TARE_STABLE_MS){
     autoTareState.lastW = null;
+    autoTareState.stableW = null;
     autoTareState.stableSince = 0;
     performAutoTare('idle', now);
     return true;
@@ -5069,7 +5105,7 @@ function engineFrame(ts){
     updateReadouts();
     if (brew.source === 'virtual' && brew.pouring) chartDirty = true;
   }
-  if (currentView === 'brew' && BLE.connected && brew.source === 'scale' && (ts - lastAutoTareCheck) > 100){
+  if (autoTareViewActive() && BLE.connected && brew.source === 'scale' && (ts - lastAutoTareCheck) > 100){
     lastAutoTareCheck = ts;
     autoTareTick();
   }
@@ -5160,6 +5196,8 @@ function onScaleSample(s){
     if (!brew.running && !brew.pouring) autoTareTick();
     updatePourState(dispWeight());
   } else if (brewMode === 'espresso'){
+    /* 에스프레소도 유휴 중에는 저울 샘플마다 자동 영점을 확인한다 (#8251) */
+    if (currentView === 'espresso' && !brew.running && !brew.pouring) autoTareTick();
     updateEspressoReadouts();
   }
 }
@@ -5328,6 +5366,9 @@ const ESP_AUTO_FLOW_SUSTAIN = 0.8;   /* g/s */
 const ESP_AUTO_HOLD_MS = 1500;       /* ms */
 const ESP_AUTO_STILL_RISE_MS = 350;  /* 이 시간 안에 무게가 더 늘었어야 실제 흐름 */
 const ESP_AUTO_MIN_GAIN = 0.1;       /* g — 유지 구간에서 실제로 늘어난 무게 */
+const ESP_AUTO_ZERO_G = 2.0;         /* g — 후보는 0점 ±2g 에서만 연다 (컵·원두가 올라가 있으면 자동 영점을 기다린다) */
+const ESP_AUTO_MAX_FLOW_GPS = 8.0;   /* g/s — 첫 방울은 0.8~8.0 g/s 의 점진적 증가, 넘으면 컵 올림·손 터치 */
+const ESP_AUTO_MAX_JUMP_G = 8.0;     /* g — 직전 샘플 대비 이보다 크게 튀면 컵 올림·손 터치 */
 /* 목표 접근 신호 기준 (에스프레소) — 저울의 무게·유량 데이터만으로 판단 (압력 센서 미연동) */
 const ESP_SIGNAL_SLOW_RATIO = 0.88;   /* 목표 추출량의 88% (85~90% 사이) 도달 → '바 줄이세요' */
 const ESP_SIGNAL_STOP_REMAIN_G = 0.1; /* 목표까지 0.1g 이내 도달 → '종료' */
@@ -5399,10 +5440,24 @@ function espressoAutoStartTick(now, flow, weight){
     st.candidateSince = 0; st.candidateW0 = null; st.lastW = null; st.lastRiseAt = 0;
     return false;
   }
+  /* 컵 올림·컵 내림·영점 차단 — 첫 방울은 0.8~8.0 g/s 의 점진적 증가다.
+     한 샘플에서 8g 넘게 튀거나(컵 올림·손 터치) 8g 넘게 빠지면(컵 내림·0점) 기준 무게를 새로 잡고 후보를 버린다 (#8251) */
+  if (st.lastW != null && Math.abs(w - st.lastW) > ESP_AUTO_MAX_JUMP_G){
+    st.candidateSince = 0; st.candidateW0 = null; st.lastRiseAt = 0;
+    st.lastW = w;
+    return false;
+  }
   if (st.lastW == null) st.lastW = w;
   if (w - st.lastW >= 0.05){ st.lastRiseAt = now; st.lastW = w; }
+  if (f > ESP_AUTO_MAX_FLOW_GPS){
+    st.candidateSince = 0; st.candidateW0 = null; st.lastRiseAt = 0;
+    return false;
+  }
   if (f >= ESP_AUTO_FLOW_SUSTAIN){
     if (!st.candidateSince){
+      /* 0점 게이트: 지금 무게가 0점 부근일 때만 후보를 연다 —
+         컵·원두가 이미 올라가 있으면(!= 0점) 자동 영점이 0점을 맞춘 뒤에야 대기한다 (#8251) */
+      if (Math.abs(w) > ESP_AUTO_ZERO_G) return false;
       st.candidateSince = now; st.candidateW0 = w; st.lastW = w; st.lastRiseAt = 0;
     }
     const elapsed = now - st.candidateSince;
@@ -7949,6 +8004,7 @@ function bindEvents(){
     DB.prefs.autoTare = !(DB.prefs.autoTare !== false);
     updateSettingsUI();
     autoTareState.stableSince = 0;
+    autoTareState.stableW = null;
     autoTareState.lastW = null;
     autoTareState.waiting = false;
     saveDB();
