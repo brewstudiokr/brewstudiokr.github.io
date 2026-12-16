@@ -782,9 +782,9 @@ select.esp-bean-select{
   font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;
   transition:background .12s ease,border-color .12s ease,color .12s ease;
 }
-.gear-chip::before{content:"✓";font-size:9px;font-weight:900;opacity:0;width:0;overflow:hidden;transition:opacity .12s,width .12s}
+.gear-chip .chk{display:none;font-size:9px;font-weight:900;line-height:1}
 .gear-chip.on{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.6);color:#99F6E4}
-.gear-chip.on::before{opacity:1;width:8px}
+.gear-chip.on .chk{display:inline}
 .gear-chip:active{transform:scale(.97)}
 .chip-hint{margin-top:3px;font-size:10.5px;color:var(--dim);line-height:1.25}
 @media (prefers-reduced-motion:reduce){
@@ -6832,7 +6832,7 @@ function renderRecipeGearChips(){
       const on = (g.name === cur);
       return '<button type="button" class="gear-chip' + (on ? ' on' : '') + '"' +
         ' data-gear-for="' + def[2] + '" data-gear-val="' + escapeHtml(g.name) + '"' +
-        ' aria-pressed="' + (on ? 'true' : 'false') + '">' + escapeHtml(g.name) + '</button>';
+        ' aria-pressed="' + (on ? 'true' : 'false') + '"><span class="chk" aria-hidden="true">✓</span>' + escapeHtml(g.name) + '</button>';
     }).join('');
   });
 }
