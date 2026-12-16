@@ -747,6 +747,19 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
 .rb-actions{display:flex;align-items:center;gap:5px;margin-top:8px}
 .rb-actions .spacer{flex:1}
 .rb-empty{padding:14px 8px}
+/* 레시피북 3분류 탭 (스페셜 / 스탠다드 / 내 브루잉) */
+.seg.rb-tabs{grid-template-columns:repeat(3,1fr);margin:0 0 6px;padding:4px}
+.seg.rb-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:5px 2px;line-height:1.2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.seg.rb-tabs .rb-tab-sub{font-size:9.5px;font-weight:600;opacity:.72;letter-spacing:-.01em;white-space:nowrap}
+.seg.rb-tabs button.on .rb-tab-sub{opacity:.82}
+.rb-tab-note{font-size:11px;color:var(--dim);line-height:1.45;margin:0 2px 10px}
+.rb-tab-note b{color:var(--muted)}
+.rb-panel[hidden]{display:none}
+.rb-lib .rb-kind.lib{color:var(--amber);background:var(--amber-soft);border-color:rgba(245,158,11,.32)}
+.rb-lib .rb-kind.std{color:var(--teal);background:var(--cyan-soft);border-color:rgba(45,212,191,.25)}
+.rb-lib .rb-badge.src{color:var(--muted);border-color:var(--line);background:var(--surface3)}
+.rb-memo{font-size:11px;color:var(--dim);line-height:1.45;margin-top:6px;padding-left:7px;border-left:2px solid var(--line)}
+.rb-lib .rb-actions .btn{min-height:32px}
 .rsummary-err{color:#F87171;font-weight:700}
 
 /* ============ beans / gear ============ */
@@ -804,6 +817,13 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
 .recipe-book-new{min-height:50px;margin-bottom:10px;font-size:15px;border-radius:12px;letter-spacing:-.01em;box-shadow:0 6px 18px rgba(34,197,94,.16)}
 .seg button{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700}
 .seg button.on{background:var(--green);color:#04140A}
+/* 레시피 종류 토글 — 고른 쪽에 ✓ 를 붙여 '체크된 상태'가 한눈에 보이게 (마스터가 체크박스로 읽는 자리) */
+#recipeKindToggle button{display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#recipeKindToggle .seg-chk{display:none;font-size:12.5px;font-weight:900;line-height:1}
+#recipeKindToggle button.on .seg-chk{display:inline}
+/* 레시피 시트 ✨ 추천 채우기 */
+.rec-fill{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px;border-color:rgba(45,212,191,.4);background:var(--cyan-soft);color:var(--teal);font-weight:800;line-height:1.25}
+.rec-fill .rec-fill-sub{font-size:10.5px;font-weight:600;color:var(--dim)}
 .ble-status{font-size:12.5px;color:var(--muted);margin-bottom:8px}
 
 /* recipe step editor */
@@ -1231,6 +1251,16 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
     <section class="view" id="view-history">
       <div class="legacy-wrap">
         <button class="btn primary wide recipe-book-new" id="btnHistoryRecipeNew" type="button">+ 새 레시피 작성</button>
+        <div class="seg rb-tabs" id="recipeBookTabs" role="tablist" aria-label="레시피북 분류">
+          <button type="button" role="tab" data-rbtab="special" aria-selected="false">스페셜<span class="rb-tab-sub">*챔피언 · 인플루언서</span></button>
+          <button type="button" role="tab" data-rbtab="standard" aria-selected="false">스탠다드<span class="rb-tab-sub">드리퍼별 공식</span></button>
+          <button type="button" role="tab" data-rbtab="user" class="on" aria-selected="true">내 브루잉<span class="rb-tab-sub">내가 저장한 레시피</span></button>
+        </div>
+        <div class="rb-tab-note" id="recipeBookTabsNote"></div>
+        <div class="rb-panel" id="recipeBookLibPanel" hidden>
+          <div class="card tight"><div id="recipeBookLibList" class="rb-list"></div></div>
+        </div>
+        <div class="rb-panel" id="recipeBookUserPanel">
         <div class="card tight" id="recipeBookCard">
           <div class="row-between">
             <span class="card-title" style="margin:0">내 레시피 <span class="count" id="recipeCount">0</span></span>
@@ -1241,6 +1271,7 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
             <button type="button" data-rfilter="espresso">에스프레소</button>
           </div>
           <div id="recipeBookList" class="rb-list"></div>
+        </div>
         </div>
         <div class="card tight">
           <div class="row-between">
@@ -1314,11 +1345,13 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
       <h2 id="recipeSheetTitle">레시피 편집</h2>
       <button class="btn iconbtn ghost" id="btnRecipeClose" type="button">✕</button>
     </div>
-    <div class="seg seg2 hidden" id="recipeKindToggle" role="group" aria-label="레시피 종류" style="margin-bottom:12px">
-      <button type="button" data-kind="pour" class="on">푸어 레시피</button>
-      <button type="button" data-kind="espresso">에스프레소 레시피</button>
+    <div class="seg seg2 hidden" id="recipeKindToggle" role="group" aria-label="레시피 종류" style="margin-bottom:8px">
+      <button type="button" data-kind="pour" class="on" aria-pressed="true"><span class="seg-chk" aria-hidden="true">✓</span><span>푸어 레시피</span></button>
+      <button type="button" data-kind="espresso" aria-pressed="false"><span class="seg-chk" aria-hidden="true">✓</span><span>에스프레소 레시피</span></button>
     </div>
-    <div class="hint hidden" id="recipeKindHint" style="margin:-6px 0 10px">레시피 종류를 바꾸면 저장할 때 그 종류로 저장됩니다 · 푸어 단계는 에스프레소로 저장할 때 비워집니다</div>
+    <div class="hint hidden" id="recipeKindHint" style="margin:-4px 0 10px">레시피 종류를 바꾸면 저장할 때 그 종류로 저장됩니다 · 푸어 단계는 에스프레소로 저장할 때 비워집니다</div>
+    <div class="hint" id="recipeKindNote" style="margin:-4px 0 10px">✓ 표시된 종류로 저장됩니다 · 지금은 <b id="recipeKindNow">푸어 레시피</b></div>
+    <button class="btn wide rec-fill" id="btnRecipeRecommend" type="button">✨ 레시피 추천 채우기<span class="rec-fill-sub">원두·드리퍼만 골라 두면 온도·분쇄·물량·단계를 자동으로 채웁니다</span></button>
     <div class="stack">
       <div>
         <label class="field">레시피 이름</label>
@@ -1344,6 +1377,18 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
         <div>
           <label class="field">그라인더</label>
           <input class="input" id="rGrinder" list="grinderList">
+        </div>
+      </div>
+      <div class="esp-only">
+        <div class="grid2">
+          <div>
+            <label class="field">머신</label>
+            <input class="input" id="rMachine" list="machineList" placeholder="아이카프 알카이드 i9">
+          </div>
+          <div>
+            <label class="field">바스켓</label>
+            <input class="input" id="rBasket" list="basketList" placeholder="IMS 빅뱅 18~20g">
+          </div>
         </div>
       </div>
       <div class="grid3">
@@ -1895,7 +1940,8 @@ function beanByNo(no){
 }
 function recipeById(id){
   for (let i = 0; i < DB.recipes.length; i++) if (DB.recipes[i].id === id) return DB.recipes[i];
-  return null;
+  /* 레시피북 참조(스페셜·스탠다드) 레시피는 메모리에만 둔다 */
+  return (id && typeof LIB_RUNTIME !== 'undefined' && LIB_RUNTIME[id]) ? LIB_RUNTIME[id] : null;
 }
 function gearByCat(cat){
   return DB.gear.filter(function(g){ return g.cat === cat; });
@@ -3243,6 +3289,10 @@ function renderAllRecipeSelects(){
     sel.innerHTML = '<option value="">레시피 선택 (없음)</option>' + list.map(function(r){
       return '<option value="' + r.id + '">' + escapeHtml(r.name) + '</option>';
     }).join('');
+    /* 참조 레시피를 '바로 추출'한 상태면 드롭다운에도 그 이름이 보여야 한다 */
+    if (currentRecipeId && LIB_RUNTIME[currentRecipeId]){
+      sel.innerHTML += '<option value="' + currentRecipeId + '">' + escapeHtml(LIB_RUNTIME[currentRecipeId].name + ' (참조)') + '</option>';
+    }
     sel.value = (currentRecipeId && recipeKind(recipeById(currentRecipeId)) === 'pour') ? currentRecipeId : '';
   }
   const es = $('#espRecipeSelect');
@@ -3388,8 +3438,12 @@ function applyRecipe(id, silent){
   if (!r) return;
   if (recipeKind(r) !== brewMode) setMode(recipeKind(r), true);
   currentRecipeId = id;
-  if (brewMode === 'espresso') DB.prefs.espRecipeId = id; else DB.prefs.pourRecipeId = id;
-  DB.prefs.recipeId = id;
+  if (LIB_RUNTIME[id]){
+    /* 라이브러리(참조) 레시피는 기기에 선택값을 저장하지 않는다 — 새로고침하면 선택이 풀린다 */
+  } else {
+    if (brewMode === 'espresso') DB.prefs.espRecipeId = id; else DB.prefs.pourRecipeId = id;
+    DB.prefs.recipeId = id;
+  }
   resetSessionKeepRecipe();
   reloadPlan();
   {
@@ -5041,8 +5095,177 @@ function logBodyHtml(l){
     '<button class="btn small danger" type="button" data-dellog="' + l.id + '">삭제</button></div>');
   return out.join('');
 }
+/* =====================================================================
+   레시피북 3분류 — 스페셜(*챔피언·인플루언서 · 참조용) / 스탠다드(드리퍼별 공식) / 내 브루잉
+   · 라이브러리 레시피는 DB.recipes(localStorage)에 절대 넣지 않는다.
+     `바로 추출`은 메모리에서만 올리고, `내 브루잉에 복사`를 누를 때만 사용자 레시피로 복제한다.
+   · steps = [시작초, 종료초, 누적 목표 g, 핸들링, (라벨)] — 원문이 붓기 방식을 적지 않은
+     스탠다드 단계는 앱 기본값 써클 푸어(원두까지)로 두었다.
+   ===================================================================== */
+const RECIPE_LIBRARY = [
+  /* -------- 스페셜 : * 챔피언 · 인플루언서 (참조용) -------- */
+  {
+    id:'lib-kasuya-46', tab:'special', name:'테츠 카스야 4:6 메소드', source:'2016 WBrC 챔피언',
+    dripper:'하리오 V60', dose:20, water:300, temp:92, grind:'코어스 (약 950μm)', grindUm:950, totalTime:210,
+    memo:'첫 40%(120g)가 단맛·산미 밸런스, 뒤 60%(180g) 분할 횟수가 농도를 결정',
+    steps:[
+      [0,8,50,'센터 푸어'],[8,45,50,'뜸들이기'],
+      [45,57,120,'센터 푸어'],[57,90,120,'뜸들이기'],
+      [90,100,180,'센터 푸어'],[100,135,180,'뜸들이기'],
+      [135,145,240,'센터 푸어'],[145,180,240,'뜸들이기'],
+      [180,190,300,'센터 푸어'],[190,210,300,'드로다운']
+    ]
+  },
+  {
+    id:'lib-winton-5pour', tab:'special', name:'맷 윈튼 5-푸어 메소드', source:'2021 WBrC 챔피언',
+    dripper:'하리오 V60 메탈', dose:20, water:300, temp:93, grind:'코어스 (약 880μm)', grindUm:880, totalTime:160,
+    memo:'93℃로 붓고 후반에는 88℃를 권장 — 5번 나누어 붓기만 반복하는 단순한 구조',
+    steps:[
+      [0,12,50,'써클 푸어 (원두까지)'],[12,35,50,'뜸들이기'],
+      [35,50,120,'써클 푸어 (원두까지)'],[50,65,120,'뜸들이기'],
+      [65,80,180,'써클 푸어 (원두까지)'],[80,95,180,'뜸들이기'],
+      [95,110,240,'써클 푸어 (원두까지)'],[110,125,240,'뜸들이기'],
+      [125,140,300,'써클 푸어 (원두까지)'],[140,160,300,'드로다운']
+    ]
+  },
+  {
+    id:'lib-hoffmann-v60', tab:'special', name:'제임스 호프만 Ultimate V60', source:'유튜버 (James Hoffmann)',
+    dripper:'하리오 V60', dose:30, water:500, temp:97, grind:'미디엄 파인 (약 580μm)', grindUm:580, totalTime:210,
+    memo:'97℃는 약배전 기준 — 2배수 블룸 후 스월, 총량 60%까지 30초간 붓고 나머지는 부드럽게',
+    steps:[
+      [0,12,60,'써클 푸어 (원두까지)','블룸'],[12,45,60,'뜸들이기'],
+      [45,75,300,'써클 푸어 (원두까지)'],[75,105,500,'써클 푸어 (3cm)'],
+      [105,210,500,'드로다운']
+    ]
+  },
+  {
+    id:'lib-hedrick-121', tab:'special', name:'랜스 헤드릭 1-2-1 메소드', source:'유튜버 (Lance Hedrick)',
+    dripper:'하리오 V60', dose:18, water:306, temp:96, grind:'미디엄 코어스 (약 850μm)', grindUm:850, totalTime:230,
+    memo:'3배수 블룸을 2분 동안 충분히 디개싱한 뒤, 한 번에 끊김 없이 6~8g/s로 붓습니다',
+    steps:[
+      [0,10,54,'써클 푸어 (원두까지)'],[10,120,54,'뜸들이기'],
+      [120,160,306,'써클 푸어 (원두까지)'],
+      [160,230,306,'드로다운']
+    ]
+  },
+  /* -------- 스탠다드 : 드리퍼별 공식/스탠다드 -------- */
+  {
+    id:'lib-std-v60neo', tab:'standard', name:'하리오 V60 네오 · 기본 스탠다드', source:'스탠다드',
+    dripper:'하리오 V60 네오', dose:15, water:250, temp:92, grind:'약 650μm', grindUm:650, totalTime:150,
+    memo:'원뿔 1~2인분 기본형 — 뜸 30초 후 두 번에 나누어 붓고 물이 내려간 뒤 마무리',
+    steps:[
+      [0,10,45,'써클 푸어 (원두까지)'],[10,40,45,'뜸들이기'],
+      [40,65,140,'써클 푸어 (원두까지)'],[65,80,140,'뜸들이기'],
+      [80,105,250,'써클 푸어 (원두까지)'],[105,150,250,'드로다운']
+    ]
+  },
+  {
+    id:'lib-std-alpha', tab:'standard', name:'하리오 알파 · 클린 스탠다드', source:'스탠다드',
+    dripper:'하리오 알파', dose:15, water:240, temp:91, grind:'약 630μm', grindUm:630, totalTime:140,
+    memo:'하리오 알파(메탈 림) 기본형 — 좁은 칼집으로 배수가 느려 산미·깔끔함 위주',
+    steps:[
+      [0,10,40,'써클 푸어 (원두까지)'],[10,40,40,'뜸들이기'],
+      [40,70,140,'써클 푸어 (원두까지)'],
+      [70,95,240,'써클 푸어 (3cm)'],
+      [95,140,240,'드로다운']
+    ]
+  },
+  {
+    id:'lib-std-kalita185', tab:'standard', name:'칼리타 웨이브 185 · 공식 클래식', source:'칼리타 공식',
+    dripper:'칼리타 웨이브 185', dose:20, water:320, temp:95, grind:'약 700μm', grindUm:700, totalTime:210,
+    memo:'칼리타 공식 배수형 — 플랫 베드에 세 번 나누어 부어 고른 추출',
+    steps:[
+      [0,10,50,'써클 푸어 (원두까지)'],[10,40,50,'뜸들이기'],
+      [40,55,140,'써클 푸어 (3cm)'],[55,80,140,'뜸들이기'],
+      [80,95,230,'써클 푸어 (3cm)'],[95,120,230,'뜸들이기'],
+      [120,135,320,'써클 푸어 (3cm)'],[135,210,320,'드로다운']
+    ]
+  },
+  {
+    id:'lib-std-origami', tab:'standard', name:'오리가미 세라믹 · 쿠라수 스탠다드', source:'쿠라스(Kurasu) 공식',
+    dripper:'오리가미 세라믹', dose:15, water:270, temp:89, grind:'약 580μm', grindUm:580, totalTime:80,
+    memo:'1:20에 배출을 끊는 빠른 레시피(80초 컴) — 물 반응을 보며 늦어지면 조금 더 굵게',
+    steps:[
+      [0,10,40,'써클 푸어 (원두까지)'],[10,30,40,'뜸들이기'],
+      [30,60,130,'써클 푸어 (원두까지)'],
+      [60,80,270,'써클 푸어 (3cm)'],
+      [80,80,270,'드로다운','드로다운 (80초 컴)']
+    ]
+  },
+  {
+    id:'lib-std-ufo', tab:'standard', name:'UFO 세라믹 · 공식 베이스', source:'UFO Coffee Tools 공식',
+    dripper:'UFO 세라믹', dose:15, water:250, temp:92, grind:'약 680μm', grindUm:680, totalTime:195,
+    memo:'스월로 뜸을 돌린 뒤 세 번 나누어 붓고 마지막은 원두까지 → 센터로 마무리',
+    steps:[
+      [0,8,50,'써클 푸어 (원두까지)'],[8,60,50,'뜸들이기','뜸들이기 (스월)'],
+      [60,68,100,'써클 푸어 (3cm)'],[68,90,100,'뜸들이기'],
+      [90,98,150,'써클 푸어 (3cm)'],[98,120,150,'뜸들이기'],
+      [120,136,250,'써클 푸어 (원두까지)','써클(원두까지)→센터'],
+      [136,195,250,'드로다운']
+    ]
+  },
+  {
+    id:'lib-std-vector', tab:'standard', name:'타임모어 백터 · 밸런스 스탠다드', source:'스탠다드',
+    dripper:'타임모어 백터', dose:15, water:240, temp:91, grind:'약 680μm', grindUm:680, totalTime:150,
+    memo:'플랫 베드 + 델타 스위치 기본형 — 3cm 써클로 단맛·바디를 고르게',
+    steps:[
+      [0,10,45,'써클 푸어 (원두까지)'],[10,40,45,'뜸들이기'],
+      [40,65,140,'써클 푸어 (3cm)'],[65,80,140,'뜸들이기'],
+      [80,105,240,'써클 푸어 (원두까지)'],[105,150,240,'드로다운']
+    ]
+  }
+];
+const LIB_RUNTIME = {};        /* 바로 추출용 — 저장하지 않고 메모리에만 두는 레시피 */
+const LIB_RECIPE_CACHE = {};
+function libraryById(id){
+  for (let i = 0; i < RECIPE_LIBRARY.length; i++) if (RECIPE_LIBRARY[i].id === id) return RECIPE_LIBRARY[i];
+  return null;
+}
+function libraryTabLabel(tab){ return tab === 'standard' ? '스탠다드' : '스페셜'; }
+/* 라이브러리 정의 → 앱 레시피 모양 (푸어). 단계는 붓기/대기 초를 직접 계산해 넣는다. */
+function libraryToRecipe(entry){
+  if (!entry) return null;
+  const steps = [];
+  let prevTarget = 0;
+  (entry.steps || []).forEach(function(s, i){
+    const handling = normHandling(s[3]);
+    const isDraw = handling === '드로다운';
+    const start = num(s[0], 0), end = num(s[1], start);
+    const target = num(s[2], prevTarget);
+    const add = isDraw ? 0 : Math.max(0, round(target - prevTarget, 1));
+    const pourSec = isDraw ? 0 : round(Math.max(0, end - start), 1);
+    const waitSec = isDraw ? round(Math.max(0, end - start), 1) : 0;
+    const flow = (pourSec > 0 && add > 0) ? round(add / pourSec, 1) : 0;
+    steps.push({
+      label: s[4] || (isDraw ? '드로다운' : (handling === '뜸들이기' ? '뜸들이기' : '푸어')),
+      handling: handling,
+      kettleHeight: defaultKettleHeight(handling, i),
+      add: add, pour: pourSec, wait: waitSec, flow: flow,
+      targetCumulativeG: round(target, 1),
+      startTimeSec: round(start, 1), endTimeSec: round(end, 1)
+    });
+    prevTarget = target;
+  });
+  return {
+    id: entry.id, kind:'pour', library: entry.tab, source: entry.source,
+    name: entry.name, dripper: entry.dripper, grind: entry.grind, grindUm: entry.grindUm,
+    temp: entry.temp, dose: entry.dose, water: entry.water, ice: entry.ice || 0,
+    targetTimeSec: Math.max(entry.totalTime || 0, steps.length ? steps[steps.length - 1].endTimeSec : 0),
+    drawdownSec: 0, noBean: true, memo: entry.memo, steps: steps
+  };
+}
+function libraryRecipe(id){
+  if (!LIB_RECIPE_CACHE[id]) LIB_RECIPE_CACHE[id] = libraryToRecipe(libraryById(id));
+  return LIB_RECIPE_CACHE[id];
+}
+function libraryMeta(entry){
+  return [entry.dripper, entry.dose + 'g → ' + entry.water + 'g', entry.temp + '℃', entry.grind, fmtClock(entry.totalTime)]
+    .filter(Boolean).join(' · ');
+}
+
 /* ---------------- 내 레시피 (레시피북 · 브루잉/에스프레소 분리) ---------------- */
 let recipeBookFilter = 'all';
+let recipeBookTab = 'user';
 function recipeBookMeta(r){
   const isEsp = recipeKind(r) === 'espresso';
   const bi = recipeBeanInfo(r);
@@ -5094,16 +5317,124 @@ function recipeBookItemHtml(r){
     '</div>' +
   '</div>';
 }
+/* 레시피북 3분류 탭 — 스페셜 / 스탠다드 / 내 브루잉 */
+function renderRecipeBookTabs(){
+  $$('#recipeBookTabs button').forEach(function(b){
+    const on = b.getAttribute('data-rbtab') === recipeBookTab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const lib = $('#recipeBookLibPanel'), user = $('#recipeBookUserPanel');
+  if (lib) lib.hidden = (recipeBookTab === 'user');
+  if (user) user.hidden = (recipeBookTab !== 'user');
+  const note = $('#recipeBookTabsNote');
+  if (note){
+    if (recipeBookTab === 'special'){
+      note.innerHTML = '* 표시는 <b>참조</b>입니다 — 월드 브루어스 챔피언과 유명 유튜버의 공개 레시피를 그대로 옮겼습니다. `내 브루잉에 복사`로 내 장비·취향에 맞게 고쳐 쓰세요.';
+    } else if (recipeBookTab === 'standard'){
+      note.innerHTML = '드리퍼별 공식·스탠다드 기준입니다. 원문이 붓기 방식을 적지 않은 단계는 앱 기본 <b>써클 푸어(원두까지)</b>로 두었습니다.';
+    } else {
+      note.innerHTML = '';
+    }
+  }
+}
+function libraryCardHtml(entry){
+  const r = libraryRecipe(entry.id);
+  const isCur = (currentRecipeId === entry.id);
+  return '<div class="rb-item rb-lib' + (isCur ? ' current' : '') + '" data-lib-id="' + entry.id + '" data-lib-tab="' + entry.tab + '">' +
+    '<div class="rb-head">' +
+      '<span class="rb-kind ' + (entry.tab === 'standard' ? 'std' : 'lib') + '">' + libraryTabLabel(entry.tab) + '</span>' +
+      '<span class="rb-name">' + escapeHtml(entry.name) + '</span>' +
+      '<span class="rb-badge src">' + escapeHtml(entry.source) + '</span>' +
+      (isCur ? '<span class="rb-badge">사용 중</span>' : '') +
+    '</div>' +
+    '<div class="rb-meta">' + escapeHtml(libraryMeta(entry)) + '</div>' +
+    recipeBookStepsHtml(r) +
+    (entry.memo ? '<div class="rb-memo">' + escapeHtml(entry.memo) + '</div>' : '') +
+    '<div class="rb-actions">' +
+      '<button class="btn small primary" type="button" data-lib-brew="' + entry.id + '">바로 추출</button>' +
+      '<button class="btn small" type="button" data-lib-copy="' + entry.id + '">내 브루잉에 복사</button>' +
+    '</div>' +
+  '</div>';
+}
+function renderLibraryList(tab){
+  const box = $('#recipeBookLibList');
+  if (!box) return;
+  const list = RECIPE_LIBRARY.filter(function(e){ return e.tab === tab; });
+  if (!list.length){ box.innerHTML = '<div class="empty rb-empty">레시피가 없습니다.</div>'; return; }
+  box.innerHTML = list.map(libraryCardHtml).join('');
+}
+function setRecipeBookTab(tab){
+  recipeBookTab = (tab === 'special' || tab === 'standard') ? tab : 'user';
+  renderRecipeBook();
+}
 function renderRecipeBook(){
-  const box = $('#recipeBookList');
+  renderRecipeBookTabs();
   const cnt = $('#recipeCount');
   if (cnt) cnt.textContent = DB.recipes.length;
+  if (recipeBookTab === 'user') renderUserRecipeBook();
+  else renderLibraryList(recipeBookTab);
+}
+/* 참조 레시피 '바로 추출' — 저장하지 않고 메모리에만 올려서 #view-brew 로 바로 이동 */
+function brewLibraryRecipe(id){
+  const entry = libraryById(id);
+  if (!entry) return;
+  LIB_RUNTIME[id] = libraryRecipe(id);
+  if (brewMode !== 'pour') setMode('pour', true);
+  currentRecipeId = id;
+  resetSessionKeepRecipe();
+  reloadPlan();
+  if (pourState.phases.length) setFlowTarget(pourState.phases[0].flow || 4, true);
+  renderAllRecipeSelects();
+  renderAllBeanSelects();
+  renderAllQuickFlows();
+  renderRecipeMetaAll();   /* 카툰 드리퍼 그림 자동 매칭도 여기서 */
+  renderEspressoSteps();
+  updateReadouts();
+  updatePourButtonState();
+  openView('brew');
+  toast('바로 추출 · ' + entry.name);
+}
+/* '내 브루잉에 복사' — 사용자 레시피로 복제 (이름 중복 시 (복사) 를 붙인다) */
+function copyLibraryToUserRecipe(id){
+  const entry = libraryById(id);
+  if (!entry) return null;
+  const src = libraryRecipe(id);
+  const taken = function(n){ return DB.recipes.some(function(r){ return r && r.name === n; }); };
+  let name = entry.name;
+  if (taken(name)) name = entry.name + ' (복사)';
+  let k = 2;
+  while (taken(name)){ name = entry.name + ' (복사 ' + k + ')'; k++; }
+  const copy = {
+    id: uid('recipe'), kind: 'pour', createdAt: Date.now(),
+    name: name, beanId: null, beanNo: null, noBean: true, beanName: '', roast: '',
+    dripper: entry.dripper, grinder: '', grind: entry.grind, grindUm: entry.grindUm,
+    temp: entry.temp, dose: entry.dose, water: entry.water, ice: entry.ice || 0,
+    targetTimeSec: src.targetTimeSec, drawdownSec: 0,
+    copiedFrom: entry.id, source: entry.source,
+    memo: (entry.source ? entry.source + ' · ' : '') + (entry.memo || ''),
+    steps: src.steps.map(function(s){
+      return { label:s.label, handling:s.handling, kettleHeight:s.kettleHeight, add:s.add, pour:s.pour,
+        wait:s.wait, flow:s.flow, targetCumulativeG:s.targetCumulativeG, startTimeSec:s.startTimeSec, endTimeSec:s.endTimeSec };
+    })
+  };
+  DB.recipes.push(copy);
+  saveDB();
+  recipeBookTab = 'user';
+  renderAllRecipeSelects();
+  renderRecipeMetaAll();
+  renderHistory();
+  toast('내 브루잉에 복사 · ' + name + ' — 고쳐서 쓰세요');
+  return copy;
+}
+function renderUserRecipeBook(){
+  const box = $('#recipeBookList');
   $$('#recipeBookFilter button').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-rfilter') === recipeBookFilter);
   });
   if (!box) return;
   if (!DB.recipes.length){
-    box.innerHTML = '<div class="empty rb-empty">아직 내 레시피가 없습니다.<br>위의 <b>+ 새 레시피 작성</b>이나 브루잉/에스프레소 화면에서 레시피를 저장하면 여기에 바로 등록됩니다.</div>';
+    box.innerHTML = '<div class="empty rb-empty">아직 내 레시피가 없습니다.<br>위의 <b>+ 새 레시피 작성</b>이나 브루잉/에스프레소 화면에서 레시피를 저장하면 여기에 바로 등록됩니다.<br><b>스페셜·스탠다드</b> 탭에서 `내 브루잉에 복사`를 눌러도 여기에 담깁니다.</div>';
     return;
   }
   const kinds = recipeBookFilter === 'all' ? ['pour', 'espresso'] : [recipeBookFilter];
@@ -5281,6 +5612,31 @@ function stepAutoText(startSec, endSec, addG, handling){
   return '+' + fmtTargetWeight(tm.add) + 'g · 붓기 ' + fmtTargetWeight(tm.pour) + '초 + 대기 ' + fmtTargetWeight(tm.wait) +
     '초 · ' + tm.flow + 'g/s (평균 ' + (Math.round(avg * 10) / 10).toFixed(1) + 'g/s)';
 }
+/* 지금 화면에 입력된 단계 행 값을 그대로 뜨는 스냅숏.
+   innerHTML 로 되살리면 타이핑한 값(value 속성)이 아니라 처음 값으로 되돌아가므로
+   종류를 바꿈 때(푸어 ↔ 에스프레소)는 이 스냅숏으로 행을 다시 그린다. */
+function snapshotStepRows(){
+  return $$('#rSteps .stepedit').map(function(row){
+    const g = function(sel){ const el = row.querySelector(sel); return el ? el.value : ''; };
+    const endSec = parseClockInput(g('.s-end'));
+    const targetG = parseNumStrict(g('.s-target'));
+    return {
+      label: g('.s-name'),
+      handling: normHandling(g('.s-handling')),
+      kettleHeight: g('.s-height'),
+      endSec: isFinite(endSec) ? endSec : 30,
+      targetG: isFinite(targetG) ? targetG : ''
+    };
+  });
+}
+function stepRowsFromSnapshot(rows){
+  return (rows || []).map(function(r){
+    return stepRowHtml({
+      label: r.label, handling: r.handling, kettleHeight: r.kettleHeight,
+      startSec: 0, endSec: r.endSec, targetG: r.targetG
+    });
+  }).join('');
+}
 /* 단계 행: ① 시작~종료 시각 ② 목표 물량(누적 g) ③ 핸들링 → 순서 */
 function stepRowHtml(s){
   s = s || {};
@@ -5447,10 +5803,17 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
     /* 편집할 때도 토글을 숨기지 않는다 — 숨기면 '체크가 사라졌다'로 보이고 종류를 못 바꾼다 */
     kindToggle.classList.remove('hidden');
     $$('#recipeKindToggle button').forEach(function(b){
-      b.classList.toggle('on', (b.getAttribute('data-kind') === 'espresso') === isEsp);
+      const on = (b.getAttribute('data-kind') === 'espresso') === isEsp;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     const kindHint = $('#recipeKindHint');
     if (kindHint) kindHint.classList.toggle('hidden', !isEdit);
+    /* 새 레시피일 때는 '고른 종류로 저장된다'는 안내를 항상 보여 둔다 (누었는데 반응이 없어 보이지 않게) */
+    const kindNote = $('#recipeKindNote');
+    if (kindNote) kindNote.classList.toggle('hidden', isEdit);
+    const kindNow = $('#recipeKindNow');
+    if (kindNow) kindNow.textContent = isEsp ? '에스프레소 레시피' : '푸어 레시피';
   }
   const setv = function(sel, v){ const el = $(sel); if (el) el.value = (v == null ? '' : v); };
   setv('#rName', r.name || '');
@@ -5466,6 +5829,8 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
   }
   setv('#rDripper', r.dripper || '');
   setv('#rGrinder', r.grinder || '');
+  setv('#rMachine', r.machine || '');
+  setv('#rBasket', r.basket || '');
   setv('#rGrind', r.grind || '');
   setv('#rGrindUm', r.grindUm != null ? r.grindUm : '');
   setv('#rTemp', r.temp);
@@ -5477,7 +5842,9 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
   const box = $('#rSteps');
   if (box){
     let rowsIn = (r.steps && r.steps.length) ? recipeFormRowsFromSteps(r.steps) : [];
-    if (!rowsIn.length) rowsIn = recipeFormRowsFromSteps([{ label:'뜸들이기', handling:'뜸들이기', kettleHeight:'4~5cm', add:45, pour:10, wait:35, flow:4.5 }]);
+    /* 에스프레소에는 푸어 단계가 없다 — 템플릿 행을 남겨 두면 종류를 푸어로 바꿈을 때
+       쓰지 않는 한 줄(펌 45g)이 살아남아 '체크를 바꿨는데 폼이 깨져 보'게 된다. */
+    if (!rowsIn.length && !isEsp) rowsIn = recipeFormRowsFromSteps([{ label:'뜸들이기', handling:'뜸들이기', kettleHeight:'4~5cm', add:45, pour:10, wait:35, flow:4.5 }]);
     box.innerHTML = rowsIn.map(stepRowHtml).join('');
   }
   const delBtn = $('#btnRecipeDelete');
@@ -5496,6 +5863,8 @@ function readRecipeForm(){
     roast: ($('#rRoast') ? ($('#rRoast').value || '').trim() : ''),
     dripper: ($('#rDripper').value || '').trim(),
     grinder: ($('#rGrinder').value || '').trim(),
+    machine: ($('#rMachine') ? ($('#rMachine').value || '').trim() : ''),
+    basket: ($('#rBasket') ? ($('#rBasket').value || '').trim() : ''),
     grind: ($('#rGrind').value || '').trim(),
     grindUm: (umRaw === '' || umRaw == null) ? null : num(umRaw, null),
     temp: $('#rTemp').value === '' ? null : num($('#rTemp').value, null),
@@ -5554,6 +5923,7 @@ function saveRecipeForm(){
   renderAllRecipeSelects();
   if (brewMode !== (isEsp ? 'espresso' : 'pour')) setMode(isEsp ? 'espresso' : 'pour', true);
   applyRecipe(editingRecipeId, true);
+  recipeBookTab = 'user';   /* 방금 저장한 레시피가 바로 보이도록 내 브루잉 탭으로 */
   renderHistory();   /* 레시피북 '내 레시피' 즉시 갱신 (푸어/에스프레소 분리) */
   closeModal('recipeModal');
   toast('레시피를 저장했습니다');
@@ -6137,6 +6507,65 @@ function recMemo(rec){
   if (!rec.bean) parts.push('원두 미선택 — 배전도 기준 추천');
   return parts.join(' / ');
 }
+/* ---------------- 레시피 시트 안 ✨ 추천 채우기 ---------------- */
+/* 시트에 적힌 원두(또는 배전도)·드리퍼·그라인더·도징을 그대로 읽어 buildRecommendation 을 돌리고,
+   온도·분쇄(μm/눈금)·도징·총수량·얼음·푸어 단계·메모를 시트에 채운다. 모달은 닫지 않는다. */
+function sheetSelectedBean(){
+  const el = $('#rBeanPick');
+  const id = el ? el.value : '';
+  return (id && beanById(id)) ? beanById(id) : null;
+}
+function fillRecipeSheetFromRecommendation(){
+  const isEsp = $('#recipeModal').classList.contains('espresso');
+  const setv = function(sel, v){ const el = $(sel); if (el && v != null) el.value = v; };
+  const bean = sheetSelectedBean();
+  const roastTxt = ($('#rRoast') ? String($('#rRoast').value || '').trim() : '') || (bean && bean.roast) || '';
+  const dripper = ($('#rDripper') ? String($('#rDripper').value || '').trim() : '');
+  const grinder = ($('#rGrinder') ? String($('#rGrinder').value || '').trim() : '');
+  const doseNow = parseNumStrict(($('#rDose') || {}).value);
+  const iceNow = parseNumStrict(($('#rIce') || {}).value);
+  const rec = buildRecommendation({
+    bean: bean,
+    roast: roastTxt,
+    process: (bean && bean.process) || '',
+    dripper: dripper,
+    grinder: grinder,
+    mode: (isFinite(iceNow) && iceNow > 0) ? 'ice' : 'hot',
+    dose: (isFinite(doseNow) && doseNow > 0) ? doseNow : (isEsp ? 18.5 : 20)
+  });
+  if (!roastTxt) setv('#rRoast', rec.roast.key);
+  if (isEsp){
+    /* 에스프레소는 푸어 단계 모델이 없으므로 온도·비율만 앱 기준으로 채우고
+       분쇄·샷 시간은 지금 값을 그대로 둔다 (기기마다 다름). */
+    const temp = recEspressoTemp(rec.roast.key);
+    const dose = (isFinite(doseNow) && doseNow > 0) ? doseNow : 18.5;
+    const water = Math.round(dose * 2 * 10) / 10;
+    setv('#rTemp', temp);
+    setv('#rDose', dose);
+    setv('#rWater', water);
+    setv('#rMemo', '추천 · ' + rec.roast.label + ' → ' + temp + '℃ · 1:2 (' + dose + 'g → ' + water + 'g)'
+      + (bean ? ' · ' + bean.name : ' · 원두 미선택 — 배전도 기준'));
+    updateRecipeSummary();
+    toast('추천 값 채움 · ' + temp + '℃ · ' + dose + 'g → ' + water + 'g');
+    return;
+  }
+  setv('#rTemp', rec.temp);
+  setv('#rDose', rec.dose);
+  setv('#rWater', rec.water);
+  setv('#rIce', rec.ice);
+  setv('#rGrindUm', rec.um);
+  if (rec.grinder.known && rec.grinder.recipeText) setv('#rGrind', rec.grinder.recipeText);
+  const box = $('#rSteps');
+  if (box){
+    box.innerHTML = stepRowsFromSnapshot(rec.steps.map(function(s){
+      return { label:s.label, handling:s.handling, kettleHeight:s.kettleHeight, endSec:s.endTimeSec, targetG:s.targetCumulativeG };
+    }));
+  }
+  setv('#rMemo', recMemo(rec));
+  updateRecipeSummary();
+  toast('추천 레시피를 채웠어요 · ' + rec.temp + '℃ · ' + rec.um + 'μm · ' + fmtClock(rec.totalTime));
+}
+
 function applyRecommendedRecipe(){
   const rec = lastRecommendation;
   if (!rec){ toast('먼저 추천 조건을 골라 주세요'); return; }
@@ -6340,11 +6769,11 @@ function bindEvents(){
   $('#beanSelect').addEventListener('change', onBeanChange);
   $('#espBeanSelect').addEventListener('change', onBeanChange);
 
-  $('#btnRecipeNew').addEventListener('click', function(){ openRecipeSheet('new'); });
+  $('#btnRecipeNew').addEventListener('click', function(){ openRecipeSheet('new', 'pour'); });
   const rBeanPickEl = $('#rBeanPick');
   if (rBeanPickEl) rBeanPickEl.addEventListener('change', onRecipeBeanPick);
   const histNew = $('#btnHistoryRecipeNew');
-  if (histNew) histNew.addEventListener('click', function(){ openRecipeSheet('new'); });
+  if (histNew) histNew.addEventListener('click', function(){ openRecipeSheet('new', 'pour'); });
   const kindToggle = $('#recipeKindToggle');
   if (kindToggle) kindToggle.addEventListener('click', function(e){
     const b = e.target.closest('button[data-kind]');
@@ -6358,7 +6787,8 @@ function bindEvents(){
       roast: $('#rRoast') ? $('#rRoast').value : '', beanId: $('#rBeanPick') ? $('#rBeanPick').value : '',
       memo: $('#rMemo') ? $('#rMemo').value : '', grind: $('#rGrind') ? $('#rGrind').value : '',
       grindUm: $('#rGrindUm') ? $('#rGrindUm').value : '',
-      stepsHtml: $('#rSteps') ? $('#rSteps').innerHTML : ''
+      machine: $('#rMachine') ? $('#rMachine').value : '', basket: $('#rBasket') ? $('#rBasket').value : '',
+      stepRows: snapshotStepRows()
     };
     /* 온도·도징·총수량·시간은 종류마다 기본값이 다르므로(푸어 92℃ / 에스프레소 89℃) 새 종류의 기본값을 쓴다 */
     const editId = editingRecipeId;
@@ -6367,14 +6797,17 @@ function bindEvents(){
     set('#rName', keep.name); set('#rBeanName', keep.beanName); set('#rRoast', keep.roast);
     if ($('#rBeanPick')){ renderRecipeBeanPicker(keep.beanId); $('#rBeanPick').value = (keep.beanId && beanById(keep.beanId)) ? keep.beanId : ''; }
     set('#rMemo', keep.memo); set('#rGrind', keep.grind); set('#rGrindUm', keep.grindUm);
-    if ($('#rSteps') && keep.stepsHtml) $('#rSteps').innerHTML = keep.stepsHtml;
+    /* 머신·바스켓은 에스프레소 폼의 값이므로, 에스프레소에서 나올 때만 되살린다
+       (푸어 폼의 빈 값으로 에스프레소 기본값을 지우지 않도록) */
+    if (curEsp){ set('#rMachine', keep.machine); set('#rBasket', keep.basket); }
+    if ($('#rSteps') && keep.stepRows && keep.stepRows.length) $('#rSteps').innerHTML = stepRowsFromSnapshot(keep.stepRows);
     updateRecipeSummary();
   });
   $('#btnRecipeEdit').addEventListener('click', function(){
     if (!currentRecipeId || recipeKind(currentRecipe()) !== 'pour'){ toast('편집할 레시피를 먼저 선택하세요'); return; }
     openRecipeSheet('edit');
   });
-  const enew = $('#espBtnRecipeNew'); if (enew) enew.addEventListener('click', function(){ openRecipeSheet('new'); });
+  const enew = $('#espBtnRecipeNew'); if (enew) enew.addEventListener('click', function(){ openRecipeSheet('new', 'espresso'); });
   const eedit = $('#espBtnRecipeEdit'); if (eedit) eedit.addEventListener('click', function(){
     if (!currentRecipeId || recipeKind(currentRecipe()) !== 'espresso'){ toast('편집할 레시피를 먼저 선택하세요'); return; }
     openRecipeSheet('edit');
@@ -6435,6 +6868,8 @@ function bindEvents(){
   $('#btnRecipeClose').addEventListener('click', function(){ closeModal('recipeModal'); });
   $('#recipeModal').addEventListener('click', function(e){ if (e.target === this) closeModal('recipeModal'); });
   $('#btnRecipeSave').addEventListener('click', saveRecipeForm);
+  const recFillBtn = $('#btnRecipeRecommend');
+  if (recFillBtn) recFillBtn.addEventListener('click', fillRecipeSheetFromRecommendation);
   $('#btnRecipeDelete').addEventListener('click', deleteCurrentRecipe);
   $('#btnAddStep').addEventListener('click', function(){
     $('#rSteps').insertAdjacentHTML('beforeend', stepRowHtml(nextStepRowDefaults()));
@@ -6545,6 +6980,19 @@ function bindEvents(){
   });
 
   /* 내 레시피 (레시피북) — 분리 필터 · 불러오기 · 편집 · 삭제 */
+  const rbTabs = $('#recipeBookTabs');
+  if (rbTabs) rbTabs.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-rbtab]');
+    if (!b) return;
+    setRecipeBookTab(b.getAttribute('data-rbtab'));
+  });
+  const rbLib = $('#recipeBookLibList');
+  if (rbLib) rbLib.addEventListener('click', function(e){
+    const brew = e.target.closest('[data-lib-brew]');
+    if (brew){ brewLibraryRecipe(brew.getAttribute('data-lib-brew')); return; }
+    const cp = e.target.closest('[data-lib-copy]');
+    if (cp){ copyLibraryToUserRecipe(cp.getAttribute('data-lib-copy')); }
+  });
   const rbFilter = $('#recipeBookFilter');
   if (rbFilter) rbFilter.addEventListener('click', function(e){
     const b = e.target.closest('button[data-rfilter]');
