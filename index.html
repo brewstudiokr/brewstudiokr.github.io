@@ -4501,6 +4501,7 @@ function reconcileScaleTare(s){
     brew.tareOffset = 0;
     brew.prevMeasureW = dispWeight();
     brew.prevMeasureAt = Date.now();
+    toast('저울 영점을 다시 맞춤 · 실제 무게로 표시');
     return true;
   }
   if (brew.pouring) return false;
