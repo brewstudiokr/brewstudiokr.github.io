@@ -696,6 +696,27 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
 .mb .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#15803D)}
 .mb .v{width:14px;text-align:right;color:var(--text);font-weight:700}
 .empty{text-align:center;color:var(--dim);font-size:12.5px;padding:26px 12px;line-height:1.7}
+/* 내 레시피 (레시피북) */
+.rb-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.rb-section{display:flex;flex-direction:column;gap:6px}
+.rb-section + .rb-section{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.rb-sec-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;padding:0 2px}
+.rb-sec-count{color:var(--green);font-weight:800}
+.rb-item{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.rb-item.current{border-color:rgba(34,197,94,.5)}
+.rb-head{display:flex;align-items:center;gap:6px;min-width:0}
+.rb-kind{flex:none;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:999px;color:var(--teal);background:var(--cyan-soft);border:1px solid rgba(45,212,191,.25)}
+.rb-kind.esp{color:var(--amber);background:var(--amber-soft);border-color:rgba(245,158,11,.32)}
+.rb-name{font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-badge{flex:none;font-size:10px;color:var(--green);border:1px solid rgba(34,197,94,.3);border-radius:999px;padding:1px 6px}
+.rb-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.rb-steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.rb-step{font-size:10px;color:var(--dim);background:#111113;border:1px solid var(--line-soft);border-radius:7px;padding:2px 6px;white-space:nowrap}
+.rb-step b{color:var(--muted);font-weight:700}
+.rb-actions{display:flex;align-items:center;gap:5px;margin-top:8px}
+.rb-actions .spacer{flex:1}
+.rb-empty{padding:14px 8px}
+.rsummary-err{color:#F87171;font-weight:700}
 
 /* ============ beans / gear ============ */
 .item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line-soft)}
@@ -759,10 +780,18 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
   display:flex;flex-direction:column;gap:5px;padding:8px;margin-bottom:7px;
   background:var(--surface2);border:1px solid var(--line);border-radius:11px;
 }
-.stepedit .se-top{display:grid;grid-template-columns:1fr 92px 82px 28px;gap:4px;align-items:center}
-.stepedit .se-bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.stepedit .se-bottom label{display:flex;align-items:center;gap:3px;font-size:9.5px;color:var(--dim);min-width:0}
-.stepedit .se-bottom .input{min-height:32px;padding:4px 5px;font-size:11.5px;text-align:right;min-width:0}
+.stepedit .se-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.92fr) minmax(0,1.1fr) 28px;gap:4px;align-items:center}
+.stepedit .se-time{display:flex;align-items:center;gap:3px;min-width:0}
+.stepedit .s-start{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:30px;text-align:right}
+.stepedit .se-tilde{font-size:10px;color:var(--dim);flex:none}
+.stepedit .s-end{flex:1;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.stepedit .se-target{display:flex;align-items:center;gap:2px;min-width:0}
+.stepedit .s-target{flex:1;min-width:0;text-align:right;font-variant-numeric:tabular-nums}
+.stepedit .s-target.is-disabled{opacity:.45}
+.stepedit .se-unit{font-size:10.5px;color:var(--dim);flex:none}
+.stepedit .se-bottom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4px}
+.stepedit .se-bottom .input{min-height:32px;padding:4px 6px;font-size:11.5px;min-width:0}
+.stepedit .s-auto{grid-column:1/-1;font-size:10px;color:var(--dim);text-align:right;letter-spacing:.01em;min-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stepedit .input{min-height:34px;padding:5px 7px;font-size:12px;min-width:0}
 .stepedit .s-handling{padding-right:20px;background-position:calc(100% - 11px) 14px,calc(100% - 7px) 14px}
 .stepedit .rm{width:28px;height:34px;border-radius:9px;background:var(--surface3);border:1px solid var(--line);color:var(--dim);font-size:14px;padding:0}
@@ -1155,9 +1184,20 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
     <section class="view" id="view-history">
       <div class="legacy-wrap">
         <button class="btn primary wide recipe-book-new" id="btnHistoryRecipeNew" type="button">+ 새 레시피 작성</button>
+        <div class="card tight" id="recipeBookCard">
+          <div class="row-between">
+            <span class="card-title" style="margin:0">내 레시피 <span class="count" id="recipeCount">0</span></span>
+          </div>
+          <div class="seg" id="recipeBookFilter" role="group" aria-label="레시피 분리" style="margin-top:8px">
+            <button type="button" data-rfilter="all" class="on">전체</button>
+            <button type="button" data-rfilter="pour">브루잉</button>
+            <button type="button" data-rfilter="espresso">에스프레소</button>
+          </div>
+          <div id="recipeBookList" class="rb-list"></div>
+        </div>
         <div class="card tight">
           <div class="row-between">
-            <span class="card-title" style="margin:0">레시피북 · 기록 <span class="count" id="logCount">0</span></span>
+            <span class="card-title" style="margin:0">추출 기록 <span class="count" id="logCount">0</span></span>
             <div class="row">
               <button class="btn small" id="btnExport" type="button">내보내기</button>
               <button class="btn small" id="btnImport" type="button">가져오기</button>
@@ -1295,10 +1335,10 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
         <input class="input" id="rDuration" type="number" inputmode="decimal" step="1" placeholder="31">
       </div>
       <div class="pour-only">
-        <label class="field">푸어 단계 <span class="hint">라벨 · 핸들링 · 물높이 · +g / 붓기(s) / 대기(s) / 목표 유량(g/s)</span></label>
+        <label class="field">푸어 단계 <span class="hint">시간 먼저 → 목표 물량(g) → 핸들링</span></label>
         <div id="rSteps"></div>
         <button class="btn small wide ghost" id="btnAddStep" type="button" style="margin-top:6px">+ 단계 추가</button>
-        <div class="hint" style="margin-top:6px">마지막에 <b>드로다운</b> 단계를 넣거나 비워 두면 자동으로 30초 드로다운이 붙습니다.</div>
+        <div class="hint" style="margin-top:6px"><b>시작 ~ 종료 시각</b>(예: 0:00 ~ 0:30, 또는 30초) → <b>목표 물량(누적 g)</b> → <b>핸들링</b> 순서입니다. 시작 시각은 이전 단계의 종료 시각에서 자동으로 이어지고, +g·붓기·대기·유속(g/s)은 자동으로 계산됩니다. 마지막에 <b>드로다운</b> 단계가 없으면 30초 드로다운이 자동으로 붙습니다.</div>
       </div>
       <div id="rSummary" class="hint"></div>
     </div>
@@ -4783,17 +4823,93 @@ function logBodyHtml(l){
     '<button class="btn small danger" type="button" data-dellog="' + l.id + '">삭제</button></div>');
   return out.join('');
 }
+/* ---------------- 내 레시피 (레시피북 · 브루잉/에스프레소 분리) ---------------- */
+let recipeBookFilter = 'all';
+function recipeBookMeta(r){
+  const isEsp = recipeKind(r) === 'espresso';
+  const bi = recipeBeanInfo(r);
+  const parts = [];
+  if (bi.beanName) parts.push(bi.beanName);
+  if (isEsp){
+    if (r.dose != null) parts.push(fmtTargetWeight(r.dose) + 'g → ' + (r.water != null ? fmtTargetWeight(r.water) + 'g' : '—'));
+    if (r.dose && r.water) parts.push(ratioStr(r.dose, r.water));
+    if (r.duration) parts.push(fmtClock(r.duration));
+    if (r.grindUm != null) parts.push(r.grindUm + 'μm');
+    if (r.machine) parts.push(r.machine);
+  } else {
+    if (r.dose != null) parts.push('원두 ' + fmtTargetWeight(r.dose) + 'g');
+    const plan = pourPlan(r);
+    if (plan.length) parts.push('물 ' + fmtTargetWeight(recipeTarget(r)) + 'g' + (r.ice ? ' + 얼음 ' + r.ice + 'g' : ''));
+    const dur = recipeDuration(r);
+    if (dur) parts.push(fmtClock(dur));
+    if (r.temp != null && r.temp !== '') parts.push(r.temp + '℃');
+    if (r.dripper) parts.push(r.dripper);
+    if (r.grindUm != null) parts.push(r.grindUm + 'μm');
+  }
+  return parts.join(' · ');
+}
+function recipeBookStepsHtml(r){
+  if (recipeKind(r) === 'espresso') return '';
+  const plan = pourPlan(r);
+  if (!plan.length) return '';
+  return '<div class="rb-steps">' + plan.map(function(p){
+    return '<span class="rb-step"><b>' + escapeHtml(p.label) + '</b> ' + fmtClock(p.startTimeSec) + '~' + fmtClock(p.endTimeSec) +
+      ' · ' + fmtTargetWeight(p.targetCumulativeG) + 'g' + (p.isDrawdown ? ' · 0g/s' : ' · ' + p.flow + 'g/s') + '</span>';
+  }).join('') + '</div>';
+}
+function recipeBookItemHtml(r){
+  const isEsp = recipeKind(r) === 'espresso';
+  const isCur = (currentRecipeId === r.id);
+  return '<div class="rb-item' + (isCur ? ' current' : '') + '" data-recipe-id="' + r.id + '" data-kind="' + (isEsp ? 'espresso' : 'pour') + '">' +
+    '<div class="rb-head"><span class="rb-kind' + (isEsp ? ' esp' : '') + '">' + (isEsp ? '에스프레소' : '브루잉') + '</span>' +
+      '<span class="rb-name">' + escapeHtml(r.name || '이름 없음') + '</span>' +
+      (isCur ? '<span class="rb-badge">사용 중</span>' : '') + (r.recommended ? '<span class="rb-badge">추천</span>' : '') + '</div>' +
+    '<div class="rb-meta">' + escapeHtml(recipeBookMeta(r) || '—') + '</div>' +
+    recipeBookStepsHtml(r) +
+    '<div class="rb-actions">' +
+      '<button class="btn small" type="button" data-rload="' + r.id + '">불러오기</button>' +
+      '<button class="btn small" type="button" data-redit="' + r.id + '">편집</button>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn small danger" type="button" data-rdel="' + r.id + '">삭제</button>' +
+    '</div>' +
+  '</div>';
+}
+function renderRecipeBook(){
+  const box = $('#recipeBookList');
+  const cnt = $('#recipeCount');
+  if (cnt) cnt.textContent = DB.recipes.length;
+  $$('#recipeBookFilter button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-rfilter') === recipeBookFilter);
+  });
+  if (!box) return;
+  if (!DB.recipes.length){
+    box.innerHTML = '<div class="empty rb-empty">아직 내 레시피가 없습니다.<br>위의 <b>+ 새 레시피 작성</b>이나 브루잉/에스프레소 화면에서 레시피를 저장하면 여기에 바로 등록됩니다.</div>';
+    return;
+  }
+  const kinds = recipeBookFilter === 'all' ? ['pour', 'espresso'] : [recipeBookFilter];
+  const titles = { pour: '내 브루잉 레시피', espresso: '내 에스프레소 레시피' };
+  let html = '';
+  kinds.forEach(function(k){
+    const list = DB.recipes.filter(function(r){ return recipeKind(r) === k; });
+    html += '<div class="rb-section" data-kind="' + k + '">' +
+      '<div class="rb-sec-head"><span>' + titles[k] + '</span><span class="rb-sec-count">' + list.length + '</span></div>';
+    if (!list.length){
+      html += '<div class="empty rb-empty">' + (k === 'pour' ? '브루잉 레시피가 없습니다.' : '에스프레소 레시피가 없습니다.') + '</div>';
+    } else {
+      html += list.map(recipeBookItemHtml).join('');
+    }
+    html += '</div>';
+  });
+  box.innerHTML = html;
+}
 function renderHistory(){
+  renderRecipeBook();
   const list = $('#logList');
   if (!list) return;
   const cnt = $('#logCount');
   if (cnt) cnt.textContent = DB.logs.length;
   if (!DB.logs.length){
-    if (!DB.recipes.length){
-      list.innerHTML = '<div class="card"><div class="empty">저장된 레시피가 없습니다.<br>위의 <b>+ 새 레시피 작성</b>으로 첫 레시피를 만들어 보세요.<br>추출을 마치면 기록도 여기에 자동 저장됩니다.</div></div>';
-    } else {
-      list.innerHTML = '<div class="card"><div class="empty">아직 기록이 없습니다.<br>추출을 시작하고 마치면 프로파일이 자동 저장됩니다.</div></div>';
-    }
+    list.innerHTML = '<div class="card"><div class="empty">아직 추출 기록이 없습니다.<br>추출을 시작하고 마치면 프로파일이 자동 저장됩니다.</div></div>';
     return;
   }
   list.innerHTML = DB.logs.map(function(l){
@@ -4897,29 +5013,198 @@ function fillDatalists(){
 
 /* ---------------- 레시피 시트 ---------------- */
 let editingRecipeId = null;
+/* 붓기 기본 유속(g/s) — 사용자가 정한 [시작~종료] 시간 창 안에서 붓기 시간을 잡고 남는 시간은 대기로 둔다.
+   시간이 너무 빠듯하면(평균 유속 ≥ 기본 유속) 창 전체를 붓기로 쓰고 유속은 Δg / Δt 평균으로 계산한다. */
+const STEP_BASE_FLOW = 4.0;
+/* 종료 시각 입력: "0:30" · "1:05" 같은 MM:SS 또는 "30" · "65" 같은 초 */
+function parseClockInput(v){
+  if (v == null) return NaN;
+  let s = String(v).trim().replace(/：/g, ':').replace(/\s+/g, '');
+  if (!s) return NaN;
+  s = s.replace(/(초|sec|s)$/i, '');
+  if (s.indexOf(':') >= 0){
+    const parts = s.split(':');
+    if (parts.length !== 2) return NaN;
+    const m = Number(parts[0]), sec = Number(parts[1]);
+    if (!isFinite(m) || !isFinite(sec) || m < 0 || sec < 0) return NaN;
+    return round(m * 60 + sec, 1);
+  }
+  const n = Number(s);
+  return (isFinite(n) && n >= 0) ? round(n, 1) : NaN;
+}
+function parseNumStrict(v){
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return NaN;
+  const n = Number(s);
+  return isFinite(n) ? n : NaN;
+}
+/* 종료 시각 + 추가 물량(add) + 핸들링 → 붓기(pour) · 대기(wait) · 유속(flow).
+   드로다운은 붓지 않으므로 pour 0 · flow 0 (0 g/s 클램핑 버그 수정: 더 이상 1 이상으로 올리지 않는다). */
+function stepTimingFromEnd(startSec, endSec, addG, handling){
+  const duration = Math.max(0, round(endSec - startSec, 1));
+  if (handling === '드로다운') return { add: 0, pour: 0, wait: duration, flow: 0 };
+  const add = Math.max(0, addG);
+  if (!(duration > 0)) return { add: add, pour: 0, wait: 0, flow: 0 };
+  const avgFlow = add / duration;
+  if (avgFlow >= STEP_BASE_FLOW){
+    return { add: add, pour: duration, wait: 0, flow: round(Math.min(avgFlow, 20), 1) };
+  }
+  const pour = Math.min(duration, round(add / STEP_BASE_FLOW, 1));
+  return { add: add, pour: round(pour, 1), wait: round(duration - pour, 1), flow: STEP_BASE_FLOW };
+}
+function stepAutoText(startSec, endSec, addG, handling){
+  const dur = Math.max(0, round(endSec - startSec, 1));
+  if (handling === '드로다운') return '드로다운 ' + fmtTargetWeight(dur) + '초 · 0g/s';
+  if (!(dur > 0)) return '';
+  const tm = stepTimingFromEnd(startSec, endSec, addG, handling);
+  const avg = dur > 0 ? (addG / dur) : 0;
+  return '+' + fmtTargetWeight(tm.add) + 'g · 붓기 ' + fmtTargetWeight(tm.pour) + '초 + 대기 ' + fmtTargetWeight(tm.wait) +
+    '초 · ' + tm.flow + 'g/s (평균 ' + (Math.round(avg * 10) / 10).toFixed(1) + 'g/s)';
+}
+/* 단계 행: ① 시작~종료 시각 ② 목표 물량(누적 g) ③ 핸들링 → 순서 */
 function stepRowHtml(s){
-  s = s || { label:'푸어', handling:'써클 푸어', kettleHeight:'4~5cm', add:50, pour:12, wait:0, flow:4.5 };
+  s = s || {};
   const opts = ['뜸들이기', '써클 푸어', '센터 푸어', '드로다운'];
   const h = s.handling || '써클 푸어';
+  const startSec = s.startSec != null ? s.startSec : 0;
+  const endSec = s.endSec != null ? s.endSec : (startSec + 30);
+  const targetG = (s.targetG != null && s.targetG !== '') ? s.targetG : '';
   return '<div class="stepedit">' +
     '<div class="se-top">' +
-      '<input class="input s-name" value="' + escapeHtml(s.label || '') + '" placeholder="라벨 (예: 1차 푸어)">' +
-      '<select class="input s-handling">' + opts.map(function(o){ return '<option' + (o === h ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>' +
-      '<input class="input s-height" value="' + escapeHtml(s.kettleHeight || '') + '" placeholder="물높이">' +
-      '<button class="rm" type="button" data-rmstep="1">×</button>' +
+      '<div class="se-time"><span class="s-start">' + fmtClock(startSec) + '</span><span class="se-tilde">~</span>' +
+        '<input class="input s-end" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0:30" aria-label="종료 시각 (0:30 또는 30초)" value="' + escapeHtml(fmtClock(endSec)) + '"></div>' +
+      '<div class="se-target"><input class="input s-target" type="number" inputmode="decimal" min="0" step="5" placeholder="목표 g" aria-label="목표 물량 (누적 g)" value="' + escapeHtml(String(targetG)) + '"><span class="se-unit">g</span></div>' +
+      '<select class="input s-handling" aria-label="핸들링">' + opts.map(function(o){ return '<option' + (o === h ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>' +
+      '<button class="rm" type="button" data-rmstep="1" aria-label="단계 삭제">×</button>' +
     '</div>' +
     '<div class="se-bottom">' +
-      '<label>+g<input class="input s-add" type="number" inputmode="decimal" step="5" value="' + (s.add != null ? s.add : '') + '"></label>' +
-      '<label>붓기<input class="input s-pour" type="number" inputmode="decimal" step="1" value="' + (s.pour != null ? s.pour : '') + '"></label>' +
-      '<label>대기<input class="input s-wait" type="number" inputmode="decimal" step="1" value="' + (s.wait != null ? s.wait : '') + '"></label>' +
-      '<label>g/s<input class="input s-flow" type="number" inputmode="decimal" step="0.5" value="' + (s.flow != null ? s.flow : '') + '"></label>' +
+      '<input class="input s-name" value="' + escapeHtml(s.label || '') + '" placeholder="라벨 (예: 1차 푸어)">' +
+      '<input class="input s-height" value="' + escapeHtml(s.kettleHeight || '') + '" placeholder="물높이">' +
+      '<span class="s-auto"></span>' +
     '</div>' +
   '</div>';
 }
-function openRecipeSheet(mode, kindOpt){
-  editingRecipeId = (mode === 'edit') ? currentRecipeId : null;
-  const isEsp = (mode === 'edit') ? (recipeKind(currentRecipe()) === 'espresso') : (kindOpt ? kindOpt === 'espresso' : (brewMode === 'espresso'));
-  const r = (mode === 'edit' && currentRecipe()) ? currentRecipe() : (isEsp ? {
+/* 저장된 단계(명시 시각 또는 예전 add/pour/wait 형식) → 편집 행 표시값 */
+function recipeFormRowsFromSteps(steps){
+  const raw = Array.isArray(steps) ? steps.filter(Boolean) : [];
+  const rows = [];
+  let t = 0, cum = 0;
+  raw.forEach(function(s, i){
+    const handling = inferHandling(s, i, raw.length);
+    const isDraw = handling === '드로다운';
+    const pour = isDraw ? 0 : Math.max(0, num(s.pour, 10));
+    const wait = Math.max(0, num(s.wait, 0));
+    const start = (s.startTimeSec != null) ? Math.max(0, num(s.startTimeSec, t)) : t;
+    const end = (s.endTimeSec != null) ? Math.max(start, num(s.endTimeSec, start + pour + wait)) : (start + pour + wait);
+    let target;
+    if (isDraw) target = cum;
+    else if (s.targetCumulativeG != null) target = num(s.targetCumulativeG, cum + num(s.add, 0));
+    else target = cum + Math.max(0, num(s.add, 0));
+    rows.push({
+      label: s.label || (isDraw ? '드로다운' : '푸어'),
+      handling: handling,
+      kettleHeight: s.kettleHeight || defaultKettleHeight(handling, i),
+      startSec: start, endSec: end, targetG: target
+    });
+    t = end; cum = target;
+  });
+  return rows;
+}
+/* 각 행의 시작 시각을 이전 행의 종료 시각에서 자동 연결하고, 자동 계산 문구를 갱신한다 */
+function refreshStepRows(){
+  const rows = $$('#rSteps .stepedit');
+  let prevEnd = 0, prevTarget = 0;
+  rows.forEach(function(row){
+    const getv = function(sel){ const el = row.querySelector(sel); return el ? el.value : ''; };
+    const startEl = row.querySelector('.s-start');
+    if (startEl) startEl.textContent = fmtClock(prevEnd);
+    const handling = getv('.s-handling') || '써클 푸어';
+    const isDraw = handling === '드로다운';
+    const tEl = row.querySelector('.s-target');
+    if (tEl){
+      tEl.disabled = isDraw;
+      tEl.classList.toggle('is-disabled', isDraw);
+      if (isDraw) tEl.value = prevTarget ? String(prevTarget) : '';
+    }
+    const endParsed = parseClockInput(getv('.s-end'));
+    const endOk = isFinite(endParsed) && endParsed > prevEnd;
+    const endEff = endOk ? endParsed : prevEnd;
+    const rawTarget = isDraw ? prevTarget : parseNumStrict(getv('.s-target'));
+    const autoEl = row.querySelector('.s-auto');
+    if (autoEl){
+      if (!endOk){
+        autoEl.textContent = isFinite(endParsed)
+          ? ('종료 시각은 시작 ' + fmtClock(prevEnd) + '보다 늦어야 해요')
+          : '종료 시각을 적어 주세요 (예: 0:30 또는 30)';
+      } else if (!isDraw && !isFinite(rawTarget)){
+        autoEl.textContent = '목표 물량(g)을 적어 주세요';
+      } else if (!isDraw && rawTarget <= prevTarget){
+        autoEl.textContent = '목표 물량은 이전 단계(' + fmtTargetWeight(prevTarget) + 'g)보다 커야 해요';
+      } else {
+        const add = isDraw ? 0 : Math.max(0, round(rawTarget - prevTarget, 1));
+        autoEl.textContent = stepAutoText(prevEnd, endEff, add, handling);
+      }
+    }
+    if (endOk) prevEnd = endEff;
+    if (!isDraw && isFinite(rawTarget) && rawTarget > prevTarget) prevTarget = rawTarget;
+  });
+}
+/* 행들 → 저장용 단계 배열 + 검증 오류 */
+function collectStepRows(){
+  const rows = $$('#rSteps .stepedit');
+  const steps = [];
+  const errors = [];
+  let prevEnd = 0, prevTarget = 0;
+  rows.forEach(function(row, i){
+    const getv = function(sel){ const el = row.querySelector(sel); return el ? el.value : ''; };
+    const rowNo = i + 1;
+    const handling = getv('.s-handling') || '써클 푸어';
+    const isDraw = handling === '드로다운';
+    const end = parseClockInput(getv('.s-end'));
+    if (!isFinite(end)){ errors.push(rowNo + '번째 단계: 종료 시각을 "0:30"이나 "30"처럼 적어 주세요'); return; }
+    if (end <= prevEnd){ errors.push(rowNo + '번째 단계: 종료 시각이 시작 시각(' + fmtClock(prevEnd) + ')보다 늦어야 합니다'); return; }
+    let target;
+    if (isDraw) target = prevTarget;
+    else {
+      target = parseNumStrict(getv('.s-target'));
+      if (!isFinite(target)){ errors.push(rowNo + '번째 단계: 목표 물량(g)을 적어 주세요'); return; }
+      if (target <= prevTarget){ errors.push(rowNo + '번째 단계: 목표 물량(g)은 이전 단계(' + fmtTargetWeight(prevTarget) + 'g)보다 커야 합니다'); return; }
+    }
+    const add = isDraw ? 0 : round(target - prevTarget, 1);
+    const tm = stepTimingFromEnd(prevEnd, end, add, handling);
+    const label = (getv('.s-name') || '').trim() || (isDraw ? '드로다운' : '푸어');
+    const height = (getv('.s-height') || '').trim();
+    steps.push({
+      label: label, handling: handling,
+      kettleHeight: height || defaultKettleHeight(handling, steps.length),
+      add: tm.add, pour: tm.pour, wait: tm.wait, flow: tm.flow,
+      targetCumulativeG: round(target, 1),
+      startTimeSec: round(prevEnd, 1), endTimeSec: round(end, 1)
+    });
+    prevEnd = end;
+    prevTarget = target;
+  });
+  return { steps: steps, errors: errors, endSec: prevEnd, totalG: prevTarget };
+}
+function nextStepRowDefaults(){
+  const rows = $$('#rSteps .stepedit');
+  let end = 0, target = 0;
+  if (rows.length){
+    const last = rows[rows.length - 1];
+    const e = parseClockInput((last.querySelector('.s-end') || {}).value);
+    if (isFinite(e)) end = e;
+    const t = parseNumStrict((last.querySelector('.s-target') || {}).value);
+    if (isFinite(t)) target = t;
+  }
+  return { label:'푸어', handling:'써클 푸어', kettleHeight:'4~5cm', startSec:end, endSec:end + 30, targetG:target + 50 };
+}
+function openRecipeSheet(mode, kindOpt, recipeIdOpt){
+  const wantId = (mode === 'edit') ? (recipeIdOpt || currentRecipeId) : null;
+  const editRecipe = wantId ? recipeById(wantId) : null;
+  const isEdit = !!editRecipe;
+  editingRecipeId = isEdit ? wantId : null;
+  const isEsp = isEdit ? (recipeKind(editRecipe) === 'espresso') : (kindOpt ? kindOpt === 'espresso' : (brewMode === 'espresso'));
+  const r = isEdit ? editRecipe : (isEsp ? {
     name: '', beanName: '', machine: '아이카프 알카이드 i9', basket: 'IMS 빅뱅 18~20g', grinder: '말코닉 X64 SD', grind: '', grindUm: null,
     temp: 90, dose: 18.5, water: 36, ice: 0, duration: 30, flow: 1.4, memo: '', steps: []
   } : {
@@ -4933,10 +5218,10 @@ function openRecipeSheet(mode, kindOpt){
   });
   const modal = $('#recipeModal');
   modal.classList.toggle('espresso', isEsp);
-  const title = $('#recipeSheetTitle'); if (title) title.textContent = (mode === 'edit') ? '레시피 편집' : '새 레시피';
+  const title = $('#recipeSheetTitle'); if (title) title.textContent = isEdit ? '레시피 편집' : '새 레시피';
   const kindToggle = $('#recipeKindToggle');
   if (kindToggle){
-    kindToggle.classList.toggle('hidden', mode !== 'new');
+    kindToggle.classList.toggle('hidden', isEdit);
     $$('#recipeKindToggle button').forEach(function(b){
       b.classList.toggle('on', (b.getAttribute('data-kind') === 'espresso') === isEsp);
     });
@@ -4947,7 +5232,7 @@ function openRecipeSheet(mode, kindOpt){
   setv('#rRoast', r.roast || '');
   {
     let pickId = '';
-    if (mode === 'edit' && r){
+    if (isEdit && r){
       if (r.beanId && beanById(r.beanId)) pickId = r.beanId;
       else if (r.beanNo && beanByNo(r.beanNo)) pickId = beanByNo(r.beanNo).id;
     }
@@ -4965,52 +5250,17 @@ function openRecipeSheet(mode, kindOpt){
   setv('#rMemo', r.memo || '');
   const box = $('#rSteps');
   if (box){
-    const raw = (r.steps && r.steps.length ? r.steps : [{ label:'뜸들이기', handling:'뜸들이기', kettleHeight:'4~5cm', add:45, pour:10, wait:35, flow:4.5 }]);
-    box.innerHTML = raw.map(function(s, i){
-      const enriched = Object.assign({}, s, {
-        handling: inferHandling(s, i, raw.length),
-        kettleHeight: s.kettleHeight || defaultKettleHeight(inferHandling(s, i, raw.length), i)
-      });
-      return stepRowHtml(enriched);
-    }).join('');
+    let rowsIn = (r.steps && r.steps.length) ? recipeFormRowsFromSteps(r.steps) : [];
+    if (!rowsIn.length) rowsIn = recipeFormRowsFromSteps([{ label:'뜸들이기', handling:'뜸들이기', kettleHeight:'4~5cm', add:45, pour:10, wait:35, flow:4.5 }]);
+    box.innerHTML = rowsIn.map(stepRowHtml).join('');
   }
   const delBtn = $('#btnRecipeDelete');
-  if (delBtn) delBtn.classList.toggle('hidden', mode !== 'edit');
+  if (delBtn) delBtn.classList.toggle('hidden', !isEdit);
   updateRecipeSummary();
   openModal('recipeModal');
 }
 function readRecipeForm(){
-  const rawRows = $$('#rSteps .stepedit').map(function(row){
-    const getv = function(sel){ const el = row.querySelector(sel); return el ? el.value : ''; };
-    return {
-      label: (getv('.s-name') || '푸어').trim() || '푸어',
-      handling: getv('.s-handling') || '써클 푸어',
-      kettleHeight: (getv('.s-height') || '').trim(),
-      add: num(getv('.s-add'), 0),
-      pour: num(getv('.s-pour'), 10),
-      wait: num(getv('.s-wait'), 0),
-      flow: clamp(num(getv('.s-flow'), 4), 1, 12)
-    };
-  });
-  const steps = [];
-  let t = 0, cum = 0;
-  rawRows.forEach(function(s){
-    const isDraw = s.handling === '드로다운';
-    const add = isDraw ? 0 : Math.max(0, s.add);
-    const pour = isDraw ? 0 : Math.max(0, s.pour);
-    const wait = Math.max(0, s.wait);
-    if (!isDraw && add <= 0) return;
-    const start = t;
-    const end = start + pour + wait;
-    t = end;
-    cum += add;
-    steps.push({
-      label: s.label, handling: s.handling,
-      kettleHeight: s.kettleHeight || defaultKettleHeight(s.handling, steps.length),
-      add: add, pour: pour, wait: wait, flow: s.flow,
-      targetCumulativeG: cum, startTimeSec: round(start, 1), endTimeSec: round(end, 1)
-    });
-  });
+  const col = collectStepRows();
   const umRaw = ($('#rGrindUm') || {}).value;
   const pickRaw = ($('#rBeanPick') || {}).value;
   return {
@@ -5028,31 +5278,41 @@ function readRecipeForm(){
     ice: $('#rIce').value === '' ? 0 : num($('#rIce').value, 0),
     duration: ($('#rDuration') && $('#rDuration').value !== '') ? num($('#rDuration').value, null) : null,
     memo: ($('#rMemo') ? ($('#rMemo').value || '').trim() : ''),
-    steps: steps
+    steps: col.steps
   };
 }
 function updateRecipeSummary(){
+  refreshStepRows();
   const out = $('#rSummary');
   if (!out) return;
-  const r = readRecipeForm();
   const isEsp = $('#recipeModal').classList.contains('espresso');
   if (isEsp){
+    const r = readRecipeForm();
     out.innerHTML = '추출량 <b>' + (r.water != null ? r.water : '—') + 'g</b> · 비율 ' + ratioStr(r.dose, r.water) +
       ' · 목표 ' + (r.duration ? fmtClock(r.duration) : '—');
     return;
   }
-  const plan = r.steps.length ? pourPlan({ kind:'pour', steps: r.steps }) : [];
-  const target = r.steps.reduce(function(a, s){ return a + (s.handling === '드로다운' ? 0 : s.add); }, 0);
-  const dur = plan.length ? plan[plan.length - 1].endTimeSec : 0;
-  const ratio = (r.dose && target) ? (target / r.dose) : 0;
-  out.innerHTML = '합계 <b>' + target + 'g</b> · 단계 ' + plan.length + '개 · 계획 ' + (dur ? fmtClock(dur) : '—') +
+  const col = collectStepRows();
+  if (col.errors.length){
+    out.innerHTML = '<span class="rsummary-err">' + escapeHtml(col.errors[0]) + (col.errors.length > 1 ? ' 외 ' + (col.errors.length - 1) + '개' : '') + '</span>';
+    return;
+  }
+  const target = col.totalG;
+  const dur = col.endSec;
+  const dose = ($('#rDose') || {}).value;
+  const ratio = (dose && target) ? (target / num(dose, 0)) : 0;
+  out.innerHTML = '합계 <b>' + fmtTargetWeight(target) + 'g</b> · 단계 ' + col.steps.length + '개 · 계획 ' + (dur ? fmtClock(dur) : '—') +
     (ratio ? ' · 1:' + (Math.round(ratio * 10) / 10) : '');
 }
 function saveRecipeForm(){
-  const data = readRecipeForm();
   const isEsp = $('#recipeModal').classList.contains('espresso');
+  const data = readRecipeForm();
   if (!data.name){ toast('레시피 이름을 적어 주세요'); return; }
-  if (!isEsp && !data.steps.length){ toast('푸어 단계를 하나 이상 넣어 주세요 (양 > 0)'); return; }
+  if (!isEsp){
+    const col = collectStepRows();
+    if (col.errors.length){ toast(col.errors[0]); return; }
+    if (!data.steps.length){ toast('푸어 단계를 하나 이상 넣어 주세요'); return; }
+  }
   if (isEsp){ data.steps = []; data.duration = data.duration || 30; }
   if (editingRecipeId){
     const r = recipeById(editingRecipeId);
@@ -5068,27 +5328,45 @@ function saveRecipeForm(){
   renderAllRecipeSelects();
   if (brewMode !== (isEsp ? 'espresso' : 'pour')) setMode(isEsp ? 'espresso' : 'pour', true);
   applyRecipe(editingRecipeId, true);
+  renderHistory();   /* 레시피북 '내 레시피' 즉시 갱신 (푸어/에스프레소 분리) */
   closeModal('recipeModal');
   toast('레시피를 저장했습니다');
+}
+/* 레시피 삭제 공용 — 목록(레시피북)·편집 시트 모두 같은 처리 */
+function deleteRecipeById(id){
+  const r = recipeById(id);
+  if (!r) return false;
+  const wasEsp = recipeKind(r) === 'espresso';
+  const wasCurrent = (currentRecipeId === id);
+  DB.recipes = DB.recipes.filter(function(x){ return x.id !== id; });
+  if (DB.prefs.pourRecipeId === id) DB.prefs.pourRecipeId = null;
+  if (DB.prefs.espRecipeId === id) DB.prefs.espRecipeId = null;
+  if (DB.prefs.recipeId === id) DB.prefs.recipeId = null;
+  saveDB();
+  renderAllRecipeSelects();
+  if (wasCurrent){
+    if (wasEsp){
+      if (brewMode !== 'espresso') setMode('espresso', true);
+      const list = DB.recipes.filter(function(x){ return recipeKind(x) === 'espresso'; });
+      if (list.length) applyRecipe(list[0].id, true);
+      else selectNoRecipe(true);
+    } else {
+      if (brewMode !== 'pour') setMode('pour', true);
+      selectNoRecipe(true);
+    }
+  } else {
+    renderAllRecipeSelects();
+    renderRecipeMetaAll();
+  }
+  renderHistory();
+  return true;
 }
 function deleteCurrentRecipe(){
   if (!editingRecipeId) return;
   const r = recipeById(editingRecipeId);
   if (!r) return;
-  const wasEsp = recipeKind(r) === 'espresso';
   if (!confirm('레시피 "' + r.name + '"를 삭제할까요?')) return;
-  DB.recipes = DB.recipes.filter(function(x){ return x.id !== editingRecipeId; });
-  saveDB();
-  renderAllRecipeSelects();
-  if (wasEsp){
-    if (brewMode !== 'espresso') setMode('espresso', true);
-    const list = DB.recipes.filter(function(x){ return recipeKind(x) === 'espresso'; });
-    if (list.length) applyRecipe(list[0].id, true);
-    else selectNoRecipe(true);
-  } else {
-    if (brewMode !== 'pour') setMode('pour', true);
-    selectNoRecipe(true);
-  }
+  deleteRecipeById(editingRecipeId);
   closeModal('recipeModal');
   toast('레시피를 삭제했습니다');
 }
@@ -5627,6 +5905,7 @@ function applyRecommendedRecipe(){
   if (currentView !== 'brew') openView('brew');
   renderAllRecipeSelects();
   renderRecipeMetaAll();
+  renderHistory();
   closeModal('recommendModal');
   toast('레시피 적용 · ' + recipe.name);
   return recipe;
@@ -5869,7 +6148,7 @@ function bindEvents(){
   $('#btnRecipeSave').addEventListener('click', saveRecipeForm);
   $('#btnRecipeDelete').addEventListener('click', deleteCurrentRecipe);
   $('#btnAddStep').addEventListener('click', function(){
-    $('#rSteps').insertAdjacentHTML('beforeend', stepRowHtml({ label:'푸어', handling:'써클 푸어', kettleHeight:'4~5cm', add:50, pour:12, wait:0, flow:4 }));
+    $('#rSteps').insertAdjacentHTML('beforeend', stepRowHtml(nextStepRowDefaults()));
     updateRecipeSummary();
   });
   $('#rSteps').addEventListener('input', updateRecipeSummary);
@@ -5973,6 +6252,44 @@ function bindEvents(){
       saveDB();
       renderHistory();
       toast('기록을 삭제했습니다');
+    }
+  });
+
+  /* 내 레시피 (레시피북) — 분리 필터 · 불러오기 · 편집 · 삭제 */
+  const rbFilter = $('#recipeBookFilter');
+  if (rbFilter) rbFilter.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-rfilter]');
+    if (!b) return;
+    recipeBookFilter = b.getAttribute('data-rfilter') || 'all';
+    renderRecipeBook();
+  });
+  const rbList = $('#recipeBookList');
+  if (rbList) rbList.addEventListener('click', function(e){
+    const load = e.target.closest('[data-rload]');
+    if (load){
+      const rid = load.getAttribute('data-rload');
+      const rr = recipeById(rid);
+      if (!rr) return;
+      applyRecipe(rid, true);
+      openView(recipeKind(rr) === 'espresso' ? 'espresso' : 'brew');
+      toast('레시피 적용: ' + rr.name);
+      return;
+    }
+    const edit = e.target.closest('[data-redit]');
+    if (edit){
+      const rid = edit.getAttribute('data-redit');
+      if (!recipeById(rid)) return;
+      openRecipeSheet('edit', null, rid);
+      return;
+    }
+    const del = e.target.closest('[data-rdel]');
+    if (del){
+      const rid = del.getAttribute('data-rdel');
+      const rr = recipeById(rid);
+      if (!rr) return;
+      if (!confirm('레시피 "' + rr.name + '"를 삭제할까요?')) return;
+      deleteRecipeById(rid);
+      toast('레시피를 삭제했습니다');
     }
   });
 
