@@ -231,7 +231,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   background-color:var(--surface);border:1px solid var(--edge);border-radius:4px;
   background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;
 }
-.recipe-row select#beanSelect{flex:0 0 34%;max-width:34%;min-width:88px;font-size:12px;padding:4px 26px 4px 8px}
 .recipe-row .mini-btn{
   flex:none;width:34px;height:36px;padding:0;border-radius:6px;
   background:var(--surface);border:1px solid var(--edge);color:var(--muted);
@@ -1135,7 +1134,6 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
     <section class="view" id="view-brew">
       <div class="recipe-row">
         <select id="recipeSelect" class="input" aria-label="레시피 선택"></select>
-        <select id="beanSelect" class="input pour-bean-select" aria-label="원두"></select>
         <button id="btnRecipeNew" class="mini-btn" type="button" aria-label="새 레시피">+</button>
         <button id="btnRecipeEdit" class="mini-btn" type="button" aria-label="레시피 편집">✎</button>
       </div>
@@ -3902,13 +3900,6 @@ function onRecipeBeanPick(){
   updateRecipeSummary();
 }
 function renderAllBeanSelects(){
-  const pourSel = $('#beanSelect');
-  if (pourSel){
-    const list = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso'; });
-    const id = (selectedBeanId && beanKind(beanById(selectedBeanId)) !== 'espresso') ? selectedBeanId : (list[0] || {}).id || null;
-    pourSel.innerHTML = beanOptionsForMode('pour', id);
-    if (id) pourSel.value = id;
-  }
   const espSel = $('#espBeanSelect');
   if (espSel){
     const list = DB.beans.filter(function(b){ return beanKind(b) === 'espresso'; });
@@ -8114,7 +8105,6 @@ function bindEvents(){
     renderAllBeanSelects();
     renderPourRecipeInfo();
   }
-  $('#beanSelect').addEventListener('change', onBeanChange);
   $('#espBeanSelect').addEventListener('change', onBeanChange);
 
   $('#btnRecipeNew').addEventListener('click', function(){ openRecipeSheet('new', 'pour'); });
