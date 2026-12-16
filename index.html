@@ -6809,6 +6809,11 @@ function bindEvents(){
        (푸어 폼의 빈 값으로 에스프레소 기본값을 지우지 않도록) */
     if (curEsp){ set('#rMachine', keep.machine); set('#rBasket', keep.basket); }
     if ($('#rSteps') && keep.stepRows && keep.stepRows.length) $('#rSteps').innerHTML = stepRowsFromSnapshot(keep.stepRows);
+    /* 푸어로 돌아오면 총수량은 단계의 마지막 목표와 맞춰 둔다 (기본값 120g과 단계 합계가 엇갈리지 않게) */
+    if (kind !== 'espresso' && keep.stepRows && keep.stepRows.length){
+      const totalG = keep.stepRows.reduce(function(m, r){ return Math.max(m, num(r.targetG, 0)); }, 0);
+      if (totalG > 0) set('#rWater', totalG);
+    }
     updateRecipeSummary();
   });
   $('#btnRecipeEdit').addEventListener('click', function(){
