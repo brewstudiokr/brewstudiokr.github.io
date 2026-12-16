@@ -3701,7 +3701,7 @@ function renderPourUI(){
         lbl = pourState.phases[0].label; hnd = handlingShort(pourState.phases[0].handling);
       }
       nameEl.textContent = lbl;
-      hEl.textContent = hnd;
+      hEl.textContent = (hnd && hnd !== lbl) ? hnd : '';   /* 라벨과 핸들링이 같으면 한 번만 보여 준다 */
       badge.classList.remove('hidden');
     }
   }
@@ -3724,7 +3724,7 @@ function renderPourUI(){
         if (sec <= 3){ statusMain.textContent = String(sec); statusMain.classList.add('big'); }
         else { statusMain.textContent = restLabel + ' ' + fmtClock(sec); statusMain.classList.remove('big'); }
       }
-      if (statusSub) statusSub.textContent = sec <= 3 ? restLabel : (next ? (next.label + ' · ' + handlingShort(next.handling)) : '');
+      if (statusSub) statusSub.textContent = sec <= 3 ? restLabel : (next ? (next.label + (handlingShort(next.handling) && handlingShort(next.handling) !== next.label ? ' · ' + handlingShort(next.handling) : '')) : '');
       if (status) status.dataset.countdown = String(sec);
     } else if (pourState.kind === 'drawdown'){
       const remain = Math.max(0, Math.ceil(brew.targetDuration - brew.elapsed - 0.0001));
