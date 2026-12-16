@@ -5297,9 +5297,12 @@ function recipeBookStepsHtml(r){
     const shortH = handlingShort(p.handling);
     /* 드로다운은 핸들링 글자를 따로 안 붙이므로 라벨을 항상 보여 준다 */
     const showLabel = p.isDrawdown ? true : (p.label && p.label !== shortH);
+    /* 라벨이 이미 붓기 방식을 담고 있으면(예: '셈클(원두까지)→센터', '뜸들이기 (스월)')
+       핸들링 글자를 한 번 더 붙이지 않는다 */
+    const labelCovers = showLabel && !!(p.label && (p.label.indexOf(shortH) >= 0 || p.label.indexOf('→') >= 0));
     const parts = [];
     if (showLabel) parts.push('<b>' + escapeHtml(p.label) + '</b>');
-    if (!p.isDrawdown) parts.push('<span class="rb-hnd">' + escapeHtml(shortH) + '</span>');
+    if (!p.isDrawdown && !labelCovers) parts.push('<span class="rb-hnd">' + escapeHtml(shortH) + '</span>');
     return '<span class="rb-step">' + parts.join(' ') +
       ' ' + fmtClock(p.startTimeSec) + '~' + fmtClock(p.endTimeSec) +
       ' · ' + fmtTargetWeight(p.targetCumulativeG) + 'g' + (p.isDrawdown ? ' · 0g/s' : ' · ' + p.flow + 'g/s') + '</span>';
