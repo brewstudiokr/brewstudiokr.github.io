@@ -423,6 +423,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   font-size:12px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
 }
 .target-signal-msg.stop{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.55);color:#FECACA}
+.arm-hint{
+  display:block;width:max-content;max-width:100%;margin:5px auto 0;padding:3px 12px;border-radius:999px;
+  background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.45);color:#86EFAC;
+  font-size:12px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+}
+.flow-target-readout{
+  font-size:11px;font-weight:800;line-height:1.15;letter-spacing:.01em;white-space:nowrap;
+  color:#22C55E;text-shadow:0 0 8px rgba(0,255,102,.55),0 0 18px rgba(34,197,94,.35);
+}
+.flow-target-readout.hidden{display:none}
 @keyframes weightBlink{
   0%,100%{opacity:1;color:var(--green);text-shadow:0 0 26px rgba(34,197,94,.55)}
   50%{opacity:.22;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.25)}
@@ -1096,6 +1106,7 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
             <div class="dial-corner pos-2">
               <span class="k">유량</span>
               <span id="pourFlow" class="v red mono">0.0g/s</span>
+              <span id="flowTargetReadout" class="flow-target-readout mono hidden"></span>
             </div>
             <div class="dial-corner pos-5">
               <span class="k">물높이</span>
@@ -1112,6 +1123,7 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
             <span id="pourTargetInline" class="weight-target mono hidden">/ 40g</span>
           </div>
           <div class="target-signal-msg hidden" id="pourSignalMsg" data-target-signal-msg aria-live="polite"></div>
+          <div class="arm-hint hidden" id="pourArmHint" aria-live="polite"></div>
         </div>
 
         <div class="brew-info">
@@ -3096,8 +3108,31 @@ const brew = {
   targetDuration: 0,
   source: 'virtual',
   prevMeasureW: 0,
-  prevMeasureAt: 0
+  prevMeasureAt: 0,
+  /* 시작 버튼(armed) — 첫 물 0.5g 이상 감지 전까지 시간은 0:00 에 머문다 (#7819 · #7824) */
+  armed: false,
+  armedBaseW: 0,
+  armedAt: 0,
+  /* 그래프 보호 (#7791) — 들어올림·부딪힘으로 무게가 급락해도 그래프는 마지막 유효 무게에 머문다 */
+  lastValidW: 0,
+  lastValidT: 0,
+  peakWeight: 0,
+  liftGuard: false,
+  upGuard: false,
+  upGuardSince: 0,
+  lockedCount: 0,
+  lastCommitSec: 0,
+  secondCommits: [],
+  stepCheckpoints: []
 };
+
+const ARM_START_MIN_G = 0.5;     /* 첫 물 감지 기준 — 시작 버튼 후 표시 무게가 이만큼 늘면 타이머 시작 */
+const LIFT_GUARD_DROP_G = 8;     /* 마지막 유효 무게보다 이만큼 급락하면 들어올림·부딪힘으로 본다 */
+const LIFT_GUARD_RESUME_G = 3;   /* 마지막 유효 무게 - 3g 이상으로 돌아오면 추적 재개 */
+const CHART_MAX_FLOW_GPS = 15;   /* 그래프 유량 상한 — 실제 푸어오버 유량은 이보다 낮다 (#7857) */
+const SPIKE_RISE_G = 15;         /* 0.5초 안에 이보다 বেশি 튀어 오르면 순간 하중 스파이크로 본다 (#7857) */
+const SPIKE_WINDOW_SEC = 0.5;
+const SPIKE_SETTLE_SEC = 1.2;    /* 스파이크가 사라지지 않고 이만큼 머물면 그 무게를 받아들인다 */
 
 const pourState = {
   phases: [],
@@ -3860,13 +3895,42 @@ function renderPourUI(){
 
   const r = currentPourRecipe();
   const ph = currentPhaseInfo();
+  const active = !!(brew.running || brew.armed);
+
+  /* 2시 방향 유량 아래 — 현재 단계의 레시피 목표 유량 (레이저 그린) (#7845) */
+  const flowTargetEl = $('#flowTargetReadout');
+  if (flowTargetEl){
+    let fph = null;
+    if (r && active && ph && pourState.kind === 'pour' && !ph.isDrawdown && num(ph.flow, 0) > 0) fph = ph;
+    if (fph){
+      flowTargetEl.textContent = '목표 ' + num(fph.flow, 0).toFixed(1) + 'g/s';
+      flowTargetEl.classList.remove('hidden');
+    } else {
+      flowTargetEl.textContent = '';
+      flowTargetEl.classList.add('hidden');
+    }
+  }
+
+  /* 시작 버튼(armed) 후 첫 물 대기 안내 (#7819 · #7824) */
+  const armHint = $('#pourArmHint');
+  if (armHint){
+    if (brew.armed && brewMode === 'pour'){
+      armHint.textContent = (brew.source === 'virtual')
+        ? '첫 물 대기 중 · 가상 푸어 버튼을 누르면 시작'
+        : '첫 물 대기 중 · 물 0.5g 이상 감지 시 시작';
+      armHint.classList.remove('hidden');
+    } else {
+      armHint.textContent = '';
+      armHint.classList.add('hidden');
+    }
+  }
 
   /* 큰 무게 옆 현재 단계 누적 목표 — 레시피 없으면 숨김, 시작 전엔 첫 단계, 추출 중엔 현재 단계 */
   const targetEl = $('#pourTargetInline');
   if (targetEl){
     let tgt = null;
     if (r && pourState.phases.length){
-      const tph = (brew.running && ph) ? ph : pourState.phases[0];
+      const tph = (active && ph) ? ph : pourState.phases[0];
       if (tph && typeof tph.targetCumulativeG === 'number') tgt = tph.targetCumulativeG;
     }
     if (tgt == null){
@@ -3885,7 +3949,7 @@ function renderPourUI(){
   const heightEl = $('#pourHeight');
   if (heightEl){
     if (!r) heightEl.textContent = '0cm';
-    else if (brew.running && ph) heightEl.textContent = ph.kettleHeight || '—';
+    else if (active && ph) heightEl.textContent = ph.kettleHeight || '—';
     else heightEl.textContent = (pourState.phases[0] && pourState.phases[0].kettleHeight) || '—';
   }
 
@@ -3894,7 +3958,7 @@ function renderPourUI(){
     if (!r){ badge.classList.add('hidden'); }
     else {
       let lbl = '', hnd = '';
-      if (brew.running && ph){
+      if (active && ph){
         if (pourState.kind === 'drawdown'){ lbl = '드로다운'; hnd = '드로다운'; }
         else { lbl = ph.label; hnd = handlingShort(ph.handling); }
       } else if (pourState.phases[0]){
@@ -3907,9 +3971,9 @@ function renderPourUI(){
   }
 
   const startBtn = $('#btnStart'), anim = $('#ringAnim'), status = $('#ringStatus');
-  const showStart = !brew.running && brew.elapsed === 0 && !pourState.cutOpen;
+  const showStart = !active && brew.elapsed === 0 && !pourState.cutOpen;
   if (startBtn) startBtn.classList.toggle('hidden', !showStart);
-  const showAnim = !!(r && brew.running && ph);
+  const showAnim = !!(r && active && ph);
   if (anim) anim.classList.toggle('hidden', !showAnim);
 
   let statusKind = '';
@@ -3973,7 +4037,7 @@ function renderPourUI(){
   }
 
   const ringW = $('#ringWrap');
-  if (ringW) ringW.classList.toggle('running', !!brew.running);
+  if (ringW) ringW.classList.toggle('running', active);
 }
 
 /* ---------------- 브루잉 상태 계산 ---------------- */
@@ -3982,9 +4046,10 @@ function updatePourState(w){
   if (brewMode !== 'pour') return;
   if (pourState.cutOpen){ renderPourUI(); return; }
   const phases = pourState.phases;
+  const active = !!(brew.running || brew.armed);
   if (!phases.length){
     pourState.activeIdx = -1;
-    pourState.kind = brew.running ? 'pour' : 'idle';
+    pourState.kind = active ? 'pour' : 'idle';
     pourState.progress = 0;
     pourState.alert = false;
     pourState.countdownSec = null;
@@ -3993,7 +4058,7 @@ function updatePourState(w){
     renderPourUI();
     return;
   }
-  if (!brew.running){
+  if (!active){
     pourState.kind = brew.elapsed > 0 ? 'paused' : 'idle';
     pourState.activeIdx = -1;
     pourState.progress = 0;
@@ -4101,6 +4166,10 @@ function updatePourState(w){
   }
 
   if (idx !== prevIdx){
+    /* 단계 완료 → 다음 단계·드로다운 전환: 깨끗한 중간 저장(체크포인트) (#7791) */
+    if (prevIdx >= 0 && idx > prevIdx && brew.running){
+      saveStepCheckpoint(prevIdx, (ph && ph.isDrawdown) ? 'drawdown' : 'step');
+    }
     pourState.activeIdx = idx;
     pourState.stepChangedAt = Date.now();
     if (kind === 'pour' && ph && ph.flow > 0 && brew.source === 'virtual' && DB.prefs.virtual){
@@ -4146,7 +4215,17 @@ function startBrew(){
   pourState.lastCountdownSec = -1;
   pourState.activeIdx = -1;
   pourState.stepChangedAt = Date.now();
-  if (!brew.points.length) brew.points.push({ t: 0, w: round(dispWeight(), 1), f: 0 });
+  brew.armed = false;
+  const w0 = round(dispWeight(), 1);
+  if (!brew.points.length){
+    brew.points.push({ t: 0, w: w0, f: 0 });
+    brew.lockedCount = 1;
+    brew.lastCommitSec = 0;
+    brew.secondCommits = [];
+  }
+  if (!(brew.lastValidW > 0)) brew.lastValidW = w0;
+  if (!(brew.peakWeight > 0)) brew.peakWeight = w0;
+  if (!brew.lastValidT) brew.lastValidT = brew.elapsed;
   requestWakeLock();
   if (BLE.connected) sendScaleTimerStart();
   beep(720, 0.06, 0.04);
@@ -4156,11 +4235,196 @@ function startBrew(){
 }
 function stopBrew(){
   brew.running = false;
+  brew.armed = false;
   brew.pouring = false;
   evaluateTargetSignal({ shown: false });
   hideTargetSignalMessage();
   releaseWakeLock();
   updateReadouts();
+}
+
+/* ---------------- 시작 버튼 armed — 첫 물 대기 (#7819 · #7824) -------------
+   브루잉에서 [시작]을 누르면 바로 시간이 가는 대신, 첫 물 0.5g 이상이 감지될 때까지
+   armed 상태로 0:00 에 머문다. 저울 무게가 armedBaseW + 0.5g 이상 늘거나,
+   가상 푸어 버튼을 누르면 그 순간 startBrew() 로 넘어가 0:00 부터 시간이 흐른다. */
+function armPourStart(){
+  if (brew.running) return;
+  brew.armed = true;
+  brew.running = false;
+  brew.finished = false;
+  brew.pouring = false;
+  brew.elapsed = 0;
+  brew.lastFrame = 0;
+  brew.armedBaseW = dispWeight();
+  brew.armedAt = Date.now();
+  brew.prevMeasureW = dispWeight();
+  brew.prevMeasureAt = Date.now();
+  brew.flow = 0;
+  brew.flowInstant = 0;
+  scaleStartCandidateSince = 0;
+  pourState.alertStep = -1;
+  pourState.earlyIdx = -1;
+  pourState.pourQuietAt = -1;
+  pourState.pourResumed = false;
+  resetTargetSignal();
+  pourState.lastCountdownSec = -1;
+  pourState.activeIdx = -1;
+  pourState.stepChangedAt = Date.now();
+  brew.points = [{ t: 0, w: round(brew.armedBaseW, 1), f: 0 }];
+  brew.lastRec = -1;
+  brew.lastValidW = round(brew.armedBaseW, 1);
+  brew.lastValidT = 0;
+  brew.peakWeight = round(brew.armedBaseW, 1);
+  brew.liftGuard = false;
+  brew.upGuard = false;
+  brew.upGuardSince = 0;
+  brew.lockedCount = 1;
+  brew.lastCommitSec = 0;
+  brew.secondCommits = [];
+  brew.stepCheckpoints = [];
+  requestWakeLock();
+  chartDirty = true;
+  if (typeof updateAutoTareIndicator === 'function') updateAutoTareIndicator();
+  updatePourState(dispWeight());
+  updateReadouts();
+}
+function maybeStartArmedBrew(w){
+  if (!brew.armed || brew.running) return false;
+  const cur = (typeof w === 'number') ? w : dispWeight();
+  if ((cur - num(brew.armedBaseW, 0)) >= ARM_START_MIN_G){
+    startBrew();
+    return true;
+  }
+  return false;
+}
+
+/* ---------------- 그래프 보호 — 들어올림·부딪힘 급락 차단 (#7791) ----------------
+   추출 중 저울에서 서버·드리퍼를 들어올리거나 저울을 부딪혀 무게가 8g 넘게 급락하면
+   그 값을 그래프에 찍지 않고 마지막 유효 무게(lastValidW)에 f:0 으로 머문다.
+   무게가 lastValidW - 3g 이상으로 돌아오면 다시 추적한다. 유량은 항상 0 이상으로 자르다. */
+function chartHoldWeight(w){
+  const cur = (typeof w === 'number') ? w : dispWeight();
+  if (!brew.running) return cur;
+  const lv = num(brew.lastValidW, 0);
+  if (brew.liftGuard || brew.upGuard) return lv;
+  if (lv > 0 && cur < lv - LIFT_GUARD_DROP_G) return lv;
+  if (lv > 0 && cur > lv + SPIKE_RISE_G && (brew.elapsed - num(brew.lastValidT, 0)) <= SPIKE_WINDOW_SEC) return lv;
+  return cur;
+}
+function chartFinalWeight(){
+  const cur = dispWeight();
+  const lv = num(brew.lastValidW, 0);
+  if (lv > 0 && (brew.liftGuard || brew.upGuard || cur < lv - LIFT_GUARD_DROP_G || cur > lv + SPIKE_RISE_G)) return lv;
+  return cur;
+}
+function recordBrewPoint(w, flow){
+  const cur = (typeof w === 'number') ? w : dispWeight();
+  let f = clamp(round(num(flow, brew.flow), 2), 0, CHART_MAX_FLOW_GPS);
+  let pw = cur;
+  const lv = num(brew.lastValidW, 0);
+  if (brew.running){
+    const dtv = Math.max(0, brew.elapsed - num(brew.lastValidT, 0));
+    const rise = cur - lv;
+    const drop = lv - cur;
+    /* 아래로 급락 — 들어올림·부딪힘: 마지막 유효 무게에 머문다 (#7791) */
+    if (drop > LIFT_GUARD_DROP_G){
+      brew.liftGuard = true;
+      brew.upGuard = false;
+    } else if (brew.liftGuard && cur >= lv - LIFT_GUARD_RESUME_G){
+      brew.liftGuard = false;
+    }
+    /* 위로 급등 — 누르거나 부딪혀 순간적으로 튀는 하중 스파이크 (#7857) */
+    if (!brew.liftGuard && !brew.upGuard && rise > SPIKE_RISE_G &&
+        (dtv <= SPIKE_WINDOW_SEC || rise / Math.max(dtv, 0.05) > CHART_MAX_FLOW_GPS)){
+      brew.upGuard = true;
+      brew.upGuardSince = brew.elapsed;
+    } else if (brew.upGuard){
+      const allowed = lv + Math.max(1.5, CHART_MAX_FLOW_GPS * Math.max(0, brew.elapsed - brew.upGuardSince));
+      if (cur <= allowed || (brew.elapsed - brew.upGuardSince) >= SPIKE_SETTLE_SEC){
+        brew.upGuard = false;
+      }
+    }
+    if (brew.liftGuard || brew.upGuard){
+      pw = lv;
+      f = 0;
+    } else {
+      if (pw > lv || !(lv > 0)) brew.lastValidW = round(pw, 1);
+      if (pw > brew.peakWeight) brew.peakWeight = round(pw, 1);
+      brew.lastValidT = brew.elapsed;
+    }
+  }
+  const pt = { t: round(brew.elapsed, 1), w: round(pw, 1), f: clamp(round(f, 2), 0, CHART_MAX_FLOW_GPS) };
+  brew.points.push(pt);
+  if (brew.running) commitBrewSecond();
+  if (brew.points.length > 12000){ brew.points = downsample(brew.points, 6000); brew.lockedCount = 0; }
+  chartDirty = true;
+  return pt;
+}
+/* 1초 단위 확정 저장 (#7857) — 지난 1초 구간의 포인트를 '정착 무게·평활 유량'으로 확정하고 잠근다.
+   잠긴 앞부분(lockedCount)은 이후 부딪힘이나 스파이크로 다시 바뀌지 않는다. */
+function commitBrewSecond(){
+  if (!brew.running) return false;
+  const sec = Math.floor(brew.elapsed + 1e-6);
+  if (sec <= brew.lastCommitSec) return false;
+  const startIdx = Math.max(0, Math.min(brew.lockedCount, brew.points.length));
+  const endIdx = brew.points.length;
+  if (endIdx <= startIdx){
+    brew.lastCommitSec = sec;
+    return false;
+  }
+  const ws = [], fs = [];
+  for (let i = startIdx; i < endIdx; i++){
+    ws.push(num(brew.points[i].w, 0));
+    fs.push(clamp(num(brew.points[i].f, 0), 0, CHART_MAX_FLOW_GPS));
+  }
+  /* 정착 무게: 스파이크 가드를 통과한 이번 초의 마지막 무게 */
+  const settledW = ws[ws.length - 1];
+  let sumF = 0;
+  for (let i = 0; i < fs.length; i++) sumF += fs[i];
+  const smoothF = clamp(sumF / fs.length, 0, CHART_MAX_FLOW_GPS);
+  const last = brew.points[endIdx - 1];
+  const lastT = num(last.t, 0);
+  if (Math.abs(lastT - Math.round(lastT)) < 0.051 && lastT >= sec - 0.051){
+    last.w = round(settledW, 1);
+    last.f = round(smoothF, 2);
+  }
+  brew.lockedCount = endIdx;
+  brew.lastCommitSec = sec;
+  brew.secondCommits.push({ sec: sec, t: round(brew.elapsed, 1), w: round(settledW, 1), f: round(smoothF, 2), count: endIdx - startIdx });
+  if (brew.secondCommits.length > 3600) brew.secondCommits.shift();
+  return true;
+}
+/* 들어올림으로 꺾인 꼬리를 잘라 낸 깨끗한 복사본 */
+function trimLiftOffTail(points){
+  const src = Array.isArray(points) ? points : [];
+  if (src.length < 2) return src.slice();
+  let peak = 0;
+  for (let i = 0; i < src.length; i++) if (num(src[i].w, 0) > peak) peak = num(src[i].w, 0);
+  if (!(peak > 0)) return src.slice();
+  let lastGood = -1;
+  for (let i = 0; i < src.length; i++) if (num(src[i].w, 0) >= peak - LIFT_GUARD_DROP_G) lastGood = i;
+  if (lastGood < 0 || lastGood === src.length - 1) return src.slice();
+  return src.slice(0, lastGood + 1);
+}
+/* 단계별 중간 저장 — 단계 전환·드로다운·CUT 마다 깨끗한 brew.points 스냅샷을 남긴다 */
+function saveStepCheckpoint(stepIdx, reason){
+  const ph = (stepIdx >= 0 && pourState.phases[stepIdx]) ? pourState.phases[stepIdx] : null;
+  const clean = trimLiftOffTail(brew.points);
+  const cp = {
+    index: stepIdx,
+    stepIndex: stepIdx,
+    label: ph ? (ph.label || ph.handling || '') : '',
+    handling: ph ? (ph.handling || '') : '',
+    targetCumulativeG: ph ? (ph.targetCumulativeG != null ? ph.targetCumulativeG : null) : null,
+    at: round(brew.elapsed, 1),
+    reason: reason || 'step',
+    pointCount: clean.length,
+    weight: round(chartHoldWeight(), 1),
+    points: downsample(clean, 120)
+  };
+  brew.stepCheckpoints.push(cp);
+  if (brew.stepCheckpoints.length > 24) brew.stepCheckpoints.shift();
+  return cp;
 }
 function resetSessionKeepRecipe(){
   brew.running = false;
@@ -4176,6 +4440,19 @@ function resetSessionKeepRecipe(){
   brew.doneSteps = 0;
   brew.lastFrame = 0;
   brew.pouring = false;
+  brew.armed = false;
+  brew.armedBaseW = 0;
+  brew.armedAt = 0;
+  brew.lastValidW = 0;
+  brew.lastValidT = 0;
+  brew.peakWeight = 0;
+  brew.liftGuard = false;
+  brew.upGuard = false;
+  brew.upGuardSince = 0;
+  brew.lockedCount = 0;
+  brew.lastCommitSec = 0;
+  brew.secondCommits = [];
+  brew.stepCheckpoints = [];
   pourState.activeIdx = -1;
   pourState.kind = 'idle';
   pourState.progress = 0;
@@ -4258,7 +4535,7 @@ function updateAutoTareIndicator(now){
   now = (now == null) ? Date.now() : now;
   const el = $('#autoTareStatus');
   if (!el) return;
-  const active = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && currentView === 'brew' && !brew.running && !brew.pouring && !pourState.cutOpen);
+  const active = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && currentView === 'brew' && !brew.running && !brew.armed && !brew.pouring && !pourState.cutOpen);
   el.classList.toggle('hidden', !active);
   if (!active){
     el.textContent = '';
@@ -4309,14 +4586,14 @@ function autoTareTick(now, weight){
   now = (now == null) ? Date.now() : now;
   /* 추출 중·푸어 중에는 절대 자동 영점을 잡지 않는다 — 추출 도중 영점이 걸리면
      표시 무게가 0으로 튀어 마스터가 유량을 읽을 수 없다 (#7628) */
-  if (brew.running || brew.pouring){
+  if (brew.running || brew.pouring || brew.armed){
     autoTareState.stableSince = 0;
     autoTareState.lastW = null;
     autoTareState.waiting = false;
     updateAutoTareIndicator(now);
     return false;
   }
-  const eligible = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && currentView === 'brew' && !brew.running && !brew.pouring && !pourState.cutOpen);
+  const eligible = !!(DB.prefs && DB.prefs.autoTare !== false && BLE.connected && currentView === 'brew' && !brew.running && !brew.armed && !brew.pouring && !pourState.cutOpen);
   if (!eligible){
     autoTareState.stableSince = 0;
     autoTareState.lastW = null;
@@ -4361,14 +4638,19 @@ function autoTareTick(now, weight){
 
 /* 시작 버튼: BLE 연결 시 무게가 0이 아니면 먼저 Tare (자동 영점 설정과 무관하게 항상) */
 async function onStartButton(){
-  if (brew.running) return;
+  if (brew.running || brew.armed) return;
   unlockAudio();
   if (BLE.connected && Math.abs(dispWeight()) >= AUTO_TARE_MIN_G){
     await performAutoTare('start');
   }
+  /* 브루잉: [시작]은 첫 물 대기(armed) — 실제 시간은 첫 물 0.5g 이상 감지되면 시작 (#7819 · #7824) */
+  if (brewMode === 'pour'){
+    armPourStart();
+    drawProfileChart();
+    return;
+  }
   startBrew();
-  if (brewMode === 'pour'){ updatePourState(dispWeight()); drawProfileChart(); }
-  else { renderEspressoAll(); drawEspChart(); }
+  renderEspressoAll(); drawEspChart();
 }
 
 function updateReadouts(){
@@ -4427,6 +4709,9 @@ function engineFrame(ts){
   dt = clamp(dt, 0, 0.3);
   if (!dt) return;
 
+  /* 시작 버튼(armed) 후 첫 물 0.5g 이상 감지 → 바로 타이머 시작 (#7819 · #7824) */
+  if (brew.armed && !brew.running) maybeStartArmedBrew(dispWeight());
+
   /* 가상 푸어 적산 */
   if (brew.source === 'virtual'){
     const target = brew.pouring ? brew.flowTarget : 0;
@@ -4465,10 +4750,8 @@ function engineFrame(ts){
     brew.elapsed += dt;
     const w = dispWeight();
     if (brew.elapsed - brew.lastRec >= 0.1){
-      brew.points.push({ t: round(brew.elapsed, 1), w: round(w, 1), f: round(brew.flow, 2) });
+      recordBrewPoint(w, brew.flow);
       brew.lastRec = brew.elapsed;
-      if (brew.points.length > 6000) brew.points = downsample(brew.points, 3000);
-      chartDirty = true;
     }
     if (brewMode === 'espresso') updateEspressoProgress(w);
     else updatePourState(w);
@@ -4495,6 +4778,9 @@ function engineFrame(ts){
 /* ---------------- 저울 소스 ---------------- */
 function setSource(src){
   if (brew.source === src) return;
+  /* armed 상태에서 저울 샘플이 처음 들어와 source 가 scale 로 바뀌어도 첫 물 대기는 유지한다 */
+  const keepArmed = brew.armed;
+  const keepBase = brew.armedBaseW;
   brew.source = src;
   resetSessionKeepRecipe();
   if (src === 'scale'){
@@ -4505,6 +4791,17 @@ function setSource(src){
     brew.prevMeasureW = 0;
     brew.prevMeasureAt = Date.now();
   }
+  if (keepArmed && src === 'scale'){
+    brew.armed = true;
+    brew.armedBaseW = keepBase;
+    brew.armedAt = Date.now();
+    brew.lastValidW = round(keepBase, 1);
+    brew.peakWeight = round(keepBase, 1);
+    brew.points = [{ t: 0, w: round(keepBase, 1), f: 0 }];
+    brew.lockedCount = 1;
+    brew.lastCommitSec = 0;
+    brew.secondCommits = [];
+  }
   updateReadouts();
   updateConnUI();
   updateAutoTareIndicator();
@@ -4514,7 +4811,8 @@ function onScaleReady(){
   toast('저울 모드 — 저울에 부으면 자동으로 기록됩니다');
 }
 function onScaleLost(){
-  if (DB.prefs.virtual) setSource('virtual');
+  /* 추출 중 연결이 끊겨도 진행 중인 그래프(brew.points)는 그대로 둔다 — 가상 소스로 바꾸며 세션을 초기화하지 않는다 */
+  if (DB.prefs.virtual && !brew.running && !brew.armed) setSource('virtual');
   updateConnUI();
 }
 /* ---- 저울 영점(tareOffset) 고착 복구 (#7628) ----
@@ -4556,6 +4854,8 @@ function onScaleSample(s){
   if (s.f != null) brew.scaleFlow = s.f;
   reconcileScaleTare(s);
   chartDirty = true;
+  /* 시작 버튼(armed) 후 첫 물 0.5g 이상 감지 → 즉시 타이머 시작 (#7819 · #7824) */
+  if (brew.armed && !brew.running) maybeStartArmedBrew(dispWeight());
   if (brewMode === 'pour' && currentView === 'brew'){
     if (!brew.running && !brew.pouring) autoTareTick();
     updatePourState(dispWeight());
@@ -4637,16 +4937,19 @@ function setFlowTarget(v, silent){
 /* ---------------- CUT (완료) ---------------- */
 function finishPourCut(reason){
   if (pourState.cutOpen) return;
+  brew.armed = false;
   const lastPtT = brew.points.length ? brew.points[brew.points.length - 1].t : 0;
   const duration = Math.max(brew.elapsed, lastPtT);
   if (!brew.points.length || duration < 1){
     if (reason !== 'auto') toast('추출 기록이 없습니다 — 먼저 푸어를 하세요');
     return;
   }
+  const finalW = round(chartFinalWeight(), 1);
+  const cpIdx = pourState.phases.length ? ((pourState.activeIdx >= 0) ? pourState.activeIdx : (pourState.phases.length - 1)) : -1;
+  saveStepCheckpoint(cpIdx, 'cut');
   stopBrew();
   const r = currentPourRecipe();
   const bi = recipeBeanInfo(r);
-  const finalW = round(dispWeight(), 1);
   const log = {
     id: uid('log'),
     kind: 'pour',
@@ -4668,7 +4971,8 @@ function finishPourCut(reason){
     finalWeight: finalW,
     targetTotal: brew.targetTotal || null,
     plan: brew.plan.length ? clone(brew.plan) : [],
-    points: downsample(brew.points, 360),
+    points: downsample(trimLiftOffTail(brew.points), 360),
+    stepCheckpoints: clone(brew.stepCheckpoints),
     pressureNote: '',
     flavors: [],
     scores: defaultScores(),
@@ -7229,7 +7533,7 @@ function bindEvents(){
   $('#btnStart').addEventListener('click', onStartButton);
   $('#ringWrap').addEventListener('click', function(e){
     if (e.target && e.target.closest && e.target.closest('#btnStart')) return;
-    if (!brew.running) return;
+    if (!brew.running && !brew.armed) return;
     finishPourCut('manual');
   });
   $('#btnCutNote').addEventListener('click', cutGoNote);
