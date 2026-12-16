@@ -5295,9 +5295,12 @@ function recipeBookStepsHtml(r){
   if (!plan.length) return '';
   return '<div class="rb-steps">' + plan.map(function(p){
     const shortH = handlingShort(p.handling);
-    const showLabel = p.label && p.label !== shortH;
-    return '<span class="rb-step">' + (showLabel ? '<b>' + escapeHtml(p.label) + '</b> ' : '') +
-      (p.isDrawdown ? '' : '<span class="rb-hnd">' + escapeHtml(shortH) + '</span>') +
+    /* 드로다운은 핸들링 글자를 따로 안 붙이므로 라벨을 항상 보여 준다 */
+    const showLabel = p.isDrawdown ? true : (p.label && p.label !== shortH);
+    const parts = [];
+    if (showLabel) parts.push('<b>' + escapeHtml(p.label) + '</b>');
+    if (!p.isDrawdown) parts.push('<span class="rb-hnd">' + escapeHtml(shortH) + '</span>');
+    return '<span class="rb-step">' + parts.join(' ') +
       ' ' + fmtClock(p.startTimeSec) + '~' + fmtClock(p.endTimeSec) +
       ' · ' + fmtTargetWeight(p.targetCumulativeG) + 'g' + (p.isDrawdown ? ' · 0g/s' : ' · ' + p.flow + 'g/s') + '</span>';
   }).join('') + '</div>';
