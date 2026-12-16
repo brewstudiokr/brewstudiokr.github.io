@@ -5237,7 +5237,7 @@ function libraryToRecipe(entry){
     const waitSec = isDraw ? round(Math.max(0, end - start), 1) : 0;
     const flow = (pourSec > 0 && add > 0) ? round(add / pourSec, 1) : 0;
     steps.push({
-      label: s[4] || (isDraw ? '드로다운' : (handling === '뜸들이기' ? '뜸들이기' : '푸어')),
+      label: s[4] || (isDraw ? '드로다운' : (handling === '뜸들이기' ? '뜸들이기' : handlingShort(handling))),
       handling: handling,
       kettleHeight: defaultKettleHeight(handling, i),
       add: add, pour: pourSec, wait: waitSec, flow: flow,
@@ -5294,8 +5294,10 @@ function recipeBookStepsHtml(r){
   const plan = pourPlan(r);
   if (!plan.length) return '';
   return '<div class="rb-steps">' + plan.map(function(p){
-    return '<span class="rb-step"><b>' + escapeHtml(p.label) + '</b>' +
-      (p.isDrawdown ? '' : ' <span class="rb-hnd">' + escapeHtml(handlingShort(p.handling)) + '</span>') +
+    const shortH = handlingShort(p.handling);
+    const showLabel = p.label && p.label !== shortH;
+    return '<span class="rb-step">' + (showLabel ? '<b>' + escapeHtml(p.label) + '</b> ' : '') +
+      (p.isDrawdown ? '' : '<span class="rb-hnd">' + escapeHtml(shortH) + '</span>') +
       ' ' + fmtClock(p.startTimeSec) + '~' + fmtClock(p.endTimeSec) +
       ' · ' + fmtTargetWeight(p.targetCumulativeG) + 'g' + (p.isDrawdown ? ' · 0g/s' : ' · ' + p.flow + 'g/s') + '</span>';
   }).join('') + '</div>';
