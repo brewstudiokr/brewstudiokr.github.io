@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="BREW STUDIO — 푸어오버 추출 저울 · 실시간 무게/유량 프로파일 · 테이스팅 노트. 블루투스 저울(Timemore Black Mirror)과 가상 푸어를 지원합니다.">
+<meta name="description" content="BREW STUDIO — 푸어오버 추출 저울 · 실시간 무게/유량 프로파일 · 테이스팅 노트. 블루투스 저울(타임모어·부쿠·디센트·펠리시타·아카이아·디플루이드)을 지원합니다.">
 <title>BREW STUDIO · 브루잉 저울</title>
 <style>
 /* ============ base ============ */
@@ -231,6 +231,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   background-color:var(--surface);border:1px solid var(--edge);border-radius:4px;
   background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;
 }
+.recipe-row select#beanSelect{flex:0 0 34%;max-width:34%;min-width:88px;font-size:12px;padding:4px 26px 4px 8px}
 .recipe-row .mini-btn{
   flex:none;width:34px;height:36px;padding:0;border-radius:6px;
   background:var(--surface);border:1px solid var(--edge);color:var(--muted);
@@ -1028,6 +1029,7 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
     <section class="view" id="view-brew">
       <div class="recipe-row">
         <select id="recipeSelect" class="input" aria-label="레시피 선택"></select>
+        <select id="beanSelect" class="input pour-bean-select" aria-label="원두"></select>
         <button id="btnRecipeNew" class="mini-btn" type="button" aria-label="새 레시피">+</button>
         <button id="btnRecipeEdit" class="mini-btn" type="button" aria-label="레시피 편집">✎</button>
       </div>
@@ -1256,21 +1258,6 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
               <button class="btn small" id="espBtnTare" type="button">0점</button>
               <button class="btn small" id="espBtnReset" type="button">초기화</button>
             </div>
-
-            <details class="esp-fold" id="espVirtualFold">
-              <summary>가상 샷 (유량 테스트)</summary>
-              <div class="esp-fold-body">
-                <button class="pour-btn" id="espPourBtn" type="button">
-                  <span id="espPourBtnMain">꾹 눌러서 샷 (가상)</span>
-                  <span class="pb-sub" id="espPourBtnSub">1.4 g/s</span>
-                </button>
-                <div class="flow-row">
-                  <span class="lbl"><span id="espFlowLabelText">유속</span> <b id="espFlowVal">1.4</b> g/s</span>
-                  <input type="range" id="espFlowSlider" min="0.6" max="3" step="0.1" value="1.4" aria-label="가상 샷 유속">
-                </div>
-                <div class="quickflows" id="espQuickFlows"></div>
-              </div>
-            </details>
 
             <details class="esp-fold" id="espStepsFold">
               <summary>샷 단계</summary>
@@ -1745,35 +1732,9 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
       </div>
 
       <div class="setting-block">
-        <div class="setting-label">가상 푸어 · 세션</div>
+        <div class="setting-label">세션</div>
         <div class="row wrap" style="gap:6px">
-          <button class="btn toggle on small" id="btnVirtual" type="button">가상 푸어 ON</button>
-          <button class="btn small" id="btnReset" type="button">초기화</button>
-          <button class="btn small" id="btnVirtualBar" type="button" aria-expanded="false">가상 푸어 패널 ▾</button>
-        </div>
-        <div class="virtual-panel hidden" id="virtualPanel">
-          <div class="vp-head">
-            <span class="vp-title">가상 푸어 테스트 (설정 전용)</span>
-            <span class="vp-hint">누르는 동안 선택한 유량으로 붓습니다</span>
-          </div>
-          <div class="vp-row">
-            <button class="pour-btn" id="pourBtn" type="button">
-              <span id="pourBtnMain">꾹 눌러서 푸어</span>
-              <span class="pb-sub" id="pourBtnSub">4.0 g/s</span>
-            </button>
-            <div class="vp-controls">
-              <div class="flow-row">
-                <span class="lbl"><span id="flowLabelText">유량</span> <b id="flowVal">4.0</b> g/s</span>
-                <input type="range" id="flowSlider" min="2" max="10" step="0.1" value="4" aria-label="가상 푸어 유량">
-              </div>
-              <div class="quickflows" id="quickFlows"></div>
-              <div class="vp-tools">
-                <button class="btn small" id="vpTare" type="button">0점</button>
-                <button class="btn small ghost" id="vpReset" type="button">초기화</button>
-                <select id="beanSelect" class="input small-select" aria-label="원두"></select>
-              </div>
-            </div>
-          </div>
+          <button class="btn small" id="btnReset" type="button">세션 초기화</button>
         </div>
       </div>
 
@@ -2641,9 +2602,13 @@ function downsample(points, max){
 'use strict';
 
 const BLE_SERVICES = [
-  '0000fff0-0000-1000-8000-00805f9b34fb', // Timemore custom (uplink 0xFFF1 / downlink 0xFFF2)
+  '0000fff0-0000-1000-8000-00805f9b34fb', // 타임모어 0xFFF1/0xFFF2 · 디센트 0xFFF4/0x36F5
+  '00000ffe-0000-1000-8000-00805f9b34fb', // 부쿠 테미스 Mini·Ultra 0xFF11/0xFF12
+  '0000ffe0-0000-1000-8000-00805f9b34fb', // 펠리시타 아크 0xFFE1
+  '00001820-0000-1000-8000-00805f9b34fb', // 아카이아 구형 (Pearl <2.0 · Lunar pre-2021) 0x2A80
+  '49535343-fe7d-4ae5-8fa9-9fafd205e455', // 아카이아 신형 (Lunar 2021 · Pyxis) 0x8841 / 0x1E4D
+  '000000ee-0000-1000-8000-00805f9b34fb', // 디플루이드 마이크로밸런스 · Ti 0xAA01
   '0000181d-0000-1000-8000-00805f9b34fb', // Weight Scale Service
-  '0000ffe0-0000-1000-8000-00805f9b34fb', // HM-10 style transparent
   '0000180f-0000-1000-8000-00805f9b34fb', // Battery
   '0000180a-0000-1000-8000-00805f9b34fb', // Device Information
   '00005533-0000-1000-8000-00805f9b34fb'  // 기타 커스텀 저울
@@ -2668,7 +2633,9 @@ const BLE = {
   packetCount: 0,
   latest: { w: null, f: null, t: null, at: 0 },
   lastPacketAt: 0,
-  lastError: ''
+  lastError: '',
+  chars: {},
+  heartbeat: null
 };
 
 /* ---------- bytes ---------- */
@@ -2710,6 +2677,62 @@ function buildFrame(opcode, cmd, payload){
   const body = [0xA5, 0x5A, opcode & 0xFF, cmd & 0xFF, (len >> 8) & 0xFF, len & 0xFF].concat(payload);
   const crc = crc16modbus(body);
   return new Uint8Array(body.concat([(crc >> 8) & 0xFF, crc & 0xFF]));
+}
+
+/* ---------- 저울별 프레임 (부쿠 · 디센트 · 디플루이드 · 아카이아 · 펠리시타) ---------- */
+function xorBytes(b, from, to){
+  let x = 0;
+  for (let i = from; i < to; i++) x ^= b[i];
+  return x & 0xFF;
+}
+/* 디센트(Decent) 7바이트: 03 | type | d0 | d1 | d2 | d3 | XOR(앞 6바이트) */
+function decentFrame(type, d0, d1, d2, d3){
+  const b = [0x03, type & 0xFF, d0 & 0xFF, d1 & 0xFF, d2 & 0xFF, d3 & 0xFF];
+  b.push(xorBytes(b, 0, 6));
+  return new Uint8Array(b);
+}
+/* 부쿠 테미스 6바이트: 03 | 0A | cmd | 00 | 00 | XOR */
+function bookooFrame(cmd){
+  const b = [0x03, 0x0A, cmd & 0xFF, 0x00, 0x00];
+  b.push(xorBytes(b, 0, 5));
+  return new Uint8Array(b);
+}
+/* 디플루이드: DF DF | func | cmd | len | data… | (sum & 0xFF) */
+function difluidFrame(func, cmd, data){
+  data = data || [];
+  const body = [0xDF, 0xDF, func & 0xFF, cmd & 0xFF, data.length].concat(data);
+  let s = 0;
+  for (let i = 0; i < body.length; i++) s = (s + body[i]) & 0xFF;
+  body.push(s);
+  return new Uint8Array(body);
+}
+const ACAIA_IDENTIFY = new Uint8Array([0xEF,0xDD,0x0B,0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x30,0x31,0x32,0x33,0x34,0x9A,0x6D]);
+const ACAIA_NOTIFY_REQUEST = new Uint8Array([0xEF,0xDD,0x0C,0x09,0x00,0x01,0x01,0x02,0x02,0x05,0x03,0x04,0x15,0x06]);
+const ACAIA_HEARTBEAT = new Uint8Array([0xEF,0xDD,0x00,0x02,0x00,0x02,0x00]);
+const ACAIA_TARE = new Uint8Array([0xEF,0xDD,0x04,0x00,0x00,0x00]);
+const ACAIA_TIMER_START = new Uint8Array([0xEF,0xDD,0x0D,0x00,0x00,0x00,0x00]);
+const ACAIA_TIMER_RESET = new Uint8Array([0xEF,0xDD,0x0D,0x00,0x01,0x00,0x01]);
+const FELICITA_WAKE = new Uint8Array([0x32]);   // '2' 무게+타이머 모드
+const FELICITA_TARE = new Uint8Array([0x54]);   // 'T'
+const FELICITA_TIMER_RESET = new Uint8Array([0x43]); // 'C'
+const FELICITA_TIMER_STOP = new Uint8Array([0x53]);  // 'S'
+const FELICITA_TIMER_START = new Uint8Array([0x52]); // 'R'
+const PROTO_LABELS = { timemore: '타임모어', bookoo: '부쿠', decent: '디센트', felicita: '펠리시타', acaia: '아카이아', difluid: '디플루이드' };
+function bleDelay(ms){ return new Promise(function(resolve){ setTimeout(resolve, ms); }); }
+/* 하트비트: 아카이아 2.5초 · 디센트 4초 (끊기면 스스로 중지) */
+function startScaleHeartbeat(ms, bytes){
+  stopScaleHeartbeat();
+  if (typeof setInterval !== 'function') return;
+  BLE.heartbeat = setInterval(function(){
+    if (!BLE.connected){ stopScaleHeartbeat(); return; }
+    writeBytes(bytes);
+  }, ms);
+}
+function stopScaleHeartbeat(){
+  if (BLE.heartbeat){
+    try { clearInterval(BLE.heartbeat); } catch (e) {}
+    BLE.heartbeat = null;
+  }
 }
 
 /* ---------- decoding ---------- */
@@ -2758,6 +2781,84 @@ function parseAsciiNumber(b){
   return { w: round(v, 1), f: null, t: null, proto: 'ascii', note: 'ASCII 숫자' };
 }
 
+/* 부쿠 테미스(Mini·Ultra) — 20바이트, 03 0B, XOR 체크섬
+   시간 u24(ms) / 무게 u24(0.01g) / 유량 u16(0.01g/s) / 배터리, 부호는 ASCII '-' */
+function parseBookoo(b){
+  if (!b || b.length !== 20 || b[0] !== 0x03) return null;
+  if (xorBytes(b, 0, 19) !== b[19]) return { w: null, f: null, t: null, proto: 'bookoo', note: '체크섬 불일치' };
+  if (b[1] !== 0x0B) return { w: null, f: null, t: null, proto: 'bookoo', note: 'type 0x' + b[1].toString(16) };
+  const t = ((b[2] << 16) | (b[3] << 8) | b[4]) / 1000;
+  const w = (((b[7] << 16) | (b[8] << 8) | b[9]) / 100) * (b[6] === 0x2D ? -1 : 1);
+  const f = (((b[11] << 8) | b[12]) / 100) * (b[10] === 0x2D ? -1 : 1);
+  return {
+    w: round(w, 2), f: round(f, 2), t: round(t, 1), proto: 'bookoo',
+    note: (b[5] === 2 ? 'oz 단위' : ''),
+    battery: (b[13] >= 0 && b[13] <= 100) ? b[13] : null
+  };
+}
+
+/* 디센트 · 하프 디센트 — 7바이트(구 펌웨어) / 10바이트(타임스탬프) 03 CE, 무게는 signed 16BE / 10 */
+function parseDecent(b){
+  if (!b || b.length < 7 || b[0] !== 0x03) return null;
+  if (b[1] === 0xCE){
+    const raw = (b[2] << 8) | b[3];
+    const g = (raw > 32767 ? raw - 65536 : raw) / 10;
+    const t = (b.length >= 10) ? ((b[4] * 60) + b[5] + (b[6] / 10)) : null;
+    return { w: round(g, 1), f: null, t: (t == null ? null : round(t, 1)), proto: 'decent', note: '' };
+  }
+  if (b[1] === 0xCA) return { w: null, f: null, t: null, proto: 'decent', note: '버튼' };
+  if (b[1] === 0x0F) return { w: null, f: null, t: null, proto: 'decent', note: '영점 응답' };
+  return { w: null, f: null, t: null, proto: 'decent', note: 'type 0x' + b[1].toString(16) };
+}
+
+/* 펠리시타 아크 — 18바이트 ASCII, 01 02, 3~8바이트가 '0000.00' 숫자 6자리 */
+function parseFelicita(b){
+  if (!b || b.length < 9 || b[0] !== 0x01 || b[1] !== 0x02) return null;
+  const sign = (b[2] === 0x2D) ? -1 : 1;
+  const w = sign * ((b[3] - 48) * 1000 + (b[4] - 48) * 100 + (b[5] - 48) * 10 + (b[6] - 48) + (b[7] - 48) * 0.1 + (b[8] - 48) * 0.01);
+  let battery = null;
+  if (b.length >= 16 && b[15] >= 129 && b[15] <= 158) battery = Math.round((b[15] - 129) / 29 * 100);
+  return { w: round(w, 2), f: null, t: null, proto: 'felicita', note: '', battery: battery };
+}
+
+/* 아카이아 — EF DD 프레임
+   신형(Lunar 2021·Pyxis): 0C .. 05 | wL wH | … | 소수자리 | 부호
+   구형(Pearl <2.0·Lunar pre-2021): 10/14바이트, 무게가 2·3바이트, 소수자리 6바이트, 부호 7바이트 */
+function parseAcaia(b, charId){
+  if (!b || b.length < 7) return null;
+  const hdr = (b[0] === 0xEF && b[1] === 0xDD);
+  if (hdr && b[2] === 0x08){
+    const pct = b[4] & 0x7F;
+    return { w: null, f: null, t: null, proto: 'acaia', note: '배터리 ' + pct + '%', battery: pct };
+  }
+  if (hdr && b[2] === 0x0C && b[4] === 0x05 && b.length >= 11){
+    const raw = (b[6] << 8) | b[5];
+    const w = (raw / Math.pow(10, b[9])) * ((b[10] & 0x02) ? -1 : 1);
+    return { w: round(w, 1), f: null, t: null, proto: 'acaia', note: '' };
+  }
+  if (b[2] !== 0x0C && (b.length === 10 || b.length === 14) && (hdr || charId === '2a80')){
+    const raw = (b[3] << 8) | b[2];
+    const w = (raw / Math.pow(10, b[6])) * ((b[7] & 0x02) ? -1 : 1);
+    return { w: round(w, 1), f: null, t: null, proto: 'acaia', note: '구형' };
+  }
+  return { w: null, f: null, t: null, proto: 'acaia', note: 'type 0x' + (b[2] || 0).toString(16) };
+}
+
+/* 디플루이드 마이크로밸런스 · Ti — DF DF func cmd len data sum
+   무게 알림(03 00)은 19바이트 이상, 5바이트부터 int32BE / 10 = g */
+function parseDifluid(b){
+  if (!b || b.length < 6 || b[0] !== 0xDF || b[1] !== 0xDF) return null;
+  const func = b[2], cmd = b[3];
+  let sum = 0;
+  for (let i = 0; i < b.length - 1; i++) sum = (sum + b[i]) & 0xFF;
+  const sumOk = (sum === b[b.length - 1]);
+  if (func === 0x03 && cmd === 0x00 && b.length >= 19 && sumOk){
+    const w = readInt32BE(b, 5) / 10;
+    return { w: round(w, 1), f: null, t: null, proto: 'difluid', note: '' };
+  }
+  return { w: null, f: null, t: null, proto: 'difluid', note: 'func 0x' + func.toString(16) + ' cmd 0x' + cmd.toString(16) + (sumOk ? '' : ' · 체크섬 불일치') };
+}
+
 function candidatesOf(b){
   const out = [];
   if (!b.length) return out;
@@ -2788,6 +2889,11 @@ function decodePacket(bytes, charUuid){
 
   if (mode === 'timemore') res = parseTimemore(bytes);
   else if (mode === 'wss') res = parseWSS(bytes);
+  else if (mode === 'bookoo') res = parseBookoo(bytes);
+  else if (mode === 'decent') res = parseDecent(bytes);
+  else if (mode === 'felicita') res = parseFelicita(bytes);
+  else if (mode === 'acaia') res = parseAcaia(bytes, id);
+  else if (mode === 'difluid') res = parseDifluid(bytes);
   else if (mode === 'u16le10') res = bytes.length >= 2 ? { w: round((bytes[0] | (bytes[1] << 8)) / 10, 1), f: null, t: null, proto: 'custom', note: 'u16LE/10' } : null;
   else if (mode === 'u16be10') res = bytes.length >= 2 ? { w: round(((bytes[0] << 8) | bytes[1]) / 10, 1), f: null, t: null, proto: 'custom', note: 'u16BE/10' } : null;
   else if (mode === 'i32be10') res = bytes.length >= 4 ? { w: round(readInt32BE(bytes, 0) / 10, 1), f: null, t: null, proto: 'custom', note: 'i32BE/10' } : null;
@@ -2795,6 +2901,12 @@ function decodePacket(bytes, charUuid){
   else {
     /* auto */
     if (bytes.length >= 8 && bytes[0] === 0xA5 && bytes[1] === 0x5A) res = parseTimemore(bytes);
+    else if (bytes.length === 20 && bytes[0] === 0x03 && bytes[1] === 0x0B) res = parseBookoo(bytes);
+    else if (bytes.length >= 7 && bytes.length <= 10 && bytes[0] === 0x03 && (bytes[1] === 0xCE || bytes[1] === 0xCA || bytes[1] === 0x0F)) res = parseDecent(bytes);
+    else if (bytes.length >= 18 && bytes[0] === 0x01 && bytes[1] === 0x02) res = parseFelicita(bytes);
+    else if (bytes.length >= 6 && bytes[0] === 0xDF && bytes[1] === 0xDF) res = parseDifluid(bytes);
+    else if (bytes.length >= 7 && bytes[0] === 0xEF && bytes[1] === 0xDD) res = parseAcaia(bytes, id);
+    else if (id === '2a80' && (bytes.length === 10 || bytes.length === 14)) res = parseAcaia(bytes, id);
     else if (id === '2a9d') res = parseWSS(bytes);
     else {
       res = parseAsciiNumber(bytes);
@@ -2835,6 +2947,29 @@ function bleSupport(){
 function isLikelyTimemore(device){
   const n = ((device && device.name) || '') + ' ' + BLE.name + ' ' + BLE.model + ' ' + BLE.firmware;
   return /timemore|black\s*mirror|\bdot\b|TES0/i.test(n);
+}
+
+/* 캐릭터리스틱 UUID로 저울 기종 판별 (연결 직후 한 번) */
+function detectScaleProtocol(map, device){
+  map = map || {};
+  if (map['fff4'] || map['36f5']) return 'decent';
+  if (map['ff11'] || map['ff12']) return 'bookoo';
+  if (map['ffe1']) return 'felicita';
+  if (map['aa01']) return 'difluid';
+  if (map['2a80'] || map['1e4d'] || map['8841']) return 'acaia';
+  if (map['fff1'] || map['fff2'] || isLikelyTimemore(device)) return 'timemore';
+  return 'unknown';
+}
+/* 기종별 명령 쓰기 캐릭터리스틱 */
+function pickWriteChar(proto, map, fallback){
+  map = map || {};
+  if (proto === 'decent') return map['36f5'] || fallback;
+  if (proto === 'bookoo') return map['ff12'] || fallback;
+  if (proto === 'felicita') return map['ffe1'] || fallback;
+  if (proto === 'difluid') return map['aa01'] || fallback;
+  if (proto === 'acaia') return map['2a80'] || map['8841'] || fallback;
+  if (proto === 'timemore') return map['fff2'] || fallback;
+  return fallback;
 }
 
 /* Windows Chrome은 gatt.connect() 첫 시도가 "Connection attempt failed"로 자주 실패한다.
@@ -2895,6 +3030,7 @@ async function connectScale(){
     let services = [];
     try { services = await server.getPrimaryServices(); } catch (e) { services = []; }
     let writeCandidate = null;
+    const charMap = {};
     for (let i = 0; i < services.length; i++){
       const svc = services[i];
       let chars = [];
@@ -2903,6 +3039,7 @@ async function connectScale(){
         const ch = chars[j];
         const id = shortUuid(ch.uuid);
         const props = ch.properties || {};
+        if (!charMap[id]) charMap[id] = ch;
         if (props.notify || props.indicate){
           try {
             ch.addEventListener('characteristicvaluechanged', onScaleNotification);
@@ -2916,7 +3053,9 @@ async function connectScale(){
         if (id === '2a19'){ /* battery */ }
       }
     }
-    BLE.writeChar = writeCandidate;
+    BLE.chars = charMap;
+    BLE.protocol = detectScaleProtocol(charMap, device);
+    BLE.writeChar = pickWriteChar(BLE.protocol, charMap, writeCandidate);
 
     /* 장치 정보 (있으면 모델명·펌웨어를 읽어 저울 종류 판단에 쓴다) */
     try {
@@ -2939,19 +3078,34 @@ async function connectScale(){
     BLE.connected = true;
     BLE.connecting = false;
 
-    /* Timemore로 보이면 g 단위 · 배터리 요청 (실패해도 무관) */
-    if (isLikelyTimemore(device) || shortUuid(BLE.writeChar && BLE.writeChar.uuid) === 'fff2'){
-      BLE.protocol = 'timemore';
-      await writeBytes(buildFrame(0x03, 0x06, [0x00]));
-      await writeBytes(buildFrame(0x02, 0x05, []));
-    } else {
-      BLE.protocol = 'unknown';
+    /* 기종별 초기화 명령 (실패해도 무게 스트림은 계속 받는다) */
+    if (BLE.protocol === 'timemore'){
+      await writeBytes(buildFrame(0x03, 0x06, [0x00]));   // g 단위
+      await writeBytes(buildFrame(0x02, 0x05, []));       // 배터리 요청
+    } else if (BLE.protocol === 'decent'){
+      const ledOn = decentFrame(0x0A, 0x01, 0x01, 0x00, 0x01);
+      await writeBytes(ledOn);
+      await bleDelay(60);
+      await writeBytes(ledOn);   // v1.0 펌웨어는 명령을 놓칠 때가 있어 두 번
+      startScaleHeartbeat(4000, decentFrame(0x0A, 0x03, 0xFF, 0xFF, 0x00));
+    } else if (BLE.protocol === 'felicita'){
+      await writeBytes(FELICITA_WAKE);
+    } else if (BLE.protocol === 'acaia'){
+      await writeBytes(ACAIA_IDENTIFY);
+      await bleDelay(60);
+      await writeBytes(ACAIA_NOTIFY_REQUEST);
+      startScaleHeartbeat(2500, ACAIA_HEARTBEAT);
+    } else if (BLE.protocol === 'difluid'){
+      await writeBytes(difluidFrame(0x01, 0x04, [0x00]));  // g 단위
+      await bleDelay(100);
+      await writeBytes(difluidFrame(0x01, 0x00, [0x01]));  // 자동 무게 알림 켜기
     }
 
     updateConnUI();
     if (typeof onScaleReady === 'function') onScaleReady();
-    toast('저울에 연결했습니다 · ' + BLE.name);
+    toast('저울에 연결했습니다 · ' + BLE.name + (PROTO_LABELS[BLE.protocol] ? ' (' + PROTO_LABELS[BLE.protocol] + ')' : ''));
   } catch (e){
+    stopScaleHeartbeat();
     BLE.connecting = false;
     BLE.connected = false;
     BLE.lastError = (e && e.name) ? e.name : 'error';
@@ -2984,17 +3138,17 @@ function onScaleNotification(event){
     if (decoded && decoded.battery != null){
       BLE.battery = decoded.battery;
       updateConnUI();
-      return;
     }
     if (decoded && decoded.w != null){
       BLE.latest = { w: decoded.w, f: decoded.f, t: decoded.t, at: Date.now() };
-      if (decoded.proto === 'timemore') BLE.protocol = 'timemore';
+      if (decoded.proto && PROTO_LABELS[decoded.proto]) BLE.protocol = decoded.proto;
       if (typeof onScaleSample === 'function') onScaleSample(decoded);
     }
   } catch (e){ /* 패킷 하나가 실패해도 스트림은 유지 */ }
 }
 
 function onScaleDisconnected(){
+  stopScaleHeartbeat();
   BLE.connected = false;
   BLE.connecting = false;
   BLE.server = null;
@@ -3006,6 +3160,7 @@ function onScaleDisconnected(){
 }
 
 function disconnectScale(){
+  stopScaleHeartbeat();
   try {
     if (BLE.device && BLE.device.gatt && BLE.device.gatt.connected) BLE.device.gatt.disconnect();
   } catch (e) {}
@@ -3032,14 +3187,34 @@ async function writeBytes(bytes){
 
 async function sendScaleTare(){
   if (!BLE.connected || !BLE.writeChar) return false;
+  if (BLE.protocol === 'bookoo') return writeBytes(bookooFrame(0x01));
+  if (BLE.protocol === 'decent') return writeBytes(decentFrame(0x0F, 0x00, 0x00, 0x00, 0x01));
+  if (BLE.protocol === 'felicita'){
+    const ok = await writeBytes(FELICITA_TIMER_RESET);  // 타이머 먼저 초기화
+    await bleDelay(200);
+    return (await writeBytes(FELICITA_TARE)) || ok;
+  }
+  if (BLE.protocol === 'acaia') return writeBytes(ACAIA_TARE);
+  if (BLE.protocol === 'difluid') return writeBytes(difluidFrame(0x03, 0x02, [0x01]));
   return writeBytes(buildFrame(0x03, 0x0D, []));
 }
 function sendScaleTimerStart(){
-  if (!BLE.connected || !BLE.writeChar || BLE.protocol !== 'timemore') return;
+  if (!BLE.connected || !BLE.writeChar) return;
+  if (BLE.protocol === 'bookoo'){ writeBytes(bookooFrame(0x04)); return; }
+  if (BLE.protocol === 'decent'){ writeBytes(decentFrame(0x0B, 0x03, 0x00, 0x00, 0x00)); return; }
+  if (BLE.protocol === 'felicita'){ writeBytes(FELICITA_TIMER_START); return; }
+  if (BLE.protocol === 'acaia'){ writeBytes(ACAIA_TIMER_START); return; }
+  if (BLE.protocol === 'difluid'){ writeBytes(difluidFrame(0x03, 0x02, [0x00])); return; }
+  if (BLE.protocol !== 'timemore') return;
   writeBytes(buildFrame(0x03, 0x02, [0x01]));
 }
 function sendScaleTimerReset(){
-  if (!BLE.connected || !BLE.writeChar || BLE.protocol !== 'timemore') return;
+  if (!BLE.connected || !BLE.writeChar) return;
+  if (BLE.protocol === 'bookoo'){ writeBytes(bookooFrame(0x06)); return; }
+  if (BLE.protocol === 'decent'){ writeBytes(decentFrame(0x0B, 0x02, 0x00, 0x00, 0x00)); return; }
+  if (BLE.protocol === 'felicita'){ writeBytes(FELICITA_TIMER_RESET); return; }
+  if (BLE.protocol === 'acaia'){ writeBytes(ACAIA_TIMER_RESET); return; }
+  if (BLE.protocol !== 'timemore') return;
   writeBytes(buildFrame(0x03, 0x02, [0x03]));
 }
 
@@ -3056,7 +3231,6 @@ function showBleHelp(reason){
       '<li>Chrome 설정에서 이 사이트의 <b>블루투스 · 위치 권한</b>을 허용해 주세요.</li>' +
       '<li>저울을 켜고 페어링 모드(버튼 길게누름)로 둔 뒤 다시 눌러 주세요.</li>' +
     '</ol>' +
-    '<span style="color:#A9A29A">저울 없이도 <b>가상 푸어</b>로 그래프·노트·기록을 그대로 쓸 수 있습니다.</span>' +
     (reason ? '<div style="color:#7B756D;font-size:11px;margin-top:6px">진단: ' + reason + '</div>' : '');
   box.classList.remove('hidden');
 }
@@ -3082,7 +3256,6 @@ let lastAutoTareCheck = 0;
 let scaleStartCandidateSince = 0;
 let debugOpen = false;
 let brewMode = 'pour'; /* 'pour' | 'espresso' */
-let virtualBarOpen = false;
 let audioCtx = null;
 let spiralLen = 0;
 
@@ -3424,8 +3597,9 @@ function updateSettingsUI(){
   applyLayout();
 }
 function updateConnUI(){
+  const label = PROTO_LABELS[BLE.protocol] || '';
   const status = BLE.connected
-    ? ((BLE.name || '저울') + (BLE.battery != null ? ' · ' + BLE.battery + '%' : ''))
+    ? ((BLE.name || '저울') + (label ? ' · ' + label : '') + (BLE.battery != null ? ' · ' + BLE.battery + '%' : ''))
     : (BLE.connecting ? '연결 중…' : (BLE.lastError ? '연결 안 됨' : '저울 없음'));
   $$('.scale-pill').forEach(function(el){
     el.classList.toggle('on', BLE.connected);
@@ -3442,12 +3616,6 @@ function updateConnUI(){
   if (eb){
     eb.classList.toggle('on', BLE.connected);
     eb.textContent = BLE.connected ? '✓ 저울 연결됨' : (BLE.connecting ? '연결 중…' : '📡 저울 연결');
-  }
-  const v = $('#btnVirtual');
-  if (v){
-    const virtOn = !BLE.connected && DB.prefs.virtual;
-    v.classList.toggle('on', !!virtOn);
-    v.textContent = BLE.connected ? '저울 우선' : ('가상 푸어 ' + (DB.prefs.virtual ? 'ON' : 'OFF'));
   }
   updatePourButtonState();
   updateAutoTareIndicator();
@@ -3915,9 +4083,7 @@ function renderPourUI(){
   const armHint = $('#pourArmHint');
   if (armHint){
     if (brew.armed && brewMode === 'pour'){
-      armHint.textContent = (brew.source === 'virtual')
-        ? '첫 물 대기 중 · 가상 푸어 버튼을 누르면 시작'
-        : '첫 물 대기 중 · 물 0.5g 이상 감지 시 시작';
+      armHint.textContent = '첫 물 대기 중 · 푸어하면 시작';
       armHint.classList.remove('hidden');
     } else {
       armHint.textContent = '';
@@ -4564,12 +4730,13 @@ async function performAutoTare(reason, now){
   autoTareState.lastReason = reason || '';
   autoTareState.count++;
   let ok = false;
-  if (BLE.protocol === 'timemore' && BLE.writeChar){
+  /* 지원 기종(타임모어·부쿠·디센트·펠리시타·아카이아·디플루이드)은 저울 자체를 영점한다 */
+  if (!!BLE.writeChar && !!PROTO_LABELS[BLE.protocol]){
     try { ok = await sendScaleTare(); } catch (e){ ok = false; }
     if (ok){ brew.tareOffset = 0; brew.rawWeight = 0; }
   }
   if (!ok){
-    /* 비-타임모어 저울 또는 쓰기 실패 시 소프트웨어 영점 오프셋 */
+    /* 쓰기 실패 또는 알 수 없는 기종 → 소프트웨어 영점 오프셋 */
     brew.tareOffset = brew.rawWeight;
   }
   brew.flow = 0;
@@ -4866,23 +5033,10 @@ function onScaleSample(s){
 
 /* ---------------- 푸어 조작 ---------------- */
 function updatePourButtonState(){
-  const usable = BLE.connected || (brew.source === 'virtual' && DB.prefs.virtual);
   ['#pourBtn', '#espPourBtn'].forEach(function(sel){
     const btn = $(sel);
-    if (btn) btn.disabled = !usable;
+    if (btn) btn.disabled = !BLE.connected;
   });
-  const sub = $('#pourBtnSub');
-  if (sub){
-    sub.textContent = (brew.source === 'virtual')
-      ? (brew.flowTarget.toFixed(1) + ' g/s')
-      : (BLE.connected ? '저울에 직접 부으세요' : '가상 푸어를 켜세요');
-  }
-  const esub = $('#espPourBtnSub');
-  if (esub){
-    esub.textContent = (brew.source === 'virtual')
-      ? (brew.flowTarget.toFixed(1) + ' g/s')
-      : (BLE.connected ? '저울에 직접 추출하세요' : '가상 푸어를 켜세요');
-  }
 }
 function beginPour(ev){
   if (ev && ev.preventDefault) ev.preventDefault();
@@ -4892,10 +5046,9 @@ function beginPour(ev){
       if (!brew.running){ startBrew(); toast('타이머를 시작했습니다 — 저울에 부으세요'); }
       return;
     }
-    toast('가상 푸어를 켜 주세요');
+    toast('저울을 연결해 주세요');
     return;
   }
-  if (!DB.prefs.virtual){ toast('가상 푸어가 꺼져 있습니다'); return; }
   brew.pouring = true;
   brew.pourStartAt = (typeof performance !== 'undefined' ? performance.now() : Date.now());
   ['#pourBtn', '#espPourBtn'].forEach(function(sel){
@@ -5365,7 +5518,7 @@ function renderDebug(){
   if (!panel) return;
   if (!debugOpen){ panel.classList.add('hidden'); return; }
   panel.classList.remove('hidden');
-  const modes = [['auto','자동'],['timemore','타임모어'],['wss','표준 0x181D'],['u16le10','u16LE/10'],['u16be10','u16BE/10'],['i32be10','i32BE/10'],['ascii','ASCII']];
+  const modes = [['auto','자동'],['timemore','타임모어'],['bookoo','부쿠'],['decent','디센트'],['felicita','펠리시타'],['acaia','아카이아'],['difluid','디플루이드'],['wss','표준 0x181D'],['u16le10','u16LE/10'],['u16be10','u16BE/10'],['i32be10','i32BE/10'],['ascii','ASCII']];
   let html = '<div class="debug-head"><span>원시 패킷 ' + BLE.packetCount + '개</span>' +
     '<select class="input" id="parseModeSel">' + modes.map(function(m){
       return '<option value="' + m[0] + '"' + (BLE.parseMode === m[0] ? ' selected' : '') + '>' + m[1] + '</option>';
@@ -7374,34 +7527,13 @@ function bindEvents(){
   const eb = $('#espBtnBle'); if (eb) eb.addEventListener('click', toggleBle);
   const pill = $('#scalePill'); if (pill) pill.addEventListener('click', function(){ openModal('settingsModal'); updateSettingsUI(); });
   $('#btnTare').addEventListener('click', doTare);
-  const vpT = $('#vpTare'); if (vpT) vpT.addEventListener('click', doTare);
   const espT = $('#espBtnTare'); if (espT) espT.addEventListener('click', doTare);
   $('#btnReset').addEventListener('click', resetBrew);
-  const vpR = $('#vpReset'); if (vpR) vpR.addEventListener('click', resetBrew);
   const espR = $('#espBtnReset'); if (espR) espR.addEventListener('click', resetBrew);
   const espStart = $('#espBtnStart'); if (espStart) espStart.addEventListener('click', onStartButton);
   $('#btnDebug').addEventListener('click', function(){
     debugOpen = !debugOpen;
     renderDebug();
-  });
-  $('#btnVirtual').addEventListener('click', function(){
-    if (BLE.connected){ toast('저울이 연결되어 있습니다. 저울을 끊으면 가상 푸어를 쓸 수 있습니다'); return; }
-    DB.prefs.virtual = !DB.prefs.virtual;
-    saveDB();
-    updateConnUI();
-    updateSettingsUI();
-    updateReadouts();
-    toast('가상 푸어 ' + (DB.prefs.virtual ? 'ON — 버튼으로 저울 없이 연습' : 'OFF'));
-  });
-
-  /* 가상 푸어 바 접기/펼치기 */
-  $('#btnVirtualBar').addEventListener('click', function(){
-    virtualBarOpen = !virtualBarOpen;
-    $('#virtualPanel').classList.toggle('hidden', !virtualBarOpen);
-    const btn = $('#btnVirtualBar');
-    btn.setAttribute('aria-expanded', virtualBarOpen ? 'true' : 'false');
-    btn.textContent = virtualBarOpen ? '가상 푸어 패널 ▴' : '가상 푸어 패널 ▾';
-    btn.classList.toggle('on', virtualBarOpen);
   });
 
   /* !! 추출 전 루틴 */
@@ -7540,44 +7672,10 @@ function bindEvents(){
   $('#btnCutAgain').addEventListener('click', cutAgain);
   $('#btnCutHome').addEventListener('click', cutGoHome);
 
-  /* 가상 푸어 버튼 */
-  const pb = $('#pourBtn');
-  pb.addEventListener('pointerdown', beginPour);
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(ev){ pb.addEventListener(ev, endPour); });
-  const epb = $('#espPourBtn');
-  epb.addEventListener('pointerdown', beginPour);
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(ev){ epb.addEventListener(ev, endPour); });
+  /* 푸어 시작·종료는 화면의 시작 버튼(#btnStart · #espBtnStart)이 담당한다 */
   window.addEventListener('blur', endPour);
-  document.addEventListener('keydown', function(e){
-    if (e.code !== 'Space' || e.repeat) return;
-    if (currentView !== 'brew' && currentView !== 'espresso') return;
-    const t = e.target;
-    const tag = t && t.tagName ? t.tagName.toLowerCase() : '';
-    if (tag === 'input' || tag === 'select' || tag === 'textarea' || (t && t.isContentEditable)) return;
-    if ((currentView === 'brew' && $('#settingsModal').classList.contains('open') && !$('#virtualPanel').classList.contains('hidden')) || currentView === 'espresso'){
-      beginPour(e);
-    }
-  });
-  document.addEventListener('keyup', function(e){
-    if (e.code === 'Space' && (currentView === 'brew' || currentView === 'espresso')) endPour();
-  });
-  document.addEventListener('contextmenu', function(e){
-    if (e.target && (e.target.id === 'pourBtn' || e.target.id === 'espPourBtn')) e.preventDefault();
-  });
 
   /* 유량 */
-  $('#flowSlider').addEventListener('input', function(e){ setFlowTarget(e.target.value, true); });
-  $('#flowSlider').addEventListener('change', function(){ saveDB(); });
-  $('#quickFlows').addEventListener('click', function(e){
-    const b = e.target.closest('button[data-f]');
-    if (b) setFlowTarget(b.getAttribute('data-f'));
-  });
-  $('#espFlowSlider').addEventListener('input', function(e){ setFlowTarget(e.target.value, true); });
-  $('#espFlowSlider').addEventListener('change', function(){ saveDB(); });
-  $('#espQuickFlows').addEventListener('click', function(e){
-    const b = e.target.closest('button[data-f]');
-    if (b) setFlowTarget(b.getAttribute('data-f'));
-  });
   $('#espFinish').addEventListener('click', finishEspresso);
 
   /* 레시피 시트 */
