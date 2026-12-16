@@ -1313,6 +1313,7 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
       <button type="button" data-kind="pour" class="on">푸어 레시피</button>
       <button type="button" data-kind="espresso">에스프레소 레시피</button>
     </div>
+    <div class="hint hidden" id="recipeKindHint" style="margin:-6px 0 10px">레시피 종류를 바꾸면 저장할 때 그 종류로 저장됩니다 · 푸어 단계는 에스프레소로 저장할 때 비워집니다</div>
     <div class="stack">
       <div>
         <label class="field">레시피 이름</label>
@@ -5418,7 +5419,9 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
   const editRecipe = wantId ? recipeById(wantId) : null;
   const isEdit = !!editRecipe;
   editingRecipeId = isEdit ? wantId : null;
-  const isEsp = isEdit ? (recipeKind(editRecipe) === 'espresso') : (kindOpt ? kindOpt === 'espresso' : (brewMode === 'espresso'));
+  const isEsp = isEdit
+    ? (kindOpt ? kindOpt === 'espresso' : (recipeKind(editRecipe) === 'espresso'))
+    : (kindOpt ? kindOpt === 'espresso' : (brewMode === 'espresso'));
   const r = isEdit ? editRecipe : (isEsp ? {
     name: '', beanName: '', machine: '아이카프 알카이드 i9', basket: 'IMS 빅뱅 18~20g', grinder: '말코닉 X64 SD', grind: '', grindUm: null,
     temp: recEspressoTemp('미디엄'), dose: 18.5, water: 36, ice: 0, duration: 30, flow: 1.4, memo: '', steps: []
@@ -5436,10 +5439,13 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
   const title = $('#recipeSheetTitle'); if (title) title.textContent = isEdit ? '레시피 편집' : '새 레시피';
   const kindToggle = $('#recipeKindToggle');
   if (kindToggle){
-    kindToggle.classList.toggle('hidden', isEdit);
+    /* 편집할 때도 토글을 숨기지 않는다 — 숨기면 '체크가 사라졌다'로 보이고 종류를 못 바꾼다 */
+    kindToggle.classList.remove('hidden');
     $$('#recipeKindToggle button').forEach(function(b){
       b.classList.toggle('on', (b.getAttribute('data-kind') === 'espresso') === isEsp);
     });
+    const kindHint = $('#recipeKindHint');
+    if (kindHint) kindHint.classList.toggle('hidden', !isEdit);
   }
   const setv = function(sel, v){ const el = $(sel); if (el) el.value = (v == null ? '' : v); };
   setv('#rName', r.name || '');
@@ -6341,11 +6347,22 @@ function bindEvents(){
     const curEsp = $('#recipeModal').classList.contains('espresso');
     const kind = b.getAttribute('data-kind');
     if ((kind === 'espresso') === curEsp) return;
-    const keep = { name: $('#rName').value, beanName: $('#rBeanName').value, roast: $('#rRoast') ? $('#rRoast').value : '', beanId: $('#rBeanPick') ? $('#rBeanPick').value : '', memo: $('#rMemo').value };
-    openRecipeSheet('new', kind);
-    $('#rName').value = keep.name; $('#rBeanName').value = keep.beanName; $('#rMemo').value = keep.memo;
-    if ($('#rRoast')) $('#rRoast').value = keep.roast;
-    if ($('#rBeanPick')){ renderRecipeBeanPicker(keep.beanId); $('#rBeanPick').value = keep.beanId && beanById(keep.beanId) ? keep.beanId : ''; }
+    /* 종류를 바꿔도 이미 적은 값은 그대로 남긴다 (새 레시피·편집 모두) */
+    const keep = {
+      name: $('#rName').value, beanName: $('#rBeanName').value,
+      roast: $('#rRoast') ? $('#rRoast').value : '', beanId: $('#rBeanPick') ? $('#rBeanPick').value : '',
+      memo: $('#rMemo') ? $('#rMemo').value : '', grind: $('#rGrind') ? $('#rGrind').value : '',
+      grindUm: $('#rGrindUm') ? $('#rGrindUm').value : '',
+      stepsHtml: $('#rSteps') ? $('#rSteps').innerHTML : ''
+    };
+    /* 온도·도징·총수량·시간은 종류마다 기본값이 다르므로(푸어 92℃ / 에스프레소 89℃) 새 종류의 기본값을 쓴다 */
+    const editId = editingRecipeId;
+    openRecipeSheet(editId ? 'edit' : 'new', kind, editId || undefined);
+    const set = function(sel, v){ const el = $(sel); if (el && v != null) el.value = v; };
+    set('#rName', keep.name); set('#rBeanName', keep.beanName); set('#rRoast', keep.roast);
+    if ($('#rBeanPick')){ renderRecipeBeanPicker(keep.beanId); $('#rBeanPick').value = (keep.beanId && beanById(keep.beanId)) ? keep.beanId : ''; }
+    set('#rMemo', keep.memo); set('#rGrind', keep.grind); set('#rGrindUm', keep.grindUm);
+    if ($('#rSteps') && keep.stepsHtml) $('#rSteps').innerHTML = keep.stepsHtml;
     updateRecipeSummary();
   });
   $('#btnRecipeEdit').addEventListener('click', function(){
