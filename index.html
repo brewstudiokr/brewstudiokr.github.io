@@ -1237,8 +1237,16 @@ html[data-layout="tablet"] .ring-start.esp-ring-start{font-size:24px}
         <input class="input" id="rName" placeholder="예: 조약돌 / 키치 + 티스 토르트">
       </div>
       <div>
+        <label class="field">등록한 원두 불러오기 <span class="hint">(고르면 원두 이름·배전도가 채워집니다)</span></label>
+        <select class="input" id="rBeanPick" aria-label="등록한 원두 불러오기"></select>
+      </div>
+      <div>
         <label class="field">원두 이름 <span class="hint">(레시피에 표시 · 비우면 아래 원두 번호 사용)</span></label>
         <input class="input" id="rBeanName" placeholder="예: 조약돌 키치 + 티스 토르트">
+      </div>
+      <div>
+        <label class="field">배전도 <span class="hint">(원두를 불러오면 자동 · 직접 고쳐도 됩니다)</span></label>
+        <input class="input" id="rRoast" placeholder="시티 / 풀시티">
       </div>
       <div class="grid2">
         <div>
@@ -3046,6 +3054,10 @@ function recipeBeanInfo(r){
     return { beanId: b ? b.id : null, beanName: b ? b.name : '' };
   }
   if (r.noBean) return { beanId: null, beanName: '' };
+  if (r.beanId){
+    const lb = beanById(r.beanId);
+    if (lb) return { beanId: lb.id, beanName: r.beanName || lb.name || '' };
+  }
   if (r.beanNo){
     const b = beanByNo(r.beanNo);
     if (b) return { beanId: b.id, beanName: b.name };
@@ -3121,6 +3133,42 @@ function beanOptionsForMode(mode, selectedId){
   }).join('');
 }
 function beanOptionsHtml(selectedId){ return beanOptionsForMode(brewMode, selectedId); }
+/* 레시피 편집 시트의 "등록한 원두 불러오기" 목록 — 이름(배전도) 형태로 보여 줍니다 */
+function recipeBeanPickLabel(b){
+  const roast = (b && b.roast != null) ? String(b.roast).trim() : '';
+  return escapeHtml(b.name || '') + (roast ? ' (' + escapeHtml(roast) + ')' : '');
+}
+function recipeBeanPickOptions(selectedId){
+  const pour = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso'; });
+  const esp = DB.beans.filter(function(b){ return beanKind(b) === 'espresso'; });
+  let html = '<option value=""' + (!selectedId ? ' selected' : '') + '>선택 안 함 (직접 입력)</option>';
+  html += [['필터 원두', pour], ['에스프레소 블렌드', esp]].filter(function(g){ return g[1].length; }).map(function(g){
+    return '<optgroup label="' + g[0] + '">' + g[1].map(function(b){
+      return '<option value="' + b.id + '"' + (b.id === selectedId ? ' selected' : '') + '>' + recipeBeanPickLabel(b) + '</option>';
+    }).join('') + '</optgroup>';
+  }).join('');
+  return html;
+}
+function renderRecipeBeanPicker(selectedId){
+  const sel = $('#rBeanPick');
+  if (!sel) return;
+  const id = (selectedId && beanById(selectedId)) ? selectedId : '';
+  sel.innerHTML = recipeBeanPickOptions(id);
+  sel.value = id;
+}
+/* 원두를 고르면 이름·배전도를 채웁니다. 레시피 이름은 절대 건드리지 않습니다. */
+function onRecipeBeanPick(){
+  const sel = $('#rBeanPick');
+  if (!sel) return;
+  const b = beanById(sel.value);
+  if (!b){ updateRecipeSummary(); return; }
+  const nameEl = $('#rBeanName');
+  if (nameEl) nameEl.value = b.name || '';
+  const roastEl = $('#rRoast');
+  const roast = (b.roast != null) ? String(b.roast).trim() : '';
+  if (roastEl && roast) roastEl.value = roast;
+  updateRecipeSummary();
+}
 function renderAllBeanSelects(){
   const pourSel = $('#beanSelect');
   if (pourSel){
@@ -3205,9 +3253,9 @@ function applyRecipe(id, silent){
   DB.prefs.recipeId = id;
   resetSessionKeepRecipe();
   reloadPlan();
-  if (r.beanNo){
-    const b = beanByNo(r.beanNo);
-    if (b && beanKind(b) === brewMode){ selectedBeanId = b.id; DB.prefs.beanId = b.id; }
+  {
+    const linked = (r.beanId && beanById(r.beanId)) ? beanById(r.beanId) : (r.beanNo ? beanByNo(r.beanNo) : null);
+    if (linked && beanKind(linked) === brewMode){ selectedBeanId = linked.id; DB.prefs.beanId = linked.id; }
   }
   if (brewMode === 'pour' && pourState.phases.length){
     setFlowTarget(pourState.phases[0].flow || 4, true);
@@ -4896,6 +4944,15 @@ function openRecipeSheet(mode, kindOpt){
   const setv = function(sel, v){ const el = $(sel); if (el) el.value = (v == null ? '' : v); };
   setv('#rName', r.name || '');
   setv('#rBeanName', r.beanName || '');
+  setv('#rRoast', r.roast || '');
+  {
+    let pickId = '';
+    if (mode === 'edit' && r){
+      if (r.beanId && beanById(r.beanId)) pickId = r.beanId;
+      else if (r.beanNo && beanByNo(r.beanNo)) pickId = beanByNo(r.beanNo).id;
+    }
+    renderRecipeBeanPicker(pickId);
+  }
   setv('#rDripper', r.dripper || '');
   setv('#rGrinder', r.grinder || '');
   setv('#rGrind', r.grind || '');
@@ -4955,9 +5012,12 @@ function readRecipeForm(){
     });
   });
   const umRaw = ($('#rGrindUm') || {}).value;
+  const pickRaw = ($('#rBeanPick') || {}).value;
   return {
     name: ($('#rName').value || '').trim(),
+    beanId: (pickRaw && beanById(pickRaw)) ? pickRaw : '',
     beanName: ($('#rBeanName').value || '').trim(),
+    roast: ($('#rRoast') ? ($('#rRoast').value || '').trim() : ''),
     dripper: ($('#rDripper').value || '').trim(),
     grinder: ($('#rGrinder').value || '').trim(),
     grind: ($('#rGrind').value || '').trim(),
@@ -5724,6 +5784,8 @@ function bindEvents(){
   $('#espBeanSelect').addEventListener('change', onBeanChange);
 
   $('#btnRecipeNew').addEventListener('click', function(){ openRecipeSheet('new'); });
+  const rBeanPickEl = $('#rBeanPick');
+  if (rBeanPickEl) rBeanPickEl.addEventListener('change', onRecipeBeanPick);
   const histNew = $('#btnHistoryRecipeNew');
   if (histNew) histNew.addEventListener('click', function(){ openRecipeSheet('new'); });
   const kindToggle = $('#recipeKindToggle');
@@ -5733,9 +5795,11 @@ function bindEvents(){
     const curEsp = $('#recipeModal').classList.contains('espresso');
     const kind = b.getAttribute('data-kind');
     if ((kind === 'espresso') === curEsp) return;
-    const keep = { name: $('#rName').value, beanName: $('#rBeanName').value, memo: $('#rMemo').value };
+    const keep = { name: $('#rName').value, beanName: $('#rBeanName').value, roast: $('#rRoast') ? $('#rRoast').value : '', beanId: $('#rBeanPick') ? $('#rBeanPick').value : '', memo: $('#rMemo').value };
     openRecipeSheet('new', kind);
     $('#rName').value = keep.name; $('#rBeanName').value = keep.beanName; $('#rMemo').value = keep.memo;
+    if ($('#rRoast')) $('#rRoast').value = keep.roast;
+    if ($('#rBeanPick')){ renderRecipeBeanPicker(keep.beanId); $('#rBeanPick').value = keep.beanId && beanById(keep.beanId) ? keep.beanId : ''; }
     updateRecipeSummary();
   });
   $('#btnRecipeEdit').addEventListener('click', function(){
