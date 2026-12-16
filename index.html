@@ -2778,10 +2778,20 @@ const pourState = {
   beepCount: 0,
   lastCountdownSec: -1,
   earlyIdx: -1,
+  pourQuietAt: -1,
+  pourResumed: false,
   lastLogId: null,
   cutOpen: false,
   stepChangedAt: 0
 };
+
+/* '대기 중 재푸어' 조기 전환 판정값
+   — 목표를 조금 넘겼다고(=뜸 40g 위로 42~45g) 대기 카운트다운을 건너뛰지 않는다.
+     붓기가 끊긴 뒤(POUR_RESUME_PAUSE_SEC 이상) 다시 붓기 시작하고, 목표를 POUR_RESUME_OVER_G 이상
+     넘겨 다음 단계 물을 실제로 붓고 있을 때만 다음 푸어 단계로 넘어간다. */
+const POUR_RESUME_FLOW_GPS = 1.5;
+const POUR_RESUME_PAUSE_SEC = 1.0;
+const POUR_RESUME_OVER_G = 10.0;
 
 /* 추출 전 자동 영점 (idle 시 반복) */
 const AUTO_TARE_STABLE_MS = 1500;
@@ -3474,12 +3484,13 @@ function renderPourUI(){
     if (pourState.kind === 'rest'){
       const sec = Math.max(1, Math.ceil(ph.endTimeSec - brew.elapsed - 0.0001));
       const next = pourState.phases[pourState.activeIdx + 1];
+      const restLabel = (next && next.isDrawdown) ? '드로다운까지' : '다음 푸어까지';
       statusKind = 'rest';
       if (statusMain){
         if (sec <= 3){ statusMain.textContent = String(sec); statusMain.classList.add('big'); }
-        else { statusMain.textContent = '다음 푸어까지 ' + fmtClock(sec); statusMain.classList.remove('big'); }
+        else { statusMain.textContent = restLabel + ' ' + fmtClock(sec); statusMain.classList.remove('big'); }
       }
-      if (statusSub) statusSub.textContent = sec <= 3 ? '다음 푸어까지' : (next ? (next.label + ' · ' + next.handling) : '');
+      if (statusSub) statusSub.textContent = sec <= 3 ? restLabel : (next ? (next.label + ' · ' + next.handling) : '');
       if (status) status.dataset.countdown = String(sec);
     } else if (pourState.kind === 'drawdown'){
       const remain = Math.max(0, Math.ceil(brew.targetDuration - brew.elapsed - 0.0001));
@@ -3556,6 +3567,17 @@ function updatePourState(w){
   }
 
   const t = brew.elapsed;
+  /* 붓는 중인지(저울 유량 또는 가상 푸어) — 대기/재푸어 판정의 기준 */
+  const flowing = !!(brew.pouring || (brew.flow || 0) >= POUR_RESUME_FLOW_GPS);
+  /* 붓기가 끊긴 시각 기록: 계획보다 늦게까지 이어서 붓는 것은 '재푸어'가 아니다 */
+  if (flowing){
+    if (pourState.pourQuietAt >= 0 && (t - pourState.pourQuietAt) >= POUR_RESUME_PAUSE_SEC) pourState.pourResumed = true;
+    pourState.pourQuietAt = -1;
+  } else {
+    if (!(pourState.pourQuietAt >= 0)) pourState.pourQuietAt = t;
+    pourState.pourResumed = false;
+  }
+
   let idx = phases.length - 1;
   for (let i = 0; i < phases.length; i++){
     if (t < phases[i].endTimeSec - 0.0001){ idx = i; break; }
@@ -3563,8 +3585,11 @@ function updatePourState(w){
   if (pourState.earlyIdx > idx) idx = pourState.earlyIdx;
   let ph = phases[idx];
 
-  /* 뜸/대기 시간에 다시 붓기 시작하면(실제로 유량이 있거나 가상 푸어를 누르는 중) 다음 푸어 단계로 조기 전환 */
-  if (ph && !ph.isDrawdown && t >= ph.tPour + 0.5 && t < ph.endTimeSec && w > ph.targetCumulativeG + 0.8 && (brew.pouring || brew.flow > 1.0)){
+  /* 대기(rest) 중 '다시 붓기 시작' → 다음 푸어 단계로 조기 전환.
+     목표를 살짝 넘긴 것(뜸 40g 위로 42~45g)은 정상적인 오버푸어이므로 절대 조기 전환하지 않는다.
+     붓기가 POUR_RESUME_PAUSE_SEC 이상 끊긴 뒤, 목표를 POUR_RESUME_OVER_G 이상 넘겨 실제로 붓고 있을 때만 넘어간다. */
+  if (ph && !ph.isDrawdown && flowing && t >= ph.tPour + 0.5 && t < ph.endTimeSec &&
+      (w - ph.targetCumulativeG) >= POUR_RESUME_OVER_G && pourState.pourResumed){
     const nxt = phases[idx + 1];
     if (nxt && !nxt.isDrawdown && nxt.pourSec > 0){
       pourState.earlyIdx = idx + 1;
@@ -3574,13 +3599,18 @@ function updatePourState(w){
   }
 
   const prevIdx = pourState.activeIdx;
+  const next = phases[idx + 1];
   let kind = 'pour';
   if (ph.isDrawdown) kind = 'drawdown';
-  else if (t >= ph.tPour - 0.0001 || ((phases[idx + 1] && phases[idx + 1].isDrawdown) && w >= ph.targetCumulativeG - 0.5)){
-    const next = phases[idx + 1];
-    if (next && next.isDrawdown) kind = 'drawdown';
-    else if (t < ph.endTimeSec) kind = 'rest';
-    else kind = 'pour';
+  else {
+    const weightDone = !(ph.targetCumulativeG > ph.startG) || w >= ph.targetCumulativeG - 0.5;
+    const nextIsDraw = !!(next && next.isDrawdown);
+    if (t < ph.tPour - 0.0001 && !(nextIsDraw && weightDone)) kind = 'pour';
+    else if (t < ph.endTimeSec){
+      /* 단계 대기(쉬는 시간)는 목표를 넘겼어도 단계 종료까지 유지 — 푸어마다 가이드가 꺼지지 않는다.
+         마지막 푸어만 예외: 드로다운 전이므로 목표까지 다 붤을 때까지는 푸어 가이드를 계속 보여 준다. */
+      kind = (nextIsDraw && !weightDone) ? 'pour' : 'rest';
+    } else kind = 'pour';
   }
 
   let p;
@@ -3672,6 +3702,8 @@ function startBrew(){
   scaleStartCandidateSince = 0;
   pourState.alertStep = -1;
   pourState.earlyIdx = -1;
+  pourState.pourQuietAt = -1;
+  pourState.pourResumed = false;
   resetTargetSignal();
   pourState.lastCountdownSec = -1;
   pourState.activeIdx = -1;
@@ -3714,6 +3746,8 @@ function resetSessionKeepRecipe(){
   pourState.alert = false;
   pourState.alertStep = -1;
   pourState.earlyIdx = -1;
+  pourState.pourQuietAt = -1;
+  pourState.pourResumed = false;
   resetTargetSignal();
   hideTargetSignalMessage();
   pourState.lastCountdownSec = -1;
