@@ -2825,6 +2825,38 @@ function isLikelyTimemore(device){
   return /timemore|black\s*mirror|\bdot\b|TES0/i.test(n);
 }
 
+/* Windows Chrome은 gatt.connect() 첫 시도가 "Connection attempt failed"로 자주 실패한다.
+   (블루투스 캐시가 식은 상태·다른 앱이 잠깐 붙은 상태 → 조금 뒤 다시 시도하면 대개 붙는다)
+   최초 1회 + 재시도 2회 = 총 3회, 사이 450ms. 권한·지원 문제는 다시 해도 같으므로 바로 올린다. */
+const GATT_CONNECT_TRIES = 3;
+const GATT_CONNECT_RETRY_MS = 450;
+function isTransientGattError(e){
+  const name = (e && e.name) || '';
+  if (name === 'SecurityError' || name === 'NotFoundError' || name === 'NotSupportedError') return false;
+  const msg = String((e && e.message) || '');
+  if (/not\s*supported|permission|denied|cancel/i.test(msg)) return false;
+  return true;
+}
+function gattConnectWithRetry(device){
+  return new Promise(function(resolve, reject){
+    let attempt = 0;
+    const tryOnce = function(){
+      attempt++;
+      let p;
+      try { p = device.gatt.connect(); }
+      catch (e) { p = Promise.reject(e); }
+      Promise.resolve(p).then(resolve, function(err){
+        if (attempt >= GATT_CONNECT_TRIES || !isTransientGattError(err)){ reject(err); return; }
+        /* 실패해도 기기에 붙은 채로 남으면 다음 시도가 InvalidStateError로 막힌다 → 먼저 떼어낸다 */
+        try { if (device.gatt && device.gatt.connected) device.gatt.disconnect(); } catch (e2) {}
+        toast('저울 연결 재시도 (' + (attempt + 1) + '/' + GATT_CONNECT_TRIES + ')…', 1200);
+        setTimeout(tryOnce, GATT_CONNECT_RETRY_MS);
+      });
+    };
+    tryOnce();
+  });
+}
+
 async function connectScale(){
   if (BLE.connected || BLE.connecting) return;
   const sup = bleSupport();
@@ -2844,7 +2876,7 @@ async function connectScale(){
     BLE.name = device.name || '(이름 없음)';
     device.addEventListener('gattserverdisconnected', onScaleDisconnected);
 
-    const server = await device.gatt.connect();
+    const server = await gattConnectWithRetry(device);
     BLE.server = server;
 
     /* 서비스 · 캐릭터리스틱 탐색 */
@@ -6591,7 +6623,7 @@ function recFillForm(){
 /* ---------------- 스플래시 (앱을 열 때 한 번만) ---------------- */
 const SPLASH = {
   letterMs: 70,
-  holdMs: 500,
+  holdMs: 1000,
   fadeMs: 300,      /* 내용(컴·김·타이틀)이 사라지는 시간 */
   bgFadeMs: 260,    /* 이어서 검은 배경이 걷히는 시간 */
   startDelayMs: 160,
@@ -6634,7 +6666,7 @@ function startSplash(){
     if (i < letters.length){
       SPLASH.timers.push(setTimeout(typeNext, SPLASH.letterMs));
     } else {
-      /* 마지막 글자가 나타난 뒤 0.5초 뒤에 부드럽게 사라진다 */
+      /* 마지막 글자가 나타난 뒤 1초 뒤에 부드럽게 사라진다 */
       SPLASH.timers.push(setTimeout(function(){ if (!SPLASH.done) hideSplash(); }, SPLASH.holdMs));
     }
   };
