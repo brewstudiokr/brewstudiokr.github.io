@@ -702,7 +702,10 @@ select.esp-bean-select{
    유리 그림은 그 위(z-index 3)에 얹혀 30ml/60ml 눈금과 이중벽 하이라이트가 커피 위에 또렷하게 남는다. */
 .dial-stage.esp-stage{width:min(96vw,400px);height:auto;aspect-ratio:auto;padding:0}
 /* 11·2시 코너 값(추출 시간·유속)이 유리 테두리에 겹치지 않게 시계·샷잔을 코너 아래에서 시작한다 */
-.esp-shot{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;padding-top:27px}
+.esp-shot{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;padding-top:40px}
+/* 에스프레소 스테이지의 단계 배지는 한 줄로 (샷잔 아래 추출량 줄과 나란히) */
+.esp-stage .step-badge .k{display:none}
+.esp-stage .step-badge{max-width:30%;font-size:11.5px}
 #view-espresso .dial-corner .v{font-size:clamp(19px,5.3vw,23px)}
 #view-espresso .dial-corner .k{font-size:11px}
 .esp-clock{display:flex;align-items:center;justify-content:center;gap:5px;min-height:17px;line-height:1.1}
@@ -5560,19 +5563,17 @@ function updateEspGlass(yieldG){
 }
 /* 샷잔 위 시계 — 프리인퓨전 동안은 PI 경과(0:01, 0:02…)를 그대로 보여주고
    첫 방울 뒤에는 같은 카운터가 총 시간(프리인퓨전 포함)으로 이어진다 → 숫자가 튀지 않는다. */
-function updateEspClock(total, piSec, yieldG){
+function updateEspClock(total, piSec){
   const clock = $('#espGlassClock');
   if (!clock) return;
   const badge = $('#espGlassPhase'), tm = $('#espGlassTimer'), sub = $('#espGlassSub');
   const phase = espState.phase;
-  const target = num(brew.targetTotal, 0);
-  const targetTxt = target > 0 ? fmtTargetWeight(target) + 'g' : '—';
   clock.classList.toggle('idle', phase === 'idle');
   badge.classList.remove('extract', 'done');
   if (phase === 'pi'){
     badge.textContent = '프리인퓨전';
     if (tm) tm.textContent = fmtClock(total);
-    if (sub) sub.textContent = '첫 방울 대기 · ' + Math.max(0, num(yieldG, 0)).toFixed(1) + 'g / ' + targetTxt;
+    if (sub) sub.textContent = '첫 방울 대기';
   } else if (phase === 'extracting'){
     badge.classList.add('extract');
     badge.textContent = '추출';
@@ -5769,7 +5770,7 @@ function updateEspressoReadouts(){
     w.classList.toggle('alert', sigOn);
     w.setAttribute('data-alert', sigOn ? 'true' : 'false');
   }
-  updateEspClock(total, piSec, y);
+  updateEspClock(total, piSec);
   updateEspGlass(y);
   const startBtn = $('#espBtnStart');
   if (startBtn) startBtn.classList.toggle('hidden', !! brew.running || !!brew.armed);
