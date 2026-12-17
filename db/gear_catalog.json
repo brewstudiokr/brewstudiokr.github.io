@@ -218,11 +218,11 @@
           "count": 26,
           "minors": [
             {
-              "minor": "칼리타 웨이브 155 스틸 (WDS-155)",
+              "minor": "칼리타 웨이브 155 스틸 츠바메 (WDS-155, TSUBAME)",
               "id": "kalita-wave-155-steel"
             },
             {
-              "minor": "칼리타 웨이브 185 스틸 (WDS-185)",
+              "minor": "칼리타 웨이브 185 스틸 츠바메 (WDS-185, TSUBAME)",
               "id": "kalita-wave-185-steel"
             },
             {
@@ -234,11 +234,11 @@
               "id": "kalita-wave-185-glass"
             },
             {
-              "minor": "칼리타 웨이브 155 동 (WDC-155, Tsubame)",
+              "minor": "칼리타 웨이브 155 동 츠바메 (WDC-155, TSUBAME)",
               "id": "kalita-wave-155-copper"
             },
             {
-              "minor": "칼리타 웨이브 185 동 (WDC-185, Tsubame)",
+              "minor": "칼리타 웨이브 185 동 츠바메 (WDC-185, TSUBAME)",
               "id": "kalita-wave-185-copper"
             },
             {
@@ -318,7 +318,7 @@
               "id": "kalita-104-pc"
             },
             {
-              "minor": "칼리타 웨이브 185 TSUBAME 블랙 (Kalita Wave 185 TSUBAME Black)",
+              "minor": "칼리타 웨이브 185 츠바메 블랙 (Kalita Wave TSUBAME Black, WDS-185 KB3)",
               "id": "kalita-wave-tsubame-black"
             }
           ]
@@ -4255,11 +4255,11 @@
       "id": "kalita-wave-155-steel",
       "major": "드리퍼",
       "medium": "Kalita",
-      "minor": "칼리타 웨이브 155 스틸 (WDS-155)",
-      "name": "칼리타 웨이브 155 스틸 (WDS-155)",
+      "minor": "칼리타 웨이브 155 스틸 츠바메 (WDS-155, TSUBAME)",
+      "name": "칼리타 웨이브 155 스틸 츠바메 (WDS-155, TSUBAME)",
       "category": "드리퍼",
       "brand": "Kalita",
-      "generation_variant": "스테인리스(155)",
+      "generation_variant": "스테인리스(155) · 츠바메(TSUBAME)",
       "model_code": "WDS-155 (JAN 4901369041030)",
       "colors": [
         "스테인리스(광택)"
@@ -4269,7 +4269,7 @@
       "material": "스테인리스 18-8",
       "compatible_filters": "칼리타 웨이브 155 필터",
       "flow_profile": "느림",
-      "notes": "평평한 바닥·3구·20웨이브. 칼리타는 WDS-155/185를 Tsubame(신지현燕 금속공예) 라인에 함께 표기하며, 별도 'Tsubame 스테인리스 드리퍼'는 더 두꺼운 판재·돔 바닥 사양. WDS 자체의 판재 두께는 미확인.",
+      "notes": "평평한 바닥·3구·20웨이브. 칼리타는 WDS-155/185를 츠바메(TSUBAME, 신지현燕 금속공예) 라인에 함께 표기하며, 별도 '츠바메 스테인리스 드리퍼'는 더 두꺼운 판재·돔 바닥 사양. WDS 자체의 판재 두께는 미확인. 검색어: 츠바메 · TSUBAME · 스텐.",
       "img_side_slot": "assets/db/drippers/kalita-wave-155-steel_side.png",
       "img_top_slot": "assets/db/drippers/kalita-wave-155-steel_top.png",
       "images": {
@@ -4278,17 +4278,17 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 kalita 칼리타 웨이브 155 스틸 (wds-155) 스테인리스(155) wds-155 (jan 4901369041030) 스테인리스(광택) 155 (1~2컵, 350~450ml) 콘 폭 약 76mm·높이 약 51mm(제조사 인치 표기 환산) 스테인리스 18-8 칼리타 웨이브 155 필터 느림 평평한 바닥·3구·20웨이브. 칼리타는 wds-155/185를 tsubame(신지현燕 금속공예) 라인에 함께 표기하며, 별도 'tsubame 스테인리스 드리퍼'는 더 두꺼운 판재·돔 바닥 사양. wds 자체의 판재 두께는 미확인."
+      "search_text": "드리퍼 kalita 칼리타 웨이브 155 스틸 츠바메 (wds-155, tsubame) 스테인리스(155) · 츠바메(tsubame) wds-155 (jan 4901369041030) 스테인리스(광택) 155 (1~2컵, 350~450ml) 콘 폭 약 76mm·높이 약 51mm(제조사 인치 표기 환산) 스테인리스 18-8 칼리타 웨이브 155 필터 느림 평평한 바닥·3구·20웨이브. 칼리타는 wds-155/185를 츠바메(tsubame, 신지현燕 금속공예) 라인에 함께 표기하며, 별도 '츠바메 스테인리스 드리퍼'는 더 두꺼운 판재·돔 바닥 사양. wds 자체의 판재 두께는 미확인. 검색어: 츠바메 · tsubame · 스텐."
     },
     {
       "id": "kalita-wave-185-steel",
       "major": "드리퍼",
       "medium": "Kalita",
-      "minor": "칼리타 웨이브 185 스틸 (WDS-185)",
-      "name": "칼리타 웨이브 185 스틸 (WDS-185)",
+      "minor": "칼리타 웨이브 185 스틸 츠바메 (WDS-185, TSUBAME)",
+      "name": "칼리타 웨이브 185 스틸 츠바메 (WDS-185, TSUBAME)",
       "category": "드리퍼",
       "brand": "Kalita",
-      "generation_variant": "스테인리스(185)",
+      "generation_variant": "스테인리스(185) · 츠바메(TSUBAME)",
       "model_code": "WDS-185",
       "colors": [
         "스테인리스(광택)"
@@ -4298,7 +4298,7 @@
       "material": "스테인리스 18-8",
       "compatible_filters": "칼리타 웨이브 185 필터",
       "flow_profile": "느림",
-      "notes": "평평한 바닥·3구(삼각 배수구)·웨이브 필터. ★ 마스터 보유(2026-12 기준, 커피 토픽).",
+      "notes": "평평한 바닥·3구(삼각 배수구)·웨이브 필터. 츠바메(TSUBAME) 라인에서 만든 18-8 스테인리스. ★ 마스터 보유(2026-12 기준, 커피 토픽).",
       "img_side_slot": "assets/db/drippers/kalita-wave-185-steel_side.png",
       "img_top_slot": "assets/db/drippers/kalita-wave-185-steel_top.png",
       "images": {
@@ -4307,7 +4307,7 @@
       },
       "owned": true,
       "app_default": false,
-      "search_text": "드리퍼 kalita 칼리타 웨이브 185 스틸 (wds-185) 스테인리스(185) wds-185 스테인리스(광택) 185 (3~4잔/2~4인용, 138×115×70mm, 160g) 스테인리스 18-8 칼리타 웨이브 185 필터 느림 평평한 바닥·3구(삼각 배수구)·웨이브 필터. ★ 마스터 보유(2026-12 기준, 커피 토픽)."
+      "search_text": "드리퍼 kalita 칼리타 웨이브 185 스틸 츠바메 (wds-185, tsubame) 스테인리스(185) · 츠바메(tsubame) wds-185 스테인리스(광택) 185 (3~4잔/2~4인용, 138×115×70mm, 160g) 스테인리스 18-8 칼리타 웨이브 185 필터 느림 평평한 바닥·3구(삼각 배수구)·웨이브 필터. 츠바메(tsubame) 라인에서 만든 18-8 스테인리스. ★ 마스터 보유(2026-12 기준, 커피 토픽)."
     },
     {
       "id": "kalita-wave-155-glass",
@@ -4379,11 +4379,11 @@
       "id": "kalita-wave-155-copper",
       "major": "드리퍼",
       "medium": "Kalita",
-      "minor": "칼리타 웨이브 155 동 (WDC-155, Tsubame)",
-      "name": "칼리타 웨이브 155 동 (WDC-155, Tsubame)",
+      "minor": "칼리타 웨이브 155 동 츠바메 (WDC-155, TSUBAME)",
+      "name": "칼리타 웨이브 155 동 츠바메 (WDC-155, TSUBAME)",
       "category": "드리퍼",
       "brand": "Kalita",
-      "generation_variant": "동(Tsubame)",
+      "generation_variant": "동 · 츠바메(TSUBAME)",
       "model_code": "WDC-155",
       "colors": [
         "구리(광택)"
@@ -4393,7 +4393,7 @@
       "material": "동 (Made in TSUBAME)",
       "compatible_filters": "칼리타 웨이브 155 필터",
       "flow_profile": "느림",
-      "notes": "동은 열전도가 높아 예열 후 온도 반응이 빠름. 칼리타 공식샵 11,550엔(세금 포함, 2026-12).",
+      "notes": "동은 열전도가 높아 예열 후 온도 반응이 빠름. 츠바메(TSUBAME) 동제 — 검색어: 츠바메 · TSUBAME · 동. 칼리타 공식샵 11,550엔(세금 포함, 2026-12).",
       "img_side_slot": "assets/db/drippers/kalita-wave-155-copper_side.png",
       "img_top_slot": "assets/db/drippers/kalita-wave-155-copper_top.png",
       "images": {
@@ -4402,17 +4402,17 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 kalita 칼리타 웨이브 155 동 (wdc-155, tsubame) 동(tsubame) wdc-155 구리(광택) 155 (1~2컵) 동 (made in tsubame) 칼리타 웨이브 155 필터 느림 동은 열전도가 높아 예열 후 온도 반응이 빠름. 칼리타 공식샵 11,550엔(세금 포함, 2026-12)."
+      "search_text": "드리퍼 kalita 칼리타 웨이브 155 동 츠바메 (wdc-155, tsubame) 동 · 츠바메(tsubame) wdc-155 구리(광택) 155 (1~2컵) 동 (made in tsubame) 칼리타 웨이브 155 필터 느림 동은 열전도가 높아 예열 후 온도 반응이 빠름. 츠바메(tsubame) 동제 — 검색어: 츠바메 · tsubame · 동. 칼리타 공식샵 11,550엔(세금 포함, 2026-12)."
     },
     {
       "id": "kalita-wave-185-copper",
       "major": "드리퍼",
       "medium": "Kalita",
-      "minor": "칼리타 웨이브 185 동 (WDC-185, Tsubame)",
-      "name": "칼리타 웨이브 185 동 (WDC-185, Tsubame)",
+      "minor": "칼리타 웨이브 185 동 츠바메 (WDC-185, TSUBAME)",
+      "name": "칼리타 웨이브 185 동 츠바메 (WDC-185, TSUBAME)",
       "category": "드리퍼",
       "brand": "Kalita",
-      "generation_variant": "동(Tsubame)",
+      "generation_variant": "동 · 츠바메(TSUBAME)",
       "model_code": "WDC-185",
       "colors": [
         "구리(광택)"
@@ -4422,7 +4422,7 @@
       "material": "동 (Made in TSUBAME)",
       "compatible_filters": "칼리타 웨이브 185 필터",
       "flow_profile": "느림",
-      "notes": "칼리타 공식샵 12,100엔(세금 포함, 2026-12). 동 표면은 사용에 따라 색이 변함.",
+      "notes": "츠바메(TSUBAME) 동제 — 검색어: 츠바메 · TSUBAME · 동. 칼리타 공식샵 12,100엔(세금 포함, 2026-12). 동 표면은 사용에 따라 색이 변함.",
       "img_side_slot": "assets/db/drippers/kalita-wave-185-copper_side.png",
       "img_top_slot": "assets/db/drippers/kalita-wave-185-copper_top.png",
       "images": {
@@ -4431,7 +4431,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 kalita 칼리타 웨이브 185 동 (wdc-185, tsubame) 동(tsubame) wdc-185 구리(광택) 185 (2~4컵) 동 (made in tsubame) 칼리타 웨이브 185 필터 느림 칼리타 공식샵 12,100엔(세금 포함, 2026-12). 동 표면은 사용에 따라 색이 변함."
+      "search_text": "드리퍼 kalita 칼리타 웨이브 185 동 츠바메 (wdc-185, tsubame) 동 · 츠바메(tsubame) wdc-185 구리(광택) 185 (2~4컵) 동 (made in tsubame) 칼리타 웨이브 185 필터 느림 츠바메(tsubame) 동제 — 검색어: 츠바메 · tsubame · 동. 칼리타 공식샵 12,100엔(세금 포함, 2026-12). 동 표면은 사용에 따라 색이 변함."
     },
     {
       "id": "kalita-wave-155-ceramic-ha",
@@ -8455,11 +8455,11 @@
       "id": "kalita-wave-tsubame-black",
       "major": "드리퍼",
       "medium": "Kalita",
-      "minor": "칼리타 웨이브 185 TSUBAME 블랙 (Kalita Wave 185 TSUBAME Black)",
-      "name": "칼리타 웨이브 185 TSUBAME 블랙 (Kalita Wave 185 TSUBAME Black)",
+      "minor": "칼리타 웨이브 185 츠바메 블랙 (Kalita Wave TSUBAME Black, WDS-185 KB3)",
+      "name": "칼리타 웨이브 185 츠바메 블랙 (Kalita Wave TSUBAME Black, WDS-185 KB3)",
       "category": "드리퍼",
       "brand": "Kalita",
-      "generation_variant": "TSUBAME 18-8 스테인리스 · 츠타야 한정 블랙",
+      "generation_variant": "츠바메(TSUBAME) 18-8 스테인리스 · 츠타야 한정 블랙",
       "model_code": "WDS-185 KB3",
       "colors": [
         "머드 블랙"
@@ -8469,7 +8469,7 @@
       "material": "18-8 스테인리스 (머드 블랙 코팅)",
       "compatible_filters": "칼리타 웨이브 185",
       "flow_profile": "보통 (3구)",
-      "notes": "TSUBAME 185의 블랙 코팅 한정판(KB3, 츠타야 한정). 일반 WDS-185는 138×115×70mm·약 160g.",
+      "notes": "츠바메(TSUBAME) 185의 블랙 코팅 한정판(KB3, 츠타야 한정). 검색어: 츠바메 · TSUBAME · 블랙. 일반 WDS-185는 138×115×70mm·약 160g. 칼리타 츠바메 라인업은 동 WDC-155/185 · 스텐 WDS-155/185 · 블랙 WDS-185 KB3.",
       "img_side_slot": "assets/db/drippers/kalita-wave-tsubame-black_side.png",
       "img_top_slot": "assets/db/drippers/kalita-wave-tsubame-black_top.png",
       "images": {
@@ -8478,7 +8478,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 kalita 칼리타 웨이브 185 tsubame 블랙 (kalita wave 185 tsubame black) tsubame 18-8 스테인리스 · 츠타야 한정 블랙 wds-185 kb3 머드 블랙 138×115×70mm, 140g 18-8 스테인리스 (머드 블랙 코팅) 칼리타 웨이브 185 보통 (3구) tsubame 185의 블랙 코팅 한정판(kb3, 츠타야 한정). 일반 wds-185는 138×115×70mm·약 160g."
+      "search_text": "드리퍼 kalita 칼리타 웨이브 185 츠바메 블랙 (kalita wave tsubame black, wds-185 kb3) 츠바메(tsubame) 18-8 스테인리스 · 츠타야 한정 블랙 wds-185 kb3 머드 블랙 138×115×70mm, 140g 18-8 스테인리스 (머드 블랙 코팅) 칼리타 웨이브 185 보통 (3구) 츠바메(tsubame) 185의 블랙 코팅 한정판(kb3, 츠타야 한정). 검색어: 츠바메 · tsubame · 블랙. 일반 wds-185는 138×115×70mm·약 160g. 칼리타 츠바메 라인업은 동 wdc-155/185 · 스텐 wds-155/185 · 블랙 wds-185 kb3."
     },
     {
       "id": "brewista-tornado-duo-1",
