@@ -1294,6 +1294,18 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rec-step .rs-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
 .rec-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px;padding-left:8px;border-left:2px solid rgba(45,212,191,.4)}
 .rec-note b{color:#E4E4E7}
+/* 그라인더 7단계 분쇄도표 (추천 결과 · 장비 상세) */
+.rec-grind-chart{margin-top:10px}
+.rec-grind-chart .rgc-unit{font-size:10px;color:var(--dim);font-weight:600}
+.rec-grind-chart table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+.rec-grind-chart th{font-size:9.5px;font-weight:700;color:var(--dim);text-align:left;padding:2px 0;letter-spacing:.02em}
+.rec-grind-chart td{font-size:11px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);vertical-align:top}
+.rec-grind-chart td:nth-child(1){width:34%;color:var(--dim)}
+.rec-grind-chart td:nth-child(2){width:36%;color:#E4E4E7}
+.rec-grind-chart td:nth-child(3){width:30%;text-align:right;font-size:10.5px}
+.rec-grind-chart tr.active td{color:#E4E4E7;font-weight:700}
+.rec-grind-chart tr.active td:nth-child(3){color:var(--teal)}
+.rec-grind-chart small{display:block;margin-top:5px;font-size:10.5px;color:var(--teal);line-height:1.35}
 /* 등록 드리퍼 최적 자동 선택 안내 (추천 모달 드리퍼 칸 아래) */
 .rec-auto-note{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--teal);line-height:1.35}
 .rec-auto-note.manual{color:var(--dim);font-weight:600}
@@ -10515,6 +10527,14 @@ function gearSpecRows(item){
     push('브루잉', item.brew_range);
     push('에스프레소', item.espresso_range);
     push('BLE', item.ble_support);
+    /* 2026-12-17: DB 분쇄도표(7단계) — 확인된 단계만 나란히 보여 준다 */
+    if (item.grind && item.grind.methods){
+      recGrindTableRows(item.grind).forEach(function(r){
+        rows.push([r.label, r.range + ' · ' + r.um]);
+      });
+      const rng = String(item.grind.range_um || '').replace(/\s*–\s*/g, '~').trim();
+      if (rng) rows.push(['입도 범위', rng + 'μm']);
+    }
   } else if (cat === '수동머신'){
     push('포터필터', item.portafilter_mm);
     push('도징', item.dose_range_g);
@@ -11828,7 +11848,114 @@ const REC_GRINDER_DB = [
   { name:'펠로우 오드 Gen2', memo:'64mm 플랫 · 41단계', test:/오드|ode/, unit:'단계', umPerUnit:35, refUm:750, refUnit:5.0 },
   { name:'DF64', memo:'64mm 플랫 · 싱글도징', test:/df\s*64/, unit:'눈금', umPerUnit:20, refUm:750, refUnit:62 }
 ];
-function recGrindRef(grinderName, um){
+/* 분쇄도표 7단계 — gear_catalog.json 의 grind.methods 키와 같다 */
+const REC_GRIND_STAGES = [
+  { key:'turkish', label:'터키쉬' },
+  { key:'espresso', label:'에스프레소' },
+  { key:'moka', label:'모카포트' },
+  { key:'aeropress', label:'에어로프레스' },
+  { key:'pourover', label:'푸어오버' },
+  { key:'french_press', label:'프렌치프레스' },
+  { key:'cold_brew', label:'콜드브루' }
+];
+function recGrindStageLabel(k){
+  for (let i = 0; i < REC_GRIND_STAGES.length; i++){ if (REC_GRIND_STAGES[i].key === k) return REC_GRIND_STAGES[i].label; }
+  if (k === 'v60') return '푸어오버(V60)';
+  return k || '푸어오버';
+}
+/* 등록한 그라인더 이름 → DB(gear_catalog.json)의 분쇄도표. catalogId → 이름 일치 → 부분 일치 순서. */
+function recGrindNorm(v){
+  return String(v == null ? '' : v).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function recGrindChart(grinderName){
+  const s = String(grinderName || '').trim();
+  if (!s) return null;
+  const items = (typeof GearDB !== 'undefined' && GearDB.items) ? GearDB.items : [];
+  const reg = (DB && DB.gear ? DB.gear : []).filter(function(g){ return g && g.cat === '그라인더' && g.name === s; })[0];
+  if (reg && reg.catalogId){
+    const byId = items.filter(function(x){ return x.id === reg.catalogId; })[0];
+    if (byId && byId.grind) return byId.grind;
+  }
+  const target = recGrindNorm(s);
+  const withChart = items.filter(function(x){ return x.category === '그라인더' && x.grind; });
+  const namesOf = function(it){
+    const out = [recGrindNorm(it.minor), recGrindNorm(it.name), recGrindNorm(it.model_code)];
+    /* 이름 괄호 안 영문 표기("... (Baratza Forte BG)")도 검색 이름으로 받는다 */
+    String(it.minor || '').replace(/\(([^)]*)\)/g, function(_, inner){ out.push(recGrindNorm(inner)); return ' '; });
+    return out.filter(Boolean);
+  };
+  const exact = withChart.filter(function(x){ return namesOf(x).indexOf(target) >= 0; })[0];
+  if (exact) return exact.grind;
+  const part = withChart.filter(function(x){
+    return namesOf(x).some(function(n){ return n && (n.indexOf(target) >= 0 || target.indexOf(n) >= 0); });
+  });
+  if (part.length === 1) return part[0].grind;
+  return null;
+}
+/* 내부 보간값을 기기의 다이얼 표기로 되돌린다 — 1Zpresso·타임모어의 '회전.눈금.클릭', 바라짜 '2Z', '1+4' 등 */
+function recGrindFormatPos(pos, notation){
+  if (notation === 'rnn'){
+    let v = Math.max(0, pos);
+    const r = Math.floor(v / 100);
+    let rest = v - r * 100;
+    let n = Math.floor(rest / 10);
+    let c = Math.round(rest - n * 10);
+    if (c >= 10){ c = 0; n += 1; }
+    if (n >= 10){ n = 0; }
+    return r + '.' + n + '.' + c;
+  }
+  if (notation === 'letter'){
+    let v = Math.max(0, pos);
+    let macro = Math.floor(v / 26);
+    let idx = Math.round(v - macro * 26);
+    if (idx >= 26){ idx = 0; macro += 1; }
+    return macro + String.fromCharCode(65 + idx);
+  }
+  if (notation === 'plus'){
+    const r = Math.floor(Math.max(0, pos));
+    const n = Math.round((pos - r) * 10);
+    return n >= 10 ? (r + 1) + '+0' : r + '+' + n;
+  }
+  if (notation === 'micron') return Math.round(pos) + 'μm';
+  if (notation === 'clicks' || notation === 'notch' || notation === 'dots') return String(Math.round(pos));
+  return (Math.round(pos * 10) / 10).toFixed(1);
+}
+/* 목표 μm → 분쇄도표 두 끝값 사이 선형 보간. 표 범위를 벗어나면 끝값으로 고정한다. */
+function recGrindFromChart(chart, methodKey, um){
+  if (!chart || !chart.methods) return null;
+  const methods = chart.methods;
+  let key = methodKey;
+  if (!methods[key]) key = methods.pourover ? 'pourover' : Object.keys(methods)[0];
+  const m = methods[key];
+  if (!m || !m.um || m.um.length < 2) return null;
+  const um0 = m.um[0], um1 = m.um[1];
+  const frac = (um1 === um0) ? 0 : (um - um0) / (um1 - um0);
+  const t = Math.max(0, Math.min(1, frac));
+  const pos = m.n[0] + t * (m.n[1] - m.n[0]);
+  const notation = m.notation || chart.notation;
+  const value = recGrindFormatPos(pos, notation);
+  const unit = chart.unit || '눈금';
+  const rangeText = (String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]);
+  const stageLabel = recGrindStageLabel(key);
+  const outOfRange = (frac < 0 || frac > 1);
+  const umText = um0 + '~' + um1 + 'μm';
+  return {
+    known: true, fromChart: true, methodKey: key, stageLabel: stageLabel,
+    units: pos, unit: unit, value: value,
+    rangeText: rangeText, umText: umText, outOfRange: outOfRange,
+    text: unit + ' ' + value + ' · ' + stageLabel + ' ' + rangeText + ' (' + umText + ')' + (outOfRange ? ' — 표 범위 밖' : ''),
+    recipeText: unit + ' ' + value,
+    short: unit + ' ' + value,
+    source: chart.source || '', chart: chart
+  };
+}
+function recGrindRef(grinderName, um, methodKey){
+  const method = methodKey || 'pourover';
+  const chart = recGrindChart(grinderName);
+  if (chart){
+    const conv = recGrindFromChart(chart, method, um);
+    if (conv) return conv;
+  }
   const s = String(grinderName || '').toLowerCase();
   let spec = null;
   for (let i = 0; i < REC_GRINDER_DB.length; i++){
@@ -11846,6 +11973,26 @@ function recGrindRef(grinderName, um){
   const text = (dial ? dial + ' · ' : '') + main;
   const recipeText = dial ? (dial + ' (' + main + ')') : (spec.unit === '눈금' ? ('눈금 ' + u) : main);
   return { known:true, units:u, unit:spec.unit, dial:dial, text:text, recipeText:recipeText, short:text, spec:spec };
+}
+/* 추천에 쓸 단계 — 침출형은 프렌치프레스, 원뿔(60°)은 V60, 플랫·밸브형은 푸어오버 */
+function recGrindMethodKey(dripper, input){
+  const type = String((dripper && dripper.type) || '');
+  const name = String((input && (input.immersion || input.dripper)) || '');
+  if (type === 'immersion') return /콜드브루|cold\s*brew/i.test(name) ? 'cold_brew' : 'french_press';
+  if (type === 'cone') return 'v60';
+  return 'pourover';
+}
+/* 그라인더 상세·추천에 붙는 7단계 분쇄도표 행 */
+function recGrindTableRows(chart){
+  if (!chart || !chart.methods) return [];
+  const rows = [];
+  REC_GRIND_STAGES.forEach(function(st){
+    const m = chart.methods[st.key];
+    if (!m) return;
+    const range = (String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]);
+    rows.push({ key: st.key, label: st.label, range: range, um: m.um[0] + '~' + m.um[1] + 'μm', unit: chart.unit || '' });
+  });
+  return rows;
 }
 
 /* 추천 계산 ------------------------------------------------------------ */
@@ -11872,7 +12019,8 @@ function buildRecommendation(input){
   const totalLiquid = Math.max(30, Math.round(dose * ratio / 5) * 5);
   const ice = iceMode ? Math.max(0, Math.round(totalLiquid * 0.4 / 5) * 5) : 0;
   const water = totalLiquid - ice; /* 드리퍼에 붓는 온수 */
-  const grindRef = recGrindRef(input.grinder, um);
+  const grindMethod = recGrindMethodKey(dripper, input);
+  const grindRef = recGrindRef(input.grinder, um, grindMethod);
   let steps, drawdownSec, totalTime;
   if (dripper.type === 'immersion'){
     const pourSec = Math.max(8, Math.round(water / flow));
@@ -11919,7 +12067,7 @@ function buildRecommendation(input){
     ];
   }
   return {
-    roast:roast, process:proc, dripper:dripper, grinder:grindRef, dripperPick:dripperPick,
+    roast:roast, process:proc, dripper:dripper, grinder:grindRef, grindMethod:grindMethod, dripperPick:dripperPick,
     mode: iceMode ? 'ice' : 'hot', dose:dose, tempBase:tempBase, tempProcAdj:tempProcAdj,
     tempModeAdj:tempModeAdj, temp:temp, um:um, flow:flow,
     ratio:ratio, totalLiquid:totalLiquid, water:water, ice:ice,
@@ -12234,6 +12382,27 @@ function recEquipContinue(){
   recShowForm();
   toast('장비를 등록했습니다 — 바로 추천을 준비했어요');
 }
+/* 그라인더 7단계 분쇄도표 — 지금 추천하는 단계를 강조해 보여 준다. */
+function recGrindChartHtml(rec){
+  const g = rec && rec.grinder;
+  if (!g || !g.fromChart) return '';
+  const chart = g.chart;
+  const rows = recGrindTableRows(chart);
+  if (!rows.length) return '';
+  const activeKey = g.methodKey;
+  const body = rows.map(function(r){
+    const on = (r.key === activeKey) ? ' class="active"' : '';
+    return '<tr' + on + '><td>' + escapeHtml(r.label) + '</td><td><b>' + escapeHtml(r.range) + '</b></td><td>' + escapeHtml(r.um) + '</td></tr>';
+  }).join('');
+  const active = rows.filter(function(r){ return r.key === activeKey; })[0];
+  const extra = active
+    ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + escapeHtml(active.range) + ' (' + escapeHtml(g.unit) + ')</small>'
+    : '';
+  return '<div class="rec-note rec-grind-chart" id="recGrindTable">'
+    + '<b>그라인더 분쇄도표</b> <span class="rgc-unit">' + escapeHtml(g.unit || '') + ' 기준 · 추출 7단계</span>'
+    + '<table><thead><tr><th>단계</th><th>설정</th><th>입도</th></tr></thead><tbody>' + body + '</tbody></table>'
+    + extra + '</div>';
+}
 function renderRecommendOutput(){
   const out = $('#recOutput');
   if (!out) return;
@@ -12304,6 +12473,7 @@ function renderRecommendOutput(){
       + ' · 침출 ' + (rec.dripper.steepSec || 45) + '초 · 분쇄·유량·바이패스를 침출에 맞춰 계산');
   }
   why.push('<b>그라인더</b> ' + escapeHtml(rec.grinderName) + ' → ' + (rec.grinder.known ? ('목표 ' + rec.um + 'μm = ' + escapeHtml(rec.grinder.text)) : '눈금 참고값 없음 (목표 μm에 맞춰 조정)'));
+  if (rec.grinder.fromChart) why.push('<b>분쇄 기준</b> ' + escapeHtml(recGrindStageLabel(rec.grinder.methodKey)) + ' ' + escapeHtml(rec.grinder.rangeText) + ' (' + escapeHtml(rec.grinder.umText) + ') 범위에 목표 μm를 보간 — ' + escapeHtml(rec.grinder.source || 'DB 분쇄도표'));
   if (rec.mode === 'ice') why.push('<b>아이스</b> 총 ' + rec.totalLiquid + 'g = 온수 ' + rec.water + 'g(60%) + 얼음 ' + rec.ice + 'g(40%)');
   else why.push('<b>핫</b> 물 ' + rec.water + 'g 전량을 드리퍼에 붓습니다');
   if (rec.bypassG) why.push('<b>바이패스</b> 드로다운 후 서버에 60℃ 물 ' + rec.bypassG + 'g 추가');
@@ -12315,6 +12485,7 @@ function renderRecommendOutput(){
       '<div class="rec-card"><span>원두:물 비율</span><b id="recRatio">' + ratioTxt + '</b><small id="recRatioDetail">' + escapeHtml(ratioDetail) + '</small></div>' +
       '<div class="rec-card"><span>목표 시간</span><b id="recTime">' + fmtClock(rec.totalTime) + '</b></div>' +
     '</div>' +
+    recGrindChartHtml(rec) +
     '<ol class="rec-steps" id="recSteps">' + stepsHtml + '</ol>' +
     '<div class="rec-note" id="recWhy">' + why.join('<br>') + '</div>' +
     '<div class="rec-note rec-dripper-advice" id="recDripperAdvice">' +
