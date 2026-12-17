@@ -9690,6 +9690,15 @@ function waterAdviceHtml(adv){
   return banner + '<div class="wt-cards">' + cards + '</div>' +
     '<div class="wt-note" id="waterTargetNote">목표 — ' + escapeHtml(adv.target.label) + ' · GH ' + wRangeText(adv.target.gh) + ' · KH ' + wRangeText(adv.target.kh) + ' ppm. 생수 라벨에 HCO3가 없으면 KH는 미확인으로 감점해 계산합니다.</div>';
 }
+/* 8단계 배전도 → 물 추천이 쓰는 5단계 키 (Agtron 기준으로 어두운 쪽을 정확히) */
+function roastKeyForStep(i){
+  const n = num(i, 4);
+  if (n <= 3) return '라이트';
+  if (n === 4) return '시티';
+  if (n === 5) return '미디엄';
+  if (n === 6) return '풀시티';
+  return '다크';
+}
 const waterPanelState = { method:'pour', roast:'시티', beanId:'' };
 let waterAdviceCache = null;
 function renderWaterPanel(){
@@ -14383,7 +14392,7 @@ function bindEvents(){
     const b = waterPanelState.beanId ? beanById(waterPanelState.beanId) : null;
     if (b){
       const step = roastStepOfBean(b);
-      if (step) waterPanelState.roast = recRoastSpec(step.band || step.jp).key;
+      if (step) waterPanelState.roast = roastKeyForStep(step.i);
     }
     renderWaterPanel();
   });
