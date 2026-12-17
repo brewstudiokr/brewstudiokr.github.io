@@ -2240,7 +2240,9 @@ function loadDB(){
      (기존 장비·원두·기록은 건드리지 않는다). */
   if (!DB.prefs.immersionGearV1){
     if (!DB.gear.some(function(g){ return g.cat === '침출 장비'; })){
-      DEFAULT_GEAR.filter(function(g){ return g.cat === '침출 장비'; }).forEach(function(g){ DB.gear.push(clone(g)); });
+      DEFAULT_GEAR.filter(function(g){ return g.cat === '침출 장비'; })
+        .filter(function(g){ return !DB.gear.some(function(x){ return x.name === g.name; }); })
+        .forEach(function(g){ DB.gear.push(clone(g)); });
     }
     DB.prefs.immersionGearV1 = true;
   }
