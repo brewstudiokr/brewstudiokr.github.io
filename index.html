@@ -12335,6 +12335,17 @@ function confirmRoutine(){
 
 function openRecommendModal(){
   recFillEquipSelects();
+  /* 그라인더 분쇄도표는 장비 DB(gear_catalog.json)에 있다 — 추천을 열 때 DB가 아직이면 불러오고,
+     다 불러온 뒤 추천 결과를 다시 그려서 클릭·눈금이 분쇄도표 기준으로 바뀌게 한다. */
+  if (typeof loadGearCatalog === 'function' && typeof GearDB !== 'undefined' && GearDB.state !== 'ready'){
+    loadGearCatalog().then(function(){
+      const modal = $('#recommendModal');
+      if (modal && modal.classList.contains('open') && $('#recOutput')
+        && !$('#recFormStep').classList.contains('hidden')){
+        renderRecommendOutput();
+      }
+    });
+  }
   const needD = !recHasGear('드리퍼'), needG = !recHasGear('그라인더');
   const equip = $('#recEquipStep'), form = $('#recFormStep');
   if (needD || needG){
