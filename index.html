@@ -7170,7 +7170,7 @@ const RECIPE_LIBRARY = [
     dripper:'하리오 V60 메탈', dose:20, water:300, temp:93, grind:'코어스 (하리오 핸드밀 약 12클릭)', grindUm:880, totalTime:210,
     memo:'20g:300g(1:15) · 93℃ · 3:30 — 뜸 60g 30초 뒤 60g씩 네 번 더, 노-스터(케틀 물줄기 교반). 대회 때는 후반 두 번을 88℃ 물로 뽑았다',
     steps:[
-      [0,30,60,'뜸들이기','뜸 60g',false,93],
+      [0,30,60,'뜸들이기','',false,93],
       [30,55,120,'써클 푸어 (원두까지)','1차 120g',false,93],
       [55,85,180,'써클 푸어 (원두까지)','2차 180g',false,93],
       [85,115,240,'써클 푸어 (원두까지)','3차 240g',false,93],
@@ -7183,7 +7183,7 @@ const RECIPE_LIBRARY = [
     dripper:'타임모어 백터', dose:15, water:240, temp:93, grind:'미디엄 파인 (약 650μm)', grindUm:650, totalTime:150,
     memo:'15g:240g(1:16) · 93℃ · 2:30 — 60° 원추 3구역 빠른 배수. 뜸 45g 35초 → 140g → 240g, 세 번의 푸어로 끝낸다',
     steps:[
-      [0,35,45,'뜸들이기','뜸 45g',false,93],
+      [0,35,45,'뜸들이기','',false,93],
       [35,80,140,'써클 푸어 (원두까지)','1차 140g',false,93],
       [80,150,240,'써클 푸어 (3cm)','2차 240g',false,93]
     ]
@@ -8110,7 +8110,7 @@ function renderGearModelOptions(){
   const tab = cat.value || '도구';
   const list = (ready && brand.value) ? gearModelList(tab, brand.value, series.value) : [];
   setGearSelect(model, '<option value="">' + (brand.value ? (list.length ? '기기를 고르세요' : '이 라인업에 기기가 없습니다') : '브랜드 먼저') + '</option>' +
-    list.map(function(it){ return gearSelectOptionHtml(it.id, it.minor + (it.generation_variant && it.generation_variant.indexOf('일반') !== 0 ? ' · ' + it.generation_variant : '')); }).join(''),
+    list.map(function(it){ return gearSelectOptionHtml(it.id, it.minor); }).join(''),
     gearSheet.itemId);
 }
 /* 기기 설명 — 특징 스펙 + 라인업 위트 한 줄. DB에 series·desc 열이 생기면 이 표를 그대로 옮긴다. */
