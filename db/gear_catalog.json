@@ -17,11 +17,11 @@
       "minor": "소분류 — 모델·세대·재질·규격 구분명(제품명)"
     },
     "counts": {
-      "total": 552,
+      "total": 558,
       "by_major": {
         "드리퍼": 174,
         "침출장비": 18,
-        "그라인더": 97,
+        "그라인더": 103,
         "수동머신": 50,
         "바스켓": 40,
         "저울": 38,
@@ -1157,8 +1157,66 @@
     },
     {
       "major": "그라인더",
-      "count": 97,
+      "count": 103,
       "mediums": [
+        {
+          "medium": "TIMEMORE",
+          "count": 13,
+          "minors": [
+            {
+              "minor": "타임모어 휘리 01S (Timemore Whirly 01S)",
+              "id": "timemore-whirly-01s"
+            },
+            {
+              "minor": "타임모어 체스트넛 C2",
+              "id": "timemore-c2"
+            },
+            {
+              "minor": "타임모어 체스트넛 C3",
+              "id": "timemore-c3"
+            },
+            {
+              "minor": "타임모어 체스트넛 C3 ESP",
+              "id": "timemore-c3-esp"
+            },
+            {
+              "minor": "타임모어 체스트넛 C5 / C5 Pro (TIMEMORE Chestnut C5)",
+              "id": "timemore-chestnut-c5"
+            },
+            {
+              "minor": "타임모어 체스트넛 C5 ESP Pro (TIMEMORE Chestnut C5 ESP Pro)",
+              "id": "timemore-chestnut-c5-esp-pro"
+            },
+            {
+              "minor": "타임모어 체스트넛 S3 (TIMEMORE Chestnut S3)",
+              "id": "timemore-chestnut-s3"
+            },
+            {
+              "minor": "타임모어 체스트넛 S5 (TIMEMORE Chestnut S5)",
+              "id": "timemore-chestnut-s5"
+            },
+            {
+              "minor": "타임모어 체스트넛 S5 Pro (TIMEMORE Chestnut S5 Pro)",
+              "id": "timemore-chestnut-s5-pro"
+            },
+            {
+              "minor": "타임모어 × 밀랩 M01 (TIMEMORE × MILLAB M01)",
+              "id": "timemore-millab-m01"
+            },
+            {
+              "minor": "타임모어 스컬프터 064S",
+              "id": "timemore-sculptor-064s"
+            },
+            {
+              "minor": "타임모어 스컬프터 078S",
+              "id": "timemore-sculptor-078s"
+            },
+            {
+              "minor": "타임모어 스컬프터 078 (터보 버·스텝)",
+              "id": "timemore-sculptor-078"
+            }
+          ]
+        },
         {
           "medium": "1Zpresso",
           "count": 9,
@@ -1274,40 +1332,6 @@
             {
               "minor": "메저 ZM / ZM Plus (필터·에스프레소 겸용)",
               "id": "mazzer-zm"
-            }
-          ]
-        },
-        {
-          "medium": "TIMEMORE",
-          "count": 7,
-          "minors": [
-            {
-              "minor": "타임모어 휘리 01S (Timemore Whirly 01S)",
-              "id": "timemore-whirly-01s"
-            },
-            {
-              "minor": "타임모어 체스트넛 C2",
-              "id": "timemore-c2"
-            },
-            {
-              "minor": "타임모어 체스트넛 C3",
-              "id": "timemore-c3"
-            },
-            {
-              "minor": "타임모어 체스트넛 C3 ESP",
-              "id": "timemore-c3-esp"
-            },
-            {
-              "minor": "타임모어 스컬프터 064S",
-              "id": "timemore-sculptor-064s"
-            },
-            {
-              "minor": "타임모어 스컬프터 078S",
-              "id": "timemore-sculptor-078s"
-            },
-            {
-              "minor": "타임모어 스컬프터 078 (터보 버·스텝)",
-              "id": "timemore-sculptor-078"
             }
           ]
         },
@@ -9388,6 +9412,203 @@
       "owned": false,
       "app_default": false,
       "search_text": "그라인더 timemore 타임모어 체스트넛 c3 esp esp(에스프레소 세분 조정) chestnut c3 esp / c3 esp pro 블랙 등 핸드 코니컬 38mm s2c660 알루미늄 합금, 스테인리스, 실리콘 베이스 클릭(cnc 다이얼, 30클릭/회전, 2회전 범위) 23.3 약 0.6~1.0회전 (리뷰 권장) 푸어오버 1.4~2.0회전 / 프렌치프레스 2.0~2.3회전 c3s(83μm) 대비 3.5배 미세한 23μm/클릭. 용량 25g, 약 530g(제조사; 유통 표기 423~430g으로 차이). 에스프레소 대응 모델."
+    },
+    {
+      "id": "timemore-chestnut-c5",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 체스트넛 C5 / C5 Pro (TIMEMORE Chestnut C5)",
+      "name": "타임모어 체스트넛 C5 / C5 Pro (TIMEMORE Chestnut C5)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "C5 시리즈 표준 다이얼(푸어오버 지향)",
+      "model_code": "Chestnut C5 (C5 Pro)",
+      "colors": [
+        "에칭 블랙",
+        "매트 화이트"
+      ],
+      "colors_text": "에칭 블랙, 매트 화이트",
+      "type": "핸드",
+      "burr_type_mm": "코니컬 42mm S2C-042-III (7날·다용도, 스테인리스 SUS420)",
+      "material": "스테인리스, 알루미늄 합금(실리콘 베이스)",
+      "step_unit": "클릭(외부 숫자 다이얼, 1회전 16매크로스텝=48클릭)",
+      "micron_per_step": "31",
+      "espresso_range": "5~8클릭(제조사 권장, 모카 동일)",
+      "brew_range": "푸어오버 10~14클릭 / 프렌치프레스 14~17클릭 (콜드브루 25~35클릭은 유통 권장)",
+      "notes": "TIMEMORE는 이 모델을 'C5 Pro'로 팔고 일부 유통이 'Chestnut C5'로 적는다(2026-12 기준 비-Pro 별도 모델 없음). 42mm S2C-042-III 7날 다용도 버는 C3의 38mm 대비 지름 19%·분쇄 경로 16.23% 길고 균일도 5% 높음(제조사). 1회전 48클릭·31μm/클릭, 최세팅 3클릭 — 3클릭 버퍼가 실질 0점이며 여기서 버가 보호된다. 분쇄실 30g·캐치컵 25g, 약 640g, Ø53×172mm(핸들 펼침 167mm), 접이식(pull-to-fold) 핸들, 플레어 투입구. 에스프레소 등급은 제조사가 별도로 표기하지 않음(31μm/클릭이라 미세 조정 폭은 좁음). 정가 $110.",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-chestnut-c5_side.png",
+      "images": {
+        "side": "assets/db/grinders/timemore-chestnut-c5_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c5 / c5 pro (timemore chestnut c5) c5 시리즈 표준 다이얼(푸어오버 지향) chestnut c5 (c5 pro) 에칭 블랙 매트 화이트 에칭 블랙, 매트 화이트 핸드 코니컬 42mm s2c-042-iii (7날·다용도, 스테인리스 sus420) 스테인리스, 알루미늄 합금(실리콘 베이스) 클릭(외부 숫자 다이얼, 1회전 16매크로스텝=48클릭) 31 5~8클릭(제조사 권장, 모카 동일) 푸어오버 10~14클릭 / 프렌치프레스 14~17클릭 (콜드브루 25~35클릭은 유통 권장) timemore는 이 모델을 'c5 pro'로 팔고 일부 유통이 'chestnut c5'로 적는다(2026-12 기준 비-pro 별도 모델 없음). 42mm s2c-042-iii 7날 다용도 버는 c3의 38mm 대비 지름 19%·분쇄 경로 16.23% 길고 균일도 5% 높음(제조사). 1회전 48클릭·31μm/클릭, 최세팅 3클릭 — 3클릭 버퍼가 실질 0점이며 여기서 버가 보호된다. 분쇄실 30g·캐치컵 25g, 약 640g, ø53×172mm(핸들 펼침 167mm), 접이식(pull-to-fold) 핸들, 플레어 투입구. 에스프레소 등급은 제조사가 별도로 표기하지 않음(31μm/클릭이라 미세 조정 폭은 좁음). 정가 $110."
+    },
+    {
+      "id": "timemore-chestnut-c5-esp-pro",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 체스트넛 C5 ESP Pro (TIMEMORE Chestnut C5 ESP Pro)",
+      "name": "타임모어 체스트넛 C5 ESP Pro (TIMEMORE Chestnut C5 ESP Pro)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "C5 시리즈 에스프레소 다이얼(3회전 범위)",
+      "model_code": "Chestnut C5 ESP Pro",
+      "colors": [
+        "에칭 블랙(전용)"
+      ],
+      "colors_text": "에칭 블랙(전용)",
+      "type": "핸드",
+      "burr_type_mm": "코니컬 42mm S2C-042-III (7날·다용도, 스테인리스 SUS420)",
+      "material": "스테인리스, 알루미늄 합금(실리콘 베이스)",
+      "step_unit": "클릭(외부 숫자 다이얼, 1회전 10매크로스텝=50클릭, 3회전으로 전 구간)",
+      "micron_per_step": "15",
+      "espresso_range": "0.5.0~1.2.0 (3회전 표기: 회전.눈금.클릭, 유통 권장)",
+      "brew_range": "푸어오버 1.5.0~2.0.0 (3회전 표기), 모카 0.7.0~1.2.0",
+      "notes": "C5 Pro와 같은 버·본체에 에스프레소용 다이얼만 바꾼 모델 — 15μm/클릭·1회전 50클릭, 3회전에 전 구간, 최세팅 4클릭(3클릭 버퍼가 실질 0점). 분쇄실 30g·캐치컵 25g, 약 640g, Ø53×172mm, 접이식 핸들. 다이얼이 '회전.눈금.클릭' 3단 표기(예: 1.2.0)라 같은 회전 안에서 눈금을 세지 않아도 된다. C3 ESP 대비 조정 단계가 2.6배(제조사). 에칭 블랙 단일 컬러.",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-chestnut-c5-esp-pro_side.png",
+      "images": {
+        "side": "assets/db/grinders/timemore-chestnut-c5-esp-pro_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c5 esp pro (timemore chestnut c5 esp pro) c5 시리즈 에스프레소 다이얼(3회전 범위) chestnut c5 esp pro 에칭 블랙(전용) 핸드 코니컬 42mm s2c-042-iii (7날·다용도, 스테인리스 sus420) 스테인리스, 알루미늄 합금(실리콘 베이스) 클릭(외부 숫자 다이얼, 1회전 10매크로스텝=50클릭, 3회전으로 전 구간) 15 0.5.0~1.2.0 (3회전 표기: 회전.눈금.클릭, 유통 권장) 푸어오버 1.5.0~2.0.0 (3회전 표기), 모카 0.7.0~1.2.0 c5 pro와 같은 버·본체에 에스프레소용 다이얼만 바꾼 모델 — 15μm/클릭·1회전 50클릭, 3회전에 전 구간, 최세팅 4클릭(3클릭 버퍼가 실질 0점). 분쇄실 30g·캐치컵 25g, 약 640g, ø53×172mm, 접이식 핸들. 다이얼이 '회전.눈금.클릭' 3단 표기(예: 1.2.0)라 같은 회전 안에서 눈금을 세지 않아도 된다. c3 esp 대비 조정 단계가 2.6배(제조사). 에칭 블랙 단일 컬러."
+    },
+    {
+      "id": "timemore-chestnut-s3",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 체스트넛 S3 (TIMEMORE Chestnut S3)",
+      "name": "타임모어 체스트넛 S3 (TIMEMORE Chestnut S3)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "S3 (첫 외부 조정 링·S2C890)",
+      "model_code": "Chestnut S3",
+      "colors": [
+        "블랙",
+        "그린"
+      ],
+      "colors_text": "블랙, 그린",
+      "type": "핸드",
+      "burr_type_mm": "코니컬 42mm S2C890 (SUS420 경화 스테인리스, 6축 CNC, 58HRC)",
+      "material": "알루미늄 합금 유니바디, 스테인리스, 실리콘 베이스",
+      "step_unit": "클릭(외부 조정 링, 9눈금×10클릭=1회전 90클릭)",
+      "micron_per_step": "15",
+      "espresso_range": "1~15클릭",
+      "brew_range": "푸어오버 50~80클릭 / 프렌치프레스 80~90클릭 (모카 5~20클릭)",
+      "notes": "TIMEMORE 첫 외부 조정 링 모델. S2C890 버는 200~250μm 미분을 줄이고 250~400μm(피크 약 375μm) 비중을 늘려 바디·단맛을 올린 버(제조사). 0점(0클릭) 버 간극 0.075mm, 커스텀 베어링 5μm 공차(공차 20%↓·치수 안정성 2배, S3가 처음). 스프링 보조 풀투폴드 접이식 핸들·드롭아웃 버 시스템·풀 메탈 유니바디. 원두 30g(유통 30~35g 표기), 무게는 표기가 갈림 — 약 700g(다수 유통)·790g·798g(호주 유통). 본체 Ø55×182mm·핸들 163mm. Red Dot Award 2024.",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-chestnut-s3_side.png",
+      "images": {
+        "side": "assets/db/grinders/timemore-chestnut-s3_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "그라인더 timemore 타임모어 체스트넛 s3 (timemore chestnut s3) s3 (첫 외부 조정 링·s2c890) chestnut s3 블랙 그린 블랙, 그린 핸드 코니컬 42mm s2c890 (sus420 경화 스테인리스, 6축 cnc, 58hrc) 알루미늄 합금 유니바디, 스테인리스, 실리콘 베이스 클릭(외부 조정 링, 9눈금×10클릭=1회전 90클릭) 15 1~15클릭 푸어오버 50~80클릭 / 프렌치프레스 80~90클릭 (모카 5~20클릭) timemore 첫 외부 조정 링 모델. s2c890 버는 200~250μm 미분을 줄이고 250~400μm(피크 약 375μm) 비중을 늘려 바디·단맛을 올린 버(제조사). 0점(0클릭) 버 간극 0.075mm, 커스텀 베어링 5μm 공차(공차 20%↓·치수 안정성 2배, s3가 처음). 스프링 보조 풀투폴드 접이식 핸들·드롭아웃 버 시스템·풀 메탈 유니바디. 원두 30g(유통 30~35g 표기), 무게는 표기가 갈림 — 약 700g(다수 유통)·790g·798g(호주 유통). 본체 ø55×182mm·핸들 163mm. red dot award 2024."
+    },
+    {
+      "id": "timemore-chestnut-s5",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 체스트넛 S5 (TIMEMORE Chestnut S5)",
+      "name": "타임모어 체스트넛 S5 (TIMEMORE Chestnut S5)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "S5 표준형(고정 크랭크 핸들) — S5 Pro로 대체, 유통 재고 판매",
+      "model_code": "Chestnut S5",
+      "colors": [
+        "옵시디언 블랙",
+        "헌터 그린 (S5 Pro는 매트 블랙·올리브 그린)"
+      ],
+      "colors_text": "옵시디언 블랙, 헌터 그린 (S5 Pro는 매트 블랙·올리브 그린)",
+      "type": "핸드",
+      "burr_type_mm": "코니컬 48mm TriB-048-I (12포인트 프리브레이커, SUS420·5축 CNC·58HRC)",
+      "material": "알루미늄 합금, 304 스테인리스, 실리콘",
+      "step_unit": "클릭(외부 조리개형 다이얼, 1회전 90클릭)",
+      "micron_per_step": "15",
+      "espresso_range": "0~2.0",
+      "brew_range": "푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0)",
+      "notes": "S5 Pro의 직전 표준형 — 버·다이얼은 S5 Pro와 같고(48mm TriB-048-I, 90클릭·15μm) 핸들이 고정식(185mm)이다. 0점 버 간극 약 0.075mm, 원두 30g, 본체 Ø56×180mm. 무게는 유통 표기가 갈림 — 약 798g(호주 유통·상세 스펙) vs 680g(스위스 유통). 2026-09 S5 Pro 출시 뒤 TIMEMORE 공식 스토어 라인업에서는 빠지고 유통 재고로만 판매되며, 컬러도 S5는 옵시디언 블랙·헌터 그린, S5 Pro는 매트 블랙·올리브 그린으로 다르다.",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-chestnut-s5_side.png",
+      "images": {
+        "side": "assets/db/grinders/timemore-chestnut-s5_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "그라인더 timemore 타임모어 체스트넛 s5 (timemore chestnut s5) s5 표준형(고정 크랭크 핸들) — s5 pro로 대체, 유통 재고 판매 chestnut s5 옵시디언 블랙 헌터 그린 (s5 pro는 매트 블랙·올리브 그린) 옵시디언 블랙, 헌터 그린 (s5 pro는 매트 블랙·올리브 그린) 핸드 코니컬 48mm trib-048-i (12포인트 프리브레이커, sus420·5축 cnc·58hrc) 알루미늄 합금, 304 스테인리스, 실리콘 클릭(외부 조리개형 다이얼, 1회전 90클릭) 15 0~2.0 푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0) s5 pro의 직전 표준형 — 버·다이얼은 s5 pro와 같고(48mm trib-048-i, 90클릭·15μm) 핸들이 고정식(185mm)이다. 0점 버 간극 약 0.075mm, 원두 30g, 본체 ø56×180mm. 무게는 유통 표기가 갈림 — 약 798g(호주 유통·상세 스펙) vs 680g(스위스 유통). 2026-09 s5 pro 출시 뒤 timemore 공식 스토어 라인업에서는 빠지고 유통 재고로만 판매되며, 컬러도 s5는 옵시디언 블랙·헌터 그린, s5 pro는 매트 블랙·올리브 그린으로 다르다."
+    },
+    {
+      "id": "timemore-chestnut-s5-pro",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 체스트넛 S5 Pro (TIMEMORE Chestnut S5 Pro)",
+      "name": "타임모어 체스트넛 S5 Pro (TIMEMORE Chestnut S5 Pro)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "S5 Pro (2026-09, 48mm·접이식 핸들)",
+      "model_code": "Chestnut S5 Pro",
+      "colors": [
+        "매트 블랙",
+        "올리브 그린"
+      ],
+      "colors_text": "매트 블랙, 올리브 그린",
+      "type": "핸드",
+      "burr_type_mm": "코니컬 48mm TriB-048-I (12포인트 프리브레이커, SUS420·5축 CNC·58HRC)",
+      "material": "알루미늄 합금, 304 스테인리스, 실리콘",
+      "step_unit": "클릭(외부 조리개형 다이얼, 1회전 90클릭)",
+      "micron_per_step": "15",
+      "espresso_range": "0~2.0",
+      "brew_range": "푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0)",
+      "notes": "2026-09 출시한 S시리즈 최상위 핸드그라인더. TriB-048-I은 TIMEMORE 핸드그라인더 최대 버로 S2C890 대비 분쇄 면적 52%·경쟁 상위 모델 대비 26% 넓고 1,300μm 초과 굵은 입자를 줄인다(제조사). 압축·전단·천공 3작용의 12포인트 프리브레이커로 크랭크 저항이 가볍다. 전용 베어링 5μm 공차(S3 대비 정밀도 20%↑), 0점 버 간극 약 0.075mm — 0점에서도 버가 닿지 않지만 편심 압력에서 '치직' 소리는 정상이라고 제조사가 명시. 크랭크 노브는 S3 대비 폭 63.3%·부피 82.4% 크고, 플레어 투입구·대각 리지 본체·확대된 캐치컵. 원두 30g, 약 910g(핸들 포함), 본체 Ø56×180mm·핸들 185mm 접이식. 미국 정가 $179(2026-12 예약 판매, 2027-01 말 발송 예정).",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-chestnut-s5-pro_side.png",
+      "images": {
+        "side": "assets/db/grinders/timemore-chestnut-s5-pro_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "그라인더 timemore 타임모어 체스트넛 s5 pro (timemore chestnut s5 pro) s5 pro (2026-09, 48mm·접이식 핸들) chestnut s5 pro 매트 블랙 올리브 그린 매트 블랙, 올리브 그린 핸드 코니컬 48mm trib-048-i (12포인트 프리브레이커, sus420·5축 cnc·58hrc) 알루미늄 합금, 304 스테인리스, 실리콘 클릭(외부 조리개형 다이얼, 1회전 90클릭) 15 0~2.0 푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0) 2026-09 출시한 s시리즈 최상위 핸드그라인더. trib-048-i은 timemore 핸드그라인더 최대 버로 s2c890 대비 분쇄 면적 52%·경쟁 상위 모델 대비 26% 넓고 1,300μm 초과 굵은 입자를 줄인다(제조사). 압축·전단·천공 3작용의 12포인트 프리브레이커로 크랭크 저항이 가볍다. 전용 베어링 5μm 공차(s3 대비 정밀도 20%↑), 0점 버 간극 약 0.075mm — 0점에서도 버가 닿지 않지만 편심 압력에서 '치직' 소리는 정상이라고 제조사가 명시. 크랭크 노브는 s3 대비 폭 63.3%·부피 82.4% 크고, 플레어 투입구·대각 리지 본체·확대된 캐치컵. 원두 30g, 약 910g(핸들 포함), 본체 ø56×180mm·핸들 185mm 접이식. 미국 정가 $179(2026-12 예약 판매, 2027-01 말 발송 예정)."
+    },
+    {
+      "id": "timemore-millab-m01",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 × 밀랩 M01 (TIMEMORE × MILLAB M01)",
+      "name": "타임모어 × 밀랩 M01 (TIMEMORE × MILLAB M01)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "MILLAB 프리미엄 라인(M01)",
+      "model_code": "M01 (TIMEMORE × MILLAB)",
+      "colors": [
+        "매트 블랙(월넛 그립·노브)",
+        "퀵실버(카본 그립·알루미늄 노브)"
+      ],
+      "colors_text": "매트 블랙(월넛 그립·노브), 퀵실버(카본 그립·알루미늄 노브)",
+      "type": "핸드",
+      "burr_type_mm": "코니컬 44mm 파인애플(Pineapple) 버 — TIMEMORE × Grinding Labs, 5단 분쇄·실효 커팅면 60mm (SUS420 경화 스테인리스, 58HRC)",
+      "material": "알루미늄 합금, 스테인리스, 아크릴 (그립·노브 월넛 또는 카본)",
+      "step_unit": "클릭(외부 렌즈형 다이얼, 0~10 눈금, 1회전 100클릭)",
+      "micron_per_step": "12.5",
+      "espresso_range": "0~1.5",
+      "brew_range": "푸어오버 5.0~9.0 / 프렌치프레스 8.0~10.0 (모카 1.0~3.0)",
+      "notes": "TIMEMORE의 프리미엄 라인 MILLAB 첫 모델. 파인애플 버는 세로로 늘린 형상으로 S2C-042-III 대비 커팅면 50% 높고 분쇄 균일도 10% 높으며(제조사), 실효 커팅면 60mm로 64mm 플랫 버에 견주는 분쇄 경로를 낸다. 버는 SUS420·58HRC, 5축 CNC 0.005mm 가공, 51개 부품 수작업 조립. 외부 다이얼은 금속 5부품 구성, 1회전 100클릭(0~10 눈금)·12.5μm/클릭 — 제조사 제품 페이지의 부품 설명에는 '90스텝·1스텝 0.0125mm'로도 병기돼 있다. 최세팅 버 간극 0.0725mm(TIMEMORE 최정밀), P7 전용 베어링(가공 공차 5μm·런아웃 최소 3μm). 스레드리스 스위블(베이어닛) 캐치컵 최대 50g·원두 35g. Ø66×197mm(핸들 196mm), 1,100g(핸들 포함). 추출법당 최대 40개 세팅. Good Design Award 2024.",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-millab-m01_side.png",
+      "images": {
+        "side": "assets/db/grinders/timemore-millab-m01_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "그라인더 timemore 타임모어 × 밀랩 m01 (timemore × millab m01) millab 프리미엄 라인(m01) m01 (timemore × millab) 매트 블랙(월넛 그립·노브) 퀵실버(카본 그립·알루미늄 노브) 매트 블랙(월넛 그립·노브), 퀵실버(카본 그립·알루미늄 노브) 핸드 코니컬 44mm 파인애플(pineapple) 버 — timemore × grinding labs, 5단 분쇄·실효 커팅면 60mm (sus420 경화 스테인리스, 58hrc) 알루미늄 합금, 스테인리스, 아크릴 (그립·노브 월넛 또는 카본) 클릭(외부 렌즈형 다이얼, 0~10 눈금, 1회전 100클릭) 12.5 0~1.5 푸어오버 5.0~9.0 / 프렌치프레스 8.0~10.0 (모카 1.0~3.0) timemore의 프리미엄 라인 millab 첫 모델. 파인애플 버는 세로로 늘린 형상으로 s2c-042-iii 대비 커팅면 50% 높고 분쇄 균일도 10% 높으며(제조사), 실효 커팅면 60mm로 64mm 플랫 버에 견주는 분쇄 경로를 낸다. 버는 sus420·58hrc, 5축 cnc 0.005mm 가공, 51개 부품 수작업 조립. 외부 다이얼은 금속 5부품 구성, 1회전 100클릭(0~10 눈금)·12.5μm/클릭 — 제조사 제품 페이지의 부품 설명에는 '90스텝·1스텝 0.0125mm'로도 병기돼 있다. 최세팅 버 간극 0.0725mm(timemore 최정밀), p7 전용 베어링(가공 공차 5μm·런아웃 최소 3μm). 스레드리스 스위블(베이어닛) 캐치컵 최대 50g·원두 35g. ø66×197mm(핸들 196mm), 1,100g(핸들 포함). 추출법당 최대 40개 세팅. good design award 2024."
     },
     {
       "id": "timemore-sculptor-064s",
