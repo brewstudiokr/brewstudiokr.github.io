@@ -975,7 +975,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .log-head{display:flex;gap:10px;align-items:flex-start;padding:12px;width:100%;background:none;border:0;text-align:left;color:inherit}
 .log-head .when{font-size:10.5px;color:var(--dim);white-space:nowrap;letter-spacing:.02em;margin-top:2px}
 .log-head .mid{flex:1;min-width:0}
-.log-head .bean{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-head .bean{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log-head .sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .log-head .chev{color:var(--dim);font-size:12px;margin-top:2px;transition:transform .18s}
 .log.open .chev{transform:rotate(180deg)}
@@ -1077,12 +1077,6 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .gear-empty b{color:var(--green)}
 /* 썸네일 그림이 박스 테두리에 바짝 붙지 않게 6px 여백 — 안쪽에 깔끔히 들어간다 */
 .gear-thumb img{padding:6px;box-sizing:border-box}
-/* 항공뷰가 있는 카드 — 썸네일이 버튼이 되어 위에서 본 그림을 크게 띄운다 */
-button.gear-thumb{position:relative;padding:0;font:inherit;appearance:none;-webkit-appearance:none;cursor:pointer}
-button.gear-thumb:active{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04))}
-button.gear-thumb::after{position:absolute;right:3px;bottom:3px;font-size:8px;font-weight:800;line-height:1;letter-spacing:.02em;padding:2px 3px;border-radius:6px}
-button.gear-thumb.top::after{content:"항공";color:#04140A;background:rgba(255,255,255,.86)}
-button.gear-thumb.side-top::after{content:"항공";color:rgba(255,255,255,.92);background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.28)}
 .thumb-media{padding:6px;box-sizing:border-box}
 
 /* ===== 원두 / 물 — 장비 등록과 같은 카드 구도 + 국기 · 브랜드 마크 썸네일 ===== */
@@ -1344,6 +1338,11 @@ button.gear-thumb.side-top::after{content:"항공";color:rgba(255,255,255,.92);b
 .ana-judge.warn{background:var(--amber-soft);color:var(--amber)}
 .ana-judge.bad{background:var(--red-soft);color:var(--bad)}
 .ana-note{font-size:10.5px;line-height:1.5;color:var(--dim);margin-top:6px}
+/* 에스프레소 샷 진단 배너 — 기록 카드 그리드 아래 한 줄 */
+.esp-diag{margin:9px 0 0;padding:7px 10px;border-radius:10px;font-size:11.5px;font-weight:700;line-height:1.55;background:var(--cyan-soft);color:var(--teal);border:1px solid rgba(45,212,191,.22)}
+.esp-diag.warn{background:var(--amber-soft);color:var(--amber);border-color:rgba(245,158,11,.3)}
+.esp-diag.bad{background:var(--red-soft);color:var(--bad);border-color:rgba(248,113,113,.3)}
+.esp-diag .adv{display:block;margin-top:3px;font-weight:600;color:var(--muted);font-size:11px}
 .ana-advice{margin-top:7px;font-size:11.5px;line-height:1.55;color:#E7E7EA;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
 .ana-advice b{color:var(--teal)}
 /* ---- 이 원두의 예상 향미 칩 ---- */
@@ -5106,6 +5105,8 @@ function updatePourState(w){
 /* ---------------- 타이머 / 엔진 ---------------- */
 function startBrew(){
   if (brew.running) return;
+  /* 에스프레소: 자동 컷·[추출 완료]로 끝난 앞 샷이 화면에 남아 있으면 시간·그래프를 비우고 새 샷으로 센다 */
+  if (brewMode === 'espresso' && espState.phase === 'done') espClearPrevShot();
   brew.running = true;
   brew.finished = false;
   brew.lastFrame = 0;
@@ -5145,6 +5146,11 @@ function stopBrew(){
   brew.running = false;
   brew.armed = false;
   brew.pouring = false;
+  /* 에스프레소: 멈춘 순간의 추출량을 고정 — 컷 뒤 떨어지는 잔여 방울이 기록을 부품리지 않게 */
+  if (brewMode === 'espresso' && (espState.phase === 'extracting' || espState.phase === 'pi')){
+    espState.endYield = round(espShotYield(), 1);
+    espState.endAt = Date.now();
+  }
   evaluateTargetSignal({ shown: false });
   hideTargetSignalMessage();
   releaseWakeLock();
@@ -6101,8 +6107,33 @@ const espState = {
   baseW: 0,           /* 프리인퓨전 바닥 무게 — 표시 추출량의 0점 */
   flowSince: 0,
   cutShown: false,
-  cutAt: 0
+  cutAt: 0,
+  autoCut: false,     /* 목표 추출량 도달 자동 컷이 이미 울렸는지 — 한 샷에 한 번 */
+  endYield: null,     /* 샷이 멈춘 순간의 추출량 — 컷 후 잔여 방울로 기록이 늘지 않게 고정 */
+  endAt: 0
 };
+/* 앞 샷 지우기 — 자동 컷·완료 뒤 같은 화면에서 다시 시작할 때 시간·그래프·단계를 새 샷으로 되돌린다.
+   레시피·원두·유량 같은 선택은 그대로 둔다. */
+function espClearPrevShot(){
+  brew.elapsed = 0;
+  brew.points = [];
+  brew.lastRec = -1;
+  brew.stepIndex = 0;
+  brew.doneSteps = 0;
+  brew.lastValidW = 0;
+  brew.lastValidT = 0;
+  brew.peakWeight = 0;
+  brew.liftGuard = false;
+  brew.upGuard = false;
+  brew.upGuardSince = 0;
+  brew.lockedCount = 0;
+  brew.lastCommitSec = 0;
+  brew.secondCommits = [];
+  brew.stepCheckpoints = [];
+  espState.autoCut = false;
+  espState.cutShown = false;
+  espShowCutSign(false);
+}
 function espStartShot(){
   espState.phase = 'pi';
   espState.piStartAt = Date.now();
@@ -6111,6 +6142,10 @@ function espStartShot(){
   espState.flowSince = 0;
   espState.cutShown = false;
   espState.cutAt = 0;
+  espState.autoCut = false;
+  espState.endYield = null;
+  espState.endAt = 0;
+  espShowCutSign(false);   /* 앞 샷의 CUT! 사인이 남아 있으면 새 샷과 겹친다 */
 }
 function resetEspShotState(){
   espState.phase = 'idle';
@@ -6120,13 +6155,21 @@ function resetEspShotState(){
   espState.flowSince = 0;
   espState.cutShown = false;
   espState.cutAt = 0;
+  espState.autoCut = false;
+  espState.endYield = null;
+  espState.endAt = 0;
   espShowCutSign(false);
 }
 /* 화면·판단에 쓰는 에스프레소 추출량 — 프리인퓨전 동안 0g, 첫 방울 이후 baseW 대비 증가분 */
 function espShotYield(){
   if (brewMode !== 'espresso') return dispWeight();
   if (espState.phase === 'pi') return 0;
-  if (espState.phase === 'extracting' || espState.phase === 'done'){
+  if (espState.phase === 'done'){
+    /* 멈춘 순간의 값으로 고정 (없으면 저울 현재값 − 바닥) */
+    if (espState.endYield != null) return Math.max(0, num(espState.endYield, 0));
+    return Math.max(0, dispWeight() - num(espState.baseW, 0));
+  }
+  if (espState.phase === 'extracting'){
     return Math.max(0, dispWeight() - num(espState.baseW, 0));
   }
   return Math.max(0, dispWeight());
@@ -6177,6 +6220,43 @@ function espCutTick(yieldG){
   vibrate([70, 45, 70, 45, 140]);
   /* 공용 목표 신호가 이미 '종료' 단계 띠롱을 울렸으면 겹쳐 울리지 않는다 */
   if (targetSignalState.level !== 'stop') playChime();
+  return true;
+}
+/* ---------------- 에스프레소 목표 추출량 도달 → 자동 컷 (#8253) ----------------
+   샷이 흐르는 동안(extracting) 측정 추출량이 레시피 목표 추출량에 닿으면 사용자가 컷하지 않아도
+   그 자리에서 샷을 끝낸다. 실제 BLE 저울 무게도 가상 샷 적산도 dispWeight() 를 지나므로
+   espShotYield() 한 곳에서 판단한다 — 다른 컷 경로(수동 [추출 완료])는 그대로 둔다.
+   - 프리인퓨전(pi) 중에는 판단하지 않는다 (표시 추출량이 0g 이다).
+   - 목표가 0g 이거나 3g 미만(빈 레시피·초기 노이즈)이면 자동 컷을 열지 않는다.
+   - 저울을 누르거나 부딪혀 15g 넘게 튀는 하중 스파이크(upGuard·liftGuard)는 목표 도달로 치지 않는다.
+   - 한 샷에 한 번만(espState.autoCut) — 다음 샷은 espStartShot/espClearPrevShot 이 푼다. */
+var ESP_AUTO_CUT_MIN_TARGET_G = 3.0;   /* g — 목표가 이보다 작으면 자동 컷하지 않는다 */
+function espAutoCutTick(yieldG){
+  if (brewMode !== 'espresso' || !brew.running) return false;
+  if (espState.autoCut) return false;
+  if (espState.phase !== 'extracting') return false;
+  if (brew.upGuard || brew.liftGuard) return false;
+  const target = num(brew.targetTotal, 0);
+  if (!(target >= ESP_AUTO_CUT_MIN_TARGET_G)) return false;
+  const y = (yieldG == null) ? espShotYield() : num(yieldG, 0);
+  if (!(y + 1e-9 >= target)) return false;
+  espState.autoCut = true;
+  espState.cutAt = Date.now();
+  stopBrew();
+  espState.phase = 'done';
+  if (!espState.cutShown){
+    espState.cutShown = true;
+    espShowCutSign(true);
+    /* 이 자리에서 처음 띄운 CUT 사인이면 한 번 울린다 (공용 종료 신호와 겹치지 않게) */
+    if (targetSignalState.level !== 'stop') playChime();
+  }
+  const sub = $('#espCutSub');
+  if (sub) sub.textContent = '목표 ' + fmtTargetWeight(target) + 'g 도달 · 자동 컷';
+  vibrate([90, 60, 90, 60, 180]);
+  showEspAutoNotice('목표 ' + fmtTargetWeight(target) + 'g 도달 · 자동 컷');
+  toast('목표 ' + fmtTargetWeight(target) + 'g 도달 · 자동 컷');
+  updateReadouts();
+  chartDirty = true;
   return true;
 }
 /* 안쪽 컵 클립 다각형 (objectBoundingBox 0~1) — 상수 하나에서 만들어 화면·테스트가 같은 값을 본다 */
@@ -6330,7 +6410,7 @@ function updateEspressoBanner(){
     const dose = currentRecipe() && currentRecipe().dose;
     if (main) main.textContent = '목표 ' + Math.round(brew.targetTotal) + 'g 달성 · ' + fmtTimer(brew.elapsed) +
       (dose ? ' · ' + ratioStr(dose, w) : '');
-    if (sub) sub.textContent = '샷이 끝나면 아래 [추출 완료]를 누르세요';
+    if (sub) sub.textContent = espState.autoCut ? '자동 컷 — 아래 [추출 완료]로 기록하세요' : '샷이 끝나면 아래 [추출 완료]를 누르세요';
     shortLabel((plan[plan.length - 1] && plan[plan.length - 1].label) || '샷', '완료');
     return;
   }
@@ -6395,7 +6475,7 @@ function updateEspressoProgress(w){
   const y = espShotYield();
   updateEspressoTargetSignal(y);
   const plan = brew.plan;
-  if (!plan.length){ espCutTick(y); updateEspGlass(y); return; }
+  if (!plan.length){ espCutTick(y); espAutoCutTick(y); updateEspGlass(y); return; }
   let done = 0;
   while (done < plan.length && y >= plan[done].target - 0.5) done++;
   if (done !== brew.stepIndex){
@@ -6414,6 +6494,7 @@ function updateEspressoProgress(w){
   }
   brew.doneSteps = done;
   espCutTick(y);
+  espAutoCutTick(y);
   updateEspressoBanner();
   updateEspGlass(y);
 }
@@ -6465,6 +6546,8 @@ function finishEspresso(){
   const r = currentRecipe();
   const b = beanById(selectedBeanId);
   const pts = downsample(brew.points, 360);
+  /* 실제 추출량 — 저울이 잰 값(멈춘 순간 고정). 0g 이면 기록하지 않는다 */
+  const shotYield = round(num(espShotYield(), 0), 1);
   draft = {
     id: null,
     kind: 'espresso',
@@ -6485,6 +6568,7 @@ function finishEspresso(){
     duration: round(duration, 1),
     piSec: (espState.phase === 'extracting' || espState.phase === 'done') ? round(num(espState.piSec, 0), 1) : 0,
     targetTotal: brew.targetTotal,
+    actualYield: shotYield > 0 ? shotYield : null,
     points: pts,
     plan: brew.plan.length ? clone(brew.plan) : [],
     pressureNote: '',
@@ -6573,22 +6657,36 @@ function noteMetaCells(d){
   const iceTxt = d.ice ? (' +얼음 ' + d.ice + 'g') : '';
   let cells;
   if (isEsp){
+    const target = num(d.targetTotal, 0) || num(d.water, 0);
+    const actual = espLogYield(d);
+    const y = (actual != null && actual > 0) ? actual : (target > 0 ? target : null);
+    /* 목표와 실제가 같으면 한 숫자만 — 다를 때만 '실제 / 목표' 로 둘 다 보여 준다 */
+    const same = actual != null && target > 0 && Math.abs(actual - target) < 0.05;
+    const yieldTxt = y == null ? '—' : (same || !(target > 0) ? anaR(y, 1) + 'g' : anaR(y, 1) + 'g / ' + anaR(target, 1) + 'g');
+    const est = espLogEstimate(d);
+    const ev = espShotEval(d);
     cells = [
       ['원두', d.beanName || '—'], ['레시피', d.recipeName || '—'], ['머신', d.machine || '—'],
       ['바스켓', d.basket || '—'], ['분쇄', d.grind || '—'],
       ['물온도', d.temp != null && d.temp !== '' ? d.temp + '℃' : '—'],
       ['도징', d.dose != null && d.dose !== '' ? d.dose + 'g' : '—'],
-      ['추출량', d.water != null && d.water !== '' ? d.water + 'g' : '—'],
-      ['비율', ratioStr(d.dose, d.water)],
-      ['시간', d.duration ? fmtDurExact(d.duration) : '—']
+      [same ? '추출량' : '추출량 실제 / 목표', yieldTxt],
+      ['비율', ratioStr(d.dose, y)],
+      ['시간', d.duration ? fmtDurExact(d.duration) : '—'],
+      ['예상 TDS', est ? est.tds.toFixed(1) + '% ' + est.judge : '—'],
+      ['샷 퀄리티', ev ? ev.score.toFixed(1) + '점 · ' + ev.grade : '—']
     ];
   } else {
+    const actualPour = (d.finalWeight != null && isFinite(num(d.finalWeight, NaN))) ? num(d.finalWeight, 0) : null;
+    const waterNum = num(d.water, 0);
+    const pourTxt = (d.water != null && d.water !== '' ? d.water + 'g' : '—') +
+      (actualPour != null && waterNum > 0 && Math.abs(actualPour - waterNum) >= 0.5 ? ' / 실제 ' + anaR(actualPour, 1) + 'g' : '') + iceTxt;
     cells = [
       ['원두', d.beanName || '—'], ['레시피', d.recipeName || '—'], ['드리퍼', d.dripper || '—'],
       ['그라인더', d.grinder || '—'], ['분쇄', d.grind || '—'],
       ['물온도', d.temp != null && d.temp !== '' ? d.temp + '℃' : '—'],
       ['도징', d.dose != null && d.dose !== '' ? d.dose + 'g' : '—'],
-      ['총수량', (d.water != null && d.water !== '' ? d.water + 'g' : '—') + iceTxt],
+      ['총수량', pourTxt],
       ['시간', d.duration ? fmtDurExact(d.duration) : '—']
     ];
   }
@@ -6930,6 +7028,166 @@ function anaEstimate(d){
     judge:judge, judgeTone:judgeTone, judgeText:judgeText, win:win, tips:tips };
 }
 
+/* ======================================================================
+   에스프레소 샷 기록 평가 — 실제 추출량 · 예상 TDS/농도 · 샷 퀄리티
+   · 실제 추출량(actualYield): 저장된 값이 있으면 그것, 없으면 예전 기록의 그래프 점(points)에서
+     피크 무게 − 시작 무게로 복원한다 (샷 시작 0점이 프리인퓨전 바닥).
+   · 예상 TDS: 필터와 같은 추정 모델(anaEstimate)을 실제 추출량 기준으로 계산한다.
+   · 샷 퀄리티: 목표 대비 시간·비율·추출량 도달·유량 안정(채널링)을 0~10점으로 감점 합산.
+   ====================================================================== */
+const ESP_EVAL_RATIO_WIN = [1.5, 2.6];      /* 도징 대비 추출량 — 1:1.5 ~ 1:2.6 안정 구간 */
+const ESP_EVAL_TIME_TOL_SEC = 4;            /* 목표 샷 시간 ±4초까지 허용 */
+const ESP_EVAL_FLOW_CV_WARN = 22;           /* 유량 변동계수(%) — 이 이상이면 흔들림 */
+const ESP_EVAL_SPIKE_GPS = 6;               /* 순간 유량 상한(g/s) — 넘으면 채널링 의심 */
+const ESP_EVAL_SPIKE_MERGE_SEC = 1.2;       /* 같은 분출로 묶는 시간 간격 */
+function espLogYield(l){
+  if (!l) return null;
+  if (l.actualYield != null && isFinite(num(l.actualYield, NaN))) return Math.max(0, num(l.actualYield, 0));
+  if (l.kind !== 'espresso' && l.finalWeight != null && isFinite(num(l.finalWeight, NaN))) return Math.max(0, num(l.finalWeight, 0));
+  const pts = Array.isArray(l.points) ? l.points : [];
+  if (pts.length >= 2){
+    const w0 = num(pts[0].w, 0);
+    let peak = w0;
+    pts.forEach(function(p){ const w = num(p.w, 0); if (w > peak) peak = w; });
+    return anaR(Math.max(0, peak - w0), 1);
+  }
+  return null;
+}
+function espLogFlowStats(l){
+  const pts = anaPoints(l);
+  const fs = [];
+  pts.forEach(function(p){ if (p.f > 0.05) fs.push(p.f); });
+  if (fs.length < 4) return null;
+  let sum = 0, peak = 0;
+  fs.forEach(function(f){ sum += f; if (f > peak) peak = f; });
+  const mean = sum / fs.length;
+  let vari = 0;
+  fs.forEach(function(f){ vari += (f - mean) * (f - mean); });
+  const cv = mean > 0 ? anaR(Math.sqrt(vari / fs.length) / mean * 100, 0) : 0;
+  /* 채널링·분출 횟수 — 같은 분출은 1.2초 안쪽으로 묶어 한 번으로 센다 */
+  const spikeAt = Math.max(ESP_EVAL_SPIKE_GPS, mean * 2.2);
+  let spikes = 0, lastT = null;
+  pts.forEach(function(p){
+    if (p.f < spikeAt) return;
+    if (lastT == null || (p.t - lastT) > ESP_EVAL_SPIKE_MERGE_SEC){ spikes++; lastT = p.t; }
+  });
+  return { mean:anaR(mean, 2), peak:anaR(peak, 2), cv:cv, spikes:spikes };
+}
+/* 예상 TDS·농도 — 실제 추출량 기준(없으면 목표) */
+function espLogEstimate(l){
+  if (!l) return null;
+  const y = espLogYield(l);
+  const target = num(l.targetTotal, 0) || num(l.water, 0);
+  const useY = (y != null && y > 0) ? y : target;
+  if (!(num(l.dose, 0) > 0) || !(useY > 0)) return null;
+  const src = { kind:'espresso', dose:l.dose, water:useY, ice:0, temp:l.temp, duration:l.duration,
+    grind:l.grind, grindUm:l.grindUm, grinder:l.grinder, recipeId:l.recipeId, beanId:l.beanId, beanName:l.beanName, roast:l.roast };
+  return anaEstimate(src);
+}
+/* 샷 퀄리티 0~10점 + 진단 — 목표 시간·비율·추출량 도달·유량 안정 */
+function espShotEval(l){
+  if (!l) return null;
+  const target = num(l.targetTotal, 0) || num(l.water, 0);
+  const dose = num(l.dose, 0);
+  const actual = espLogYield(l);
+  const y = (actual != null && actual > 0) ? actual : target;
+  const ratio = (dose > 0 && y > 0) ? y / dose : 0;
+  const dur = num(l.duration, 0);
+  const plan = draftPlan(l);
+  const planDur = plan.length ? num(plan[0].tEnd, 0) : 0;
+  const flow = espLogFlowStats(l);
+  const issues = [];
+  const tips = [];
+  let score = 10;
+  let timeDelta = null;
+  /* ① 시간 — 목표 샷 시간 ±4초 */
+  if (planDur > 0 && dur > 0){
+    timeDelta = anaR(dur - planDur, 1);
+    if (Math.abs(timeDelta) > ESP_EVAL_TIME_TOL_SEC){
+      score -= Math.min(3, (Math.abs(timeDelta) - ESP_EVAL_TIME_TOL_SEC) / 4);
+      if (timeDelta < 0){
+        issues.push('빠름 ' + Math.round(Math.abs(timeDelta)) + '초 (목표 ' + fmtDurExact(planDur) + ')');
+        tips.push('분쇄를 한 단계 곱게');
+      } else {
+        issues.push('늦음 ' + Math.round(timeDelta) + '초 (목표 ' + fmtDurExact(planDur) + ')');
+        tips.push('분쇄를 한 단계 굵게');
+      }
+    }
+  }
+  /* ② 비율 — 1:1.5 ~ 1:2.6 */
+  if (ratio > 0){
+    const lo = ESP_EVAL_RATIO_WIN[0], hi = ESP_EVAL_RATIO_WIN[1];
+    if (ratio < lo){
+      score -= Math.min(3, (lo - ratio) * 4);
+      issues.push('진한 샷 1:' + anaR(ratio, 1) + (dose > 0 && y > 0 ? ' (도징 ' + dose + 'g 대비 ' + anaR(y, 1) + 'g)' : ''));
+      tips.push('추출량을 늘리기(비율 ↑)');
+    } else if (ratio > hi){
+      score -= Math.min(3, (ratio - hi) * 3);
+      issues.push('묽은 샷 1:' + anaR(ratio, 1) + (dose > 0 && y > 0 ? ' (도징 ' + dose + 'g 대비 ' + anaR(y, 1) + 'g)' : ''));
+      tips.push('추출량을 줄이기(비율 ↓)');
+    }
+  }
+  /* ③ 목표 추출량 도달 */
+  if (target > 0 && actual != null){
+    if (actual < target - 0.5){
+      score -= 1.5;
+      issues.push('목표 미달 ' + anaR(actual, 1) + 'g / ' + anaR(target, 1) + 'g');
+      tips.push('분쇄·도징을 점검');
+    } else if (actual > target + Math.max(1, target * 0.1)){
+      score -= 1.5;
+      issues.push('목표 초과 ' + anaR(actual, 1) + 'g / ' + anaR(target, 1) + 'g');
+      tips.push('목표에서 컷되는지 확인');
+    }
+  }
+  /* ④ 유량 — 흔들림·채널링 */
+  if (flow){
+    if (flow.cv >= ESP_EVAL_FLOW_CV_WARN){
+      score -= 1.5;
+      issues.push('유량 흔들림 편차 ' + flow.cv + '%');
+      tips.push('도징 레벨링(WDT)');
+    }
+    if (flow.spikes > 0){
+      score -= 1.5;
+      issues.push('채널링 의심 — 순간 유량 ' + flow.peak.toFixed(1) + 'g/s ×' + flow.spikes);
+      tips.push('채널링 잡기(WDT·탬핑)');
+    }
+  }
+  score = clamp(anaR(score, 1), 0, 10);
+  const tone = score >= 8 ? 'good' : (score >= 6 ? 'warn' : 'bad');
+  const grade = tone === 'good' ? '좋음' : (tone === 'warn' ? '보통' : '아쉬움');
+  const uniqTips = [];
+  tips.forEach(function(t){ if (uniqTips.indexOf(t) < 0) uniqTips.push(t); });
+  return { score:score, tone:tone, grade:grade, issues:issues, tips:uniqTips, ratio:anaR(ratio, 2),
+    actual:actual, target:target, planDur:planDur, timeDelta:timeDelta, flow:flow };
+}
+/* 기록 카드·노트 그리드 아래 진단 배너 */
+function espShotDiagHtml(l){
+  const ev = espShotEval(l);
+  if (!ev) return '';
+  const main = ev.issues.length ? ev.issues.join(' · ') : '목표 시간·비율·유량 모두 안정 — 지금 레시피 그대로 좋습니다';
+  const adv = ev.tips.length ? '<span class="adv">다음 샷: ' + escapeHtml(ev.tips.join(' · ')) + '</span>' : '';
+  return '<div class="esp-diag ' + (ev.tone === 'good' ? '' : ev.tone) + '" data-espscore="' + ev.score + '">' +
+    escapeHtml(main) + adv + '</div>';
+}
+/* 노트 분석 ① — 에스프레소도 샷 시간·비율·유량을 같은 줄 모양으로 보여 준다 */
+function espShotEvalRowsHtml(l){
+  const ev = espShotEval(l);
+  if (!ev) return '<div class="ana-line">도징·추출량이 없어 샷 평가를 계산하지 못했습니다.</div>';
+  const out = [];
+  const timeTxt = ev.timeDelta == null ? '목표 시간 없음'
+    : (Math.abs(ev.timeDelta) <= ESP_EVAL_TIME_TOL_SEC ? '목표 안' : (ev.timeDelta < 0 ? '빠름 ' : '늦음 ') + Math.round(Math.abs(ev.timeDelta)) + '초');
+  const timeTone = ev.timeDelta == null ? '' : (Math.abs(ev.timeDelta) <= ESP_EVAL_TIME_TOL_SEC ? 'good' : 'warn');
+  out.push('<div class="ana-row"><span class="k">샷 시간</span><b class="' + timeTone + '">' + fmtDurExact(num(l.duration, 0)) +
+    (ev.planDur > 0 ? '<span style="color:var(--dim);font-weight:600"> · 목표 ' + fmtDurExact(ev.planDur) + ' (' + timeTxt + ')</span>' : '') + '</b></div>');
+  out.push('<div class="ana-row"><span class="k">비율 (실제)</span><b>' + (ev.ratio > 0 ? '1:' + anaR(ev.ratio, 1) : '—') +
+    (ev.target > 0 && ev.actual != null ? '<span style="color:var(--dim);font-weight:600"> · 실제 ' + anaR(ev.actual, 1) + 'g / 목표 ' + anaR(ev.target, 1) + 'g</span>' : '') + '</b></div>');
+  if (ev.flow){
+    out.push('<div class="ana-row"><span class="k">유량</span><b class="' + (ev.flow.cv >= ESP_EVAL_FLOW_CV_WARN ? 'warn' : 'good') + '">평균 ' + ev.flow.mean.toFixed(1) + 'g/s · 최대 ' + ev.flow.peak.toFixed(1) + ' · 편차 ' + ev.flow.cv + '%</b></div>');
+  }
+  out.push('<div class="ana-row"><span class="k">샷 퀄리티</span><b class="' + (ev.tone === 'good' ? 'good' : ev.tone) + '">' + ev.score.toFixed(1) + '점 · ' + ev.grade + '</b></div>');
+  out.push(espShotDiagHtml(l));
+  return out.join('');
+}
 /* ---- 분석 카드 HTML ---- */
 function anaComplianceHtml(d){
   const comp = anaCompliance(d);
@@ -7040,7 +7298,13 @@ function anaTimeHtml(d){
   return out.join('');
 }
 function anaEstimateHtml(d){
-  const est = anaEstimate(d);
+  /* 에스프레소는 목표가 아니라 실제 추출량으로 농도를 계산한다 (저장값·그래프에서 복원) */
+  let src = d;
+  if (d && d.kind === 'espresso'){
+    const ay = espLogYield(d);
+    if (ay != null && ay > 0) src = Object.assign({}, d, { water:ay });
+  }
+  const est = anaEstimate(src);
   if (!est){
     const label = (d && d.kind === 'espresso') ? '추출량' : '총수량';
     return '<div class="ana-line">도징(g)과 ' + label + '(g)을 입력하면 예상 TDS·EY·농도 점수를 계산합니다.</div>';
@@ -7074,7 +7338,7 @@ function noteAnalysisHtml(d){
 
   out.push('<div class="ana-sec"><div class="ana-sub">① 레시피 준수도 · 유량</div>');
   if (isEsp){
-    out.push('<div class="ana-line">에스프레소 기록입니다 — 샷은 무게 그래프가 없어 레시피 준수도·유량 평가는 생략하고 시간과 농도만 봅니다.</div>');
+    out.push(espShotEvalRowsHtml(d));
   } else if (!hasGraph){
     out.push('<div class="ana-line">실측 그래프가 없는 기록입니다. 저울을 연결해 내린 기록에서 유량·준수도 평가가 계산됩니다.</div>');
   } else if (!plan.length){
@@ -7386,6 +7650,7 @@ function logBodyHtml(l){
   const out = [];
   out.push('<canvas class="log-chart" data-chart="' + l.id + '" height="170"></canvas>');
   out.push('<div class="meta-grid" style="margin-top:10px">' + noteMetaCells(l) + '</div>');
+  if (l.kind === 'espresso') out.push(espShotDiagHtml(l));
   if (l.flavors && l.flavors.length){
     out.push('<div class="tagrow">' + l.flavors.map(function(f){
       return '<span class="tag">' + escapeHtml(f.name) + ' ' + '●'.repeat(f.intensity || 1) + '</span>';
@@ -7905,14 +8170,27 @@ function renderLogs(){
       });
     }
     if (l.scores && l.scores.sweet != null) tags.push('<span class="tag score">단 ' + l.scores.sweet + ' · 산 ' + l.scores.acid + ' · 바 ' + l.scores.body + '</span>');
-    if (l.kind === 'espresso') tags.unshift('<span class="tag score">비율 ' + ratioStr(l.dose, l.water) + '</span>');
-    const shownWater = (l.finalWeight != null && l.kind !== 'espresso') ? l.finalWeight : l.water;
+    const espYield = (l.kind === 'espresso') ? espLogYield(l) : null;
+    const espTarget = num(l.targetTotal, 0) || num(l.water, 0);
+    if (l.kind === 'espresso') tags.unshift('<span class="tag score">비율 ' + ratioStr(l.dose, (espYield != null && espYield > 0) ? espYield : l.water) + '</span>');
+    const shownWater = (l.kind === 'espresso')
+      ? ((espYield != null && espYield > 0) ? espYield : l.water)
+      : ((l.finalWeight != null) ? l.finalWeight : l.water);
+    /* 원두명과 레시피명이 같으면 한 번만 — 다를 때만 '원두 · 레시피' 로 띄어 분명하게 */
+    const beanTxt = String(l.beanName || '').trim() || '원두 미지정';
+    const recipeTxt = String(l.recipeName || '').trim();
+    const headTxt = (recipeTxt && recipeTxt !== beanTxt) ? beanTxt + ' · ' + recipeTxt : beanTxt;
+    /* 에스프레소는 실제 추출량을 숫자로 — 목표와 다를 때만 (목표 Ng) 를 붙인다 */
+    let yieldTxt = (shownWater == null ? '—' : anaR(shownWater, 1)) + 'g';
+    if (l.kind === 'espresso' && espTarget > 0 && espYield != null && Math.abs(espYield - espTarget) >= 0.05){
+      yieldTxt += ' (목표 ' + anaR(espTarget, 1) + 'g)';
+    }
     return '<div class="log ' + (open ? 'open' : '') + '" data-log="' + l.id + '">' +
       '<button class="log-head" type="button" data-toggle="' + l.id + '">' +
         '<span class="when">' + fmtDateKo(l.createdAt || l.savedAt || Date.now()) + '</span>' +
-        '<span class="mid"><span class="bean">' + escapeHtml(l.beanName || '원두 미지정') + '</span>' +
-          '<span class="sub">' + escapeHtml(l.recipeName || '레시피 없음') + ' · ' +
-            (l.dose != null ? l.dose : '—') + 'g→' + (shownWater != null ? shownWater : '—') + 'g · ' +
+        '<span class="mid"><span class="bean">' + escapeHtml(headTxt) + '</span>' +
+          '<span class="sub">' +
+            (l.dose != null ? l.dose : '—') + 'g→' + yieldTxt + ' · ' +
             (l.duration ? fmtDurExact(l.duration) : '—') + (l.kind === 'espresso' ? ' · 샷' : '') + '</span>' +
           (tags.length ? '<span class="tagrow">' + tags.join('') + '</span>' : '') +
         '</span>' +
@@ -9263,12 +9541,19 @@ const GEAR_IMAGES = {
      색상을 고르면 그 색 카툰이 뜨고, 없으면 화이트. */
   'origami-pinn': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
   /* 타임모어 백터 01(01 사이즈 · 블랙) — 카툰 컷(흰 배경 → 투명 PNG) */
-  'timemore-vector-01': 'assets/gear/timemore-vector-01.png'
+  'timemore-vector-01': 'assets/gear/timemore-vector-01.png',
+  /* 아이카프 알카이드 i9(수동 레버 머신 · 블랙/월넛) — 홈 에스프레소 카드와 같은 측면 카툰.
+     tools/build-gear-ikape-i9.py 가 assets/home/cutouts/ikape-i9.png 에서 카드용 PNG 를 만든다. */
+  'ikape-alkaid-i9': 'assets/gear/ikape-i9.png'
 };
 /* 이름만으로 카툰을 찾는 규칙 — [정규식, GEAR_IMAGES 키]. catalogId 가 없는 카드용. */
 const GEAR_IMAGE_NAME_RULES = [
   [/오리가미\s*핀|origami\s*pinn/i, 'origami-pinn'],
-  [/타임모어\s*백터|백터\s*0?1(?![0-9])|crystal\s*eye\s*vector/i, 'timemore-vector-01']
+  [/타임모어\s*백터|백터\s*0?1(?![0-9])|crystal\s*eye\s*vector/i, 'timemore-vector-01'],
+  /* 아이카프 알카이드 i9 — '알카이드'·'알카이'·'ALKAID', 또는 'IKAPE i9' 표기.
+     같은 브랜드의 탬퍼·바스켓·카포에는 붙지 않게 i9/알카이드일 때만 잡는다. */
+  [/알카이드|알카이|alkaid|알카이드\s*i9/i, 'ikape-alkaid-i9'],
+  [/(?:아이카프|ikape)\s*(?:알카이드?\s*)?i\s*9/i, 'ikape-alkaid-i9']
 ];
 function gearImageFor(g){
   if (!g) return '';
@@ -9438,7 +9723,7 @@ function renderDripperTopChip(name){
   img.setAttribute('alt', String(name || '드리퍼') + ' 항공뷰');
   return src;
 }
-/* 항공뷰를 시트로 크게 — 브루잉 칩과 장비 카드 썸네일이 같이 쓴다 */
+/* 항공뷰를 시트로 크게 — 브루잉 화면의 드리퍼 칩(#btnDripperTop)이 쓴다 */
 function openDripperTop(src, name){
   if (!src) return;
   const img = $('#dtmImg'), title = $('#dtmTitle');
@@ -9462,21 +9747,14 @@ function gearThumbGroup(g){
   if (cat === '드리퍼' || cat === '그라인더' || cat === '머신' || cat === '저울' || cat === '바스켓') return cat;
   return '도구';
 }
-/* 장비 카드 썸네일 — ① 측면 카툰(GEAR_IMAGES) ② 항공뷰(GEAR_TOP_IMAGES · GEAR_TOP_NAME_RULES) ③ 분류 실루엣.
-   항공뷰가 있는 카드는 썸네일이 버튼이 되어 위에서 본 그림을 시트로 크게 띄운다.
-   .top = 항공뷰가 대표 그림, .side-top = 측면이 대표지만 항공뷰도 있다. */
+/* 장비 카드 썸네일 — 측면 카툰(GEAR_IMAGES · DB.gear[].img)만 쓰고, 없으면 분류 실루엣.
+   항공뷰(위에서 본 그림)는 DB 카드에 넣지 않는다 — 브루잉 화면의 드리퍼 칩에서만 본다. */
 function gearThumbHtml(g){
-  const side = gearImageFor(g);
-  const top = gearTopImageFor(g);
-  const src = side || top;
+  const src = gearImageFor(g);
   const inner = src
     ? '<img src="' + escapeHtml(src) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
     : (GEAR_THUMB_ICON[gearThumbGroup(g)] || GEAR_THUMB_ICON['도구']);
-  if (!top) return '<span class="gear-thumb" aria-hidden="true">' + inner + '</span>';
-  const gname = String((g && g.name) || '드리퍼');
-  return '<button type="button" class="gear-thumb ' + (side ? 'side-top' : 'top') + '"' +
-    ' data-gtop="' + escapeHtml(top) + '" data-gname="' + escapeHtml(gname) + '"' +
-    ' aria-label="' + escapeHtml(gname) + ' 항공뷰 크게 보기" title="항공뷰 보기">' + inner + '</button>';
+  return '<span class="gear-thumb" aria-hidden="true">' + inner + '</span>';
 }
 const GEAR_CAT_TAB = {
   '드리퍼':'드리퍼', '그라인더':'그라인더', '머신':'머신', '수동머신':'머신',
@@ -12911,12 +13189,6 @@ function bindEvents(){
   });
 
   $('#gearList').addEventListener('click', function(e){
-    /* 항공뷰가 있는 카드 — 썸네일을 누르면 위에서 본 그림을 크게 띄운다 */
-    const topBtn = e.target.closest('[data-gtop]');
-    if (topBtn){
-      openDripperTop(topBtn.getAttribute('data-gtop'), topBtn.getAttribute('data-gname'));
-      return;
-    }
     const del = e.target.closest('[data-delgear]');
     if (!del) return;
     const id = del.getAttribute('data-delgear');
