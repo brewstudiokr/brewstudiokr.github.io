@@ -11947,17 +11947,21 @@ function recGrindFromChart(chart, methodKey, um){
   const notation = m.notation || chart.notation;
   const value = recGrindFormatPos(pos, notation);
   const unit = chart.unit || '눈금';
+  /* μm 다이얼 기기는 값 자체가 μm 라 단위를 한 번만 붙인다 */
+  const isUm = (notation === 'micron');
+  const valueText = isUm ? value : (unit + ' ' + value);
   const rangeText = (String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]);
   const stageLabel = recGrindStageLabel(key);
   const outOfRange = (frac < 0 || frac > 1);
   const umText = um0 + '~' + um1 + 'μm';
+  const rangeDisplay = isUm ? umText : (rangeText + ' (' + umText + ')');
   return {
     known: true, fromChart: true, methodKey: key, stageLabel: stageLabel,
-    units: pos, unit: unit, value: value,
+    units: pos, unit: unit, value: value, valueText: valueText, isUm: isUm,
     rangeText: rangeText, umText: umText, outOfRange: outOfRange,
-    text: unit + ' ' + value + ' · ' + stageLabel + ' ' + rangeText + ' (' + umText + ')' + (outOfRange ? ' — 표 범위 밖' : ''),
-    recipeText: unit + ' ' + value,
-    short: unit + ' ' + value,
+    text: valueText + ' · ' + stageLabel + ' ' + rangeDisplay + (outOfRange ? ' — 표 범위 밖' : ''),
+    recipeText: valueText,
+    short: valueText,
     source: chart.source || '', chart: chart
   };
 }
@@ -12004,8 +12008,10 @@ function recGrindTableRows(chart){
       rows.push({ key: st.key, label: st.label, range: '미확인', um: '—', unit: chart.unit || '', known: false });
       return;
     }
-    const range = (String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]);
-    rows.push({ key: st.key, label: st.label, range: range, um: m.um[0] + '~' + m.um[1] + 'μm', unit: chart.unit || '', known: true });
+    const isUm = (m.notation || chart.notation) === 'micron';
+    const umText = m.um[0] + '~' + m.um[1] + 'μm';
+    const range = isUm ? umText : ((String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]));
+    rows.push({ key: st.key, label: st.label, range: range, um: umText, unit: chart.unit || '', known: true });
   });
   return rows;
 }
@@ -12422,7 +12428,7 @@ function recGrindChartHtml(rec){
   }).join('');
   const active = rows.filter(function(r){ return r.key === activeKey && r.known; })[0];
   const extra = active
-    ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + escapeHtml((g.unit || '') + ' ' + g.value) + ' (' + escapeHtml(active.label + ' ' + active.range) + ')</small>'
+    ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + escapeHtml(g.valueText || ((g.unit || '') + ' ' + g.value)) + ' (' + escapeHtml(active.label + ' ' + (g.isUm ? g.umText : active.range)) + ')</small>'
     : '<small id="recGrindChartPick" class="unknown">목표 ' + rec.um + 'μm — 이 단계는 분쇄도표 미확인, 목표 μm에 맞춰 조정</small>';
   return '<div class="rec-note rec-grind-chart" id="recGrindTable">'
     + '<b>그라인더 분쇄도표</b> <span class="rgc-unit">' + escapeHtml(g.unit || '') + ' 기준 · 추출 7단계</span>'
