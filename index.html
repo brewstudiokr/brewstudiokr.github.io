@@ -11838,8 +11838,9 @@ function recEffectiveDripper(dripperName, immersionName){
   return out;
 }
 
-/* 그라인더별 μm → 클릭/눈금 참고 변환. 기준점은 앱의 기존 레시피 보정값을 따랐고,
-   기기·원두 상태에 따라 한 칸씩 조정하는 용도다. */
+/* 그라인더별 μm → 클릭/눈금 참고 변환.
+   1순위는 DB(gear_catalog.json)의 7단계 분쇄도표 — 표의 기기 표기 두 끝값 사이를 μm로 보간한다.
+   아래 REC_GRINDER_DB는 DB에 분쇄도표가 없는 그라인더(오프라인·미확인 모델)를 위한 내장 보정값이다. */
 const REC_GRINDER_DB = [
   { name:'타임모어 휘리 01S', memo:'42mm 코니컬 · 브루잉 1.7~2.1', test:/휘리|timemore|타임모어/, unit:'클릭', umPerUnit:10, refUm:751, refUnit:54, dialName:'휘리', dialRef:1.8, dialPerUnit:1/30 },
   { name:'코만단테 C40', memo:'39mm 코니컬 · 필터 22~30클릭', test:/코만단테|comandante|c40/, unit:'클릭', umPerUnit:30, refUm:750, refUnit:25 },
