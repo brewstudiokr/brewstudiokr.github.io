@@ -17,10 +17,10 @@
       "minor": "소분류 — 모델·세대·재질·규격 구분명(제품명)"
     },
     "counts": {
-      "total": 510,
+      "total": 552,
       "by_major": {
-        "드리퍼": 135,
-        "침출장비": 15,
+        "드리퍼": 174,
+        "침출장비": 18,
         "그라인더": 97,
         "수동머신": 50,
         "바스켓": 40,
@@ -53,11 +53,11 @@
   "taxonomy": [
     {
       "major": "드리퍼",
-      "count": 135,
+      "count": 174,
       "mediums": [
         {
           "medium": "HARIO",
-          "count": 32,
+          "count": 38,
           "minors": [
             {
               "minor": "하리오 V60 01 수지 (AS·PP)",
@@ -168,6 +168,30 @@
               "id": "hario-pegasus-03"
             },
             {
+              "minor": "하리오 V60 RAN 02 트라이탄 (VDL-02)",
+              "id": "hario-v60-ran-02"
+            },
+            {
+              "minor": "하리오 V60 02 카스야 모델 (테츠 카스야 협업, KDC-02-B)",
+              "id": "hario-v60-kasuya-02"
+            },
+            {
+              "minor": "하리오 V60 02 재팬 컬렉션 (20주년, VDR-02-J 계열)",
+              "id": "hario-v60-japan-collection-02"
+            },
+            {
+              "minor": "하리오 카페올 드리퍼 02 (CFOD-02-B, 종이 필터 불필요)",
+              "id": "hario-cafeor-dripper-02"
+            },
+            {
+              "minor": "하리오 드립팟 우드넥 (DPW-3 / DPW-1, 융 드립)",
+              "id": "hario-drip-pot-woodneck"
+            },
+            {
+              "minor": "하리오 V60 드립 디캔터 02 (VDD-02B, 일체형 서버)",
+              "id": "hario-v60-drip-decanter-02"
+            },
+            {
               "minor": "하리오 수이렌 02 (Hario Suiren 02)",
               "id": "hario-suiren-02"
             },
@@ -191,7 +215,7 @@
         },
         {
           "medium": "Kalita",
-          "count": 24,
+          "count": 26,
           "minors": [
             {
               "minor": "칼리타 웨이브 155 스틸 (WDS-155)",
@@ -274,6 +298,14 @@
               "id": "kalita-102-steel"
             },
             {
+              "minor": "칼리타 카페드리퍼 FT (101FT / 102FT / 103FT, 클리어 수지)",
+              "id": "kalita-cafe-dripper-ft"
+            },
+            {
+              "minor": "칼리타 뉴 융 드리퍼 (뉴 넬, 스몰 / 라지)",
+              "id": "kalita-new-nel-dripper"
+            },
+            {
               "minor": "칼리타 103 수지 드리퍼 (Kalita 103-D)",
               "id": "kalita-103-pc"
             },
@@ -293,8 +325,12 @@
         },
         {
           "medium": "CAFEC",
-          "count": 10,
+          "count": 11,
           "minors": [
+            {
+              "minor": "카펙 아리타야키 사다리꼴 드리퍼 G-101W / G-102W",
+              "id": "cafec-arita-trapezoid-g101-g102"
+            },
             {
               "minor": "카펙 플라워 드리퍼 세라믹 01 (CAFEC Flower Dripper Ceramic 01)",
               "id": "cafec-flower-ceramic-01"
@@ -380,6 +416,48 @@
           ]
         },
         {
+          "medium": "OREA",
+          "count": 9,
+          "minors": [
+            {
+              "minor": "오레아 브루어 V3 Small (155)",
+              "id": "orea-v3-small"
+            },
+            {
+              "minor": "오레아 브루어 V3 Large (185)",
+              "id": "orea-v3-large"
+            },
+            {
+              "minor": "오레아 브루어 V4 Narrow",
+              "id": "orea-v4-narrow"
+            },
+            {
+              "minor": "오레아 브루어 V4 Wide",
+              "id": "orea-v4-wide"
+            },
+            {
+              "minor": "오레아 Z1 MK1 (단종)",
+              "id": "orea-z1-mk1"
+            },
+            {
+              "minor": "오레아 Z1 MK2",
+              "id": "orea-z1-mk2"
+            },
+            {
+              "minor": "오레아 O2 브루어 (Big Baby O)",
+              "id": "orea-o2"
+            },
+            {
+              "minor": "오레아 O1 스틸 브루어 (Raw / Obsidian Black)",
+              "id": "orea-o1-steel"
+            },
+            {
+              "minor": "오레아 빅 보이 브루어 (Big Boy, 2~5인)",
+              "id": "orea-big-boy"
+            }
+          ]
+        },
+        {
           "medium": "UFO COFFEE TOOLS → HELLO WORLD",
           "count": 7,
           "minors": [
@@ -444,36 +522,6 @@
           ]
         },
         {
-          "medium": "OREA",
-          "count": 6,
-          "minors": [
-            {
-              "minor": "오레아 브루어 V3 Small (155)",
-              "id": "orea-v3-small"
-            },
-            {
-              "minor": "오레아 브루어 V3 Large (185)",
-              "id": "orea-v3-large"
-            },
-            {
-              "minor": "오레아 브루어 V4 Narrow",
-              "id": "orea-v4-narrow"
-            },
-            {
-              "minor": "오레아 브루어 V4 Wide",
-              "id": "orea-v4-wide"
-            },
-            {
-              "minor": "오레아 Z1 MK1 (단종)",
-              "id": "orea-z1-mk1"
-            },
-            {
-              "minor": "오레아 Z1 MK2",
-              "id": "orea-z1-mk2"
-            }
-          ]
-        },
-        {
           "medium": "TIMEMORE",
           "count": 6,
           "minors": [
@@ -500,6 +548,58 @@
             {
               "minor": "타임모어 백터 01 (TIMEMORE × Matt Winton Crystal Eye Vector)",
               "id": "timemore-vector-01"
+            }
+          ]
+        },
+        {
+          "medium": "Chemex",
+          "count": 5,
+          "minors": [
+            {
+              "minor": "케멕스 펀넥스 (Chemex FunNex, 1인용 이중벽)",
+              "id": "chemex-funnex"
+            },
+            {
+              "minor": "케멕스 클래식 10컵 (Chemex Classic 10 Cup, CM-10A)",
+              "id": "chemex-classic-10cup"
+            },
+            {
+              "minor": "케멕스 클래식 3컵 (Chemex Classic 3 Cup)",
+              "id": "chemex-classic-3cup"
+            },
+            {
+              "minor": "케멕스 클래식 6컵 (Chemex Classic 6 Cup)",
+              "id": "chemex-classic-6cup"
+            },
+            {
+              "minor": "케멕스 클래식 8컵 (Chemex Classic 8 Cup)",
+              "id": "chemex-classic-8cup"
+            }
+          ]
+        },
+        {
+          "medium": "KINTO",
+          "count": 5,
+          "minors": [
+            {
+              "minor": "킨토 SCS 브루어 2컵 (수지)",
+              "id": "kinto-scs-2cups-plastic"
+            },
+            {
+              "minor": "킨토 SCS 브루어 4컵 (수지)",
+              "id": "kinto-scs-4cups-plastic"
+            },
+            {
+              "minor": "킨토 SCS-S04 브루어 2컵 (도자기)",
+              "id": "kinto-scs-s04-2cups-ceramic"
+            },
+            {
+              "minor": "킨토 OCT 브루어 2컵 (28881)",
+              "id": "kinto-oct-brewer-2cups"
+            },
+            {
+              "minor": "킨토 OCT 브루어 4컵 (28882)",
+              "id": "kinto-oct-brewer-4cups"
             }
           ]
         },
@@ -596,42 +696,6 @@
           ]
         },
         {
-          "medium": "Chemex",
-          "count": 3,
-          "minors": [
-            {
-              "minor": "케멕스 클래식 3컵 (Chemex Classic 3 Cup)",
-              "id": "chemex-classic-3cup"
-            },
-            {
-              "minor": "케멕스 클래식 6컵 (Chemex Classic 6 Cup)",
-              "id": "chemex-classic-6cup"
-            },
-            {
-              "minor": "케멕스 클래식 8컵 (Chemex Classic 8 Cup)",
-              "id": "chemex-classic-8cup"
-            }
-          ]
-        },
-        {
-          "medium": "KINTO",
-          "count": 3,
-          "minors": [
-            {
-              "minor": "킨토 SCS 브루어 2컵 (수지)",
-              "id": "kinto-scs-2cups-plastic"
-            },
-            {
-              "minor": "킨토 SCS 브루어 4컵 (수지)",
-              "id": "kinto-scs-4cups-plastic"
-            },
-            {
-              "minor": "킨토 SCS-S04 브루어 2컵 (도자기)",
-              "id": "kinto-scs-s04-2cups-ceramic"
-            }
-          ]
-        },
-        {
           "medium": "Brewista",
           "count": 2,
           "minors": [
@@ -674,12 +738,52 @@
           ]
         },
         {
+          "medium": "39Arita (Three Rivers)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "39아리타 세라 필터 001 (Cera Filter 001, 종이 불필요)",
+              "id": "39arita-cera-filter-001"
+            }
+          ]
+        },
+        {
+          "medium": "Beanplus",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "빈플러스 올인원 필터리스 드리퍼 (Beanplus TV03)",
+              "id": "beanplus-filterless-dripper"
+            }
+          ]
+        },
+        {
           "medium": "Blue Bottle",
           "count": 1,
           "minors": [
             {
               "minor": "블루보틀 드리퍼 (Blue Bottle Dripper)",
               "id": "blue-bottle-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Bodum",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "보덤 푸어오버 커피메이커 (Bodum Pour Over, 메탈 필터)",
+              "id": "bodum-pour-over-mesh"
+            }
+          ]
+        },
+        {
+          "medium": "Ceado",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "체아도 후프 브루어 (Hoop, 방사형 인퓨전)",
+              "id": "ceado-hoop-brewer"
             }
           ]
         },
@@ -694,12 +798,82 @@
           ]
         },
         {
+          "medium": "Driver (村宜企業)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "드라이버 다이아몬드 드리퍼 (GB-GS188)",
+              "id": "driver-diamond-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Espro",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "에스프로 블룸 푸어오버 브루어 (BLOOM)",
+              "id": "espro-bloom-brewer"
+            }
+          ]
+        },
+        {
           "medium": "Graycano",
           "count": 1,
           "minors": [
             {
               "minor": "그레이카노 드리퍼 (Graycano)",
               "id": "graycano"
+            }
+          ]
+        },
+        {
+          "medium": "HARIO (Zebrang)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "제브랑 V60 플랫 드리퍼 (Zebrang ZB-VDF, 접이식 실리콘)",
+              "id": "zebrang-v60-flat-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Key Coffee",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "키커피 노이 크리스탈 드리퍼 (Noi Crystal)",
+              "id": "key-coffee-noi-crystal-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Loveramics",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "러브라믹스 브루어스 드리퍼 (Strong / Smooth / Mellow)",
+              "id": "loveramics-brewers-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "MHW-3BOMBER",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "MHW-3BOMBER 메테오라이트 드리퍼 (Meteorite)",
+              "id": "mhw-meteorite-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "MK Studio (mk studio)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "MK 포셀린 드리퍼 (MK Dripper, 오닉스 에디션 등)",
+              "id": "mk-dripper"
             }
           ]
         },
@@ -714,12 +888,82 @@
           ]
         },
         {
+          "medium": "Melodrip",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "멜로드립 콜럼 미니 드리퍼 (Melodrip COLUM, 단종)",
+              "id": "melodrip-colum-mini"
+            }
+          ]
+        },
+        {
           "medium": "Rivers",
           "count": 1,
           "minors": [
             {
               "minor": "리버스 케이브 리버서블 (Rivers Cave Reversible)",
               "id": "rivers-cave-reversible"
+            }
+          ]
+        },
+        {
+          "medium": "Saint Anthony Industries",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "세인트 앤소니 F70 세라믹 드리퍼 (S.A.I. F70)",
+              "id": "sai-f70-ceramic"
+            }
+          ]
+        },
+        {
+          "medium": "Shelbru",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "셸브루 JUNE 더블월 드리퍼 (Shelbru Ultimate Dripper JUNE)",
+              "id": "shelbru-june-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Sinloy (辛鹿)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "신로이 도넛 드리퍼 UD71 (5mm 트라이탄)",
+              "id": "sinloy-ud71-donut-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Snow Peak",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "스노우피크 필드 바리스타 드리퍼 (CS-117)",
+              "id": "snow-peak-field-barista-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Stanley",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "스탠리 클래식 퍼펙트-브루 푸어오버 (Stanley Classic Perfect-Brew)",
+              "id": "stanley-perfect-brew-pour-over"
+            }
+          ]
+        },
+        {
+          "medium": "Sworksdesign",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "스웍스디자인 바텀리스 드리퍼 (Sworksdesign Bottomless)",
+              "id": "sworksdesign-bottomless-dripper"
             }
           ]
         },
@@ -732,12 +976,62 @@
               "id": "tricolate"
             }
           ]
+        },
+        {
+          "medium": "Varia",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "바리아 FLO 드리퍼 (Flexible Liquid Output, 스크린 교체형)",
+              "id": "varia-flo-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Yasukiyo",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "야스키요 우드 드리퍼 (Yasukiyo, 느티나무)",
+              "id": "yasukiyo-wood-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "Zero Japan",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "제로재팬 비하우스 세라믹 드리퍼 (ZERO JAPAN BEE HOUSE)",
+              "id": "zero-japan-bee-house-dripper"
+            }
+          ]
+        },
+        {
+          "medium": "inputoutput.coffee × Roastwork",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "컨투어 드립 (Contour Drip, inputoutput.coffee × Roastwork)",
+              "id": "contour-drip"
+            }
+          ]
+        },
+        {
+          "medium": "notNeutral",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "노타 지노 드리퍼 (notNeutral Gino, 이중벽 유리)",
+              "id": "notneutral-gino-dripper"
+            }
+          ]
         }
       ]
     },
     {
       "major": "침출장비",
-      "count": 15,
+      "count": 18,
       "mediums": [
         {
           "medium": "DragonFly Design Center",
@@ -763,7 +1057,7 @@
         },
         {
           "medium": "HARIO",
-          "count": 3,
+          "count": 4,
           "minors": [
             {
               "minor": "하리오 스위치 02 글래스 (V60 Switch 200)",
@@ -776,6 +1070,10 @@
             {
               "minor": "하리오 스위치 03 글래스 (V60 Switch 360)",
               "id": "hario-v60-switch-03-glass"
+            },
+            {
+              "minor": "하리오 무겐 × 스위치 02 (MUGEN x SWITCH Dripper, MUSD-02-B)",
+              "id": "hario-v60-mugen-x-switch-02"
             }
           ]
         },
@@ -826,12 +1124,32 @@
           ]
         },
         {
+          "medium": "Bonavita",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "보나비타 포셀린 침지식 드리퍼 (Bonavita BV4000)",
+              "id": "bonavita-bv4000"
+            }
+          ]
+        },
+        {
           "medium": "TIMEMORE",
           "count": 1,
           "minors": [
             {
               "minor": "타임모어 델타 스위치 (Delta Flow Control Base)",
               "id": "timemore-delta-switch"
+            }
+          ]
+        },
+        {
+          "medium": "Weber Workshops",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "웨버 워크샵 더 버드 (The BIRD, 피스톤 진공 노바이패스)",
+              "id": "weber-bird-brewer"
             }
           ]
         }
@@ -3624,7 +3942,7 @@
       "category": "드리퍼",
       "brand": "HARIO",
       "generation_variant": "동 소재 파생",
-      "model_code": "VDPR-02-CP",
+      "model_code": "VDPC-02CP",
       "colors": [
         "구리(베이크 도장)"
       ],
@@ -3633,7 +3951,7 @@
       "material": "동(내부 니켈 도금), 표면 베이크 도장, 황동 손잡이",
       "compatible_filters": "하리오 V60 02 필터",
       "flow_profile": "빠름",
-      "notes": "스테인리스 메탈(90mm)과 달리 높이 92mm. 동은 열전도가 매우 높아 예열·온도 유지 특성이 스테인리스와 다름.",
+      "notes": "스테인리스 메탈(90mm)과 달리 높이 92mm. 동은 열전도가 매우 높아 예열·온도 유지 특성이 스테인리스와 다름. 품번은 VDPC-02CP(하리오코리아·국내 유통 표기, 2026-12 확인) — 초기 등록값 VDPR-02-CP는 오기라 바로잡음.",
       "img_side_slot": "assets/db/drippers/hario-v60-02-copper_side.png",
       "img_top_slot": "assets/db/drippers/hario-v60-02-copper_top.png",
       "images": {
@@ -3642,7 +3960,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 hario 하리오 v60 02 코퍼 (동) 동 소재 파생 vdpr-02-cp 구리(베이크 도장) 02 (1~4컵) w135×d120×h92mm·φ120mm 동(내부 니켈 도금), 표면 베이크 도장, 황동 손잡이 하리오 v60 02 필터 빠름 스테인리스 메탈(90mm)과 달리 높이 92mm. 동은 열전도가 매우 높아 예열·온도 유지 특성이 스테인리스와 다름."
+      "search_text": "드리퍼 hario 하리오 v60 02 코퍼 (동) 동 소재 파생 vdpc-02cp 구리(베이크 도장) 02 (1~4컵) w135×d120×h92mm·φ120mm 동(내부 니켈 도금), 표면 베이크 도장, 황동 손잡이 하리오 v60 02 필터 빠름 스테인리스 메탈(90mm)과 달리 높이 92mm. 동은 열전도가 매우 높아 예열·온도 유지 특성이 스테인리스와 다름. 품번은 vdpc-02cp(하리오코리아·국내 유통 표기, 2026-12 확인) — 초기 등록값 vdpr-02-cp는 오기라 바로잡음."
     },
     {
       "id": "hario-double-mesh-dripper",
@@ -3752,7 +4070,7 @@
       "material": "AS 수지 본체 + 폴리프로필렌 홀더",
       "compatible_filters": "하리오 V60 02 필터(1~2컵인데 02 필터 사용)",
       "flow_profile": "느림",
-      "notes": "내부에 솟은 리브가 없고 종이가 벽에 붙어 별 모양 홈으로만 물이 흐름(유속 가장 느림). 하리오 레시피는 20g·240mL 한 번 붓기, 블루밍 없음.",
+      "notes": "내부에 솟은 리브가 없고 종이가 벽에 붙어 별 모양 홈으로만 물이 흐름(유속 가장 느림). 하리오 레시피는 20g·240mL 한 번 붓기, 블루밍 없음. 상단 콘을 떼어 하리오 스위치 베이스에 얹을 수 있어(하리오는 이를 조합한 MUGEN x SWITCH MUSD-02-B를 공식 판매) 침지 운용도 가능.",
       "img_side_slot": "assets/db/drippers/hario-v60-mugen-plastic_side.png",
       "img_top_slot": "assets/db/drippers/hario-v60-mugen-plastic_top.png",
       "images": {
@@ -3761,7 +4079,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 hario 하리오 v60 원푸어 mugen (수지) 원푸어 설계(2021) vdmu-02-tb 투명 블랙(스모키) 02 필터 사용, 1~2컵(약 240ml) 약 142×116×94mm as 수지 본체 + 폴리프로필렌 홀더 하리오 v60 02 필터(1~2컵인데 02 필터 사용) 느림 내부에 솟은 리브가 없고 종이가 벽에 붙어 별 모양 홈으로만 물이 흐름(유속 가장 느림). 하리오 레시피는 20g·240ml 한 번 붓기, 블루밍 없음."
+      "search_text": "드리퍼 hario 하리오 v60 원푸어 mugen (수지) 원푸어 설계(2021) vdmu-02-tb 투명 블랙(스모키) 02 필터 사용, 1~2컵(약 240ml) 약 142×116×94mm as 수지 본체 + 폴리프로필렌 홀더 하리오 v60 02 필터(1~2컵인데 02 필터 사용) 느림 내부에 솟은 리브가 없고 종이가 벽에 붙어 별 모양 홈으로만 물이 흐름(유속 가장 느림). 하리오 레시피는 20g·240ml 한 번 붓기, 블루밍 없음. 상단 콘을 떼어 하리오 스위치 베이스에 얹을 수 있어(하리오는 이를 조합한 mugen x switch musd-02-b를 공식 판매) 침지 운용도 가능."
     },
     {
       "id": "hario-v60-mugen-ceramic",
@@ -4105,11 +4423,11 @@
         "화이트"
       ],
       "colors_text": "화이트",
-      "spec_size": "155 (1~2컵)",
+      "spec_size": "155 (1~2컵) 120×100×68mm·215g(제조사 코드 01035, 3,080엔) — 개별박스 약 280g",
       "material": "도자기(하사미야키)",
       "compatible_filters": "칼리타 웨이브 155 필터",
       "flow_profile": "느림",
-      "notes": "HA는 하사미 도자기, MI는 미노야키. 같은 155라도 제조지에 따라 색·질감·무게가 다름.",
+      "notes": "HA는 하사미 도자기, MI는 미노야키. 같은 155라도 제조지에 따라 색·질감·무게가 다름. 칼리타가 Wave 필터와 함께 쓰도록 3구·20웨이브 구조로 안내.",
       "img_side_slot": "assets/db/drippers/kalita-wave-155-ceramic-ha_side.png",
       "img_top_slot": "assets/db/drippers/kalita-wave-155-ceramic-ha_top.png",
       "images": {
@@ -4118,7 +4436,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 kalita 칼리타 웨이브 155 세라믹 ha (하사미) 도자기(하사미) ha 155 화이트 155 (1~2컵) 도자기(하사미야키) 칼리타 웨이브 155 필터 느림 ha는 하사미 도자기, mi는 미노야키. 같은 155라도 제조지에 따라 색·질감·무게가 다름."
+      "search_text": "드리퍼 kalita 칼리타 웨이브 155 세라믹 ha (하사미) 도자기(하사미) ha 155 화이트 155 (1~2컵) 120×100×68mm·215g(제조사 코드 01035, 3,080엔) — 개별박스 약 280g 도자기(하사미야키) 칼리타 웨이브 155 필터 느림 ha는 하사미 도자기, mi는 미노야키. 같은 155라도 제조지에 따라 색·질감·무게가 다름. 칼리타가 wave 필터와 함께 쓰도록 3구·20웨이브 구조로 안내."
     },
     {
       "id": "kalita-wave-185-ceramic-ha",
@@ -4134,11 +4452,11 @@
         "화이트"
       ],
       "colors_text": "화이트",
-      "spec_size": "185 (2~4컵) 약 365g",
+      "spec_size": "185 (2~4컵) 143×116×80mm·약 320g(제조사 표기) / 유통 표기 약 365g",
       "material": "도자기(하사미야키)",
       "compatible_filters": "칼리타 웨이브 185 필터",
       "flow_profile": "느림",
-      "notes": "하사미 도자기 화이트. 무게가 있어 예열 후 온도가 잘 유지됨.",
+      "notes": "하사미 도자기 화이트. 무게가 있어 예열 후 온도가 잘 유지됨. 무게 표기가 제조사(320g)와 유통(365g)에서 갈려 둘 다 적음.",
       "img_side_slot": "assets/db/drippers/kalita-wave-185-ceramic-ha_side.png",
       "img_top_slot": "assets/db/drippers/kalita-wave-185-ceramic-ha_top.png",
       "images": {
@@ -4147,7 +4465,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 kalita 칼리타 웨이브 185 세라믹 ha (하사미) 도자기(하사미) ha 185 화이트 185 (2~4컵) 약 365g 도자기(하사미야키) 칼리타 웨이브 185 필터 느림 하사미 도자기 화이트. 무게가 있어 예열 후 온도가 잘 유지됨."
+      "search_text": "드리퍼 kalita 칼리타 웨이브 185 세라믹 ha (하사미) 도자기(하사미) ha 185 화이트 185 (2~4컵) 143×116×80mm·약 320g(제조사 표기) / 유통 표기 약 365g 도자기(하사미야키) 칼리타 웨이브 185 필터 느림 하사미 도자기 화이트. 무게가 있어 예열 후 온도가 잘 유지됨. 무게 표기가 제조사(320g)와 유통(365g)에서 갈려 둘 다 적음."
     },
     {
       "id": "kalita-wave-155-ceramic-mi",
@@ -6189,6 +6507,1143 @@
       "search_text": "드리퍼 dragonfly design center 드래곤플라이 트라이스핀 fs 플랫 드리퍼 280ml (三旋空玄武) 플랫바텀 / tri-spin fs(玄武) tri-spin fs flat dripper 280ml (품번 미확인) 쉘핑크 블랙 화이트 쉘핑크, 블랙, 화이트 280ml (1~2컵) φ104×h77mm·하단 φ60mm, 210g(포장 340g). 유통에 따라 1~4컵 표기 있음 뉴 본차이나(내열 120°c) 185 플랫바텀 필터 보통 玄武(현무) 시리즈. 내부에 돌출 리브 20개를 세워 추출 중 종이 변형을 막고, 바닥은 트라이스핀 중공 3분할로 배출을 분산. 외벽은 오룡(우롱) 죽편직의 回자 문양. 2026 german design award(tri-spin 시리즈). flat-bottom transit base(별매)에 얹으면 침지·드립 겸용, 대나무 플랫 홀더로 일반 푸어오버. 55.75달러(slow pour)."
     },
     {
+      "id": "hario-v60-ran-02",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 V60 RAN 02 트라이탄 (VDL-02)",
+      "name": "하리오 V60 RAN 02 트라이탄 (VDL-02)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "RAN (V60 20주년 라인, 24 오목 리브)",
+      "model_code": "VDL-02-TB-B-EX(블랙) 등 — 01은 VDL-01T-TB·VDL-01T-TG 한정판",
+      "colors": [
+        "블랙(02) — 01 한정판은 티타늄 그레이·블랙 계열"
+      ],
+      "colors_text": "블랙(02) — 01 한정판은 티타늄 그레이·블랙 계열",
+      "spec_size": "02 (1~4컵) W110×L110×H90mm / 01 한정판 103×103×75mm·약 200g(박스 포함)",
+      "material": "PCT 수지(트라이탄) + 실리콘 러버 — 세라믹·이중벽 티타늄 파생 있음(티타늄 122×122×133mm)",
+      "compatible_filters": "하리오 V60 02 필터(01은 V60 01)",
+      "flow_profile": "빠름",
+      "notes": "V60 20주년 전후로 나온 파생 라인. 통상 V60의 볼록 나선 리브 대신 24개의 오목 리브를 넣어 종이가 벽에 붙어도 물길이 남고 흐름이 고르다. 세라믹·트라이탄·이중벽 티타늄 세 가지 소재로 유통되며, 하리오 유럽 02 트라이탄 판매가 €39,90. 스위치 베이스는 별매(미포함). 퓨어 티타늄(SSDLTI)은 중국 포산·우시 제작.",
+      "img_side_slot": "assets/db/drippers/hario-v60-ran-02_side.png",
+      "img_top_slot": "assets/db/drippers/hario-v60-ran-02_top.png",
+      "images": {
+        "side": "assets/db/drippers/hario-v60-ran-02_side.png",
+        "top": "assets/db/drippers/hario-v60-ran-02_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 v60 ran 02 트라이탄 (vdl-02) ran (v60 20주년 라인, 24 오목 리브) vdl-02-tb-b-ex(블랙) 등 — 01은 vdl-01t-tb·vdl-01t-tg 한정판 블랙(02) — 01 한정판은 티타늄 그레이·블랙 계열 02 (1~4컵) w110×l110×h90mm / 01 한정판 103×103×75mm·약 200g(박스 포함) pct 수지(트라이탄) + 실리콘 러버 — 세라믹·이중벽 티타늄 파생 있음(티타늄 122×122×133mm) 하리오 v60 02 필터(01은 v60 01) 빠름 v60 20주년 전후로 나온 파생 라인. 통상 v60의 볼록 나선 리브 대신 24개의 오목 리브를 넣어 종이가 벽에 붙어도 물길이 남고 흐름이 고르다. 세라믹·트라이탄·이중벽 티타늄 세 가지 소재로 유통되며, 하리오 유럽 02 트라이탄 판매가 €39,90. 스위치 베이스는 별매(미포함). 퓨어 티타늄(ssdlti)은 중국 포산·우시 제작."
+    },
+    {
+      "id": "hario-v60-kasuya-02",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 V60 02 카스야 모델 (테츠 카스야 협업, KDC-02-B)",
+      "name": "하리오 V60 02 카스야 모델 (테츠 카스야 협업, KDC-02-B)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "카스야 모델(2016 WBrC 챔피언 협업)",
+      "model_code": "KDC-02-B",
+      "colors": [
+        "매트 블랙"
+      ],
+      "colors_text": "매트 블랙",
+      "spec_size": "02 (1~4컵) W140×D120×H102mm·Φ116mm",
+      "material": "도자기(아리타야키) + 폴리프로필렌 계량스푼",
+      "compatible_filters": "하리오 V60 02 필터",
+      "flow_profile": "보통 — 나선 리브를 완만하게 바꿔 배하 지연",
+      "notes": "2016년 월드 브루어스 컵 챔피언 테츠 카스야와 하리오가 만든 4:6 메서드 전용 모델. 통상 V60의 나선 리브 형상을 손봐 물이 천천히 빠지게 했고, 같은 분쇄에서 더 진한 커피가 나온다(분쇄를 바꾸지 않아도 된다는 것이 제조사 설명). 일본 제조, 미국 $42·영국 £36(2026-12).",
+      "img_side_slot": "assets/db/drippers/hario-v60-kasuya-02_side.png",
+      "img_top_slot": "assets/db/drippers/hario-v60-kasuya-02_top.png",
+      "images": {
+        "side": "assets/db/drippers/hario-v60-kasuya-02_side.png",
+        "top": "assets/db/drippers/hario-v60-kasuya-02_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 v60 02 카스야 모델 (테츠 카스야 협업, kdc-02-b) 카스야 모델(2016 wbrc 챔피언 협업) kdc-02-b 매트 블랙 02 (1~4컵) w140×d120×h102mm·φ116mm 도자기(아리타야키) + 폴리프로필렌 계량스푼 하리오 v60 02 필터 보통 — 나선 리브를 완만하게 바꿔 배하 지연 2016년 월드 브루어스 컵 챔피언 테츠 카스야와 하리오가 만든 4:6 메서드 전용 모델. 통상 v60의 나선 리브 형상을 손봐 물이 천천히 빠지게 했고, 같은 분쇄에서 더 진한 커피가 나온다(분쇄를 바꾸지 않아도 된다는 것이 제조사 설명). 일본 제조, 미국 $42·영국 £36(2026-12)."
+    },
+    {
+      "id": "hario-v60-japan-collection-02",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 V60 02 재팬 컬렉션 (20주년, VDR-02-J 계열)",
+      "name": "하리오 V60 02 재팬 컬렉션 (20주년, VDR-02-J 계열)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "Japan Collection(20주년 기념, 2025)",
+      "model_code": "VDR-02-JSP-EX(사쿠라) / -JAB-EX(아이조메) / -JTY-EX(츠키미) / -JBG-EX(분재 그린) / -JMR-EX(모미지)",
+      "colors": [
+        "사쿠라 핑크",
+        "아이조메 블루",
+        "츠키미 옐로",
+        "분재 그린",
+        "모미지 레드 5색"
+      ],
+      "colors_text": "사쿠라 핑크, 아이조메 블루, 츠키미 옐로, 분재 그린, 모미지 레드 5색",
+      "spec_size": "02 (1~4컵) W137×D116×H102mm / 박스 W123×L122×H130mm, 약 200g",
+      "material": "AS 수지(아크릴로니트릴스티렌) — 도자기 아님",
+      "compatible_filters": "하리오 V60 02 필터(화이트 40매 동봉)",
+      "flow_profile": "빠름",
+      "notes": "V60 20주년 기념 일본 전통색 5종. 소재는 수지(AS)로, 도자기로 적은 유통·카탈로그 표기는 오기다. 브루 가이드 동봉, 계량스푼 미동봉. 일본 제조, 유럽 판매가 €15,00.",
+      "img_side_slot": "assets/db/drippers/hario-v60-japan-collection-02_side.png",
+      "img_top_slot": "assets/db/drippers/hario-v60-japan-collection-02_top.png",
+      "images": {
+        "side": "assets/db/drippers/hario-v60-japan-collection-02_side.png",
+        "top": "assets/db/drippers/hario-v60-japan-collection-02_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 v60 02 재팬 컬렉션 (20주년, vdr-02-j 계열) japan collection(20주년 기념, 2025) vdr-02-jsp-ex(사쿠라) / -jab-ex(아이조메) / -jty-ex(츠키미) / -jbg-ex(분재 그린) / -jmr-ex(모미지) 사쿠라 핑크 아이조메 블루 츠키미 옐로 분재 그린 모미지 레드 5색 사쿠라 핑크, 아이조메 블루, 츠키미 옐로, 분재 그린, 모미지 레드 5색 02 (1~4컵) w137×d116×h102mm / 박스 w123×l122×h130mm, 약 200g as 수지(아크릴로니트릴스티렌) — 도자기 아님 하리오 v60 02 필터(화이트 40매 동봉) 빠름 v60 20주년 기념 일본 전통색 5종. 소재는 수지(as)로, 도자기로 적은 유통·카탈로그 표기는 오기다. 브루 가이드 동봉, 계량스푼 미동봉. 일본 제조, 유럽 판매가 €15,00."
+    },
+    {
+      "id": "hario-cafeor-dripper-02",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 카페올 드리퍼 02 (CFOD-02-B, 종이 필터 불필요)",
+      "name": "하리오 카페올 드리퍼 02 (CFOD-02-B, 종이 필터 불필요)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "카페올(Cafeor) 메시 라인",
+      "model_code": "CFOD-02-B(02) / CFOD-1B(01)",
+      "colors": [
+        "블랙"
+      ],
+      "colors_text": "블랙",
+      "spec_size": "02 (1~4컵) W121×D135×H105mm, 개별박스 포함 약 180g / 01은 W111×D110×H87mm",
+      "material": "폴리프로필렌 드리퍼 + 스테인리스 메시 필터(분리형)",
+      "compatible_filters": "불필요(전용 스테인리스 메시)",
+      "flow_profile": "보통",
+      "notes": "종이 없이 커피 오일과 아로마를 그대로 내리는 메시 드리퍼. 필터와 스탠드가 분리돼 세척이 쉽고 식세기 사용 가능. 내부에 눈금이 있어 주수량을 보며 붓는다. 일본 제조, 유럽 €25,20. 카페올 포트(CFO-2B)는 실용 300mL·2컵.",
+      "img_side_slot": "assets/db/drippers/hario-cafeor-dripper-02_side.png",
+      "img_top_slot": "assets/db/drippers/hario-cafeor-dripper-02_top.png",
+      "images": {
+        "side": "assets/db/drippers/hario-cafeor-dripper-02_side.png",
+        "top": "assets/db/drippers/hario-cafeor-dripper-02_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 카페올 드리퍼 02 (cfod-02-b, 종이 필터 불필요) 카페올(cafeor) 메시 라인 cfod-02-b(02) / cfod-1b(01) 블랙 02 (1~4컵) w121×d135×h105mm, 개별박스 포함 약 180g / 01은 w111×d110×h87mm 폴리프로필렌 드리퍼 + 스테인리스 메시 필터(분리형) 불필요(전용 스테인리스 메시) 보통 종이 없이 커피 오일과 아로마를 그대로 내리는 메시 드리퍼. 필터와 스탠드가 분리돼 세척이 쉽고 식세기 사용 가능. 내부에 눈금이 있어 주수량을 보며 붓는다. 일본 제조, 유럽 €25,20. 카페올 포트(cfo-2b)는 실용 300ml·2컵."
+    },
+    {
+      "id": "hario-drip-pot-woodneck",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 드립팟 우드넥 (DPW-3 / DPW-1, 융 드립)",
+      "name": "하리오 드립팟 우드넥 (DPW-3 / DPW-1, 융 드립)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "Woodneck 융(넬) 드립",
+      "model_code": "DPW-3(480mL·3~4컵) / DPW-1(240mL·1~2컵) / DPW-3-OV(올리브 우드)",
+      "colors": [
+        "내추럴 우드(아카시아)",
+        "올리브 우드"
+      ],
+      "colors_text": "내추럴 우드(아카시아), 올리브 우드",
+      "spec_size": "DPW-3 W110×D110×H195mm·Φ101mm, 실용 480mL(1~4컵), 박스 약 450g / DPW-1 W95×D95×H168mm, 240mL",
+      "material": "내열유리 포트 + 면 플란넬 융 필터 + 스테인리스 링, 아카시아·올리브 목재 손잡이와 끈(가죽)",
+      "compatible_filters": "전용 면 융(넬) 필터",
+      "flow_profile": "느림",
+      "notes": "종이 대신 면 융으로 거르는 클래식 방식. 융은 종이보다 흐름 저항이 커 천천히 내려가고 오일이 그대로 남아 바디가 두껍고 산미·쓴맛이 부드럽다. 포트·융 일본 제조, 목재 중국, 끈 베트남. 유럽 €52,90.",
+      "img_side_slot": "assets/db/drippers/hario-drip-pot-woodneck_side.png",
+      "img_top_slot": "assets/db/drippers/hario-drip-pot-woodneck_top.png",
+      "images": {
+        "side": "assets/db/drippers/hario-drip-pot-woodneck_side.png",
+        "top": "assets/db/drippers/hario-drip-pot-woodneck_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 드립팟 우드넥 (dpw-3 / dpw-1, 융 드립) woodneck 융(넬) 드립 dpw-3(480ml·3~4컵) / dpw-1(240ml·1~2컵) / dpw-3-ov(올리브 우드) 내추럴 우드(아카시아) 올리브 우드 내추럴 우드(아카시아), 올리브 우드 dpw-3 w110×d110×h195mm·φ101mm, 실용 480ml(1~4컵), 박스 약 450g / dpw-1 w95×d95×h168mm, 240ml 내열유리 포트 + 면 플란넬 융 필터 + 스테인리스 링, 아카시아·올리브 목재 손잡이와 끈(가죽) 전용 면 융(넬) 필터 느림 종이 대신 면 융으로 거르는 클래식 방식. 융은 종이보다 흐름 저항이 커 천천히 내려가고 오일이 그대로 남아 바디가 두껍고 산미·쓴맛이 부드럽다. 포트·융 일본 제조, 목재 중국, 끈 베트남. 유럽 €52,90."
+    },
+    {
+      "id": "hario-v60-drip-decanter-02",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 V60 드립 디캔터 02 (VDD-02B, 일체형 서버)",
+      "name": "하리오 V60 드립 디캔터 02 (VDD-02B, 일체형 서버)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "서버 일체형 V60 02",
+      "model_code": "VDD-02B",
+      "colors": [
+        "클리어 유리 + 블랙 PP 드리퍼"
+      ],
+      "colors_text": "클리어 유리 + 블랙 PP 드리퍼",
+      "spec_size": "실용 700mL(1~4잔) 135×125×198mm — 국내 상품정보 표기는 110W×195H×120D",
+      "material": "내열유리 서버 + 폴리프로필렌 V60 드리퍼 + 실리콘 패드",
+      "compatible_filters": "하리오 V60 02 필터(10매 동봉)",
+      "flow_profile": "빠름",
+      "notes": "내열유리 카라페에 플라스틱 V60 02를 얹은 일체형. 드리퍼를 들어내면 따로 세워 둘 수 있고 뚜껑으로 덮어 보관한다. 국내 2019-06 출시, 실리콘 패딩 포함. 직화·전자레인지 금지.",
+      "img_side_slot": "assets/db/drippers/hario-v60-drip-decanter-02_side.png",
+      "img_top_slot": "assets/db/drippers/hario-v60-drip-decanter-02_top.png",
+      "images": {
+        "side": "assets/db/drippers/hario-v60-drip-decanter-02_side.png",
+        "top": "assets/db/drippers/hario-v60-drip-decanter-02_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 v60 드립 디캔터 02 (vdd-02b, 일체형 서버) 서버 일체형 v60 02 vdd-02b 클리어 유리 + 블랙 pp 드리퍼 실용 700ml(1~4잔) 135×125×198mm — 국내 상품정보 표기는 110w×195h×120d 내열유리 서버 + 폴리프로필렌 v60 드리퍼 + 실리콘 패드 하리오 v60 02 필터(10매 동봉) 빠름 내열유리 카라페에 플라스틱 v60 02를 얹은 일체형. 드리퍼를 들어내면 따로 세워 둘 수 있고 뚜껑으로 덮어 보관한다. 국내 2019-06 출시, 실리콘 패딩 포함. 직화·전자레인지 금지."
+    },
+    {
+      "id": "zebrang-v60-flat-dripper",
+      "major": "드리퍼",
+      "medium": "HARIO (Zebrang)",
+      "minor": "제브랑 V60 플랫 드리퍼 (Zebrang ZB-VDF, 접이식 실리콘)",
+      "name": "제브랑 V60 플랫 드리퍼 (Zebrang ZB-VDF, 접이식 실리콘)",
+      "category": "드리퍼",
+      "brand": "HARIO (Zebrang)",
+      "generation_variant": "Zebrang 아웃도어 라인(2021~)",
+      "model_code": "ZB-VDF-02B(02) / ZB-VDFP-02B(02 PLUS) / ZB-VDF-01B(01)",
+      "colors": [
+        "블랙"
+      ],
+      "colors_text": "블랙",
+      "spec_size": "02 (1~4컵) 드리퍼 Φ120×H85mm, 홀더 W130×D75×H15mm, 70g / PLUS W130×D120×H85mm",
+      "material": "실리콘 러버(내열 180°C) + 폴리프로필렌 홀더",
+      "compatible_filters": "하리오 V60 02 종이 필터",
+      "flow_profile": "빠름 — 60° 콘·단일 대형 배수구",
+      "notes": "V60 콘을 접어서 카드처럼 납작하게 휴대하는 아웃도어용. 바디를 말아 양 끝 버튼을 채우고 홀더에 반시계로 돌려 잠근다. 바디·홀더 구멍으로 걸어 말리고, 홀더가 드리퍼 받침이 된다. 1,500엔.",
+      "img_side_slot": "assets/db/drippers/zebrang-v60-flat-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/zebrang-v60-flat-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/zebrang-v60-flat-dripper_side.png",
+        "top": "assets/db/drippers/zebrang-v60-flat-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario (zebrang) 제브랑 v60 플랫 드리퍼 (zebrang zb-vdf, 접이식 실리콘) zebrang 아웃도어 라인(2021~) zb-vdf-02b(02) / zb-vdfp-02b(02 plus) / zb-vdf-01b(01) 블랙 02 (1~4컵) 드리퍼 φ120×h85mm, 홀더 w130×d75×h15mm, 70g / plus w130×d120×h85mm 실리콘 러버(내열 180°c) + 폴리프로필렌 홀더 하리오 v60 02 종이 필터 빠름 — 60° 콘·단일 대형 배수구 v60 콘을 접어서 카드처럼 납작하게 휴대하는 아웃도어용. 바디를 말아 양 끝 버튼을 채우고 홀더에 반시계로 돌려 잠근다. 바디·홀더 구멍으로 걸어 말리고, 홀더가 드리퍼 받침이 된다. 1,500엔."
+    },
+    {
+      "id": "kinto-oct-brewer-2cups",
+      "major": "드리퍼",
+      "medium": "KINTO",
+      "minor": "킨토 OCT 브루어 2컵 (28881)",
+      "name": "킨토 OCT 브루어 2컵 (28881)",
+      "category": "드리퍼",
+      "brand": "KINTO",
+      "generation_variant": "OCT · 2컵",
+      "model_code": "28881 (화이트)",
+      "colors": [
+        "화이트"
+      ],
+      "colors_text": "화이트",
+      "spec_size": "2컵 W115×D100×H90mm·약 230g",
+      "material": "도자기(일본 제)",
+      "compatible_filters": "원뿔형 종이 필터(01 규격)",
+      "flow_profile": "보통",
+      "notes": "팔각형을 바탕으로 한 OCT 시리즈. 위에서 보면 타원처럼 보이지만 실제로는 원형이라 손잡이 없이 들기 쉽고, 큰 곡선 테두리라 종이 필터를 떼기 쉽다. 식세기·전자레인지 가능. 36,000원 / ¥2,200.",
+      "img_side_slot": "assets/db/drippers/kinto-oct-brewer-2cups_side.png",
+      "img_top_slot": "assets/db/drippers/kinto-oct-brewer-2cups_top.png",
+      "images": {
+        "side": "assets/db/drippers/kinto-oct-brewer-2cups_side.png",
+        "top": "assets/db/drippers/kinto-oct-brewer-2cups_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 kinto 킨토 oct 브루어 2컵 (28881) oct · 2컵 28881 (화이트) 화이트 2컵 w115×d100×h90mm·약 230g 도자기(일본 제) 원뿔형 종이 필터(01 규격) 보통 팔각형을 바탕으로 한 oct 시리즈. 위에서 보면 타원처럼 보이지만 실제로는 원형이라 손잡이 없이 들기 쉽고, 큰 곡선 테두리라 종이 필터를 떼기 쉽다. 식세기·전자레인지 가능. 36,000원 / ¥2,200."
+    },
+    {
+      "id": "kinto-oct-brewer-4cups",
+      "major": "드리퍼",
+      "medium": "KINTO",
+      "minor": "킨토 OCT 브루어 4컵 (28882)",
+      "name": "킨토 OCT 브루어 4컵 (28882)",
+      "category": "드리퍼",
+      "brand": "KINTO",
+      "generation_variant": "OCT · 4컵",
+      "model_code": "28882 (화이트)",
+      "colors": [
+        "화이트"
+      ],
+      "colors_text": "화이트",
+      "spec_size": "4컵 W130×D110×H105mm·약 280g",
+      "material": "도자기(일본 제)",
+      "compatible_filters": "원뿔형 종이 필터(02 규격)",
+      "flow_profile": "보통",
+      "notes": "2컵(28881)보다 지름 15mm·높이 15mm 큰 4컵. 같은 팔각 실루엣에 손잡이가 없어 600mL 저그 위에 얹기 좋다. 식세기·전자레인지 가능. 40,000원 / ¥2,420.",
+      "img_side_slot": "assets/db/drippers/kinto-oct-brewer-4cups_side.png",
+      "img_top_slot": "assets/db/drippers/kinto-oct-brewer-4cups_top.png",
+      "images": {
+        "side": "assets/db/drippers/kinto-oct-brewer-4cups_side.png",
+        "top": "assets/db/drippers/kinto-oct-brewer-4cups_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 kinto 킨토 oct 브루어 4컵 (28882) oct · 4컵 28882 (화이트) 화이트 4컵 w130×d110×h105mm·약 280g 도자기(일본 제) 원뿔형 종이 필터(02 규격) 보통 2컵(28881)보다 지름 15mm·높이 15mm 큰 4컵. 같은 팔각 실루엣에 손잡이가 없어 600ml 저그 위에 얹기 좋다. 식세기·전자레인지 가능. 40,000원 / ¥2,420."
+    },
+    {
+      "id": "kalita-cafe-dripper-ft",
+      "major": "드리퍼",
+      "medium": "Kalita",
+      "minor": "칼리타 카페드리퍼 FT (101FT / 102FT / 103FT, 클리어 수지)",
+      "name": "칼리타 카페드리퍼 FT (101FT / 102FT / 103FT, 클리어 수지)",
+      "category": "드리퍼",
+      "brand": "Kalita",
+      "generation_variant": "Cafe Dripper FT(수지·클리어)",
+      "model_code": "101FT(1~2인) / 102FT(2~4인) / 103FT(4~7인)",
+      "colors": [
+        "클리어"
+      ],
+      "colors_text": "클리어",
+      "spec_size": "101FT 1~2인 / 102FT 2~4인 / 103FT 4~7인 (제조사 치수 미확인)",
+      "material": "수지(AS 계열, 투명)",
+      "compatible_filters": "칼리타 101 / 102 / 103 사다리꼴 필터",
+      "flow_profile": "느림~보통 — 3구",
+      "notes": "칼리타 클래식 사다리꼴을 투명 수지로 만든 저가·업소용 라인. 102FT는 본체와 필터 받침이 한 몸인 구조로 물빠짐을 개선했다는 유통 설명. 국내 가격 101FT 4,600~5,200원, 102FT 7,100원, 103FT 6,600~9,700원(2026-12).",
+      "img_side_slot": "assets/db/drippers/kalita-cafe-dripper-ft_side.png",
+      "img_top_slot": "assets/db/drippers/kalita-cafe-dripper-ft_top.png",
+      "images": {
+        "side": "assets/db/drippers/kalita-cafe-dripper-ft_side.png",
+        "top": "assets/db/drippers/kalita-cafe-dripper-ft_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 kalita 칼리타 카페드리퍼 ft (101ft / 102ft / 103ft, 클리어 수지) cafe dripper ft(수지·클리어) 101ft(1~2인) / 102ft(2~4인) / 103ft(4~7인) 클리어 101ft 1~2인 / 102ft 2~4인 / 103ft 4~7인 (제조사 치수 미확인) 수지(as 계열, 투명) 칼리타 101 / 102 / 103 사다리꼴 필터 느림~보통 — 3구 칼리타 클래식 사다리꼴을 투명 수지로 만든 저가·업소용 라인. 102ft는 본체와 필터 받침이 한 몸인 구조로 물빠짐을 개선했다는 유통 설명. 국내 가격 101ft 4,600~5,200원, 102ft 7,100원, 103ft 6,600~9,700원(2026-12)."
+    },
+    {
+      "id": "kalita-new-nel-dripper",
+      "major": "드리퍼",
+      "medium": "Kalita",
+      "minor": "칼리타 뉴 융 드리퍼 (뉴 넬, 스몰 / 라지)",
+      "name": "칼리타 뉴 융 드리퍼 (뉴 넬, 스몰 / 라지)",
+      "category": "드리퍼",
+      "brand": "Kalita",
+      "generation_variant": "New Nel(융) 드립 세트",
+      "model_code": "뉴 융드리퍼 스몰(1~2인) / 라지(3~4인) — 품번 미확인",
+      "colors": [],
+      "colors_text": "미확인",
+      "spec_size": "스몰 1~2인 / 라지 3~4인 (치수·무게 미확인)",
+      "material": "미확인 — 전용 면(넬) 융 필터 사용",
+      "compatible_filters": "전용 면 융(넬) 필터",
+      "flow_profile": "느림",
+      "notes": "칼리타 공식 융 드립 세트. 융 필터는 종이보다 저항이 커서 천천히 내려오고 오일이 남아 부드럽고 두터운 컵이 된다. 전용 받침대(야구라)가 별도로 필요하다. 국내 가격 스몰 49,000~82,000원·라지 92,000원으로 유통처별 차이가 큼(2026-12). 세부 스펙·구성은 제조사 자료에서 확인하지 못함.",
+      "img_side_slot": "assets/db/drippers/kalita-new-nel-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/kalita-new-nel-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/kalita-new-nel-dripper_side.png",
+        "top": "assets/db/drippers/kalita-new-nel-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 kalita 칼리타 뉴 융 드리퍼 (뉴 넬, 스몰 / 라지) new nel(융) 드립 세트 뉴 융드리퍼 스몰(1~2인) / 라지(3~4인) — 품번 미확인 미확인 스몰 1~2인 / 라지 3~4인 (치수·무게 미확인) 미확인 — 전용 면(넬) 융 필터 사용 전용 면 융(넬) 필터 느림 칼리타 공식 융 드립 세트. 융 필터는 종이보다 저항이 커서 천천히 내려오고 오일이 남아 부드럽고 두터운 컵이 된다. 전용 받침대(야구라)가 별도로 필요하다. 국내 가격 스몰 49,000~82,000원·라지 92,000원으로 유통처별 차이가 큼(2026-12). 세부 스펙·구성은 제조사 자료에서 확인하지 못함."
+    },
+    {
+      "id": "cafec-arita-trapezoid-g101-g102",
+      "major": "드리퍼",
+      "medium": "CAFEC",
+      "minor": "카펙 아리타야키 사다리꼴 드리퍼 G-101W / G-102W",
+      "name": "카펙 아리타야키 사다리꼴 드리퍼 G-101W / G-102W",
+      "category": "드리퍼",
+      "brand": "CAFEC",
+      "generation_variant": "Arita ware 사다리꼴(2025-07 출시)",
+      "model_code": "G-101W(101·1구) / G-102W(102·2구)",
+      "colors": [
+        "화이트"
+      ],
+      "colors_text": "화이트",
+      "spec_size": "101 (1~2컵) D85×W120×H70mm·약 270g / 102 (3~5컵) — 치수 미확인",
+      "material": "도자기(아리타야키, 1300°C 소성)",
+      "compatible_filters": "칼리타 101 / 102 사다리꼴 필터",
+      "flow_profile": "느림~보통 — 101은 1구, 102는 2구",
+      "notes": "리브를 높이고 개수를 늘려 종이와 벽 사이 공기층을 확보하고, 바닥 구멍 뒤쪽에 붙인 리브가 진공 역할을 해 하부 과추출을 막는다. 컵 수가 늘어도 유속이 급해지지 않도록 101은 1구, 102는 2구로 구멍 수를 나눴다. 2025-07-25 출시, 2,090엔, 식세기 가능, 일본 제조. 아리타야키 특성상 유약·색 농도 개체차 있음.",
+      "img_side_slot": "assets/db/drippers/cafec-arita-trapezoid-g101-g102_side.png",
+      "img_top_slot": "assets/db/drippers/cafec-arita-trapezoid-g101-g102_top.png",
+      "images": {
+        "side": "assets/db/drippers/cafec-arita-trapezoid-g101-g102_side.png",
+        "top": "assets/db/drippers/cafec-arita-trapezoid-g101-g102_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 cafec 카펙 아리타야키 사다리꼴 드리퍼 g-101w / g-102w arita ware 사다리꼴(2025-07 출시) g-101w(101·1구) / g-102w(102·2구) 화이트 101 (1~2컵) d85×w120×h70mm·약 270g / 102 (3~5컵) — 치수 미확인 도자기(아리타야키, 1300°c 소성) 칼리타 101 / 102 사다리꼴 필터 느림~보통 — 101은 1구, 102는 2구 리브를 높이고 개수를 늘려 종이와 벽 사이 공기층을 확보하고, 바닥 구멍 뒤쪽에 붙인 리브가 진공 역할을 해 하부 과추출을 막는다. 컵 수가 늘어도 유속이 급해지지 않도록 101은 1구, 102는 2구로 구멍 수를 나눴다. 2025-07-25 출시, 2,090엔, 식세기 가능, 일본 제조. 아리타야키 특성상 유약·색 농도 개체차 있음."
+    },
+    {
+      "id": "orea-o2",
+      "major": "드리퍼",
+      "medium": "OREA",
+      "minor": "오레아 O2 브루어 (Big Baby O)",
+      "name": "오레아 O2 브루어 (Big Baby O)",
+      "category": "드리퍼",
+      "brand": "OREA",
+      "generation_variant": "O2 (1~2인 대용량, 유니바디)",
+      "model_code": "OREA Brewer O2 (다스 블랙 등)",
+      "colors": [
+        "매트·글로시 블랙 계열"
+      ],
+      "colors_text": "매트·글로시 블랙 계열",
+      "spec_size": "1~2인 12~28g(200~460mL), H75×베이스 Φ100mm, 67g",
+      "material": "트라이탄(BPA-free) 유니바디, 3mm+ 단열벽",
+      "compatible_filters": "OREA Wave 185(라지) / OREA Flat 185 / 시바리스트 FAST Flat 185",
+      "flow_profile": "빠름 — 오픈 바텀 로우 바이패스(교체 모듈 없음)",
+      "notes": "O1의 대용량판으로 제조사가 'Big Baby O'라 부른다. 오픈 바텀 한 가지 바닥만 쓴다. 레귤레이터(별매)를 끼우면 유속 조절·침지 브루잉으로 확장. 베이스 지름이 넓어 대부분의 서버에 얹힌다(서버 최소 내경 5cm). 대만 제조. V3·Narrow 형 네고시에이터 호환.",
+      "img_side_slot": "assets/db/drippers/orea-o2_side.png",
+      "img_top_slot": "assets/db/drippers/orea-o2_top.png",
+      "images": {
+        "side": "assets/db/drippers/orea-o2_side.png",
+        "top": "assets/db/drippers/orea-o2_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 orea 오레아 o2 브루어 (big baby o) o2 (1~2인 대용량, 유니바디) orea brewer o2 (다스 블랙 등) 매트·글로시 블랙 계열 1~2인 12~28g(200~460ml), h75×베이스 φ100mm, 67g 트라이탄(bpa-free) 유니바디, 3mm+ 단열벽 orea wave 185(라지) / orea flat 185 / 시바리스트 fast flat 185 빠름 — 오픈 바텀 로우 바이패스(교체 모듈 없음) o1의 대용량판으로 제조사가 'big baby o'라 부른다. 오픈 바텀 한 가지 바닥만 쓴다. 레귤레이터(별매)를 끼우면 유속 조절·침지 브루잉으로 확장. 베이스 지름이 넓어 대부분의 서버에 얹힌다(서버 최소 내경 5cm). 대만 제조. v3·narrow 형 네고시에이터 호환."
+    },
+    {
+      "id": "orea-o1-steel",
+      "major": "드리퍼",
+      "medium": "OREA",
+      "minor": "오레아 O1 스틸 브루어 (Raw / Obsidian Black)",
+      "name": "오레아 O1 스틸 브루어 (Raw / Obsidian Black)",
+      "category": "드리퍼",
+      "brand": "OREA",
+      "generation_variant": "O1 Steel(5주년 기념, 이중벽 SUS)",
+      "model_code": "OREA O1 Steel Brewer — Raw / Obsidian Black",
+      "colors": [
+        "Raw(무코팅·전해 연마 내부·외부 수작업 연마) / Obsidian Black(내부 세라믹 코팅·외부 무광)"
+      ],
+      "colors_text": "Raw(무코팅·전해 연마 내부·외부 수작업 연마) / Obsidian Black(내부 세라믹 코팅·외부 무광)",
+      "spec_size": "1컵 10~18g(160~300mL), H60×베이스 Φ100mm, 130g",
+      "material": "SUS304 스테인리스 이중벽(3mm 공기층)",
+      "compatible_filters": "OREA Wave 155(스몰) / OREA Flat 155 / 시바리스트 Flat Small",
+      "flow_profile": "빠름 — 오픈 바텀",
+      "notes": "플라스틱 O1과 같은 형상·같은 오픈 바닥을 금속으로 만든 5주년 모델. 이중벽 사이 3mm 공기층으로 슬러리 온도를 잡아 주고 표면은 플라스틱보다 20°C가량 낮다. Raw는 전해 연마 내부라 금속 맛이 없고 식세기 가능, Obsidian은 내부 세라믹 코팅이라 식세기 비권장. 레귤레이터(침지 스위치 포함) 호환. 중국 제조.",
+      "img_side_slot": "assets/db/drippers/orea-o1-steel_side.png",
+      "img_top_slot": "assets/db/drippers/orea-o1-steel_top.png",
+      "images": {
+        "side": "assets/db/drippers/orea-o1-steel_side.png",
+        "top": "assets/db/drippers/orea-o1-steel_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 orea 오레아 o1 스틸 브루어 (raw / obsidian black) o1 steel(5주년 기념, 이중벽 sus) orea o1 steel brewer — raw / obsidian black raw(무코팅·전해 연마 내부·외부 수작업 연마) / obsidian black(내부 세라믹 코팅·외부 무광) 1컵 10~18g(160~300ml), h60×베이스 φ100mm, 130g sus304 스테인리스 이중벽(3mm 공기층) orea wave 155(스몰) / orea flat 155 / 시바리스트 flat small 빠름 — 오픈 바텀 플라스틱 o1과 같은 형상·같은 오픈 바닥을 금속으로 만든 5주년 모델. 이중벽 사이 3mm 공기층으로 슬러리 온도를 잡아 주고 표면은 플라스틱보다 20°c가량 낮다. raw는 전해 연마 내부라 금속 맛이 없고 식세기 가능, obsidian은 내부 세라믹 코팅이라 식세기 비권장. 레귤레이터(침지 스위치 포함) 호환. 중국 제조."
+    },
+    {
+      "id": "orea-big-boy",
+      "major": "드리퍼",
+      "medium": "OREA",
+      "minor": "오레아 빅 보이 브루어 (Big Boy, 2~5인)",
+      "name": "오레아 빅 보이 브루어 (Big Boy, 2~5인)",
+      "category": "드리퍼",
+      "brand": "OREA",
+      "generation_variant": "Big Boy (대용량 플랫바텀)",
+      "model_code": "OREA Big Boy Brewer",
+      "colors": [
+        "매트 블랙"
+      ],
+      "colors_text": "매트 블랙",
+      "spec_size": "2~5인 40~60g(600mL~1L) — 최대 32~80g까지 가능. 바닥 Φ80mm, 50g",
+      "material": "폴리프로필렌(BPA-free)",
+      "compatible_filters": "빅 보이 웨이브 전용(네고시에이터 사용 시) / 시바리스트 × OREA FAST Flat / OREA Type G·C Flat 185",
+      "flow_profile": "빠름 — 톱니형 리브로 종이를 세워 중앙 배출구 유지",
+      "notes": "8cm 넓은 바닥과 키 큰 톱니 리브로 종이가 눌리지 않고 바닥 아래 공기가 통한다. 중앙 대형 배수구가 있어 기기 자체는 막히지 않는다. 1회 200mL 이상 큰 푸어를 전제로 설계. 손세척만, 대만 제조.",
+      "img_side_slot": "assets/db/drippers/orea-big-boy_side.png",
+      "img_top_slot": "assets/db/drippers/orea-big-boy_top.png",
+      "images": {
+        "side": "assets/db/drippers/orea-big-boy_side.png",
+        "top": "assets/db/drippers/orea-big-boy_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 orea 오레아 빅 보이 브루어 (big boy, 2~5인) big boy (대용량 플랫바텀) orea big boy brewer 매트 블랙 2~5인 40~60g(600ml~1l) — 최대 32~80g까지 가능. 바닥 φ80mm, 50g 폴리프로필렌(bpa-free) 빅 보이 웨이브 전용(네고시에이터 사용 시) / 시바리스트 × orea fast flat / orea type g·c flat 185 빠름 — 톱니형 리브로 종이를 세워 중앙 배출구 유지 8cm 넓은 바닥과 키 큰 톱니 리브로 종이가 눌리지 않고 바닥 아래 공기가 통한다. 중앙 대형 배수구가 있어 기기 자체는 막히지 않는다. 1회 200ml 이상 큰 푸어를 전제로 설계. 손세척만, 대만 제조."
+    },
+    {
+      "id": "mhw-meteorite-dripper",
+      "major": "드리퍼",
+      "medium": "MHW-3BOMBER",
+      "minor": "MHW-3BOMBER 메테오라이트 드리퍼 (Meteorite)",
+      "name": "MHW-3BOMBER 메테오라이트 드리퍼 (Meteorite)",
+      "category": "드리퍼",
+      "brand": "MHW-3BOMBER",
+      "generation_variant": "Meteorite (73° 플랫, 2025)",
+      "model_code": "Meteorite Dripper — 품번 미확인",
+      "colors": [
+        "옵시디언 블랙"
+      ],
+      "colors_text": "옵시디언 블랙",
+      "spec_size": "1~2인(15g 이하 최적) 73° 플랫바텀, 약 125g",
+      "material": "아노다이징 알루미늄 합금 + PU 방열 홀스터(내열 그립), 실리콘·EVA",
+      "compatible_filters": "케이크/웨이브 155 필터",
+      "flow_profile": "보통~빠름 — 73° 벽 + 돌출 리브 12개",
+      "notes": "평평한 바닥에 73°로 벌어진 벽과 돌출 리브 12개로 물이 빨리 빠지고 베드가 고르게 젖는다. 알루미늄 합금이라 열전도가 높아 예열 반응이 빠르고, PU 홀스터로 손을 데지 않는다. 15g 이하 소량 도징 특화. 중국, 공식가 $45(2026-10).",
+      "img_side_slot": "assets/db/drippers/mhw-meteorite-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/mhw-meteorite-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/mhw-meteorite-dripper_side.png",
+        "top": "assets/db/drippers/mhw-meteorite-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 mhw-3bomber mhw-3bomber 메테오라이트 드리퍼 (meteorite) meteorite (73° 플랫, 2025) meteorite dripper — 품번 미확인 옵시디언 블랙 1~2인(15g 이하 최적) 73° 플랫바텀, 약 125g 아노다이징 알루미늄 합금 + pu 방열 홀스터(내열 그립), 실리콘·eva 케이크/웨이브 155 필터 보통~빠름 — 73° 벽 + 돌출 리브 12개 평평한 바닥에 73°로 벌어진 벽과 돌출 리브 12개로 물이 빨리 빠지고 베드가 고르게 젖는다. 알루미늄 합금이라 열전도가 높아 예열 반응이 빠르고, pu 홀스터로 손을 데지 않는다. 15g 이하 소량 도징 특화. 중국, 공식가 $45(2026-10)."
+    },
+    {
+      "id": "varia-flo-dripper",
+      "major": "드리퍼",
+      "medium": "Varia",
+      "minor": "바리아 FLO 드리퍼 (Flexible Liquid Output, 스크린 교체형)",
+      "name": "바리아 FLO 드리퍼 (Flexible Liquid Output, 스크린 교체형)",
+      "category": "드리퍼",
+      "brand": "Varia",
+      "generation_variant": "FLO (스크린 7종 시스템)",
+      "model_code": "Varia FLO Dripper (SKU 66908) — Varia × Kurasu 에디션 포함",
+      "colors": [
+        "스테인리스(무광) 계열 — 쿠라스 콜라보 한정 색 있음"
+      ],
+      "colors_text": "스테인리스(무광) 계열 — 쿠라스 콜라보 한정 색 있음",
+      "spec_size": "350mL (1~2인) Φ100×H83mm",
+      "material": "이중벽 스테인리스 스틸",
+      "compatible_filters": "웨이브·플랫 155/185(칼리타 185 규격), 시바리스트 Flat",
+      "flow_profile": "가변 — 하단 스크린 교체로 유속·경로 변경",
+      "notes": "바리아 램지 가이드와 쿠라스 요조 오츠키가 함께 만든 드리퍼. 바닥 스크린을 갈아 끼워 유속과 물길을 바꾼다. 기본 3종(Fast·Medium·Slow), 확장 4종(New Fast·Medium 2·Slow 2·Slow 3) 별매로 총 7종. 이중벽이라 표면이 뜨겁지 않고 깨질 위험이 없다. 유통별로 7종 전부 동봉 세트도 있음. $60.",
+      "img_side_slot": "assets/db/drippers/varia-flo-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/varia-flo-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/varia-flo-dripper_side.png",
+        "top": "assets/db/drippers/varia-flo-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 varia 바리아 flo 드리퍼 (flexible liquid output, 스크린 교체형) flo (스크린 7종 시스템) varia flo dripper (sku 66908) — varia × kurasu 에디션 포함 스테인리스(무광) 계열 — 쿠라스 콜라보 한정 색 있음 350ml (1~2인) φ100×h83mm 이중벽 스테인리스 스틸 웨이브·플랫 155/185(칼리타 185 규격), 시바리스트 flat 가변 — 하단 스크린 교체로 유속·경로 변경 바리아 램지 가이드와 쿠라스 요조 오츠키가 함께 만든 드리퍼. 바닥 스크린을 갈아 끼워 유속과 물길을 바꾼다. 기본 3종(fast·medium·slow), 확장 4종(new fast·medium 2·slow 2·slow 3) 별매로 총 7종. 이중벽이라 표면이 뜨겁지 않고 깨질 위험이 없다. 유통별로 7종 전부 동봉 세트도 있음. $60."
+    },
+    {
+      "id": "loveramics-brewers-dripper",
+      "major": "드리퍼",
+      "medium": "Loveramics",
+      "minor": "러브라믹스 브루어스 드리퍼 (Strong / Smooth / Mellow)",
+      "name": "러브라믹스 브루어스 드리퍼 (Strong / Smooth / Mellow)",
+      "category": "드리퍼",
+      "brand": "Loveramics",
+      "generation_variant": "Brewers Original (내부 요철 3종)",
+      "model_code": "C099-13AWH(Strong·화이트) / C099-14ACG(Smooth·셀라돈 그린) / C099-15ACL(Mellow·셀라돈 블루)",
+      "colors": [
+        "화이트",
+        "셀라돈 그린",
+        "셀라돈 블루"
+      ],
+      "colors_text": "화이트, 셀라돈 그린, 셀라돈 블루",
+      "spec_size": "11.5×11.5×8cm, 240g, 1~2인(02 필터)",
+      "material": "도자기(1300°C 소성, 납·카드뮴 무첨가)",
+      "compatible_filters": "02 원뿔형 종이 필터",
+      "flow_profile": "3단 — 내부 요철 면적 차이로 유속 제어",
+      "notes": "사이먼 스티븐스 디자인. 같은 형상에 내부 요철(엠보스) 무늬를 세 가지로 달리해 표면적·유속을 바꾼다(Strong 느림 / Smooth 중간 / Mellow 빠름). 드리퍼 스탠드 별매(메탈릭·브래스·매트 블랙). 식세기·전자레인지·오븐·냉동 가능, 중국 제조. HK$105.",
+      "img_side_slot": "assets/db/drippers/loveramics-brewers-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/loveramics-brewers-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/loveramics-brewers-dripper_side.png",
+        "top": "assets/db/drippers/loveramics-brewers-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 loveramics 러브라믹스 브루어스 드리퍼 (strong / smooth / mellow) brewers original (내부 요철 3종) c099-13awh(strong·화이트) / c099-14acg(smooth·셀라돈 그린) / c099-15acl(mellow·셀라돈 블루) 화이트 셀라돈 그린 셀라돈 블루 화이트, 셀라돈 그린, 셀라돈 블루 11.5×11.5×8cm, 240g, 1~2인(02 필터) 도자기(1300°c 소성, 납·카드뮴 무첨가) 02 원뿔형 종이 필터 3단 — 내부 요철 면적 차이로 유속 제어 사이먼 스티븐스 디자인. 같은 형상에 내부 요철(엠보스) 무늬를 세 가지로 달리해 표면적·유속을 바꾼다(strong 느림 / smooth 중간 / mellow 빠름). 드리퍼 스탠드 별매(메탈릭·브래스·매트 블랙). 식세기·전자레인지·오븐·냉동 가능, 중국 제조. hk$105."
+    },
+    {
+      "id": "driver-diamond-dripper",
+      "major": "드리퍼",
+      "medium": "Driver (村宜企業)",
+      "minor": "드라이버 다이아몬드 드리퍼 (GB-GS188)",
+      "name": "드라이버 다이아몬드 드리퍼 (GB-GS188)",
+      "category": "드리퍼",
+      "brand": "Driver (村宜企業)",
+      "generation_variant": "Diamond (다이아몬드 컷)",
+      "model_code": "GB-GS188",
+      "colors": [
+        "클리어 유리 + 스테인리스 베이스"
+      ],
+      "colors_text": "클리어 유리 + 스테인리스 베이스",
+      "spec_size": "2~4컵 Φ115×H108mm, 300g",
+      "material": "내열유리 본체 + SUS304 스테인리스 베이스(분리형)",
+      "compatible_filters": "원뿔형 2~4컵 종이 필터",
+      "flow_profile": "보통 — 다이아몬드 컷면을 따라 물·공기 대류",
+      "notes": "대만 춘이기업(村宜企業) 제품. 내부 다이아몬드 컷면이 물과 공기의 대류를 유도해 유속을 잡는다. 상·하 분리 세척, 직화 금지, SGS 검사(중금속·BPA 불검출).",
+      "img_side_slot": "assets/db/drippers/driver-diamond-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/driver-diamond-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/driver-diamond-dripper_side.png",
+        "top": "assets/db/drippers/driver-diamond-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 driver (村宜企業) 드라이버 다이아몬드 드리퍼 (gb-gs188) diamond (다이아몬드 컷) gb-gs188 클리어 유리 + 스테인리스 베이스 2~4컵 φ115×h108mm, 300g 내열유리 본체 + sus304 스테인리스 베이스(분리형) 원뿔형 2~4컵 종이 필터 보통 — 다이아몬드 컷면을 따라 물·공기 대류 대만 춘이기업(村宜企業) 제품. 내부 다이아몬드 컷면이 물과 공기의 대류를 유도해 유속을 잡는다. 상·하 분리 세척, 직화 금지, sgs 검사(중금속·bpa 불검출)."
+    },
+    {
+      "id": "key-coffee-noi-crystal-dripper",
+      "major": "드리퍼",
+      "medium": "Key Coffee",
+      "minor": "키커피 노이 크리스탈 드리퍼 (Noi Crystal)",
+      "name": "키커피 노이 크리스탈 드리퍼 (Noi Crystal)",
+      "category": "드리퍼",
+      "brand": "Key Coffee",
+      "generation_variant": "Noi Crystal(폴리카보네이트)",
+      "model_code": "Noi 크리스탈 드리퍼 — 품번 미확인",
+      "colors": [
+        "클리어"
+      ],
+      "colors_text": "클리어",
+      "spec_size": "1~4인용, 약 170g",
+      "material": "폴리카보네이트",
+      "compatible_filters": "원뿔형 02 규격 종이 필터",
+      "flow_profile": "보통 — 다이아몬드 컷을 따라 지그재그로 낙하",
+      "notes": "키커피가 자체 개발한 원뿔 드리퍼. 위에서 보면 원형이라 중앙을 겨냥해 붓기 쉽다. 내부 다이아몬드 컷의 정점에 닿은 커피가 홈을 따라 지그재그로 흘러 유속이 제어된다. 폴리카보네이트라 깨지지 않고 계량스푼 동봉. 800엔(공식몰).",
+      "img_side_slot": "assets/db/drippers/key-coffee-noi-crystal-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/key-coffee-noi-crystal-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/key-coffee-noi-crystal-dripper_side.png",
+        "top": "assets/db/drippers/key-coffee-noi-crystal-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 key coffee 키커피 노이 크리스탈 드리퍼 (noi crystal) noi crystal(폴리카보네이트) noi 크리스탈 드리퍼 — 품번 미확인 클리어 1~4인용, 약 170g 폴리카보네이트 원뿔형 02 규격 종이 필터 보통 — 다이아몬드 컷을 따라 지그재그로 낙하 키커피가 자체 개발한 원뿔 드리퍼. 위에서 보면 원형이라 중앙을 겨냥해 붓기 쉽다. 내부 다이아몬드 컷의 정점에 닿은 커피가 홈을 따라 지그재그로 흘러 유속이 제어된다. 폴리카보네이트라 깨지지 않고 계량스푼 동봉. 800엔(공식몰)."
+    },
+    {
+      "id": "snow-peak-field-barista-dripper",
+      "major": "드리퍼",
+      "medium": "Snow Peak",
+      "minor": "스노우피크 필드 바리스타 드리퍼 (CS-117)",
+      "name": "스노우피크 필드 바리스타 드리퍼 (CS-117)",
+      "category": "드리퍼",
+      "brand": "Snow Peak",
+      "generation_variant": "Field Barista (2017 굿디자인상)",
+      "model_code": "CS-117",
+      "colors": [
+        "스테인리스"
+      ],
+      "colors_text": "스테인리스",
+      "spec_size": "150×140×H105mm(수납 110×100×30mm), 150g",
+      "material": "스테인리스(6피스 분해 조립)",
+      "compatible_filters": "V60·케멕스 규격 종이 필터",
+      "flow_profile": "빠름 — 원뿔",
+      "notes": "캠핑용 조립식 원뿔 드리퍼. 6조각으로 분해돼 케이스에 납작하게 들어간다. V60·케멕스 필터를 모두 쓸 수 있고 300mL 보온 머그와 조합하기 좋다. 케이스·고무 밴드 포함, 7,480엔.",
+      "img_side_slot": "assets/db/drippers/snow-peak-field-barista-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/snow-peak-field-barista-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/snow-peak-field-barista-dripper_side.png",
+        "top": "assets/db/drippers/snow-peak-field-barista-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 snow peak 스노우피크 필드 바리스타 드리퍼 (cs-117) field barista (2017 굿디자인상) cs-117 스테인리스 150×140×h105mm(수납 110×100×30mm), 150g 스테인리스(6피스 분해 조립) v60·케멕스 규격 종이 필터 빠름 — 원뿔 캠핑용 조립식 원뿔 드리퍼. 6조각으로 분해돼 케이스에 납작하게 들어간다. v60·케멕스 필터를 모두 쓸 수 있고 300ml 보온 머그와 조합하기 좋다. 케이스·고무 밴드 포함, 7,480엔."
+    },
+    {
+      "id": "yasukiyo-wood-dripper",
+      "major": "드리퍼",
+      "medium": "Yasukiyo",
+      "minor": "야스키요 우드 드리퍼 (Yasukiyo, 느티나무)",
+      "name": "야스키요 우드 드리퍼 (Yasukiyo, 느티나무)",
+      "category": "드리퍼",
+      "brand": "Yasukiyo",
+      "generation_variant": "Wooden Dripper(일반) / URUSHI(옻칠 상위 라인)",
+      "model_code": "Yasukiyo Wooden Dripper — 일반 / URUSHI",
+      "colors": [
+        "블랙",
+        "브라운",
+        "내추럴 / URUSHI는 레드·블랙"
+      ],
+      "colors_text": "블랙, 브라운, 내추럴 / URUSHI는 레드·블랙",
+      "spec_size": "Φ97×H73mm, 1~2인",
+      "material": "느티나무(Zelkova) — 일반은 외부 옻칠·내부 우레탄, URUSHI는 30~40공정 옻칠",
+      "compatible_filters": "하리오 V60 01, 고노 원뿔 1~2인 필터",
+      "flow_profile": "느림 — 가로로 새긴 리브가 물을 붙잡음",
+      "notes": "이시카와현 야마나카 시키(山中漆器) 기법 수작업. 가로 리브가 물을 일정 시간 붙잡아 향미를 천천히 뽑는다. 내열 한계 100°C, 전자레인지·식세기 불가, 물에 담가두지 말고 부드러운 천으로 닦아 건조. 일반 $46.20, URUSHI $103.40.",
+      "img_side_slot": "assets/db/drippers/yasukiyo-wood-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/yasukiyo-wood-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/yasukiyo-wood-dripper_side.png",
+        "top": "assets/db/drippers/yasukiyo-wood-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 yasukiyo 야스키요 우드 드리퍼 (yasukiyo, 느티나무) wooden dripper(일반) / urushi(옻칠 상위 라인) yasukiyo wooden dripper — 일반 / urushi 블랙 브라운 내추럴 / urushi는 레드·블랙 블랙, 브라운, 내추럴 / urushi는 레드·블랙 φ97×h73mm, 1~2인 느티나무(zelkova) — 일반은 외부 옻칠·내부 우레탄, urushi는 30~40공정 옻칠 하리오 v60 01, 고노 원뿔 1~2인 필터 느림 — 가로로 새긴 리브가 물을 붙잡음 이시카와현 야마나카 시키(山中漆器) 기법 수작업. 가로 리브가 물을 일정 시간 붙잡아 향미를 천천히 뽑는다. 내열 한계 100°c, 전자레인지·식세기 불가, 물에 담가두지 말고 부드러운 천으로 닦아 건조. 일반 $46.20, urushi $103.40."
+    },
+    {
+      "id": "39arita-cera-filter-001",
+      "major": "드리퍼",
+      "medium": "39Arita (Three Rivers)",
+      "minor": "39아리타 세라 필터 001 (Cera Filter 001, 종이 불필요)",
+      "name": "39아리타 세라 필터 001 (Cera Filter 001, 종이 불필요)",
+      "category": "드리퍼",
+      "brand": "39Arita (Three Rivers)",
+      "generation_variant": "Cera Filter 001(1~2인 소형)",
+      "model_code": "Cera Filter 001",
+      "colors": [
+        "화이트 계열 도자기"
+      ],
+      "colors_text": "화이트 계열 도자기",
+      "spec_size": "001 (1~2인) Φ85×H65mm, 약 90g",
+      "material": "다공성 아리타야키 도자기",
+      "compatible_filters": "불필요(세라믹 미세 기공 여과)",
+      "flow_profile": "느림",
+      "notes": "종이 없이 미세 기공으로 입자만 걸러 오일을 남기는 세라믹 필터. 하리오 V60 01 같은 원뿔 드리퍼에 끼우거나 전용 스탠드에 얹어 쓴다. 커피 외에 녹차·홍차·정수용으로도 쓴다. 세제·식세기·전자레인지 불가, 사용 후 즉시 헹구고 완전히 건조. 2022-12 출시, 4,950엔.",
+      "img_side_slot": "assets/db/drippers/39arita-cera-filter-001_side.png",
+      "img_top_slot": "assets/db/drippers/39arita-cera-filter-001_top.png",
+      "images": {
+        "side": "assets/db/drippers/39arita-cera-filter-001_side.png",
+        "top": "assets/db/drippers/39arita-cera-filter-001_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 39arita (three rivers) 39아리타 세라 필터 001 (cera filter 001, 종이 불필요) cera filter 001(1~2인 소형) cera filter 001 화이트 계열 도자기 001 (1~2인) φ85×h65mm, 약 90g 다공성 아리타야키 도자기 불필요(세라믹 미세 기공 여과) 느림 종이 없이 미세 기공으로 입자만 걸러 오일을 남기는 세라믹 필터. 하리오 v60 01 같은 원뿔 드리퍼에 끼우거나 전용 스탠드에 얹어 쓴다. 커피 외에 녹차·홍차·정수용으로도 쓴다. 세제·식세기·전자레인지 불가, 사용 후 즉시 헹구고 완전히 건조. 2022-12 출시, 4,950엔."
+    },
+    {
+      "id": "shelbru-june-dripper",
+      "major": "드리퍼",
+      "medium": "Shelbru",
+      "minor": "셸브루 JUNE 더블월 드리퍼 (Shelbru Ultimate Dripper JUNE)",
+      "name": "셸브루 JUNE 더블월 드리퍼 (Shelbru Ultimate Dripper JUNE)",
+      "category": "드리퍼",
+      "brand": "Shelbru",
+      "generation_variant": "JUNE (이중벽 진공 스테인리스, 2026-12 국내 출시)",
+      "model_code": "Ultimate Dripper JUNE — 품번 미확인",
+      "colors": [],
+      "colors_text": "미확인",
+      "spec_size": "1~2인(02 필터) — 치수·무게 미확인",
+      "material": "이중벽 진공 스테인리스 + 내부 세라믹 코팅, 실리콘 아로마 플로·베이스",
+      "compatible_filters": "하리오 V60 02 규격(하이플럭스 V02 등)",
+      "flow_profile": "보통 — 60° 콘·오목 리브 12개",
+      "notes": "2021년 미국 시애틀에서 시작한 브랜드. 예열하지 않은 상태로 93°C·16g/240g 침지 4분을 재면 JUNE은 83.3°C를 유지했고 세라믹·유리·플라스틱 드리퍼는 75~77°C로 떨어졌다(국내 유통사 공개 실험). 진공 이중벽으로 온도 하락 자체를 줄이는 설계다. 하단 실리콘 아로마 플로가 추출액을 중앙으로 모아주고, 베이스를 떼면 하리오 스위치 베이스와 결합된다. 2026-12-16 탐구공구 국내 첫 출시.",
+      "img_side_slot": "assets/db/drippers/shelbru-june-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/shelbru-june-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/shelbru-june-dripper_side.png",
+        "top": "assets/db/drippers/shelbru-june-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 shelbru 셸브루 june 더블월 드리퍼 (shelbru ultimate dripper june) june (이중벽 진공 스테인리스, 2026-12 국내 출시) ultimate dripper june — 품번 미확인 미확인 1~2인(02 필터) — 치수·무게 미확인 이중벽 진공 스테인리스 + 내부 세라믹 코팅, 실리콘 아로마 플로·베이스 하리오 v60 02 규격(하이플럭스 v02 등) 보통 — 60° 콘·오목 리브 12개 2021년 미국 시애틀에서 시작한 브랜드. 예열하지 않은 상태로 93°c·16g/240g 침지 4분을 재면 june은 83.3°c를 유지했고 세라믹·유리·플라스틱 드리퍼는 75~77°c로 떨어졌다(국내 유통사 공개 실험). 진공 이중벽으로 온도 하락 자체를 줄이는 설계다. 하단 실리콘 아로마 플로가 추출액을 중앙으로 모아주고, 베이스를 떼면 하리오 스위치 베이스와 결합된다. 2026-12-16 탐구공구 국내 첫 출시."
+    },
+    {
+      "id": "ceado-hoop-brewer",
+      "major": "드리퍼",
+      "medium": "Ceado",
+      "minor": "체아도 후프 브루어 (Hoop, 방사형 인퓨전)",
+      "name": "체아도 후프 브루어 (Hoop, 방사형 인퓨전)",
+      "category": "드리퍼",
+      "brand": "Ceado",
+      "generation_variant": "Hoop (레이디얼 인퓨전, 2025)",
+      "model_code": "Hoop Coffee Brewer",
+      "colors": [
+        "블랙",
+        "아쿠아마린",
+        "고스트",
+        "핑크 로얄",
+        "오션 브리즈"
+      ],
+      "colors_text": "블랙, 아쿠아마린, 고스트, 핑크 로얄, 오션 브리즈",
+      "spec_size": "Φ130×H86mm, 165g(포장 260g), 최대 원두 20g, 베이스 Φ69mm",
+      "material": "BPA-free 플라스틱 4피스(아우터 루프·플로 타워·받침·종이 필터)",
+      "compatible_filters": "전용 원형 종이 필터",
+      "flow_profile": "방사형 — 플로 타워 측면 구멍으로 물이 커피에 균일 공급",
+      "notes": "이탈리아 체아도가 만든 방사형 인퓨전 브루어. 바깥 링이 물을 담고 중앙 플로 타워 측면 구멍으로 물이 사방에서 스며들어 바이패스 없이 베드를 통과한다. 기술·레시피 개입 없이도 균일 추출이 되도록 만든 것이 목표. 식세기 가능, 베이스가 좁아(6.9cm) 손잡이가 낮은 넓은 서버 필요. 2025 SCA Best New Product 수상.",
+      "img_side_slot": "assets/db/drippers/ceado-hoop-brewer_side.png",
+      "img_top_slot": "assets/db/drippers/ceado-hoop-brewer_top.png",
+      "images": {
+        "side": "assets/db/drippers/ceado-hoop-brewer_side.png",
+        "top": "assets/db/drippers/ceado-hoop-brewer_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 ceado 체아도 후프 브루어 (hoop, 방사형 인퓨전) hoop (레이디얼 인퓨전, 2025) hoop coffee brewer 블랙 아쿠아마린 고스트 핑크 로얄 오션 브리즈 블랙, 아쿠아마린, 고스트, 핑크 로얄, 오션 브리즈 φ130×h86mm, 165g(포장 260g), 최대 원두 20g, 베이스 φ69mm bpa-free 플라스틱 4피스(아우터 루프·플로 타워·받침·종이 필터) 전용 원형 종이 필터 방사형 — 플로 타워 측면 구멍으로 물이 커피에 균일 공급 이탈리아 체아도가 만든 방사형 인퓨전 브루어. 바깥 링이 물을 담고 중앙 플로 타워 측면 구멍으로 물이 사방에서 스며들어 바이패스 없이 베드를 통과한다. 기술·레시피 개입 없이도 균일 추출이 되도록 만든 것이 목표. 식세기 가능, 베이스가 좁아(6.9cm) 손잡이가 낮은 넓은 서버 필요. 2025 sca best new product 수상."
+    },
+    {
+      "id": "notneutral-gino-dripper",
+      "major": "드리퍼",
+      "medium": "notNeutral",
+      "minor": "노타 지노 드리퍼 (notNeutral Gino, 이중벽 유리)",
+      "name": "노타 지노 드리퍼 (notNeutral Gino, 이중벽 유리)",
+      "category": "드리퍼",
+      "brand": "notNeutral",
+      "generation_variant": "Gino(이중벽 붕규산 유리)",
+      "model_code": "Gino Dripper",
+      "colors": [
+        "클리어"
+      ],
+      "colors_text": "클리어",
+      "spec_size": "1~2인 H76×Φ114mm(3in×4.5in), 바닥 3구",
+      "material": "이중벽 붕규산 유리(수작업 블로운)",
+      "compatible_filters": "Gino 전용 종이 필터(별매)",
+      "flow_profile": "보통 — 내부 원뿔 각도 + 바닥 3구",
+      "notes": "내부 원뿔 각도와 바닥 3구로 추출 시간을 맞춘 플랫에 가까운 원뿔. 이중벽이라 슬러리 온도가 유지되고 표면은 뜨겁지 않다. 10oz Lino 머그에 한 잔, 20oz 지노 서버에 여러 잔. 식세기 가능, 중국 제조, $27.",
+      "img_side_slot": "assets/db/drippers/notneutral-gino-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/notneutral-gino-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/notneutral-gino-dripper_side.png",
+        "top": "assets/db/drippers/notneutral-gino-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 notneutral 노타 지노 드리퍼 (notneutral gino, 이중벽 유리) gino(이중벽 붕규산 유리) gino dripper 클리어 1~2인 h76×φ114mm(3in×4.5in), 바닥 3구 이중벽 붕규산 유리(수작업 블로운) gino 전용 종이 필터(별매) 보통 — 내부 원뿔 각도 + 바닥 3구 내부 원뿔 각도와 바닥 3구로 추출 시간을 맞춘 플랫에 가까운 원뿔. 이중벽이라 슬러리 온도가 유지되고 표면은 뜨겁지 않다. 10oz lino 머그에 한 잔, 20oz 지노 서버에 여러 잔. 식세기 가능, 중국 제조, $27."
+    },
+    {
+      "id": "sai-f70-ceramic",
+      "major": "드리퍼",
+      "medium": "Saint Anthony Industries",
+      "minor": "세인트 앤소니 F70 세라믹 드리퍼 (S.A.I. F70)",
+      "name": "세인트 앤소니 F70 세라믹 드리퍼 (S.A.I. F70)",
+      "category": "드리퍼",
+      "brand": "Saint Anthony Industries",
+      "generation_variant": "F70 (플랫바텀 세라믹)",
+      "model_code": "F70-W (화이트)",
+      "colors": [
+        "화이트"
+      ],
+      "colors_text": "화이트",
+      "spec_size": "Φ104×H80mm, 바닥 링 Φ60mm 이상 서버 필요, 약 369g(13oz)",
+      "material": "도자기",
+      "compatible_filters": "F70 전용 종이 필터",
+      "flow_profile": "보통 — 플랫바텀",
+      "notes": "원뿔처럼 변수를 만들지 않는 관대한 플랫바텀으로, 붓기 편차가 커도 일정한 컵이 나온다. 미국 제조, MSRP $27. OREA V3 Large·Fellow Stagg X와 함께 155~185 플랫 계열로 묶여 쓰인다.",
+      "img_side_slot": "assets/db/drippers/sai-f70-ceramic_side.png",
+      "img_top_slot": "assets/db/drippers/sai-f70-ceramic_top.png",
+      "images": {
+        "side": "assets/db/drippers/sai-f70-ceramic_side.png",
+        "top": "assets/db/drippers/sai-f70-ceramic_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 saint anthony industries 세인트 앤소니 f70 세라믹 드리퍼 (s.a.i. f70) f70 (플랫바텀 세라믹) f70-w (화이트) 화이트 φ104×h80mm, 바닥 링 φ60mm 이상 서버 필요, 약 369g(13oz) 도자기 f70 전용 종이 필터 보통 — 플랫바텀 원뿔처럼 변수를 만들지 않는 관대한 플랫바텀으로, 붓기 편차가 커도 일정한 컵이 나온다. 미국 제조, msrp $27. orea v3 large·fellow stagg x와 함께 155~185 플랫 계열로 묶여 쓰인다."
+    },
+    {
+      "id": "chemex-funnex",
+      "major": "드리퍼",
+      "medium": "Chemex",
+      "minor": "케멕스 펀넥스 (Chemex FunNex, 1인용 이중벽)",
+      "name": "케멕스 펀넥스 (Chemex FunNex, 1인용 이중벽)",
+      "category": "드리퍼",
+      "brand": "Chemex",
+      "generation_variant": "FunNex(이중벽 유리)",
+      "model_code": "Funnex (제품번호 4848)",
+      "colors": [
+        "클리어"
+      ],
+      "colors_text": "클리어",
+      "spec_size": "150~440mL, Φ108×H114mm",
+      "material": "이중벽 붕규산 유리 + 실리콘 개스킷",
+      "compatible_filters": "케멕스 FP-2 / FP-2N 본디드 필터(3컵 규격)",
+      "flow_profile": "느림 — 두꺼운 본디드 필터",
+      "notes": "머그·텀블러·보온병 위에 바로 얹는 1인용 케멕스. 실리콘 개스킷이 여러 구경을 잡아 준다. 식세기 가능.",
+      "img_side_slot": "assets/db/drippers/chemex-funnex_side.png",
+      "img_top_slot": "assets/db/drippers/chemex-funnex_top.png",
+      "images": {
+        "side": "assets/db/drippers/chemex-funnex_side.png",
+        "top": "assets/db/drippers/chemex-funnex_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 chemex 케멕스 펀넥스 (chemex funnex, 1인용 이중벽) funnex(이중벽 유리) funnex (제품번호 4848) 클리어 150~440ml, φ108×h114mm 이중벽 붕규산 유리 + 실리콘 개스킷 케멕스 fp-2 / fp-2n 본디드 필터(3컵 규격) 느림 — 두꺼운 본디드 필터 머그·텀블러·보온병 위에 바로 얹는 1인용 케멕스. 실리콘 개스킷이 여러 구경을 잡아 준다. 식세기 가능."
+    },
+    {
+      "id": "espro-bloom-brewer",
+      "major": "드리퍼",
+      "medium": "Espro",
+      "minor": "에스프로 블룸 푸어오버 브루어 (BLOOM)",
+      "name": "에스프로 블룸 푸어오버 브루어 (BLOOM)",
+      "category": "드리퍼",
+      "brand": "Espro",
+      "generation_variant": "BLOOM (1,502홀 메탈 필터)",
+      "model_code": "BLOOM Pour Over Brewer",
+      "colors": [],
+      "colors_text": "미확인",
+      "spec_size": "1~2인(약 500mL)",
+      "material": "스테인리스(1,502개 정밀 에칭 홀 메탈 필터) + 실리콘 열 슬리브(공기 주머니 136개)",
+      "compatible_filters": "메탈 단독 또는 전용 종이 필터 겸용",
+      "flow_profile": "빠름 — 컵에서 recessed 베드로 물이 모이는 구조",
+      "notes": "바닥을 오목하게 내린 베드와 홀이 벌어진(fared) 메탈 필터로 2분 안에 SCA 골든컵 9oz를 뽑는 것을 목표로 설계. 종이를 쓰지 않아도 되고 쓰면 더 깔끔해진다. 2020 SCA Best New Product. 캐나다.",
+      "img_side_slot": "assets/db/drippers/espro-bloom-brewer_side.png",
+      "img_top_slot": "assets/db/drippers/espro-bloom-brewer_top.png",
+      "images": {
+        "side": "assets/db/drippers/espro-bloom-brewer_side.png",
+        "top": "assets/db/drippers/espro-bloom-brewer_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 espro 에스프로 블룸 푸어오버 브루어 (bloom) bloom (1,502홀 메탈 필터) bloom pour over brewer 미확인 1~2인(약 500ml) 스테인리스(1,502개 정밀 에칭 홀 메탈 필터) + 실리콘 열 슬리브(공기 주머니 136개) 메탈 단독 또는 전용 종이 필터 겸용 빠름 — 컵에서 recessed 베드로 물이 모이는 구조 바닥을 오목하게 내린 베드와 홀이 벌어진(fared) 메탈 필터로 2분 안에 sca 골든컵 9oz를 뽑는 것을 목표로 설계. 종이를 쓰지 않아도 되고 쓰면 더 깔끔해진다. 2020 sca best new product. 캐나다."
+    },
+    {
+      "id": "sinloy-ud71-donut-dripper",
+      "major": "드리퍼",
+      "medium": "Sinloy (辛鹿)",
+      "minor": "신로이 도넛 드리퍼 UD71 (5mm 트라이탄)",
+      "name": "신로이 도넛 드리퍼 UD71 (5mm 트라이탄)",
+      "category": "드리퍼",
+      "brand": "Sinloy (辛鹿)",
+      "generation_variant": "UD71 (71° 플랫·도넛 바닥)",
+      "model_code": "UD71",
+      "colors": [
+        "스모크",
+        "클리어 등"
+      ],
+      "colors_text": "스모크, 클리어 등",
+      "spec_size": "1~2인(12g~), 155 케이크/웨이브 필터",
+      "material": "트라이탄(본체 두께 약 5mm)",
+      "compatible_filters": "케이크/웨이브 155 필터",
+      "flow_profile": "보통~빠름 — 71° 벽 + U자 도넛 바닥",
+      "notes": "2022 WBrC 챔피언 쉬스위안(徐詩媛) 설계. 겉보기엔 플랫바텀인데 바닥이 U자로 둥글어 모서리에 미분이 쌓이지 않고 대류가 고르다. 5mm 두께의 트라이탄이라 보온·내구성이 좋고 가격이 낮아(60~70위안대) 국내외에서 화제가 됐다. 중국.",
+      "img_side_slot": "assets/db/drippers/sinloy-ud71-donut-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/sinloy-ud71-donut-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/sinloy-ud71-donut-dripper_side.png",
+        "top": "assets/db/drippers/sinloy-ud71-donut-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 sinloy (辛鹿) 신로이 도넛 드리퍼 ud71 (5mm 트라이탄) ud71 (71° 플랫·도넛 바닥) ud71 스모크 클리어 등 스모크, 클리어 등 1~2인(12g~), 155 케이크/웨이브 필터 트라이탄(본체 두께 약 5mm) 케이크/웨이브 155 필터 보통~빠름 — 71° 벽 + u자 도넛 바닥 2022 wbrc 챔피언 쉬스위안(徐詩媛) 설계. 겉보기엔 플랫바텀인데 바닥이 u자로 둥글어 모서리에 미분이 쌓이지 않고 대류가 고르다. 5mm 두께의 트라이탄이라 보온·내구성이 좋고 가격이 낮아(60~70위안대) 국내외에서 화제가 됐다. 중국."
+    },
+    {
+      "id": "contour-drip",
+      "major": "드리퍼",
+      "medium": "inputoutput.coffee × Roastwork",
+      "minor": "컨투어 드립 (Contour Drip, inputoutput.coffee × Roastwork)",
+      "name": "컨투어 드립 (Contour Drip, inputoutput.coffee × Roastwork)",
+      "category": "드리퍼",
+      "brand": "inputoutput.coffee × Roastwork",
+      "generation_variant": "Contour Drip (세라믹 칼라 + 실리콘 베이스 2종)",
+      "model_code": "Contour Drip",
+      "colors": [],
+      "colors_text": "미확인",
+      "spec_size": "1~2인 — 치수 미확인",
+      "material": "상부 세라믹 칼라 + 하부 실리콘 컨투어 베이스 2종(캐년·리플)",
+      "compatible_filters": "원뿔형(Sibarist FAST Cone 등) — 유통 표기",
+      "flow_profile": "가변 — 베이스 교체(캐년=빠름·리브 6개, 리플=보통)",
+      "notes": "2022 WBrC 멜버른에서 처음 공개되고 2026 WBrC 브뤼셀 3위(바비스 콩)가 쓴 모델. 상부 세라믹 칼라가 열을 잡아 산미·향을 살리고 하부 실리콘 베이스가 열을 덜 잡아 과추출을 막는 이중 소재 구조다. 분쇄·원두를 층으로 나눠 넣는 '샌드위치 추출'용 베이스 교체가 핵심. HK$429.",
+      "img_side_slot": "assets/db/drippers/contour-drip_side.png",
+      "img_top_slot": "assets/db/drippers/contour-drip_top.png",
+      "images": {
+        "side": "assets/db/drippers/contour-drip_side.png",
+        "top": "assets/db/drippers/contour-drip_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 inputoutput.coffee × roastwork 컨투어 드립 (contour drip, inputoutput.coffee × roastwork) contour drip (세라믹 칼라 + 실리콘 베이스 2종) contour drip 미확인 1~2인 — 치수 미확인 상부 세라믹 칼라 + 하부 실리콘 컨투어 베이스 2종(캐년·리플) 원뿔형(sibarist fast cone 등) — 유통 표기 가변 — 베이스 교체(캐년=빠름·리브 6개, 리플=보통) 2022 wbrc 멜버른에서 처음 공개되고 2026 wbrc 브뤼셀 3위(바비스 콩)가 쓴 모델. 상부 세라믹 칼라가 열을 잡아 산미·향을 살리고 하부 실리콘 베이스가 열을 덜 잡아 과추출을 막는 이중 소재 구조다. 분쇄·원두를 층으로 나눠 넣는 '샌드위치 추출'용 베이스 교체가 핵심. hk$429."
+    },
+    {
+      "id": "mk-dripper",
+      "major": "드리퍼",
+      "medium": "MK Studio (mk studio)",
+      "minor": "MK 포셀린 드리퍼 (MK Dripper, 오닉스 에디션 등)",
+      "name": "MK 포셀린 드리퍼 (MK Dripper, 오닉스 에디션 등)",
+      "category": "드리퍼",
+      "brand": "MK Studio (mk studio)",
+      "generation_variant": "MK Dripper(코펜하겐 수작업 포슬린)",
+      "model_code": "MK Dripper / MK Dripper & Plate (Onyx Edition)",
+      "colors": [
+        "오닉스 한정 컬러 등"
+      ],
+      "colors_text": "오닉스 한정 컬러 등",
+      "spec_size": "1~3인, 약 330g",
+      "material": "도자기(코펜하겐 수작업)",
+      "compatible_filters": "시바리스트 종이 필터",
+      "flow_profile": "빠름 — 185 플랫 + 바닥 5개 배수구 + 중앙 돌출",
+      "notes": "칼리타 웨이브 185의 플랫 구조를 현대화한 드리퍼. 바닥에 솟은 혹과 큰 배수구 5개를 더해 플랫의 균형과 원뿔의 빠른 흐름을 함께 낸다. 덴마크에서 마그달레나·미할 부부가 수작업 제작, 2022 WBrC 준우승(엘리카 리프티) 장비. 식세기 가능, $100(오닉스 에디션).",
+      "img_side_slot": "assets/db/drippers/mk-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/mk-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/mk-dripper_side.png",
+        "top": "assets/db/drippers/mk-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 mk studio (mk studio) mk 포셀린 드리퍼 (mk dripper, 오닉스 에디션 등) mk dripper(코펜하겐 수작업 포슬린) mk dripper / mk dripper & plate (onyx edition) 오닉스 한정 컬러 등 1~3인, 약 330g 도자기(코펜하겐 수작업) 시바리스트 종이 필터 빠름 — 185 플랫 + 바닥 5개 배수구 + 중앙 돌출 칼리타 웨이브 185의 플랫 구조를 현대화한 드리퍼. 바닥에 솟은 혹과 큰 배수구 5개를 더해 플랫의 균형과 원뿔의 빠른 흐름을 함께 낸다. 덴마크에서 마그달레나·미할 부부가 수작업 제작, 2022 wbrc 준우승(엘리카 리프티) 장비. 식세기 가능, $100(오닉스 에디션)."
+    },
+    {
+      "id": "chemex-classic-10cup",
+      "major": "드리퍼",
+      "medium": "Chemex",
+      "minor": "케멕스 클래식 10컵 (Chemex Classic 10 Cup, CM-10A)",
+      "name": "케멕스 클래식 10컵 (Chemex Classic 10 Cup, CM-10A)",
+      "category": "드리퍼",
+      "brand": "Chemex",
+      "generation_variant": "Classic · 10컵",
+      "model_code": "CM-10A",
+      "colors": [
+        "투명 유리 + 나무 칼라·가죽 끈"
+      ],
+      "colors_text": "투명 유리 + 나무 칼라·가죽 끈",
+      "spec_size": "10컵 1,500mL(국내 표기 9~12컵) — Φ130×H235mm",
+      "material": "붕규산 유리, 나무 칼라, 가죽 끈",
+      "compatible_filters": "케멕스 전용 본디드 필터(FSU-100·FS-100·FP-1 등)",
+      "flow_profile": "느림 — 두꺼운 필터·일체형 목",
+      "notes": "케멕스 클래식 최대 사이즈. 국내 2012-08 출시, 직화 금지. 3·6·8컵과 같은 모래시계 형상.",
+      "img_side_slot": "assets/db/drippers/chemex-classic-10cup_side.png",
+      "img_top_slot": "assets/db/drippers/chemex-classic-10cup_top.png",
+      "images": {
+        "side": "assets/db/drippers/chemex-classic-10cup_side.png",
+        "top": "assets/db/drippers/chemex-classic-10cup_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 chemex 케멕스 클래식 10컵 (chemex classic 10 cup, cm-10a) classic · 10컵 cm-10a 투명 유리 + 나무 칼라·가죽 끈 10컵 1,500ml(국내 표기 9~12컵) — φ130×h235mm 붕규산 유리, 나무 칼라, 가죽 끈 케멕스 전용 본디드 필터(fsu-100·fs-100·fp-1 등) 느림 — 두꺼운 필터·일체형 목 케멕스 클래식 최대 사이즈. 국내 2012-08 출시, 직화 금지. 3·6·8컵과 같은 모래시계 형상."
+    },
+    {
+      "id": "zero-japan-bee-house-dripper",
+      "major": "드리퍼",
+      "medium": "Zero Japan",
+      "minor": "제로재팬 비하우스 세라믹 드리퍼 (ZERO JAPAN BEE HOUSE)",
+      "name": "제로재팬 비하우스 세라믹 드리퍼 (ZERO JAPAN BEE HOUSE)",
+      "category": "드리퍼",
+      "brand": "Zero Japan",
+      "generation_variant": "BEE HOUSE(2018년 미국에서 ZERO JAPAN으로 개명)",
+      "model_code": "BEE HOUSE 드리퍼 사이즈 2 / 4 — 품번 미확인",
+      "colors": [
+        "파스텔 다색(블랙 등)"
+      ],
+      "colors_text": "파스텔 다색(블랙 등)",
+      "spec_size": "1~4인 W152×D117×H103mm — 국내에는 1~2인용 소로도 유통",
+      "material": "도자기(미노야키)",
+      "compatible_filters": "#2·#4 원뿔형 종이 필터(유통 표기) — 사다리꼴 101/102 표기도 있어 구매 전 확인",
+      "flow_profile": "보통 — 하단 2구",
+      "notes": "미노야키 도자기 브랜드. 옆면 피크 홀로 잔량을 확인하고 하단 2구로 배출한다. 손잡이 없이 쥐기 좋은 형태. 손세척 권장(식세기·전자레인지 가능). 납·카드뮴 불검출 인증. 국내 1~2인용 소 22,000원.",
+      "img_side_slot": "assets/db/drippers/zero-japan-bee-house-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/zero-japan-bee-house-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/zero-japan-bee-house-dripper_side.png",
+        "top": "assets/db/drippers/zero-japan-bee-house-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 zero japan 제로재팬 비하우스 세라믹 드리퍼 (zero japan bee house) bee house(2018년 미국에서 zero japan으로 개명) bee house 드리퍼 사이즈 2 / 4 — 품번 미확인 파스텔 다색(블랙 등) 1~4인 w152×d117×h103mm — 국내에는 1~2인용 소로도 유통 도자기(미노야키) #2·#4 원뿔형 종이 필터(유통 표기) — 사다리꼴 101/102 표기도 있어 구매 전 확인 보통 — 하단 2구 미노야키 도자기 브랜드. 옆면 피크 홀로 잔량을 확인하고 하단 2구로 배출한다. 손잡이 없이 쥐기 좋은 형태. 손세척 권장(식세기·전자레인지 가능). 납·카드뮴 불검출 인증. 국내 1~2인용 소 22,000원."
+    },
+    {
+      "id": "bodum-pour-over-mesh",
+      "major": "드리퍼",
+      "medium": "Bodum",
+      "minor": "보덤 푸어오버 커피메이커 (Bodum Pour Over, 메탈 필터)",
+      "name": "보덤 푸어오버 커피메이커 (Bodum Pour Over, 메탈 필터)",
+      "category": "드리퍼",
+      "brand": "Bodum",
+      "generation_variant": "Pour Over Coffee Maker(메시 일체형)",
+      "model_code": "0.5L(4컵) / 1.0L(8컵) — 품번 미확인",
+      "colors": [
+        "클리어 유리 + 코르크·실리콘 밴드"
+      ],
+      "colors_text": "클리어 유리 + 코르크·실리콘 밴드",
+      "spec_size": "0.5L(4컵) / 1.0L(8컵)",
+      "material": "붕규산 유리 카라페 + 스테인리스 영구 메시 필터",
+      "compatible_filters": "불필요(스테인리스 메시)",
+      "flow_profile": "빠름 — 메시",
+      "notes": "유리 카라페에 메시 필터를 얹은 일체형. 종이 없이 오일을 남긴다. 수치(무게·지름)와 품번은 공식 페이지에서 확인하지 못해 제공 카탈로그 기준으로만 적었다(2026-12-17).",
+      "img_side_slot": "assets/db/drippers/bodum-pour-over-mesh_side.png",
+      "img_top_slot": "assets/db/drippers/bodum-pour-over-mesh_top.png",
+      "images": {
+        "side": "assets/db/drippers/bodum-pour-over-mesh_side.png",
+        "top": "assets/db/drippers/bodum-pour-over-mesh_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 bodum 보덤 푸어오버 커피메이커 (bodum pour over, 메탈 필터) pour over coffee maker(메시 일체형) 0.5l(4컵) / 1.0l(8컵) — 품번 미확인 클리어 유리 + 코르크·실리콘 밴드 0.5l(4컵) / 1.0l(8컵) 붕규산 유리 카라페 + 스테인리스 영구 메시 필터 불필요(스테인리스 메시) 빠름 — 메시 유리 카라페에 메시 필터를 얹은 일체형. 종이 없이 오일을 남긴다. 수치(무게·지름)와 품번은 공식 페이지에서 확인하지 못해 제공 카탈로그 기준으로만 적었다(2026-12-17)."
+    },
+    {
+      "id": "stanley-perfect-brew-pour-over",
+      "major": "드리퍼",
+      "medium": "Stanley",
+      "minor": "스탠리 클래식 퍼펙트-브루 푸어오버 (Stanley Classic Perfect-Brew)",
+      "name": "스탠리 클래식 퍼펙트-브루 푸어오버 (Stanley Classic Perfect-Brew)",
+      "category": "드리퍼",
+      "brand": "Stanley",
+      "generation_variant": "Classic Perfect-Brew(아웃도어)",
+      "model_code": "Perfect-Brew Pour Over — 품번 미확인",
+      "colors": [
+        "스테인리스"
+      ],
+      "colors_text": "스테인리스",
+      "spec_size": "약 591mL(20oz)",
+      "material": "스테인리스 이중 메시 필터",
+      "compatible_filters": "불필요(이중 스테인리스 메시)",
+      "flow_profile": "빠름~보통",
+      "notes": "캠핑·아웃도어용 영구 필터 드리퍼. 치수·품번은 공식 페이지에서 확인하지 못해 제공 카탈로그 기준으로만 적었다(2026-12-17).",
+      "img_side_slot": "assets/db/drippers/stanley-perfect-brew-pour-over_side.png",
+      "img_top_slot": "assets/db/drippers/stanley-perfect-brew-pour-over_top.png",
+      "images": {
+        "side": "assets/db/drippers/stanley-perfect-brew-pour-over_side.png",
+        "top": "assets/db/drippers/stanley-perfect-brew-pour-over_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 stanley 스탠리 클래식 퍼펙트-브루 푸어오버 (stanley classic perfect-brew) classic perfect-brew(아웃도어) perfect-brew pour over — 품번 미확인 스테인리스 약 591ml(20oz) 스테인리스 이중 메시 필터 불필요(이중 스테인리스 메시) 빠름~보통 캠핑·아웃도어용 영구 필터 드리퍼. 치수·품번은 공식 페이지에서 확인하지 못해 제공 카탈로그 기준으로만 적었다(2026-12-17)."
+    },
+    {
+      "id": "beanplus-filterless-dripper",
+      "major": "드리퍼",
+      "medium": "Beanplus",
+      "minor": "빈플러스 올인원 필터리스 드리퍼 (Beanplus TV03)",
+      "name": "빈플러스 올인원 필터리스 드리퍼 (Beanplus TV03)",
+      "category": "드리퍼",
+      "brand": "Beanplus",
+      "generation_variant": "올인원 필터리스(이중 메탈메시)",
+      "model_code": "TV03 등",
+      "colors": [
+        "스테인리스"
+      ],
+      "colors_text": "스테인리스",
+      "spec_size": "1~4인(600mL 서버 세트)",
+      "material": "스테인리스·티타늄 이중 메탈메시",
+      "compatible_filters": "불필요(이중 메탈메시)",
+      "flow_profile": "보통",
+      "notes": "국내 빈플러스의 종이 없는 이중 메시 드리퍼. 17주년 에디션 등 파생이 있고 서버 세트로 유통된다. 세부 치수·품번은 제공 카탈로그 기준(2026-12-17).",
+      "img_side_slot": "assets/db/drippers/beanplus-filterless-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/beanplus-filterless-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/beanplus-filterless-dripper_side.png",
+        "top": "assets/db/drippers/beanplus-filterless-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 beanplus 빈플러스 올인원 필터리스 드리퍼 (beanplus tv03) 올인원 필터리스(이중 메탈메시) tv03 등 스테인리스 1~4인(600ml 서버 세트) 스테인리스·티타늄 이중 메탈메시 불필요(이중 메탈메시) 보통 국내 빈플러스의 종이 없는 이중 메시 드리퍼. 17주년 에디션 등 파생이 있고 서버 세트로 유통된다. 세부 치수·품번은 제공 카탈로그 기준(2026-12-17)."
+    },
+    {
+      "id": "melodrip-colum-mini",
+      "major": "드리퍼",
+      "medium": "Melodrip",
+      "minor": "멜로드립 콜럼 미니 드리퍼 (Melodrip COLUM, 단종)",
+      "name": "멜로드립 콜럼 미니 드리퍼 (Melodrip COLUM, 단종)",
+      "category": "드리퍼",
+      "brand": "Melodrip",
+      "generation_variant": "COLUM Mini(제로바이패스·단종)",
+      "model_code": "COLUM Mini Dripper",
+      "colors": [
+        "스테인리스 + 붕규산 유리"
+      ],
+      "colors_text": "스테인리스 + 붕규산 유리",
+      "spec_size": "싱글도징 12~15g",
+      "material": "304 스테인리스 스틸 + 붕규산 실험실 유리 챔버",
+      "compatible_filters": "60° 원추형(V60·카펙), 카펙 미니 필터",
+      "flow_profile": "느림 — 제로바이패스(Unified Flow)",
+      "notes": "멜로드립(물분산 스틱) 제작사의 본체 드리퍼. 원추형의 선명함과 제로바이패스 바디를 겹치려는 'Unified Flow' 설계. 현재 단종이고 재출시 대기 상태. 치수는 제공 카탈로그 기준(2026-12-17).",
+      "img_side_slot": "assets/db/drippers/melodrip-colum-mini_side.png",
+      "img_top_slot": "assets/db/drippers/melodrip-colum-mini_top.png",
+      "images": {
+        "side": "assets/db/drippers/melodrip-colum-mini_side.png",
+        "top": "assets/db/drippers/melodrip-colum-mini_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 melodrip 멜로드립 콜럼 미니 드리퍼 (melodrip colum, 단종) colum mini(제로바이패스·단종) colum mini dripper 스테인리스 + 붕규산 유리 싱글도징 12~15g 304 스테인리스 스틸 + 붕규산 실험실 유리 챔버 60° 원추형(v60·카펙), 카펙 미니 필터 느림 — 제로바이패스(unified flow) 멜로드립(물분산 스틱) 제작사의 본체 드리퍼. 원추형의 선명함과 제로바이패스 바디를 겹치려는 'unified flow' 설계. 현재 단종이고 재출시 대기 상태. 치수는 제공 카탈로그 기준(2026-12-17)."
+    },
+    {
+      "id": "sworksdesign-bottomless-dripper",
+      "major": "드리퍼",
+      "medium": "Sworksdesign",
+      "minor": "스웍스디자인 바텀리스 드리퍼 (Sworksdesign Bottomless)",
+      "name": "스웍스디자인 바텀리스 드리퍼 (Sworksdesign Bottomless)",
+      "category": "드리퍼",
+      "brand": "Sworksdesign",
+      "generation_variant": "Bottomless(니들밸브·스크린 6종)",
+      "model_code": "Bottomless Dripper",
+      "colors": [
+        "스테인리스"
+      ],
+      "colors_text": "스테인리스",
+      "spec_size": "1인용 10~18g",
+      "material": "스테인리스(니들밸브 + 교체 메탈 스크린 6종)",
+      "compatible_filters": "155 플랫·웨이브 필터",
+      "flow_profile": "가변 — 하단 니들밸브 회전으로 미세 조절",
+      "notes": "하단 니들밸브로 유속을 미세 조절하고 스크린 6종을 바꿔 흐름을 설계하는 하이엔드 모듈형 플랫 드리퍼. 미국 소량 제작. 치수·가격은 제공 카탈로그 기준(2026-12-17).",
+      "img_side_slot": "assets/db/drippers/sworksdesign-bottomless-dripper_side.png",
+      "img_top_slot": "assets/db/drippers/sworksdesign-bottomless-dripper_top.png",
+      "images": {
+        "side": "assets/db/drippers/sworksdesign-bottomless-dripper_side.png",
+        "top": "assets/db/drippers/sworksdesign-bottomless-dripper_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 sworksdesign 스웍스디자인 바텀리스 드리퍼 (sworksdesign bottomless) bottomless(니들밸브·스크린 6종) bottomless dripper 스테인리스 1인용 10~18g 스테인리스(니들밸브 + 교체 메탈 스크린 6종) 155 플랫·웨이브 필터 가변 — 하단 니들밸브 회전으로 미세 조절 하단 니들밸브로 유속을 미세 조절하고 스크린 6종을 바꿔 흐름을 설계하는 하이엔드 모듈형 플랫 드리퍼. 미국 소량 제작. 치수·가격은 제공 카탈로그 기준(2026-12-17)."
+    },
+    {
       "id": "cafec-flower-ceramic-01",
       "major": "드리퍼",
       "medium": "CAFEC",
@@ -6727,9 +8182,9 @@
       "colors_text": "화이트, 블랙 (도자기) + 너도밤나무 링",
       "spec_size": "본체 약 Ø90×H95mm, 약 200g; 나무 링 Ø110×H10mm 약 40g, 1~3인",
       "material": "도자기 + 너도밤나무",
-      "compatible_filters": "원뿔형 종이 필터",
+      "compatible_filters": "사다리꼴(칼리타 102·103, 멜리타 1×2·1×4) — 원뿔형 아님",
       "flow_profile": "느림 (도넛형 계단 벽·구멍)",
-      "notes": "도넛 모양 원형 드리퍼. 2016년 바닥 구멍을 1mm 키운 개정판.",
+      "notes": "도넛 모양 원형 드리퍼. 2016년 바닥 구멍을 1mm 키운 개정판. 쿠라스 가이드 기준 필터는 원뿔이 아니라 사다리꼴(다량은 칼리타 103·멜리타 1×4, 소량은 102·1×2)이며, 밑변 4cm가 되게 115°로 접어 쓴다. 중·강배전 18~19g·200g·88°C 4회 주수 레시피로 2분 20~30초, 추출량 약 165g이 기준. 초기 등록값의 '원뿔형 필터' 표기를 쿠라스·제조사 가이드에 맞춰 고침.",
       "img_side_slot": "assets/db/drippers/torch-donut_side.png",
       "img_top_slot": "assets/db/drippers/torch-donut_top.png",
       "images": {
@@ -6738,7 +8193,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 torch 토치 도넛 (torch donut) 2016 개정 (구멍 +1mm) 미확인 화이트 블랙 (도자기) + 너도밤나무 링 화이트, 블랙 (도자기) + 너도밤나무 링 본체 약 ø90×h95mm, 약 200g; 나무 링 ø110×h10mm 약 40g, 1~3인 도자기 + 너도밤나무 원뿔형 종이 필터 느림 (도넛형 계단 벽·구멍) 도넛 모양 원형 드리퍼. 2016년 바닥 구멍을 1mm 키운 개정판."
+      "search_text": "드리퍼 torch 토치 도넛 (torch donut) 2016 개정 (구멍 +1mm) 미확인 화이트 블랙 (도자기) + 너도밤나무 링 화이트, 블랙 (도자기) + 너도밤나무 링 본체 약 ø90×h95mm, 약 200g; 나무 링 ø110×h10mm 약 40g, 1~3인 도자기 + 너도밤나무 사다리꼴(칼리타 102·103, 멜리타 1×2·1×4) — 원뿔형 아님 느림 (도넛형 계단 벽·구멍) 도넛 모양 원형 드리퍼. 2016년 바닥 구멍을 1mm 키운 개정판. 쿠라스 가이드 기준 필터는 원뿔이 아니라 사다리꼴(다량은 칼리타 103·멜리타 1×4, 소량은 102·1×2)이며, 밑변 4cm가 되게 115°로 접어 쓴다. 중·강배전 18~19g·200g·88°c 4회 주수 레시피로 2분 20~30초, 추출량 약 165g이 기준. 초기 등록값의 '원뿔형 필터' 표기를 쿠라스·제조사 가이드에 맞춰 고침."
     },
     {
       "id": "hario-suiren-02",
@@ -7494,6 +8949,93 @@
       "owned": false,
       "app_default": false,
       "search_text": "침출장비 dragonfly design center 드래곤플라이 트라이스핀 빅 fs 플랫 트랜짓 390ml 세트 (드리퍼+베이스) 플랫바텀 / tri-spin big fs transit(스위치) tri-spin big fs flat transit 390ml (품번 미확인) 미확인 390ml (1~4컵) 드리퍼 φ115×h90mm·하단 φ60mm, 세트 430g(포장 910g) / 베이스 110×112×78mm 드리퍼 뉴 본차이나(내열 120°c) / 베이스 pc·abs, 316l 스테인리스, 실리카 220 플랫바텀 필터(dragonfly 전용, 별매) 보통 2026 wbrc 무대에서 여러 국가 대표가 사용한 하이브리드 브루어. 손잡이로 침지·하이브리드·퍼콜레이션을 오가며, 리브 20개와 트라이스핀 중공 베이스로 대용량에서도 배출이 고름. 390은 전용 220 필터. 112달러(slow pour)."
+    },
+    {
+      "id": "hario-v60-mugen-x-switch-02",
+      "major": "침출장비",
+      "medium": "HARIO",
+      "minor": "하리오 무겐 × 스위치 02 (MUGEN x SWITCH Dripper, MUSD-02-B)",
+      "name": "하리오 무겐 × 스위치 02 (MUGEN x SWITCH Dripper, MUSD-02-B)",
+      "category": "침출장비",
+      "brand": "HARIO",
+      "generation_variant": "MUGEN×SWITCH 공식 결합형(2025~)",
+      "model_code": "MUSD-02-B",
+      "colors": [
+        "블랙"
+      ],
+      "colors_text": "블랙",
+      "spec_size": "02 (완성 용량 200mL) W116×L118×H133mm·Φ116mm, 개별박스 포함 약 250g",
+      "material": "AS 수지(드리퍼) + 실리콘 러버(베이스), PCT 수지(스위치) + 스테인리스 볼",
+      "compatible_filters": "하리오 V60 02 필터(미동봉)",
+      "flow_profile": "보통 — 밸브로 퍼콜레이션·침지 전환",
+      "notes": "무겐 상단 콘(별형 홈·평평한 벽)에 스위치 하단 밸브를 공식 결합한 모델. 추출 도중 손잡이를 돌려 퍼콜레이션과 침지를 오갈 수 있고, 별형 홈이 채널링을 줄인다. 일본 제조, 유럽 권장소비자가 €39,70(VAT 별도). 종이 필터 미동봉.",
+      "img_side_slot": "assets/db/drippers/hario-v60-mugen-x-switch-02_side.png",
+      "img_top_slot": "assets/db/drippers/hario-v60-mugen-x-switch-02_top.png",
+      "images": {
+        "side": "assets/db/drippers/hario-v60-mugen-x-switch-02_side.png",
+        "top": "assets/db/drippers/hario-v60-mugen-x-switch-02_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "침출장비 hario 하리오 무겐 × 스위치 02 (mugen x switch dripper, musd-02-b) mugen×switch 공식 결합형(2025~) musd-02-b 블랙 02 (완성 용량 200ml) w116×l118×h133mm·φ116mm, 개별박스 포함 약 250g as 수지(드리퍼) + 실리콘 러버(베이스), pct 수지(스위치) + 스테인리스 볼 하리오 v60 02 필터(미동봉) 보통 — 밸브로 퍼콜레이션·침지 전환 무겐 상단 콘(별형 홈·평평한 벽)에 스위치 하단 밸브를 공식 결합한 모델. 추출 도중 손잡이를 돌려 퍼콜레이션과 침지를 오갈 수 있고, 별형 홈이 채널링을 줄인다. 일본 제조, 유럽 권장소비자가 €39,70(vat 별도). 종이 필터 미동봉."
+    },
+    {
+      "id": "weber-bird-brewer",
+      "major": "침출장비",
+      "medium": "Weber Workshops",
+      "minor": "웨버 워크샵 더 버드 (The BIRD, 피스톤 진공 노바이패스)",
+      "name": "웨버 워크샵 더 버드 (The BIRD, 피스톤 진공 노바이패스)",
+      "category": "침출장비",
+      "brand": "Weber Workshops",
+      "generation_variant": "The BIRD (Brew In Reverse Direction)",
+      "model_code": "The BIRD — 메탈 핸들 / 글래스 핸들",
+      "colors": [
+        "글래스 챔버 + 스테인리스·황동·아노다이즈 알루미늄"
+      ],
+      "colors_text": "글래스 챔버 + 스테인리스·황동·아노다이즈 알루미늄",
+      "spec_size": "원두 20~35g, 물 400g까지 → 추출액 최대 350mL. Φ85×H177.8mm, 약 830g",
+      "material": "붕규산 유리 챔버 + 316 스테인리스 포드, 304 드라이브 샤프트, 황동 윙너트·크라운, 아노다이즈 알루미늄 캡·핸들",
+      "compatible_filters": "포드용 스테인리스 메시(기본) + 아바카 종이 필터 300매 동봉",
+      "flow_profile": "제로바이패스 — 피스톤으로 진공을 걸어 역방향 배출",
+      "notes": "웨버 워크샵과 크리스토퍼 플레히트너가 1년 넘게 다듬은 첫 브루어. 클로(Claw)가 침지 중 교반하고, 위로 당길 때 포드 가장자리에 힘을 고르게 분산해 진공 압력을 일정하게 유지한다. 빠른 추출부터 하룻밤 콜드브루까지 같은 기기로 가능. 드립 캐처 포함, 대만 제조. 유통가 $590(캐나다 리테일러, 2026-12).",
+      "img_side_slot": "assets/db/drippers/weber-bird-brewer_side.png",
+      "img_top_slot": "assets/db/drippers/weber-bird-brewer_top.png",
+      "images": {
+        "side": "assets/db/drippers/weber-bird-brewer_side.png",
+        "top": "assets/db/drippers/weber-bird-brewer_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "침출장비 weber workshops 웨버 워크샵 더 버드 (the bird, 피스톤 진공 노바이패스) the bird (brew in reverse direction) the bird — 메탈 핸들 / 글래스 핸들 글래스 챔버 + 스테인리스·황동·아노다이즈 알루미늄 원두 20~35g, 물 400g까지 → 추출액 최대 350ml. φ85×h177.8mm, 약 830g 붕규산 유리 챔버 + 316 스테인리스 포드, 304 드라이브 샤프트, 황동 윙너트·크라운, 아노다이즈 알루미늄 캡·핸들 포드용 스테인리스 메시(기본) + 아바카 종이 필터 300매 동봉 제로바이패스 — 피스톤으로 진공을 걸어 역방향 배출 웨버 워크샵과 크리스토퍼 플레히트너가 1년 넘게 다듬은 첫 브루어. 클로(claw)가 침지 중 교반하고, 위로 당길 때 포드 가장자리에 힘을 고르게 분산해 진공 압력을 일정하게 유지한다. 빠른 추출부터 하룻밤 콜드브루까지 같은 기기로 가능. 드립 캐처 포함, 대만 제조. 유통가 $590(캐나다 리테일러, 2026-12)."
+    },
+    {
+      "id": "bonavita-bv4000",
+      "major": "침출장비",
+      "medium": "Bonavita",
+      "minor": "보나비타 포셀린 침지식 드리퍼 (Bonavita BV4000)",
+      "name": "보나비타 포셀린 침지식 드리퍼 (Bonavita BV4000)",
+      "category": "침출장비",
+      "brand": "Bonavita",
+      "generation_variant": "BV4000(단종)",
+      "model_code": "BV4000",
+      "colors": [
+        "화이트 계열 도자기"
+      ],
+      "colors_text": "화이트 계열 도자기",
+      "spec_size": "1~2인(최대 473mL)",
+      "material": "도자기 본체 + 스위치 밸브",
+      "compatible_filters": "멜리타·칼리타 102 사다리꼴 필터",
+      "flow_profile": "밸브 — 닫으면 침지, 열면 배출",
+      "notes": "세라믹 바디에 밸브를 단 초기 침지식 드리퍼로 단종 뒤 중고 시장에서 인기. 세부 치수는 제공 카탈로그 기준(2026-12-17).",
+      "img_side_slot": "assets/db/drippers/bonavita-bv4000_side.png",
+      "img_top_slot": "assets/db/drippers/bonavita-bv4000_top.png",
+      "images": {
+        "side": "assets/db/drippers/bonavita-bv4000_side.png",
+        "top": "assets/db/drippers/bonavita-bv4000_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "침출장비 bonavita 보나비타 포셀린 침지식 드리퍼 (bonavita bv4000) bv4000(단종) bv4000 화이트 계열 도자기 1~2인(최대 473ml) 도자기 본체 + 스위치 밸브 멜리타·칼리타 102 사다리꼴 필터 밸브 — 닫으면 침지, 열면 배출 세라믹 바디에 밸브를 단 초기 침지식 드리퍼로 단종 뒤 중고 시장에서 인기. 세부 치수는 제공 카탈로그 기준(2026-12-17)."
     },
     {
       "id": "nextlevel-pulsar",
