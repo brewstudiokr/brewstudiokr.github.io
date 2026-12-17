@@ -1080,7 +1080,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .thumb-media{padding:6px;box-sizing:border-box}
 
 /* ===== 원두 / 물 — 장비 등록과 같은 카드 구도 + 국기 · 브랜드 마크 썸네일 ===== */
-.seg.gear-tabs.bean-tabs{grid-template-columns:repeat(2,1fr)}
+.seg.gear-tabs.bean-tabs{grid-template-columns:repeat(3,1fr)}
 .seg.gear-tabs.bean-tabs button{min-height:48px}
 .bean-thumb{flex:none;width:76px;height:76px;border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));display:flex;align-items:center;justify-content:center;overflow:hidden}
 .bean-thumb svg{display:block}
@@ -1107,6 +1107,88 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .water-min span{font-size:10px;line-height:1.3;color:var(--muted);background:#111113;border:1px solid var(--line-soft);border-radius:6px;padding:2px 5px;white-space:nowrap}
 .water-min b{color:var(--dim);font-weight:700;margin-right:2px}
 .water-use{font-size:9.5px;font-weight:800;color:#04140A;background:var(--green);border-radius:999px;padding:1px 7px;white-space:nowrap}
+/* ---- 블렌딩 탭 — 추천 조합 · 1kg ↔ 소량 도징 ---- */
+.blend-tools,.water-tools{margin:2px 2px 12px;padding:10px;border:1px solid var(--line-soft);border-radius:12px;background:#0E0E10}
+.bt-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.bt-title{font-size:12.5px;font-weight:800;color:var(--green);letter-spacing:-.01em}
+.bt-sub{font-size:10.5px;color:var(--dim);margin-left:auto}
+.seg.bt-goals{margin-bottom:8px}
+.bt-goals button{min-height:32px;font-size:11.5px;padding:0 2px}
+.bt-dose{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.bt-dose-l{font-size:11px;color:var(--dim);font-weight:700}
+.bt-dose-in{width:74px!important;min-height:32px;text-align:center;font-weight:800}
+.bt-dose-unit{font-size:11px;color:var(--dim)}
+.bt-quick{display:flex;gap:4px;margin-left:auto}
+.bt-quick button{min-height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--line-soft);background:#111113;color:var(--muted);font-size:10.5px;font-weight:700}
+.bt-quick button.on{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.16);color:var(--green)}
+.btc-legend{font-size:9.5px;color:var(--dim);letter-spacing:.01em;margin:0 0 6px;text-align:right}
+.bt-list{display:flex;flex-direction:column;gap:8px}
+.bt-card{border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;background:#111113}
+.bt-card.top{border-color:rgba(34,197,94,.35)}
+.btc-head{display:flex;align-items:center;gap:6px}
+.btc-head b{font-size:12.5px;line-height:1.3;letter-spacing:-.01em;flex:1}
+.btc-tag{flex:none;font-size:9.5px;font-weight:800;color:var(--teal);background:var(--cyan-soft);border:1px solid rgba(45,212,191,.25);border-radius:999px;padding:1px 6px}
+.btc-parts{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.btc-part{display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--muted)}
+.btc-part .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btc-part .p{flex:none;font-weight:800;color:#E4E4E7}
+.btc-part .g{flex:none;color:var(--dim);font-variant-numeric:tabular-nums}
+.btc-part .d{flex:none;width:56px;text-align:right;color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
+.btc-why{margin-top:6px;font-size:10.5px;color:var(--dim);line-height:1.45}
+.btc-taste{margin-top:5px;font-size:10px;color:var(--dim);letter-spacing:.02em}
+.btc-taste .bar{color:var(--green);letter-spacing:-.06em}
+.btc-btn{margin-top:7px}
+.bt-empty{font-size:11px;color:var(--dim);line-height:1.5;padding:6px 2px}
+/* 블렌딩 계산기 시트 */
+.blend-rows{display:flex;flex-direction:column;gap:6px}
+.blend-row{display:flex;align-items:center;gap:6px}
+.blend-row .input{min-height:36px}
+.blend-row select{flex:1;min-width:0}
+.blend-row-g{display:flex;align-items:center;gap:3px;flex:none}
+.blend-row-g input{width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.blend-row-g span{font-size:10.5px;color:var(--dim)}
+.blend-out{margin-top:2px;border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;background:#111113}
+.blend-out table{width:100%;border-collapse:collapse;font-size:11px}
+.blend-out th{font-size:9.5px;font-weight:800;color:var(--dim);text-align:right;padding:0 0 4px}
+.blend-out th:first-child{text-align:left}
+.blend-out td{padding:2px 0;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.blend-out td:first-child{text-align:left;color:#E4E4E7;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blend-out .bo-sum{margin-top:6px;font-size:11px;color:var(--green);font-weight:800}
+.blend-out .bo-warn{margin-top:6px;font-size:10.5px;color:#FCA5A5}
+/* ---- 물 탭 — 정수물 · 시판물 · 블렌딩물 비교 ---- */
+.wt-row{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+.seg.wt-roast{grid-template-columns:repeat(5,1fr)}
+.wt-roast button{min-height:32px;font-size:11px;padding:0 1px;white-space:nowrap}
+#waterMethod button{white-space:nowrap;font-size:12px;min-height:34px}
+.wt-bean{margin-bottom:9px}
+.wt-top{border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.08);border-radius:11px;padding:9px 10px;margin-bottom:8px}
+.wt-badge{display:inline-block;font-size:9.5px;font-weight:900;color:#04140A;background:var(--green);border-radius:999px;padding:1px 7px;margin-right:6px}
+.wt-top b{font-size:12.5px;color:#E4E4E7}
+.wt-q{display:block;margin-top:3px;font-size:10.5px;color:var(--teal);font-variant-numeric:tabular-nums}
+.wt-top p{margin:5px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5}
+.wt-cards{display:flex;flex-direction:column;gap:8px}
+.wt-card{border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;background:#111113}
+.wt-card.pick{border-color:rgba(34,197,94,.45)}
+.wtc-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.wtc-kind{flex:none;font-size:9.5px;font-weight:800;color:var(--teal);background:var(--cyan-soft);border:1px solid rgba(45,212,191,.25);border-radius:999px;padding:1px 6px}
+.wtc-h b{font-size:12px;color:#E4E4E7;flex:1;line-height:1.3}
+.wtc-q{width:100%;font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+.wt-card ul{list-style:none;margin:6px 0 0;padding:0;font-size:10.5px;line-height:1.5}
+.wt-card li{display:flex;gap:4px;margin-top:2px}
+.wt-card li.pro{color:var(--muted)}
+.wt-card li.con{color:#9A8A8A}
+.wt-card li .mk{flex:none;font-weight:900}
+.wt-card li.pro .mk{color:var(--green)}
+.wt-card li.con .mk{color:#F87171}
+.wtc-why{margin-top:6px;font-size:10.5px;color:var(--dim);line-height:1.5}
+.wtc-btn{margin-top:7px}
+.wt-note{margin-top:8px;font-size:10px;color:var(--dim);line-height:1.5}
+.wt-pick-line{margin-bottom:7px;font-size:10.5px;color:var(--dim)}
+.wt-pick-line b{color:var(--green)}
+/* 레시피 시트 — 추천 물 한 줄 */
+.rec-card.rec-water-card{grid-column:1/-1}
+.rec-card.rec-water-card b{font-size:15px;line-height:1.3}
+.r-water-note{margin:0}
 .degas-preview{border:1px solid rgba(34,197,94,.32);border-radius:12px;background:rgba(34,197,94,.05);padding:9px 11px;font-size:11.5px;line-height:1.55;color:#A7F3D0}
 .degas-preview[hidden]{display:none}
 .degas-preview .dp-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800;color:#DCFCE7}
@@ -1843,11 +1925,72 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
             <span class="spacer"></span>
             <button class="gear-add" id="btnAddBean" type="button">+ 추가</button>
           </div>
-          <div class="seg gear-tabs bean-tabs" id="beanTabs" role="tablist" aria-label="원두 · 물 분류">
-            <button type="button" role="tab" data-btab="원두" aria-selected="true" class="on">원두<span class="gt-sub">Bean</span></button>
+          <div class="seg gear-tabs bean-tabs" id="beanTabs" role="tablist" aria-label="원두 분류 — 싱글 · 블렌딩 · 물">
+            <button type="button" role="tab" data-btab="싱글" aria-selected="true" class="on">싱글<span class="gt-sub">Single</span></button>
+            <button type="button" role="tab" data-btab="블렌딩" aria-selected="false">블렌딩<span class="gt-sub">Blend</span></button>
             <button type="button" role="tab" data-btab="물" aria-selected="false">물<span class="gt-sub">Water</span></button>
           </div>
           <div class="rb-tab-note" id="beanTabNote"></div>
+
+          <!-- 블렌딩 탭 — 보유 싱글 원두 추천 조합 · 1kg 기준 비율↔소량 도징 환산 -->
+          <div class="blend-tools" id="blendPanel" hidden>
+            <div class="bt-head">
+              <span class="bt-title">✨ 보유 원두로 추천 블렌딩</span>
+              <span class="bt-sub">1kg 기준 2~3종</span>
+            </div>
+            <div class="seg bt-goals" id="blendGoals" role="group" aria-label="블렌딩 목적">
+              <button type="button" data-bgoal="choco" class="on" aria-pressed="true">초콜릿·너티</button>
+              <button type="button" data-bgoal="balance" aria-pressed="false">밸런스</button>
+              <button type="button" data-bgoal="fruit" aria-pressed="false">과일 산미</button>
+            </div>
+            <div class="bt-dose">
+              <label class="bt-dose-l" for="blendDose">도징</label>
+              <input class="input bt-dose-in" id="blendDose" type="number" inputmode="decimal" min="5" max="100" step="0.5" value="18.5" aria-label="도징량(g)">
+              <span class="bt-dose-unit">g</span>
+              <div class="bt-quick" id="blendDoseQuick">
+                <button type="button" data-bdose="15">15</button>
+                <button type="button" data-bdose="18.5">18.5</button>
+                <button type="button" data-bdose="20">20</button>
+                <button type="button" data-bdose="50">50</button>
+              </div>
+            </div>
+            <div class="btc-legend" id="blendLegend"></div>
+            <div class="bt-list" id="blendRecoList"></div>
+            <button class="btn small wide ghost" id="btnBlendCustom" type="button">＋ 내 원두로 직접 만들기 (계산기)</button>
+          </div>
+
+          <!-- 물 탭 — 일반 정수물 · 시판 생수 · 블렌딩물 비교 추천 -->
+          <div class="water-tools" id="waterPanel" hidden>
+            <div class="bt-head">
+              <span class="bt-title">💧 물 비교 · 추천</span>
+              <span class="bt-sub">원두 · 방식에 맞춰</span>
+            </div>
+            <div class="wt-row">
+              <div>
+                <label class="field">추출 방식</label>
+                <div class="seg seg2" id="waterMethod" role="group" aria-label="추출 방식">
+                  <button type="button" data-wmethod="pour" class="on" aria-pressed="true">핸드드립</button>
+                  <button type="button" data-wmethod="espresso" aria-pressed="false">에스프레소</button>
+                </div>
+              </div>
+              <div>
+                <label class="field">배전도</label>
+                <div class="seg wt-roast" id="waterRoast" role="group" aria-label="배전도">
+                  <button type="button" data-wroast="라이트" class="on" aria-pressed="true">약</button>
+                  <button type="button" data-wroast="시티" aria-pressed="false">중약</button>
+                  <button type="button" data-wroast="미디엄" aria-pressed="false">중</button>
+                  <button type="button" data-wroast="풀시티" aria-pressed="false">중강</button>
+                  <button type="button" data-wroast="다크" aria-pressed="false">강</button>
+                </div>
+              </div>
+            </div>
+            <div class="wt-bean">
+              <label class="field">원두 <span class="hint">(고르면 배전도가 따라갑니다)</span></label>
+              <select class="input" id="waterBeanPick" aria-label="물 추천 원두"></select>
+            </div>
+            <div id="waterRecoOut"></div>
+          </div>
+
           <div class="degas-banner" id="degasBanner" hidden></div>
           <div class="gear-list" id="beanList"></div>
         </div>
@@ -1965,6 +2108,9 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           <input class="input" id="rIce" type="number" inputmode="decimal">
         </div>
       </div>
+      <div class="rec-note r-water-note hidden" id="rWaterNote"></div>
+      <input type="hidden" id="rWaterName">
+      <input type="hidden" id="rWaterWhy">
       <div>
         <label class="field">메모</label>
         <input class="input" id="rMemo" placeholder="선택">
@@ -2151,6 +2297,46 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
     <div class="sheet-foot">
       <button class="btn ghost" id="btnWaterCancel" type="button">취소</button>
       <button class="btn primary" id="btnWaterSave" type="button">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BLEND SHEET (내 원두로 블렌딩 만들기 · 1kg ↔ 소량 도징) ================= -->
+<div class="modal" id="blendModal">
+  <div class="sheet gear-sheet">
+    <div class="sheet-head">
+      <h2 id="blendSheetTitle">내 블렌딩 만들기</h2>
+      <button class="btn iconbtn ghost" id="btnBlendClose" type="button">✕</button>
+    </div>
+    <div class="stack">
+      <div>
+        <label class="field">이름 <span class="hint">비우면 원두 이름으로 만들어 줍니다</span></label>
+        <input class="input" id="blendName" placeholder="예: 초코 베이스 60 + 바닐라 40">
+      </div>
+      <div>
+        <label class="field">원두 조합 <span class="hint">총량 기준 g — 2~3종</span></label>
+        <div class="blend-rows" id="blendPartRows"></div>
+        <button class="btn small wide ghost" id="btnBlendAddPart" type="button" style="margin-top:6px">+ 원두 추가 (최대 3종)</button>
+      </div>
+      <div class="grid2">
+        <div>
+          <label class="field">총량 g <span class="hint">1kg = 1000</span></label>
+          <input class="input" id="blendTotalG" type="number" inputmode="numeric" step="50" min="50" value="1000">
+        </div>
+        <div>
+          <label class="field">도징 g <span class="hint">1샷·1잔</span></label>
+          <input class="input" id="blendDoseIn" type="number" inputmode="decimal" step="0.5" min="5" value="18.5">
+        </div>
+      </div>
+      <div class="blend-out" id="blendOut"></div>
+      <div>
+        <label class="field">메모</label>
+        <input class="input" id="blendMemo" placeholder="예: 에스프레소용 · 22g 소분통 18.5g">
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn danger" id="btnBlendDelete" type="button">삭제</button>
+      <button class="btn primary" id="btnBlendSave" type="button">블렌딩 등록</button>
     </div>
   </div>
 </div>
@@ -2440,6 +2626,10 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           <label class="field">원두량 (g)</label>
           <input class="input" id="recDose" type="number" inputmode="decimal" min="8" max="60" step="1" value="20">
         </div>
+      </div>
+      <div class="rec-field">
+        <label class="field">물 <span class="hint">(자동 추천 = 원두·배전도·방식에 맞춰 계산)</span></label>
+        <select class="input" id="recWaterPick" aria-label="물 선택"></select>
       </div>
       <div class="rec-output" id="recOutput"></div>
       <div class="sheet-foot">
@@ -4422,10 +4612,11 @@ function recipeBeanPickLabel(b){
   return escapeHtml(b.name || '') + (roast ? ' (' + escapeHtml(roast) + ')' : '');
 }
 function recipeBeanPickOptions(selectedId){
-  const pour = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso'; });
+  const blend = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso' && beanIsBlend(b); });
+  const pour = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso' && !beanIsBlend(b); });
   const esp = DB.beans.filter(function(b){ return beanKind(b) === 'espresso'; });
   let html = '<option value=""' + (!selectedId ? ' selected' : '') + '>선택 안 함 (직접 입력)</option>';
-  html += [['필터 원두', pour], ['에스프레소 블렌드', esp]].filter(function(g){ return g[1].length; }).map(function(g){
+  html += [['필터 원두', pour], ['블렌딩', blend], ['에스프레소 블렌드', esp]].filter(function(g){ return g[1].length; }).map(function(g){
     return '<optgroup label="' + g[0] + '">' + g[1].map(function(b){
       return '<option value="' + b.id + '"' + (b.id === selectedId ? ' selected' : '') + '>' + recipeBeanPickLabel(b) + '</option>';
     }).join('') + '</optgroup>';
@@ -8230,8 +8421,34 @@ function drawOpenLogCharts(){
      · DB : db/beans_catalog.json(200) + db/roastery_blends_catalog.json(35) + db/water_catalog.json(18)
      · 디게싱 : 로스팅일 + 권장 일수 → 시작일 ~ 완료일 · D-day 배지 · 완료 알람(토스트·웹알림)
    ===================================================================== */
-const BEAN_TABS = ['원두', '물'];
-let beanTab = '원두';
+const BEAN_TABS = ['싱글', '블렌딩', '물'];
+let beanTab = '싱글';
+/* 블렌딩 분류 — 업체 블렌드(로스터리 DB · 에스프레소 블렌드)와 내가 만든 블렌딩은 '블렌딩' 탭,
+   나머지 싱글오리진은 '싱글' 탭에 보인다. 이름에 '블렌딩'이 들어가도 공정이 싱글 원두인 것
+   (예: 디카페인 오리지널 블렌딩)은 싱글 탭에 그대로 둔다 — 이미 등록한 17종 목록이 흔들리지 않게. */
+function beanIsBlend(b){
+  if (!b) return false;
+  if (b.blend === true) return true;
+  if (b.kind === 'espresso') return true;
+  if (b.catalog === 'blend') return true;
+  if (Array.isArray(b.parts) && b.parts.length) return true;
+  return /블렌드|블렌딩|blend/i.test(String(b.process || ''));
+}
+function soloBeans(){
+  return DB.beans.filter(function(b){ return beanKind(b) !== 'espresso' && !beanIsBlend(b); });
+}
+function blendBeans(){
+  const list = DB.beans.filter(function(b){ return beanIsBlend(b); });
+  /* 내가 만든 블렌딩(parts)을 먼저, 최근 등록 순으로 — 업체·에스프레소 블렌드는 그 뒤에 */
+  return list.filter(function(b){ return Array.isArray(b.parts) && b.parts.length; })
+    .sort(function(a, b){ return num(b.createdAt, 0) - num(a.createdAt, 0); })
+    .concat(list.filter(function(b){ return !(Array.isArray(b.parts) && b.parts.length); }));
+}
+function beanTabItems(tab){
+  if (tab === '물') return DB.waters;
+  if (tab === '블렌딩') return blendBeans();
+  return soloBeans();
+}
 
 /* ---------------- 국기 SVG (60×40) ----------------
    외부 CDN·이모지 폰트에 기대지 않고 앱 안에 그려 넣는다 — 안드로이드/iOS/PC 어디서나 같은 모양. */
@@ -8578,13 +8795,14 @@ function beanDegas(b){
 }
 
 /* ---------------- 원두 / 물 화면 ---------------- */
+/* ---------------- 원두 / 물 화면 — 싱글 · 블렌딩 · 물 3탭 ---------------- */
 function renderBeanTabs(){
   $$('#beanTabs button').forEach(function(b){
     const tab = b.getAttribute('data-btab');
     const on = tab === beanTab;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
-    const n = tab === '원두' ? DB.beans.length : DB.waters.length;
+    const n = beanTabItems(tab).length;
     let c = b.querySelector('.gt-count');
     if (n){
       if (!c){ c = document.createElement('span'); c.className = 'gt-count'; b.appendChild(c); }
@@ -8592,10 +8810,13 @@ function renderBeanTabs(){
     } else if (c){ c.parentNode.removeChild(c); }
   });
   const note = $('#beanTabNote');
-  if (note){
-    note.innerHTML = beanTab === '원두'
-      ? '내가 등록한 원두만 — 싱글오리진은 <b>국기</b>, 로스터리·브랜드 원두는 <b>브랜드 마크</b>로 보여 줍니다. 카드를 누르면 수정·디게싱 알람을 바꿉니다.'
-      : '내가 등록한 물만 — <b>Ca · Mg · KH · GH · TDS · pH</b>와 맛 성향을 카드에서 바로 봅니다.';
+  if (!note) return;
+  if (beanTab === '싱글'){
+    note.innerHTML = '내가 등록한 <b>싱글오리진</b> — 나라·지역·공장 순서로 찾아 넣고, 카드를 누르면 배전도·디게싱 알람을 바꿉니다. 국기는 나라, 로스터리 원두는 브랜드 마크로 보입니다.';
+  } else if (beanTab === '블렌딩'){
+    note.innerHTML = '업체(로스터리) 블렌딩과 <b>내가 만든 블렌딩</b> — 아래 추천은 <b>싱글 탭에 등록한 원두</b>만 골라 짠 1kg 조합입니다. 도징량을 바꾸면 소분 g까지 바로 환산됩니다.';
+  } else {
+    note.innerHTML = '내가 등록한 물 — <b>Ca · Mg · KH · GH · TDS · pH</b>와 맛 성향을 카드에서 바로 봅니다. 위 추천은 원두·방식에 맞춘 비교입니다.';
   }
 }
 function beanCardHtml(b){
@@ -8664,6 +8885,7 @@ function syncWaterPrefs(){
 function renderDegasBanner(){
   const el = $('#degasBanner');
   if (!el) return;
+  if (beanTab === '물'){ el.hidden = true; el.innerHTML = ''; return; }
   const al = degasAlerts();
   if (!al.done.length && !al.soon.length){ el.hidden = true; el.innerHTML = ''; return; }
   const rows = [];
@@ -8722,25 +8944,787 @@ function checkDegasAlerts(quiet){
 function renderBeans(){
   const list = $('#beanList');
   if (!list) return;
+  const tab = BEAN_TABS.indexOf(beanTab) >= 0 ? beanTab : '싱글';
+  beanTab = tab;
+  const items = beanTabItems(tab);
   const cnt = $('#beanCount');
-  if (cnt) cnt.textContent = (DB.beans.length + DB.waters.length);
+  if (cnt) cnt.textContent = items.length;
+  const addBtn = $('#btnAddBean');
+  if (addBtn) addBtn.textContent = tab === '물' ? '+ 물 추가' : (tab === '블렌딩' ? '+ 블렌딩 추가' : '+ 싱글 추가');
   renderBeanTabs();
-  const items = beanTab === '원두' ? DB.beans : DB.waters;
+  const blendPanel = $('#blendPanel'), waterPanel = $('#waterPanel');
+  if (blendPanel) blendPanel.hidden = tab !== '블렌딩';
+  if (waterPanel) waterPanel.hidden = tab !== '물';
+  if (tab === '블렌딩') renderBlendPanel();
+  if (tab === '물') renderWaterPanel();
   if (!items.length){
-    list.innerHTML = beanTab === '원두'
-      ? '<div class="empty gear-empty">등록된 원두가 없습니다 · <b>+ 추가</b>로 산지(국기)나 로스터리 원두를 등록해 보세요</div>'
-      : '<div class="empty gear-empty">등록된 물이 없습니다 · <b>+ 추가</b>로 마시는 생수나 조합 기준수를 등록해 보세요</div>';
+    list.innerHTML = tab === '물'
+      ? '<div class="empty gear-empty">등록된 물이 없습니다 · <b>+ 물 추가</b>로 마시는 생수·정수물·조합 기준수를 등록해 보세요</div>'
+      : (tab === '블렌딩'
+        ? '<div class="empty gear-empty">등록된 블렌딩이 없습니다 · 위 <b>추천 조합</b>을 등록하거나 <b>+ 블렌딩 추가</b>로 로스터리 블렌딩을 넣어 보세요</div>'
+        : '<div class="empty gear-empty">등록된 원두가 없습니다 · <b>+ 싱글 추가</b>로 산지(국기)나 로스터리 원두를 등록해 보세요</div>');
     renderDegasBanner();
     return;
   }
-  list.innerHTML = beanTab === '원두'
-    ? DB.beans.map(beanCardHtml).join('')
-    : DB.waters.map(waterCardHtml).join('');
+  if (tab === '물') list.innerHTML = DB.waters.map(waterCardHtml).join('');
+  else if (tab === '블렌딩') list.innerHTML = items.map(blendCardHtml).join('');
+  else list.innerHTML = items.map(beanCardHtml).join('');
   fillDatalists();
   renderDegasBanner();
 }
 /* 예전 이름 유지 — 물 프리퍼런스만 맞춰 둔다(입력칸은 이제 물 등록 시트 안에 있다) */
 function renderWaterForm(){ syncWaterPrefs(); }
+
+/* =====================================================================
+   블렌딩 탭 — 보유 싱글 원두로 짠 1kg 조합 추천 · 커스텀 계산기
+   · 추천은 싱글 탭에 등록한 원두의 배전도·컵 노트만 보고 고른다(2~3종, 1kg 비율·g)
+   · 도징량(15·18.5·20·50g…)을 넣으면 같은 비율의 소분 g을 바로 환산한다
+   ===================================================================== */
+const BLEND_GOALS = [
+  { key:'choco',   label:'초콜릿·너티', desc:'진한 초콜릿·견과·카라멜 중심' },
+  { key:'balance', label:'밸런스',     desc:'단맛·바디·산미를 고르게' },
+  { key:'fruit',   label:'과일 산미',   desc:'베리·시트러스 산미를 살림' }
+];
+const BLEND_WORDS = {
+  choco: /초콜릿|초코|카카오|코코아|아몬드|헤이즐넛|너트|견과|고소|피칸|캐러멜|카라멜|흑설탕|브라운슈가|몰트|구운|빵|바닐라|토피|다크/,
+  fruit: /베리|블루베리|라즈베리|딸기|체리|자두|살구|복숭아|백도|오렌지|감귤|레몬|라임|시트러스|자몽|파인애플|망고|구아바|포도|사과|배|키위|쥬시|주시|석류|무화과|열대/,
+  sweet: /꿀|단맛|달콤|시럽|설탕|캐러멜|카라멜|바닐라|복숭아|백도|무화과|대추|건포도|리치|열대|크림|밀크|당/,
+  floral: /플로럴|꽃|자스민|로즈|라벤더|베르가못|얼그레이|홍차|밀크티|블랙티/,
+  clean: /클린|깨끗|깔끔|티|밀크티|홍차|백도|꽃|플로럴/
+};
+function blendHit(re, text){ return re.test(String(text || '')) ? 1 : 0; }
+function blendBeanShort(b){
+  let s = String((b && (b.name || b.no)) || '원두').replace(/^#\d+\s*/, '').trim();
+  s = s.replace(/\s*\(.*$/, '').trim();
+  return s || '원두';
+}
+/* 원두 하나의 블렌딩용 성향 — 배전도(1~8단계)로 산미·바디, 컵 노트로 초콜릿·과일·단맛 */
+function blendBeanProfile(b){
+  const step = roastStepOfBean(b);
+  const i = step ? step.i : 4;
+  const text = String((b && b.notes) || '') + ' ' + String((b && b.name) || '');
+  const acid  = clamp(5.4 - i * 0.62, 0.4, 5);
+  const body  = clamp(0.5 + i * 0.5, 0.5, 5);
+  const natural = /내추럴|natural/i.test(String((b && b.process) || ''));
+  const sweet = clamp(2.5 + (blendHit(BLEND_WORDS.sweet, text) ? 1.6 : 0) + (natural ? 0.6 : 0) - Math.max(0, i - 6) * 0.4, 0.4, 5);
+  const choco = (blendHit(BLEND_WORDS.choco, text) ? 2 : 0) + (i >= 5 ? 1 : 0) + (b && b.brandId ? 0.3 : 0);
+  const fruit = (blendHit(BLEND_WORDS.fruit, text) ? 2 : 0) + (i <= 4 ? 0.6 : 0);
+  const decaf = /디카페인|decaf/i.test(String((b && b.process) || '') + ' ' + String((b && b.name) || ''));
+  return { b:b, i:i, step:step, acid:acid, body:body, sweet:sweet, choco:choco, fruit:fruit, decaf:decaf };
+}
+function blendGoalScore(p, goal){
+  if (goal === 'choco') return p.choco * 1.6 + p.body * 0.9 + (p.i >= 5 ? 0.8 : 0) + p.sweet * 0.3 - (p.decaf ? 0.5 : 0);
+  if (goal === 'fruit') return p.fruit * 1.6 + p.acid * 1.0 + (p.i <= 4 ? 0.8 : 0) + p.sweet * 0.2 - (p.decaf ? 0.3 : 0);
+  return p.sweet * 0.9 + p.body * 0.6 + (p.i >= 3 && p.i <= 5 ? 1.2 : 0) + Math.min(p.choco, 2) * 0.4 + Math.min(p.fruit, 2) * 0.4 - (p.decaf ? 0.3 : 0);
+}
+function blendBar(v){
+  const n = clamp(Math.round(num(v, 0)), 0, 5);
+  let s = '';
+  for (let i = 0; i < 5; i++) s += (i < n ? '●' : '○');
+  return s;
+}
+/* parts: [{ p(profile), pct }] → 도징 환산·맛 요약 공용 */
+function blendTaste(parts){
+  const sum = parts.reduce(function(a, x){ return a + x.pct; }, 0) || 100;
+  const mix = { acid:0, body:0, sweet:0 };
+  parts.forEach(function(x){
+    const w = x.pct / sum;
+    mix.acid += x.p.acid * w; mix.body += x.p.body * w; mix.sweet += x.p.sweet * w;
+  });
+  return {
+    acid: Math.round(mix.acid * 10) / 10,
+    body: Math.round(mix.body * 10) / 10,
+    sweet: Math.round(mix.sweet * 10) / 10,
+    text: '바디 ' + blendBar(mix.body) + ' · 단맛 ' + blendBar(mix.sweet) + ' · 산미 ' + blendBar(mix.acid)
+  };
+}
+function blendPartReasonList(p, goal){
+  const tail = p.step ? ' (' + p.step.band + ')' : '';
+  const list = [];
+  if (goal === 'choco'){
+    if (p.choco >= 2) list.push('초콜릿·견과 향으로 중심을 잡습니다');
+    if (p.sweet >= 3.5) list.push('꿀·카라멜 단맛으로 뒷맛을 올립니다');
+    if (p.fruit >= 2) list.push('살짝 과일 산미로 무거운 초콜릿을 끊어 줍니다');
+    if (p.body >= 3.5) list.push('바디를 보태 묵직함을 더합니다');
+    list.push('같은 초콜릿 계열로 무게를 더합니다', '고소한 향으로 층을 만듭니다', '끝맛을 길게 잡아 줍니다');
+  } else if (goal === 'fruit'){
+    if (p.fruit >= 2) list.push('베리·시트러스 산미를 담당합니다');
+    if (p.sweet >= 3.5) list.push('단맛으로 산미를 감싸 둥글게 만듭니다');
+    if (p.choco >= 2) list.push('초콜릿 바디로 산미의 뼈대를 잡습니다');
+    if (p.acid >= 3) list.push('산미를 한 겹 더해 밝기를 올립니다');
+    list.push('바디를 받쳐 산미가 튀지 않게 합니다', '단맛으로 끝맛을 정리합니다', '향을 보태 깊이를 더합니다');
+  } else {
+    if (p.sweet >= 3.5) list.push('단맛으로 중심을 잡습니다');
+    if (p.choco >= 2) list.push('고소한 바디로 무게를 더합니다');
+    if (p.fruit >= 2) list.push('산미를 살짝 보태 지루하지 않게 합니다');
+    if (p.body >= 3.5) list.push('바디를 더해 빈틈을 매웁니다');
+    list.push('균형을 받쳐 완성도를 높입니다', '향을 더해 층을 만듭니다');
+  }
+  return list.map(function(t){ return t + tail; });
+}
+function blendPartReason(p, goal){ return blendPartReasonList(p, goal)[0] || ''; }
+function blendComboWhy(parts, goal){
+  const used = {};
+  return parts.map(function(x){
+    const list = blendPartReasonList(x.p, goal);
+    let reason = list.filter(function(t){ return !used[t]; })[0] || list[0] || '';
+    used[reason] = 1;
+    return blendBeanShort(x.p.b) + ' ' + x.pct + '% — ' + reason;
+  }).join(' / ');
+}
+/* 추천 조합 — 점수 순으로 베이스를 잡고 2종·3종·베이스강조 세 가지 모양으로 짠다 */
+function blendRecommend(goal){
+  goal = BLEND_GOALS.some(function(g){ return g.key === goal; }) ? goal : 'choco';
+  const profs = soloBeans().map(blendBeanProfile);
+  if (profs.length < 2) return [];
+  const scored = profs.map(function(p){ return { p:p, s: blendGoalScore(p, goal) }; })
+    .sort(function(a, b){ return (b.s - a.s) || String(a.p.b.name).localeCompare(String(b.p.b.name), 'ko'); });
+  const shapes = [
+    { tag:'2종', parts:[[0, 60], [1, 40]] },
+    { tag:'3종', parts:[[0, 50], [1, 30], [2, 20]] },
+    { tag:'2종', parts:[[0, 70], [3, 30]] }
+  ];
+  const out = [], seen = {};
+  shapes.forEach(function(sh){
+    const parts = [];
+    sh.parts.forEach(function(pr){
+      const it = scored[pr[0]];
+      if (it) parts.push({ p: it.p, pct: pr[1] });
+    });
+    if (parts.length < 2) return;
+    const key = parts.map(function(x){ return x.p.b.id; }).sort().join('|');
+    if (seen[key]) return;
+    seen[key] = 1;
+    out.push({
+      tag: sh.tag, goal: goal, parts: parts,
+      title: parts.map(function(x){ return blendBeanShort(x.p.b); }).join(' + '),
+      taste: blendTaste(parts),
+      why: blendComboWhy(parts, goal)
+    });
+  });
+  return out;
+}
+const blendState = { goal:'choco', dose:18.5 };
+function blendComboHtml(c, idx){
+  const dose = blendState.dose;
+  const rows = c.parts.map(function(x){
+    const kg = Math.round(x.pct * 100) / 10;
+    const dg = Math.round(dose * x.pct / 100 * 10) / 10;
+    return '<div class="btc-part"><span class="n">' + escapeHtml(blendBeanShort(x.p.b)) + '</span>' +
+      '<span class="p">' + x.pct + '%</span>' +
+      '<span class="g">' + fmtTargetWeight(kg) + 'g</span>' +
+      '<span class="d">' + fmtTargetWeight(dg) + 'g</span></div>';
+  }).join('');
+  return '<div class="bt-card' + (idx === 0 ? ' top' : '') + '" data-bcombo="' + idx + '">' +
+    '<div class="btc-head"><b>' + escapeHtml(c.title) + '</b><span class="btc-tag">' + escapeHtml(c.tag) + ' · 1kg</span></div>' +
+    '<div class="btc-parts">' + rows + '</div>' +
+    '<div class="btc-taste"><span class="bar">' + escapeHtml(c.taste.text) + '</span></div>' +
+    '<div class="btc-why">' + escapeHtml(c.why) + '</div>' +
+    '<button class="btn small wide btc-btn" type="button" data-breg="' + idx + '">이 조합으로 블렌딩 등록</button></div>';
+}
+function renderBlendPanel(){
+  const list = $('#blendRecoList');
+  if (!list) return;
+  $$('#blendGoals button').forEach(function(b){
+    const on = b.getAttribute('data-bgoal') === blendState.goal;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const doseEl = $('#blendDose');
+  if (doseEl && document.activeElement !== doseEl) doseEl.value = String(blendState.dose);
+  $$('#blendDoseQuick button').forEach(function(b){
+    b.classList.toggle('on', Math.abs(num(b.getAttribute('data-bdose'), 0) - blendState.dose) < 0.001);
+  });
+  const legend = $('#blendLegend');
+  if (legend) legend.textContent = '원두 · 비율 · 1kg g · 도징 ' + fmtTargetWeight(blendState.dose) + 'g';
+  const combos = blendRecommend(blendState.goal);
+  if (!combos.length){
+    list.innerHTML = '<div class="bt-empty"><b>싱글</b> 탭에 원두를 2종 이상 등록하면, 배전도·컵 노트를 보고 1kg 조합을 짜 드립니다.</div>';
+    return;
+  }
+  list.innerHTML = combos.map(blendComboHtml).join('');
+}
+function blendRegisterCombo(idx){
+  const combos = blendRecommend(blendState.goal);
+  const c = combos[idx];
+  if (!c){ toast('추천 조합을 다시 계산했습니다 — 한 번 더 눌러 주세요'); renderBlendPanel(); return null; }
+  const goal = BLEND_GOALS.filter(function(g){ return g.key === c.goal; })[0];
+  const bean = createBlendBean({
+    name: c.title,
+    parts: c.parts.map(function(x){ return { beanId: x.p.b.id, name: x.p.b.name, pct: x.pct }; }),
+    dose: blendState.dose,
+    goal: c.goal,
+    notes: (goal ? goal.label : '') + ' · ' + c.taste.text,
+    memo: '추천 조합 · ' + c.tag + (goal ? ' · ' + goal.label : '')
+  });
+  if (!bean){ toast('블렌딩을 만들지 못했습니다 — 원두를 확인해 주세요'); return null; }
+  renderBeans();
+  renderAllBeanSelects();
+  toast('블렌딩을 등록했습니다 · ' + bean.name);
+  return bean;
+}
+function nextBlendNo(){
+  const n = DB.beans.filter(function(b){ return b && b.blend; }).length + 1;
+  return 'B' + n;
+}
+/* 블렌딩 원두 생성 — parts 는 1kg 기준이 아니라 '비율(pct)' 로 정규화해 저장한다 */
+function createBlendBean(opt){
+  opt = opt || {};
+  const parts = (opt.parts || []).filter(function(p){ return p && p.beanId; }).map(function(p){
+    const b = beanById(p.beanId);
+    return { beanId:p.beanId, name:(b ? b.name : p.name) || '', pct: num(p.pct, 0) };
+  });
+  if (parts.length < 2) return null;
+  let sum = parts.reduce(function(a, p){ return a + p.pct; }, 0);
+  if (!(sum > 0)) return null;
+  parts.forEach(function(p){ p.pct = Math.round(p.pct / sum * 1000) / 10; });
+  const diff = Math.round((100 - parts.reduce(function(a, p){ return a + p.pct; }, 0)) * 10) / 10;
+  parts[0].pct = Math.round((parts[0].pct + diff) * 10) / 10;
+  parts.forEach(function(p){ p.grams = Math.round(p.pct * 100) / 10; });
+  const dom = parts.slice().sort(function(a, b){ return b.pct - a.pct; })[0];
+  const domBean = beanById(dom.beanId) || {};
+  const dose = Math.round(clamp(num(opt.dose, 18.5) || 18.5, 5, 100) * 10) / 10;
+  const data = {
+    id: uid('blend'), no: nextBlendNo(),
+    name: String(opt.name || '').trim() || parts.map(function(p){ return blendBeanShort(beanById(p.beanId) || { name:p.name }); }).join(' + '),
+    kind: 'pour', blend: true, parts: parts, basisGrams: 1000, doseGrams: dose,
+    roast: domBean.roast || '', agtron: domBean.agtron || '', roastName: domBean.roastName || '',
+    roastEn: domBean.roastEn || '', roastLevel: domBean.roastLevel || '',
+    process: '내 블렌딩',
+    notes: String(opt.notes || '').trim() || ('1kg ' + parts.map(function(p){ return p.pct + '%'; }).join(' · ')),
+    roastDate: '', degasDays: '', degasAlarm: false,
+    memo: String(opt.memo || '').trim(), custom: true, source: 'blend', goal: opt.goal || '',
+    createdAt: Date.now()
+  };
+  if (opt.editId){
+    const old = beanById(opt.editId);
+    if (old){ Object.keys(data).forEach(function(k){ old[k] = data[k]; }); saveDB(); return old; }
+  }
+  DB.beans.push(data);
+  saveDB();
+  return data;
+}
+function blendCardHtml(b){
+  if (!b) return '';
+  /* 업체 블렌딩·에스프레소 블렌드는 원두 카드 그대로 (디게싱·배전도 칩이 의미 있다) */
+  if (!Array.isArray(b.parts) || !b.parts.length) return beanCardHtml(b);
+  const dose = num(b.doseGrams, 18.5) || 18.5;
+  const rows = b.parts.map(function(p){
+    const pct = num(p.pct, 0);
+    const dg = Math.round(dose * pct / 100 * 10) / 10;
+    return '<div class="btc-part"><span class="n">' + escapeHtml(blendBeanShort({ name: p.name })) + '</span>' +
+      '<span class="p">' + fmtTargetWeight(pct) + '%</span>' +
+      '<span class="g">' + fmtTargetWeight(Math.round(pct * 100) / 10) + 'g</span>' +
+      '<span class="d">' + fmtTargetWeight(dg) + 'g</span></div>';
+  }).join('');
+  const meta = ['내 블렌딩', '1kg', '도징 ' + fmtTargetWeight(dose) + 'g'].join(' · ');
+  return '<div class="item" data-blendid="' + escapeHtml(b.id) + '">' +
+    beanThumbHtml(b) +
+    '<div class="mid">' +
+      '<div class="nm">' + escapeHtml(b.name) + '</div>' +
+      '<div class="meta">' + escapeHtml(meta) + '</div>' +
+      '<div class="btc-parts">' + rows + '</div>' +
+      (b.memo ? '<div class="notes">' + escapeHtml(b.memo) + '</div>' : '') +
+    '</div>' +
+    '<div class="right"><span class="gear-cat db">내 블렌딩</span>' +
+      '<button class="btn iconbtn ghost" type="button" data-delbean="' + escapeHtml(b.id) + '" aria-label="삭제">✕</button>' +
+    '</div></div>';
+}
+/* ---- 블렌딩 계산기 시트 ---- */
+const blendSheet = { editId:null, rows:[] };
+function blendSheetBeans(){ return soloBeans(); }
+function blendRowsFromBean(b){
+  if (!b || !Array.isArray(b.parts) || !b.parts.length) return [];
+  return b.parts.map(function(p){ return { beanId:p.beanId, grams: Math.round(num(p.pct, 0) * 10) / 10 }; });
+}
+function openBlendSheet(editId){
+  const b = editId ? beanById(editId) : null;
+  blendSheet.editId = b ? b.id : null;
+  const beans = blendSheetBeans();
+  let rows = b ? blendRowsFromBean(b) : [];
+  if (!rows.length){
+    rows = [{ beanId: (beans[0] || {}).id || '', grams: 600 }, { beanId: (beans[1] || {}).id || '', grams: 400 }];
+  }
+  blendSheet.rows = rows;
+  const title = $('#blendSheetTitle'), saveBtn = $('#btnBlendSave'), delBtn = $('#btnBlendDelete');
+  if (title) title.textContent = b ? '블렌딩 편집' : '내 블렌딩 만들기';
+  if (saveBtn) saveBtn.textContent = b ? '저장' : '블렌딩 등록';
+  if (delBtn) delBtn.classList.toggle('hidden', !b);
+  if ($('#blendName')) $('#blendName').value = b ? (b.name || '') : '';
+  if ($('#blendTotalG')) $('#blendTotalG').value = '1000';
+  if ($('#blendDoseIn')) $('#blendDoseIn').value = String(b ? (num(b.doseGrams, 18.5) || 18.5) : blendState.dose);
+  if ($('#blendMemo')) $('#blendMemo').value = b ? (b.memo || '') : '';
+  renderBlendPartRows();
+  renderBlendOut();
+  openModal('blendModal');
+}
+function renderBlendPartRows(){
+  const box = $('#blendPartRows');
+  if (!box) return;
+  const beans = blendSheetBeans();
+  if (!beans.length){
+    box.innerHTML = '<div class="bt-empty">먼저 <b>싱글</b> 탭에 원두를 등록해 주세요.</div>';
+    return;
+  }
+  box.innerHTML = blendSheet.rows.map(function(r, i){
+    const opts = beans.map(function(b){
+      return '<option value="' + escapeHtml(b.id) + '"' + (b.id === r.beanId ? ' selected' : '') + '>' + escapeHtml(b.name) + '</option>';
+    }).join('');
+    return '<div class="blend-row" data-brow="' + i + '">' +
+      '<select class="input" data-bpart="' + i + '" aria-label="블렌딩 원두 ' + (i + 1) + '">' + opts + '</select>' +
+      '<div class="blend-row-g"><input class="input" type="number" inputmode="decimal" step="10" min="0" data-bgrams="' + i + '" value="' + escapeHtml(String(r.grams)) + '" aria-label="블렌딩 g ' + (i + 1) + '"><span>g</span></div>' +
+      (blendSheet.rows.length > 2 ? '<button class="btn iconbtn ghost" type="button" data-bdelpart="' + i + '" aria-label="이 원두 빼기">✕</button>' : '') +
+      '</div>';
+  }).join('');
+}
+function readBlendRows(){
+  const rows = [];
+  blendSheet.rows.forEach(function(r, i){
+    const sel = $('[data-bpart="' + i + '"]'), gr = $('[data-bgrams="' + i + '"]');
+    rows.push({
+      beanId: sel ? sel.value : r.beanId,
+      grams: gr ? num(gr.value, 0) : r.grams
+    });
+  });
+  blendSheet.rows = rows;
+  return rows;
+}
+function blendRowsComputed(){
+  const rows = readBlendRows();
+  const total = Math.max(0, num(($('#blendTotalG') || {}).value, 1000) || 1000);
+  const sum = rows.reduce(function(a, r){ return a + Math.max(0, r.grams); }, 0);
+  return rows.map(function(r){
+    const pct = sum > 0 ? Math.round((Math.max(0, r.grams) / sum) * 1000) / 10 : 0;
+    return { beanId: r.beanId, bean: beanById(r.beanId), grams: Math.max(0, r.grams), pct: pct, kg: Math.round(pct * 100) / 10 };
+  }).reduce(function(a, r){ a.rows.push(r); a.sum += r.grams; a.total = total; return a; }, { rows:[], sum:0, total:total });
+}
+function renderBlendOut(){
+  const out = $('#blendOut');
+  if (!out) return;
+  const c = blendRowsComputed();
+  const dose = Math.round(clamp(num(($('#blendDoseIn') || {}).value, 18.5) || 18.5, 5, 100) * 10) / 10;
+  if (!c.sum){
+    out.innerHTML = '<div class="bo-warn">원두 g을 하나 이상 적어 주세요.</div>';
+    return;
+  }
+  const body = c.rows.filter(function(r){ return r.bean && r.pct > 0; }).map(function(r){
+    const dg = Math.round(dose * r.pct / 100 * 10) / 10;
+    return '<tr><td>' + escapeHtml(blendBeanShort(r.bean)) + '</td><td>' + fmtTargetWeight(r.pct) + '%</td>' +
+      '<td>' + fmtTargetWeight(r.kg) + 'g</td><td>' + fmtTargetWeight(dg) + 'g</td></tr>';
+  }).join('');
+  const dupes = c.rows.filter(function(r){ return r.beanId; }).map(function(r){ return r.beanId; });
+  const uniq = dupes.filter(function(v, i){ return dupes.indexOf(v) === i; });
+  const warn = uniq.length < 2 ? '<div class="bo-warn">서로 다른 원두를 2종 이상 골라 주세요.</div>'
+    : (Math.abs(c.sum - c.total) > 0.5 ? '<div class="bo-warn">합계 ' + fmtTargetWeight(c.sum) + 'g — 총량 ' + fmtTargetWeight(c.total) + 'g과 달라 비율로 환산했습니다.</div>' : '');
+  out.innerHTML = '<table><thead><tr><th>원두</th><th>비율</th><th>1kg</th><th>도징 ' + fmtTargetWeight(dose) + 'g</th></tr></thead><tbody>' + body + '</tbody></table>' +
+    '<div class="bo-sum">합계 ' + fmtTargetWeight(c.sum) + 'g · 1kg 비율 ' + c.rows.map(function(r){ return fmtTargetWeight(r.pct) + '%'; }).join(' : ') + '</div>' + warn;
+}
+function addBlendPart(){
+  const rows = readBlendRows();
+  if (rows.length >= 3){ toast('원두는 3종까지 넣을 수 있습니다'); return; }
+  const beans = blendSheetBeans();
+  const used = rows.map(function(r){ return r.beanId; });
+  const next = beans.filter(function(b){ return used.indexOf(b.id) < 0; })[0];
+  rows.push({ beanId: next ? next.id : (beans[0] || {}).id || '', grams: 200 });
+  blendSheet.rows = rows;
+  renderBlendPartRows();
+  renderBlendOut();
+}
+function removeBlendPart(i){
+  const rows = readBlendRows();
+  if (rows.length <= 2) return;
+  rows.splice(i, 1);
+  blendSheet.rows = rows;
+  renderBlendPartRows();
+  renderBlendOut();
+}
+function saveBlendFromForm(){
+  const c = blendRowsComputed();
+  const picked = c.rows.filter(function(r){ return r.beanId && r.pct > 0; });
+  const ids = picked.map(function(r){ return r.beanId; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
+  if (ids.length < 2){ toast('서로 다른 원두를 2종 이상 골라 주세요'); return; }
+  const name = (($('#blendName') || {}).value || '').trim();
+  const dose = num(($('#blendDoseIn') || {}).value, 18.5);
+  const data = createBlendBean({
+    editId: blendSheet.editId,
+    name: name,
+    parts: picked.map(function(r){ return { beanId: r.beanId, name: (r.bean || {}).name || '', pct: r.pct }; }),
+    dose: dose,
+    memo: (($('#blendMemo') || {}).value || '').trim(),
+    notes: '1kg ' + picked.map(function(r){ return fmtTargetWeight(r.pct) + '%'; }).join(' · ') + ' · 도징 ' + fmtTargetWeight(dose) + 'g'
+  });
+  if (!data){ toast('블렌딩을 저장하지 못했습니다'); return; }
+  renderBeans();
+  renderAllBeanSelects();
+  closeModal('blendModal');
+  toast((blendSheet.editId ? '블렌딩을 수정했습니다 · ' : '블렌딩을 등록했습니다 · ') + data.name);
+  blendSheet.editId = null;
+}
+
+/* =====================================================================
+   물 탭 — 일반 정수물 · 시판 생수 · 블렌딩물를 나란히 비교해 가장 맞는 물을 고른다
+   · 목표 범위는 SCA 권장(Ca경도 17~85 · 알칼리도 40 부근 · TDS 75~250)을 배전도별로 좁힌 값
+   · 블렌딩물은 db/water_blending_formulas.json 프리셋을 쓴다 — 오프라인에서도 돌도록 내장 사본이 있다
+   · 라벨에 HCO3가 없는 물(국내 생수 대부분)은 KH를 미확인으로 두고 감점한다
+   ===================================================================== */
+const WATER_ADVICE_TARGETS = {
+  '라이트': { gh:[28, 52],  kh:[25, 45], label:'약배전 — 산미·향미를 살리는 물' },
+  '시티':   { gh:[40, 70],  kh:[35, 55], label:'중약배전 — 산미와 단맛의 균형' },
+  '미디엄': { gh:[50, 90],  kh:[45, 70], label:'중배전 — 단맛·바디 중심' },
+  '풀시티': { gh:[65, 110], kh:[55, 80], label:'중강배전 — 묵직한 바디' },
+  '다크':   { gh:[70, 120], kh:[60, 90], label:'강배전 — 쓴맛을 둥글게' }
+};
+const WATER_ADVICE_ESPRESSO = { gh:[60, 120], kh:[55, 90], label:'에스프레소 — 진한 바디·둥근 산미' };
+/* 내장 사본 — water_blending_formulas.json 의 presets 와 같은 값. JSON 이 오면 그쪽을 쓴다. */
+const WATER_PRESETS_BUILTIN = [
+  { id:'brew-soft', name:'저경도·부드러운 브루잉',
+    parts:[{ water_id:'volvic', name:'볼빅', pct:70 }, { water_id:'purified', name:'정제수', pct:30 }],
+    result:{ gh_ppm:43.2, kh_ppm:40.8, tds_ppm:91, ph:'약 7.0' },
+    why:'알칼리도 40 부근(SCA 목표)으로 산미를 부드럽게 감싸고, GH 40대라 바디가 가볍지 않은 균형형. 산미가 강한 라이트~중약배전에.' },
+  { id:'brew-clarity', name:'라이트 로스트 클래리티(저경도·저알칼리도)',
+    parts:[{ water_id:'volvic', name:'볼빅', pct:60 }, { water_id:'purified', name:'정제수', pct:40 }],
+    result:{ gh_ppm:37.0, kh_ppm:34.9, tds_ppm:78, ph:'약 7.0' },
+    why:'알칼리도가 낮아 플로럴·시트러스 산미가 또렷하고 깨끗하게 드러남. 약배전 싱글오리진(예가체프·구지·케냐)용.' },
+  { id:'espresso-balance', name:'에스프레소 밸런스',
+    parts:[{ water_id:'fiji', name:'피지', pct:50 }, { water_id:'volvic', name:'볼빅', pct:50 }],
+    result:{ gh_ppm:82.1, kh_ppm:80.6, tds_ppm:175, ph:'약 7.45' },
+    why:'GH 80대·KH 80대로 SCA 권장 범위 안이며, 알칼리도가 있어 에스프레소의 날카로운 산미를 둥글게 만든다. 중배전~중강배전 블렌드용.' },
+  { id:'espresso-scaling-ratio', name:'에비앙 희석 — GH 80 표준수',
+    parts:[{ water_id:'evian', name:'에비앙', pct:26.1 }, { water_id:'purified', name:'정제수', pct:73.9 }],
+    result:{ gh_ppm:80.1, kh_ppm:77.0, tds_ppm:90, ph:'약 7.1' },
+    why:'에비앙 1병(500mL) 비율로 쉽게 맞추는 예: 에비앙 130mL + 정제수 370mL. 알칼리도가 77로 조금 높으므로 산미가 약한 중강배전 이상에 잘 맞는다.' },
+  { id:'korean-daily-soft', name:'데일리 연수 — 삼다수 100%',
+    parts:[{ water_id:'jeju-samdasoo', name:'제주 삼다수', pct:100 }],
+    result:{ gh_ppm:'13.2~24.4 (중간값 18.8)', kh_ppm:'미확인', tds_ppm:'미확인(개인 실측 35)', ph:7.8 },
+    why:'라벨 Ca·Mg로 계산한 GH가 20 안팎인 대표 연수. 부드럽고 가벼우며 물맛이 커피를 거의 가리지 않는다. HCO3는 라벨 미표기라 KH는 계산 불가.' },
+  { id:'korean-body-boost', name:'한국 생수 바디 보강 — 삼다수 70% + 볼빅 30%',
+    parts:[{ water_id:'jeju-samdasoo', name:'제주 삼다수', pct:70 }, { water_id:'volvic', name:'볼빅', pct:30 }],
+    result:{ gh_ppm:31.7, kh_ppm:'미확인(볼빅 30% 기여분 17.5 외 삼다수분 미표기)', tds_ppm:'미확인', ph:'약 7.5' },
+    why:'GH 30 초반으로 여전히 연수이면서 볼빅의 미네랄·HCO3가 더해진다. TDS를 높이려면 에비앙·피지 비율을 늘린다.' }
+];
+/* 라벨 성분표가 공개된 대표 생수 — 등록한 물이 없을 때 후보로 쓴다 */
+const WATER_BOTTLE_FALLBACK = [
+  { name:'제주 삼다수', catalogId:'jeju-samdasoo', ghText:'13.2~24.4', khText:'미확인', tdsText:'미확인', phText:'7.8', caText:'2.5~4.0', mgText:'1.7~3.5', ghN:18.8, khN:null, caN:3.3, mgN:2.6, fromReg:false },
+  { name:'볼빅 (Volvic)', catalogId:'volvic', ghText:'61.6', khText:'58.2', tdsText:'130', phText:'7.0', caText:'11.5', mgText:'8.0', ghN:61.6, khN:58.2, caN:11.5, mgN:8, fromReg:false },
+  { name:'피지 (FIJI Water)', catalogId:'fiji', ghText:'102.6', khText:'102.9', tdsText:'220', phText:'7.89', caText:'18', mgText:'14', ghN:102.6, khN:102.9, caN:18, mgN:14, fromReg:false },
+  { name:'아쿠아 판나 (Acqua Panna)', catalogId:'acquapanna', ghText:'107.5', khText:'87.7', tdsText:'140', phText:'8.1', caText:'32', mgText:'6.7', ghN:107.5, khN:87.7, caN:32, mgN:6.7, fromReg:false },
+  { name:'강원 평창수', catalogId:'pyeongchangsu', ghText:'42.4~51.7', khText:'미확인', tdsText:'미확인', phText:'7.8', caText:'13.2~16.1', mgText:'2.3~2.8', ghN:47.1, khN:null, caN:14.7, mgN:2.6, fromReg:false },
+  { name:'아이시스 8.0', catalogId:'icis-8.0', ghText:'37.3~93.7', khText:'미확인', tdsText:'미확인', phText:'7.7~8.3', caText:'14.6~25.0', mgText:'0.2~7.6', ghN:65.5, khN:null, caN:19.8, mgN:3.9, fromReg:false },
+  { name:'에비앙 (Evian)', catalogId:'evian', ghText:'306.8', khText:'295.2', tdsText:'345', phText:'7.2', caText:'80', mgText:'26', ghN:306.8, khN:295.2, caN:80, mgN:26, fromReg:false }
+];
+const WATER_PURIFIER_PROFILE = {
+  name:'일반 정수물 (가정용 정수기)', catalogId:'home-purifier',
+  ghText:'5~20', khText:'미확인', tdsText:'20~60', phText:'6.5~7.5', caText:'1~5', mgText:'0.5~3',
+  ghN:12.5, khN:null, caN:3, mgN:1.8
+};
+const WaterFormulaDB = { state:'idle', presets:[], promise:null };
+function waterPresets(){
+  return (WaterFormulaDB.presets && WaterFormulaDB.presets.length) ? WaterFormulaDB.presets : WATER_PRESETS_BUILTIN;
+}
+function loadWaterFormulas(){
+  if (WaterFormulaDB.promise) return WaterFormulaDB.promise;
+  if (typeof fetch !== 'function') return Promise.resolve(null);
+  WaterFormulaDB.state = 'loading';
+  WaterFormulaDB.promise = fetch('db/water_blending_formulas.json').then(function(res){
+    if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+    return res.json();
+  }).then(function(d){
+    const list = (d && Array.isArray(d.presets)) ? d.presets : [];
+    if (list.length){ WaterFormulaDB.presets = list; WaterFormulaDB.state = 'ready'; }
+    else WaterFormulaDB.state = 'empty';
+    renderWaterPanel();
+    const modal = $('#recommendModal');
+    if (modal && modal.classList.contains('open') && $('#recFormStep') && !$('#recFormStep').classList.contains('hidden')) renderRecommendOutput();
+    return WaterFormulaDB;
+  }).catch(function(e){
+    WaterFormulaDB.state = 'error';
+    WaterFormulaDB.promise = null;
+    return null;
+  });
+  return WaterFormulaDB.promise;
+}
+/* '13.2~24.4' 같은 표기 → 가운데값. '미확인'/빈칸 → null */
+function wNum(v){
+  if (v == null) return null;
+  const s = String(v).trim();
+  if (!s || /미확인|비공개|없음/.test(s)) return null;
+  const nums = (s.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(function(n){ return isFinite(n); });
+  if (!nums.length) return null;
+  if (nums.length >= 2 && /[~\-]/.test(s)) return Math.round(((nums[0] + nums[1]) / 2) * 100) / 100;
+  return nums[0];
+}
+function wRangeText(r){ return r[0] + '~' + r[1]; }
+function wFmt(n){ return (n == null) ? '미확인' : (Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : (Math.round(n * 10) / 10).toFixed(1)); }
+function waterFit(gh, kh, target){
+  const d = function(v, r){
+    if (v == null) return null;
+    const mid = (r[0] + r[1]) / 2, half = Math.max(1, (r[1] - r[0]) / 2);
+    return Math.abs(v - mid) / half;
+  };
+  const dg = d(gh, target.gh), dk = d(kh, target.kh);
+  let dist = 0, unknown = 0;
+  if (dg == null){ dist += 1.6; unknown++; } else dist += Math.min(dg, 2.5);
+  if (dk == null){ dist += 1.4; unknown++; } else dist += Math.min(dk, 2.5);
+  return { dist: Math.round(dist * 100) / 100, dg: dg, dk: dk, unknown: unknown };
+}
+function waterQualityText(it){
+  return 'GH ' + (it.ghText || '미확인') + ' · KH ' + (it.khText || '미확인') + ' · TDS ' + (it.tdsText || '미확인') + ' · pH ' + (it.phText || '미확인');
+}
+function waterWhyText(it, target){
+  const bits = [];
+  if (it.ghN != null){
+    if (it.ghN < target.gh[0]) bits.push('GH ' + it.ghText + '은 목표(' + wRangeText(target.gh) + ')보다 낮아 Ca·Mg가 적다 → 바디가 가볍고 산미가 도드라집니다');
+    else if (it.ghN > target.gh[1]) bits.push('GH ' + it.ghText + '은 목표보다 높아 Ca·Mg가 많다 → 바디·단맛은 두껍고 산미는 둔해집니다');
+    else bits.push('GH ' + it.ghText + '이 목표(' + wRangeText(target.gh) + ') 안 → Ca·Mg가 바디와 산미의 균형을 잡습니다');
+  } else bits.push('GH 미확인');
+  if (it.khN != null){
+    if (it.khN < target.kh[0]) bits.push('KH ' + it.khText + '은 낮아 HCO3 완충이 약하다 → 산미가 또렷하게 살아남습니다');
+    else if (it.khN > target.kh[1]) bits.push('KH ' + it.khText + '은 높아 HCO3가 산을 중화한다 → 쓴맛은 둥글어지고 밝은 산미는 줄어듭니다');
+    else bits.push('KH ' + it.khText + '이 목표(' + wRangeText(target.kh) + ') 안 → 산미를 감싸되 죽이지 않습니다');
+  } else bits.push('KH 미확인(HCO3 라벨 없음) — 알칼리도는 마셔 보고 조정');
+  if (it.caN != null || it.mgN != null){
+    const mg = it.mgN == null ? 'Mg 미확인' : ('Mg ' + it.mgText + (it.mgN >= 6 ? '(단맛·바디에 유리)' : '(적음 — 단맛이 얇아질 수 있음)'));
+    const ca = it.caN == null ? 'Ca 미확인' : ('Ca ' + it.caText + (it.caN >= 15 ? '(추출 안정·바디)' : '(적음 — 바디 가벼움)'));
+    bits.push(mg + ' · ' + ca);
+  }
+  return bits.join(' · ');
+}
+function waterFitBullets(it, target){
+  const pros = [], cons = [];
+  const inRange = function(v, r){ return v != null && v >= r[0] && v <= r[1]; };
+  if (it.key === 'purifier'){
+    pros.push('집에서 바로 나오고 살 필요가 없음 — 가장 번거롭지 않음');
+    pros.push('Ca·Mg·HCO3가 거의 없어 원두 향미를 가리지 않고 산미가 또렷');
+    pros.push('필터를 갈 때마다 수질이 크게 바뀌지 않는 편(같은 집 기준)');
+    cons.push('Ca·Mg가 적어 바디·단맛이 얇고 물맛이 비어 보임');
+    cons.push('KH 미확인 — 정수기 방식(RO·중공사막)·필터 상태·지역 수질에 따라 달라짐');
+    cons.push('진한 배전·에스프레소에선 산미가 날카롭게 튈 수 있음');
+  } else if (it.key === 'bottle'){
+    if (inRange(it.ghN, target.gh)) pros.push('GH ' + it.ghText + ' — 이 배전도 목표(' + wRangeText(target.gh) + ') 안');
+    else if (it.ghN != null) cons.push('GH ' + it.ghText + ' — 목표(' + wRangeText(target.gh) + ') 밖');
+    if (inRange(it.khN, target.kh)) pros.push('KH ' + it.khText + ' — 알칼리도가 목표(' + wRangeText(target.kh) + ') 안');
+    else if (it.khN != null) cons.push('KH ' + it.khText + ' — 알칼리도가 목표(' + wRangeText(target.kh) + ') 밖');
+    if (it.khN == null) cons.push('KH 미확인 — 라벨에 HCO3가 없어 알칼리도를 계산할 수 없음');
+    pros.push('병 단위로 재현이 쉬움 — 라벨 성분표가 기준');
+    if (it.caN != null && it.caN >= 15) pros.push('Ca ' + it.caText + ' — 추출을 안정시키고 바디를 받침');
+    else cons.push('Ca ' + (it.caText || '적음') + ' — 바디가 가벼운 편');
+    if (it.mgN != null && it.mgN >= 6) pros.push('Mg ' + it.mgText + ' — 단맛·바디에 유리');
+    else cons.push('Mg ' + (it.mgText || '적음') + ' — 단맛이 얇아질 수 있음');
+    cons.push('사서 들여야 함 — 1kg를 쓰는 동안 병이 여러 개 필요');
+  } else {
+    pros.push('GH·KH를 목표 중심에 맞출 수 있음 — 물이 원두를 가리지 않음');
+    pros.push('두 물을 섞기만 하면 되고, 비율만 지키면 다시 재현됨');
+    if (it.partsText) pros.push('섞는 비율 — ' + it.partsText);
+    cons.push('물 두 종을 사서 섞어야 함 — 번거로움');
+    cons.push('섞은 뒤 값은 라벨이 아니라 계산값 — 실제 측정은 미확인');
+    if (it.khN == null) cons.push('KH 미확인 — 알칼리도는 계산할 수 없음');
+  }
+  return { pros: pros.slice(0, 3), cons: cons.slice(0, 3) };
+}
+function waterPurifierCandidate(target){
+  const reg = (DB.waters || []).filter(function(w){
+    return w && (w.catalogId === 'home-purifier' || /정수물|정수기/.test(String(w.name || '')));
+  })[0] || null;
+  const p = WATER_PURIFIER_PROFILE;
+  return {
+    key:'purifier', label:'일반 정수물', name: reg ? reg.name : p.name,
+    catalogId: reg ? (reg.catalogId || 'home-purifier') : p.catalogId,
+    ghText: reg ? (reg.gh || '미확인') : p.ghText, khText: reg ? (reg.kh || '미확인') : p.khText,
+    tdsText: reg ? (reg.tds || '미확인') : p.tdsText, phText: reg ? (reg.ph || '미확인') : p.phText,
+    caText: reg ? (reg.ca || '미확인') : p.caText, mgText: reg ? (reg.mg || '미확인') : p.mgText,
+    ghN: wNum(reg ? reg.gh : p.ghText), khN: wNum(reg ? reg.kh : p.khText),
+    caN: wNum(reg ? reg.ca : p.caText), mgN: wNum(reg ? reg.mg : p.mgText),
+    registered: !!reg, inUse: !!(reg && reg.inUse), rank: 1, regId: reg ? reg.id : ''
+  };
+}
+function waterBottlePool(){
+  const out = [], seen = {};
+  (DB.waters || []).forEach(function(w){
+    if (!w) return;
+    const t = String(w.major || '') + ' ' + String(w.name || '');
+    if (/조합 기준수|기준수|정제수|증류수|정수물|정수기/.test(t)) return;
+    if (seen[w.name]) return;
+    seen[w.name] = 1;
+    out.push({
+      name:w.name, catalogId:w.catalogId || '', ghText:w.gh || '미확인', khText:w.kh || '미확인',
+      tdsText:w.tds || '미확인', phText:w.ph || '미확인', caText:w.ca || '미확인', mgText:w.mg || '미확인',
+      ghN:wNum(w.gh), khN:wNum(w.kh), caN:wNum(w.ca), mgN:wNum(w.mg),
+      fromReg:true, inUse:!!w.inUse, regId:w.id
+    });
+  });
+  WATER_BOTTLE_FALLBACK.forEach(function(f){
+    if (seen[f.name]) return;
+    seen[f.name] = 1;
+    out.push(f);
+  });
+  return out;
+}
+function waterBottleCandidate(target){
+  const pool = waterBottlePool();
+  if (!pool.length) return null;
+  const ranked = pool.map(function(p){ return { p:p, fit: waterFit(p.ghN, p.khN, target) }; })
+    .sort(function(a, b){
+      return (a.fit.dist - b.fit.dist) || (a.fit.unknown - b.fit.unknown) || ((b.p.fromReg ? 1 : 0) - (a.p.fromReg ? 1 : 0));
+    });
+  const best = ranked[0].p;
+  return {
+    key:'bottle', label:'시판 생수', name: best.name, catalogId: best.catalogId || '',
+    ghText: best.ghText, khText: best.khText, tdsText: best.tdsText, phText: best.phText,
+    caText: best.caText, mgText: best.mgText,
+    ghN: best.ghN, khN: best.khN, caN: best.caN, mgN: best.mgN,
+    registered: !!best.fromReg, inUse: !!best.inUse, rank: 2, regId: best.regId || '', altName: (ranked[1] ? ranked[1].p.name : '')
+  };
+}
+function waterPresetFor(roastKey, method){
+  const presets = waterPresets();
+  const wantId = method === 'espresso' ? 'espresso-balance'
+    : (roastKey === '라이트' ? 'brew-clarity'
+      : ((roastKey === '시티' || roastKey === '미디엄') ? 'brew-soft' : 'espresso-balance'));
+  let pick = presets.filter(function(p){ return p.id === wantId; })[0] || null;
+  if (!pick) pick = presets[0] || null;
+  return pick;
+}
+function waterBlendCandidate(target, roastKey, method){
+  const p = waterPresetFor(roastKey, method);
+  if (!p) return null;
+  const partsText = (p.parts || []).map(function(x){ return x.name + ' ' + fmtTargetWeight(num(x.pct, 0)) + '%'; }).join(' + ');
+  const r = p.result || {};
+  return {
+    key:'blend', label:'블렌딩물', name: p.name,
+    ghText: (r.gh_ppm == null) ? '미확인' : String(r.gh_ppm), khText: (r.kh_ppm == null) ? '미확인' : String(r.kh_ppm),
+    tdsText: (r.tds_ppm == null) ? '미확인' : String(r.tds_ppm), phText: (r.ph == null) ? '미확인' : String(r.ph),
+    caText: '', mgText: '',
+    ghN: wNum(r.gh_ppm), khN: wNum(r.kh_ppm), caN: null, mgN: null,
+    parts: p.parts || [], partsText: partsText, presetId: p.id, presetWhy: p.why || '',
+    registered: false, inUse: false, rank: 3
+  };
+}
+function waterAdvice(input){
+  input = input || {};
+  const method = input.method === 'espresso' ? 'espresso' : 'pour';
+  const roastKey = recRoastSpec(input.roast || '시티').key;
+  const target = method === 'espresso' ? WATER_ADVICE_ESPRESSO : (WATER_ADVICE_TARGETS[roastKey] || WATER_ADVICE_TARGETS['미디엄']);
+  const items = [];
+  const add = function(it){ if (!it) return; it.fit = waterFit(it.ghN, it.khN, target); it.why = waterWhyText(it, target); const b = waterFitBullets(it, target); it.pros = b.pros; it.cons = b.cons; items.push(it); };
+  add(waterPurifierCandidate(target));
+  add(waterBottleCandidate(target));
+  add(waterBlendCandidate(target, roastKey, method));
+  const ranked = items.slice().sort(function(a, b){
+    return (a.fit.dist - b.fit.dist) || (a.fit.unknown - b.fit.unknown) || (a.rank - b.rank);
+  });
+  let pick = ranked[0] || null;
+  let manual = false;
+  if (input.pickId){
+    const w = waterById(input.pickId);
+    if (w){
+      const own = {
+        key:'manual', label:'내가 고른 물', name:w.name, catalogId:w.catalogId || '',
+        ghText:w.gh || '미확인', khText:w.kh || '미확인', tdsText:w.tds || '미확인', phText:w.ph || '미확인',
+        caText:w.ca || '미확인', mgText:w.mg || '미확인',
+        ghN:wNum(w.gh), khN:wNum(w.kh), caN:wNum(w.ca), mgN:wNum(w.mg),
+        registered:true, inUse:!!w.inUse, rank:0, regId:w.id
+      };
+      own.fit = waterFit(own.ghN, own.khN, target);
+      own.why = waterWhyText(own, target);
+      const b = waterFitBullets(own.key === 'manual' ? { key:'bottle' } : own, target);
+      own.pros = b.pros; own.cons = b.cons;
+      items.unshift(own);
+      pick = own;
+      manual = true;
+    }
+  }
+  return { method:method, roastKey:roastKey, target:target, items:items, ranked:ranked, top:ranked[0] || null, pick:pick, manual:manual };
+}
+function waterAdviceHtml(adv){
+  if (!adv || !adv.items.length) return '<div class="bt-empty">물 후보를 계산하지 못했습니다 — 물 DB를 확인해 주세요.</div>';
+  const pick = adv.pick;
+  const banner = pick
+    ? '<div class="wt-top"><span class="wt-badge">최우선 추천</span><b id="waterTopName">' + escapeHtml(pick.name) + '</b>' +
+      '<span class="wt-q" id="waterTopQ">' + escapeHtml(waterQualityText(pick)) + '</span>' +
+      '<p id="waterTopWhy">' + escapeHtml(pick.why) + '</p>' +
+      (adv.manual && adv.top && adv.top.key !== pick.key
+        ? '<p class="wt-manual" id="waterTopAlt">직접 고른 물입니다 — 자동 추천은 <b>' + escapeHtml(adv.top.name) + '</b> (' + escapeHtml(waterQualityText(adv.top)) + ')</p>' : '') +
+      '</div>'
+    : '';
+  const cards = adv.items.map(function(it){
+    const on = pick && ((it.key === pick.key && it.name === pick.name));
+    const pros = it.pros.map(function(s){ return '<li class="pro"><span class="mk">✓</span>' + escapeHtml(s) + '</li>'; }).join('');
+    const cons = it.cons.map(function(s){ return '<li class="con"><span class="mk">✕</span>' + escapeHtml(s) + '</li>'; }).join('');
+    return '<div class="wt-card' + (on ? ' pick' : '') + '" data-wcard="' + escapeHtml(it.key) + '">' +
+      '<div class="wtc-h"><span class="wtc-kind">' + escapeHtml(it.label) + '</span><b>' + escapeHtml(it.name) + '</b>' +
+      '<span class="wtc-q">' + escapeHtml(waterQualityText(it)) + '</span></div>' +
+      '<ul>' + pros + cons + '</ul>' +
+      '<div class="wtc-why">' + escapeHtml(it.why) + '</div>' +
+      (it.presetWhy ? '<div class="wtc-why">' + escapeHtml(it.presetWhy) + '</div>' : '') +
+      '<button class="btn small wide wtc-btn" type="button" data-wreg="' + escapeHtml(it.key) + '">' +
+        (it.inUse ? '지금 이 물을 사용 중 — 다시 지정' : (it.registered ? '이 물로 바꾸기' : '이 물 등록·사용')) + '</button></div>';
+  }).join('');
+  return banner + '<div class="wt-cards">' + cards + '</div>' +
+    '<div class="wt-note" id="waterTargetNote">목표 — ' + escapeHtml(adv.target.label) + ' · GH ' + wRangeText(adv.target.gh) + ' · KH ' + wRangeText(adv.target.kh) + ' ppm. 생수 라벨에 HCO3가 없으면 KH는 미확인으로 감점해 계산합니다.</div>';
+}
+const waterPanelState = { method:'pour', roast:'시티', beanId:'' };
+let waterAdviceCache = null;
+function renderWaterPanel(){
+  const out = $('#waterRecoOut');
+  if (!out) return;
+  $$('#waterMethod button').forEach(function(b){
+    const on = b.getAttribute('data-wmethod') === waterPanelState.method;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('#waterRoast button').forEach(function(b){
+    const on = b.getAttribute('data-wroast') === waterPanelState.roast;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const sel = $('#waterBeanPick');
+  if (sel){
+    const keep = waterPanelState.beanId;
+    const all = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso' || (b && b.parts); });
+    sel.innerHTML = '<option value="">배전도만으로 추천</option>' + all.map(function(b){
+      return '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.name) + '</option>';
+    }).join('');
+    sel.value = (keep && beanById(keep)) ? keep : '';
+    waterPanelState.beanId = sel.value;
+  }
+  const bean = waterPanelState.beanId ? beanById(waterPanelState.beanId) : null;
+  waterAdviceCache = waterAdvice({ method: waterPanelState.method, roast: waterPanelState.roast, bean: bean });
+  out.innerHTML = waterAdviceHtml(waterAdviceCache);
+  if (WaterFormulaDB.state === 'idle' && typeof loadWaterFormulas === 'function') loadWaterFormulas();
+}
+/* 추천 카드의 '이 물 등록·사용' — 등록된 물은 사용 중으로 바꾸고, 없으면 새로 만든다 */
+function registerAdviceWater(key){
+  const adv = waterAdviceCache;
+  if (!adv) return null;
+  const it = adv.items.filter(function(x){ return x.key === key; })[0];
+  if (!it) return null;
+  const existing = (DB.waters || []).filter(function(w){
+    return w && ((it.regId && w.id === it.regId) || (it.catalogId && w.catalogId === it.catalogId) || w.name === it.name);
+  })[0] || null;
+  if (existing){
+    DB.waters.forEach(function(w){ if (w) w.inUse = false; });
+    existing.inUse = true;
+    saveDB(); syncWaterPrefs(); renderBeans();
+    toast('사용할 물을 바꿨습니다 · ' + existing.name);
+    return existing;
+  }
+  const data = {
+    id: uid('water'), name: it.name, brand: '', major: it.key === 'blend' ? '조합 기준수' : (it.key === 'purifier' ? '가정 정수물' : '시판 생수'),
+    origin: '', catalogId: it.catalogId || '',
+    tds: it.tdsText === '미확인' ? '' : it.tdsText, ph: it.phText === '미확인' ? '' : it.phText,
+    ca: it.caText === '미확인' ? '' : it.caText, mg: it.mgText === '미확인' ? '' : it.mgText,
+    gh: it.ghText === '미확인' ? '' : it.ghText, kh: it.khText === '미확인' ? '' : it.khText,
+    notes: it.key === 'blend'
+      ? ((it.partsText ? it.partsText + ' — ' : '') + (it.presetWhy || '물 조합식으로 만든 물'))
+      : (it.key === 'purifier'
+        ? '가정용 정수기 기준 대표값 — 정수기 방식·필터 상태·지역 수질에 따라 다름(라벨 없음, KH 미확인)'
+        : (it.why || '')),
+    inUse: true, custom: it.key !== 'bottle'
+  };
+  DB.waters.forEach(function(w){ if (w) w.inUse = false; });
+  DB.waters.push(data);
+  saveDB(); syncWaterPrefs(); renderBeans();
+  toast('물을 등록했습니다 · ' + data.name);
+  return data;
+}
 
 /* =====================================================================
    원두 DB — db/beans_catalog.json(산지 200) + db/roastery_blends_catalog.json(35)
@@ -9118,14 +10102,15 @@ function applyBeanDbItem(item){
   const hits = $('#bSearchHits');
   if (hits){ hits.hidden = true; hits.innerHTML = ''; }
 }
-function openBeanSheet(editId){
+function openBeanSheet(editId, opt){
+  opt = opt || {};
   beanSheet.editId = editId || null;
   beanSheet.itemId = null;
   beanSheet.pick = '';
   beanSheet.roastIdx = 0;
   const b = editId ? beanById(editId) : null;
   const title = $('#beanSheetTitle'), saveBtn = $('#btnBeanSave');
-  if (title) title.textContent = b ? '원두 편집' : '원두 추가';
+  if (title) title.textContent = b ? '원두 편집' : (opt.title || '원두 추가');
   if (saveBtn) saveBtn.textContent = b ? '저장' : '추가';
   ['#bSearch', '#bName', '#bRoast', '#bAgtron', '#bProcess', '#bNotes', '#bDegasDays',
    '#bCountryText', '#bRegionText', '#bFarmText'].forEach(function(sel){
@@ -9150,7 +10135,7 @@ function openBeanSheet(editId){
     const step = roastStepOfBean(b);
     if (step) selectRoastStep(step.i, true);
   } else {
-    beanSheet.src = 'origin';
+    beanSheet.src = (opt && opt.src === 'brand') ? 'brand' : 'origin';
     beanSheet.pick = 'auto';
     fillBeanManual('', '', '');
     selectRoastStep(0);
@@ -9534,7 +10519,12 @@ const DEFAULT_WATERS = [
     notes: '부드러운 연수 · 데일리 · 물맛이 커피를 거의 가리지 않음', inUse: true, custom: false },
   { id: 'water_purified', name: '정제수 / 증류수 (기준)', brand: '기준수', major: '조합 기준수',
     origin: '', catalogId: 'purified', tds: '0', ph: '', ca: '0', mg: '0', gh: '0', kh: '0',
-    notes: '미네랄 없음 — 다른 물과 섞어 목표 GH·KH를 맞출 때 쓰는 기준수', inUse: false, custom: false }
+    notes: '미네랄 없음 — 다른 물과 섞어 목표 GH·KH를 맞출 때 쓰는 기준수', inUse: false, custom: false },
+  { id: 'water_purifier', name: '일반 정수물 (가정용 정수기)', brand: '가정용 정수기', major: '가정 정수물',
+    origin: '수돗물을 정수기(RO·중공사막·직수)로 거른 물 — 모델·필터 상태·지역에 따라 다름',
+    catalogId: 'home-purifier', tds: '20~60', ph: '6.5~7.5', ca: '1~5', mg: '0.5~3', gh: '5~20', kh: '',
+    notes: '대표값 — 라벨이 없어 KH(알칼리도)는 미확인. 미네랄이 적어 산미는 또렷하지만 바디·단맛은 얇습니다.',
+    inUse: false, custom: false }
 ];
 
 /* =====================================================================
@@ -11219,6 +12209,22 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
   initRecipeDrinkMode(r.ice != null ? r.ice : 0, { chillingBall: !!r.chillingBall });
   setv('#rDuration', r.duration != null ? r.duration : '');
   setv('#rMemo', r.memo || '');
+  /* 레시피에 기록된 물 — 추천으로 채웠거나 저장해 둔 물 이름·수질·이유를 다시 보여 준다 */
+  setv('#rWaterName', r.waterName || '');
+  setv('#rWaterWhy', r.waterWhy || '');
+  {
+    const wNote = $('#rWaterNote');
+    if (wNote){
+      if (r.waterName){
+        wNote.classList.remove('hidden');
+        wNote.innerHTML = '💧 <b>' + escapeHtml(r.waterName) + '</b>' +
+          (r.waterWhy ? '<br>' + escapeHtml(r.waterWhy) : '');
+      } else {
+        wNote.classList.add('hidden');
+        wNote.innerHTML = '';
+      }
+    }
+  }
   syncRecipeGearPicks();
   const box = $('#rSteps');
   if (box){
@@ -11263,6 +12269,8 @@ function readRecipeForm(){
     chillingBall: (isEspSheet() && recipeDrinkMode() === 'ice' && espChillingBallOn()) ? true : false,
     duration: ($('#rDuration') && $('#rDuration').value !== '') ? num($('#rDuration').value, null) : null,
     memo: ($('#rMemo') ? ($('#rMemo').value || '').trim() : ''),
+    waterName: ($('#rWaterName') ? ($('#rWaterName').value || '').trim() : ''),
+    waterWhy: ($('#rWaterWhy') ? ($('#rWaterWhy').value || '').trim() : ''),
     steps: col.steps
   };
 }
@@ -12114,6 +13122,16 @@ function recFillEquipSelects(){
     const el = $(sel); if (el){ el.value = ''; el.classList.add('hidden'); }
   });
 }
+/* 추천 시트의 물 선택 — 비우면 자동 추천, 등록한 물을 고르면 그 물 기준으로 보여 준다 */
+function recFillWaterSelect(){
+  const sel = $('#recWaterPick');
+  if (!sel) return;
+  const keep = sel.value || '';
+  const waters = DB.waters || [];
+  sel.innerHTML = '<option value="">✨ 자동 추천 (원두·배전도·방식에 맞춤)</option>' +
+    waters.map(function(w){ return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.name) + '</option>'; }).join('');
+  sel.value = (keep && waterById(keep)) ? keep : '';
+}
 function recAutoFillFromBean(bean){
   if (!bean) return;
   $('#recRoast').value = recRoastSpec(bean.roast).key;
@@ -12147,6 +13165,7 @@ function recFillForm(){
   const cur = currentPourRecipe();
   const wantG = keepG || (cur && cur.grinder) || '';
   if (wantG) gsel.value = wantG;
+  recFillWaterSelect();
 
   if (pick === '__custom__'){
     if (!/^(라이트|시티|미디엄|풀시티|다크)$/.test($('#recRoast').value)) $('#recRoast').value = '미디엄';
@@ -12356,6 +13375,7 @@ function confirmRoutine(){
 
 function openRecommendModal(){
   recFillEquipSelects();
+  if (typeof loadWaterFormulas === 'function') loadWaterFormulas();
   /* 그라인더 분쇄도표는 장비 DB(gear_catalog.json)에 있다 — 추천을 열 때 DB가 아직이면 불러오고,
      다 불러온 뒤 추천 결과를 다시 그려서 클릭·눈금이 분쇄도표 기준으로 바뀌게 한다. */
   if (typeof loadGearCatalog === 'function' && typeof GearDB !== 'undefined' && GearDB.state !== 'ready'){
@@ -12461,6 +13481,11 @@ function renderRecommendOutput(){
   rec.bean = bean;
   rec.input = input;
   const rs = rec.roast;
+  /* 물 — 레시피 추천에 함께 보여 준다(직접 고른 물이 있으면 그것을, 없으면 자동 추천) */
+  const wPickId = ($('#recWaterPick') || {}).value || '';
+  const wAdv = waterAdvice({ method: 'pour', roast: rs.key, process: rec.process.key, pickId: wPickId });
+  rec.waterAdvice = wAdv;
+  const wPick = wAdv.pick;
   const ratioDisp = Math.round((rec.totalLiquid / rec.dose) * 10) / 10;
   const ratioTxt = '1:' + ratioDisp;
   const ratioDetail = rec.mode === 'ice'
@@ -12509,6 +13534,11 @@ function renderRecommendOutput(){
   if (rec.mode === 'ice') why.push('<b>아이스</b> 총 ' + rec.totalLiquid + 'g = 온수 ' + rec.water + 'g(60%) + 얼음 ' + rec.ice + 'g(40%)');
   else why.push('<b>핫</b> 물 ' + rec.water + 'g 전량을 드리퍼에 붓습니다');
   if (rec.bypassG) why.push('<b>바이패스</b> 드로다운 후 서버에 60℃ 물 ' + rec.bypassG + 'g 추가');
+  if (wPick){
+    const others = wAdv.ranked.filter(function(x){ return !(x.key === wPick.key && x.name === wPick.name); })
+      .slice(0, 2).map(function(x){ return x.name + ' (GH ' + x.ghText + ' · KH ' + x.khText + ')'; }).join(' · ');
+    why.push('<b>물</b> ' + escapeHtml(wPick.name) + ' → ' + escapeHtml(wPick.why) + (others ? ' · 다른 후보 ' + escapeHtml(others) : ''));
+  }
 
   out.innerHTML =
     '<div class="rec-cards">' +
@@ -12516,12 +13546,18 @@ function renderRecommendOutput(){
       '<div class="rec-card"><span>목표 분쇄도</span><b id="recGrindUm">' + rec.um + 'μm</b><small id="recGrindRef">' + escapeHtml(rec.grinder.known ? rec.grinder.text : '눈금 참고값 없음') + '</small></div>' +
       '<div class="rec-card"><span>원두:물 비율</span><b id="recRatio">' + ratioTxt + '</b><small id="recRatioDetail">' + escapeHtml(ratioDetail) + '</small></div>' +
       '<div class="rec-card"><span>목표 시간</span><b id="recTime">' + fmtClock(rec.totalTime) + '</b></div>' +
+      '<div class="rec-card rec-water-card"><span>물</span><b id="recWaterName">' + escapeHtml(wPick ? wPick.name : '—') + '</b><small id="recWaterQuality">' + escapeHtml(wPick ? ('GH ' + wPick.ghText + ' · KH ' + wPick.khText) : '') + '</small></div>' +
     '</div>' +
     recGrindChartHtml(rec) +
     '<ol class="rec-steps" id="recSteps">' + stepsHtml + '</ol>' +
     '<div class="rec-note" id="recWhy">' + why.join('<br>') + '</div>' +
     '<div class="rec-note rec-dripper-advice" id="recDripperAdvice">' +
       recDripperAdviceHtml(rs.key, rec.process.key, rec.dripperName, { title:'왜 이 드리퍼인가', immersionName: rec.immersionName }) + '</div>' +
+    '<div class="rec-note rec-water-note" id="recWaterNote">' +
+      (wPick
+        ? '<b>물 — ' + (wAdv.manual ? '내가 고른 물' : '추천') + '</b> ' + escapeHtml(wPick.name) +
+          ' · ' + escapeHtml(waterQualityText(wPick)) + '<br>' + escapeHtml(wPick.why)
+        : '<b>물</b> 후보를 계산하지 못했습니다') + '</div>' +
     '<div class="rec-note" id="recBypass"><b>바이패스</b> ' + (rec.bypassG ? ('드로다운 후 서버에 60℃ 물 ' + rec.bypassG + 'g 추가') : '없음') + '</div>' +
     '<div class="rec-hint">클릭·눈금은 참고치예요. 첫 추출이 떫으면 한 칸 굵게, 시거나 밍밍하면 한 칸 곱게 조정하세요.</div>';
   if (applyBtn) applyBtn.disabled = false;
@@ -12535,6 +13571,7 @@ function recMemo(rec){
   if (rec.immersionName) parts.push('침출 장비 ' + rec.immersionName + ' → '
     + (rec.dripper.type === 'immersion' ? '전량 담갔다 내림' : '밸브 닫아 ' + (rec.dripper.steepSec || 45) + '초 담갔다 열어 배수'));
   if (rec.grinder.known) parts.push('그라인더 ' + rec.grinderName + ' ' + rec.grinder.recipeText);
+  if (rec.waterAdvice && rec.waterAdvice.pick) parts.push('물 ' + rec.waterAdvice.pick.name + ' (GH ' + rec.waterAdvice.pick.ghText + ' · KH ' + rec.waterAdvice.pick.khText + ')');
   if (rec.mode === 'ice') parts.push('아이스: 온수 ' + rec.water + 'g + 얼음 ' + rec.ice + 'g (총 ' + rec.totalLiquid + 'g)');
   if (rec.bypassG) parts.push('바이패스 ' + rec.bypassG + 'g (드로다운 후 서버에)');
   if (!rec.bean) parts.push('원두 미선택 — 배전도 기준 추천');
@@ -12583,6 +13620,19 @@ function fillRecipeSheetFromRecommendation(){
     dose: (isFinite(doseNow) && doseNow > 0) ? doseNow : (isEsp ? 18.5 : 20)
   });
   rec.bean = bean || null;   /* 메모에 '원두 미선택'을 잘못 적지 않도록 */
+  /* 물도 함께 채운다 — 레시피 시트에 물 이름·수질·이유를 남기고 메모에도 넣는다 */
+  const wAdvRec = waterAdvice({ method: isEsp ? 'espresso' : 'pour', roast: rec.roast.key, process: rec.process.key });
+  rec.waterAdvice = wAdvRec;
+  const wPickRec = wAdvRec.pick;
+  if (wPickRec){
+    setv('#rWaterName', wPickRec.name);
+    setv('#rWaterWhy', waterQualityText(wPickRec) + ' — ' + wPickRec.why);
+    const wNote = $('#rWaterNote');
+    if (wNote){
+      wNote.classList.remove('hidden');
+      wNote.innerHTML = '💧 <b>' + escapeHtml(wPickRec.name) + '</b> · ' + escapeHtml(waterQualityText(wPickRec)) + '<br>' + escapeHtml(wPickRec.why);
+    }
+  }
   if (!roastTxt) setv('#rRoast', rec.roast.key);
   if (isEsp){
     /* 에스프레소는 푸어 단계 모델이 없으므로 온도·비율만 앱 기준으로 채우고
@@ -12607,7 +13657,8 @@ function fillRecipeSheetFromRecommendation(){
     }
     setv('#rMemo', '추천 · ' + rec.roast.label + ' → ' + temp + '℃ · 1:2 (' + dose + 'g → ' + water + 'g)'
       + (iceEsp ? ' · 🧊 칠링볼(얼음 0g, 추출량 유지)' : '')
-      + (bean ? ' · ' + bean.name : ' · 원두 미선택 — 배전도 기준'));
+      + (bean ? ' · ' + bean.name : ' · 원두 미선택 — 배전도 기준')
+      + (wPickRec ? ' · 물 ' + wPickRec.name : ''));
     if (explain){ explain.innerHTML = ''; explain.classList.add('hidden'); }
     updateRecipeSummary();
     toast('추천 값 채움 · ' + temp + '℃ · ' + dose + 'g → ' + water + 'g' + (iceEsp ? ' · 🧊 칠링볼' : ''));
@@ -12671,6 +13722,8 @@ function applyRecommendedRecipe(){
     ratio: rec.ratio,
     targetTimeSec: rec.totalTime,
     drawdownSec: rec.drawdownSec,
+    waterName: (rec.waterAdvice && rec.waterAdvice.pick) ? rec.waterAdvice.pick.name : '',
+    waterWhy: (rec.waterAdvice && rec.waterAdvice.pick) ? (waterQualityText(rec.waterAdvice.pick) + ' — ' + rec.waterAdvice.pick.why) : '',
     memo: recMemo(rec),
     steps: rec.steps.map(function(s){
       return { label:s.label, handling:s.handling, kettleHeight:s.kettleHeight, add:s.add, pour:s.pour, wait:s.wait, flow:s.flow,
@@ -12849,6 +13902,7 @@ function bindEvents(){
   const recGrinderEl = $('#recGrinder');
   if (recGrinderEl) recGrinderEl.addEventListener('change', renderRecommendOutput);
   const recDoseEl = $('#recDose'); if (recDoseEl) recDoseEl.addEventListener('input', renderRecommendOutput);
+  const recWaterEl = $('#recWaterPick'); if (recWaterEl) recWaterEl.addEventListener('change', renderRecommendOutput);
   const recModeEl = $('#recModeToggle');
   if (recModeEl) recModeEl.addEventListener('click', function(e){
     const b = e.target.closest('button[data-mode]');
@@ -13189,9 +14243,10 @@ function bindEvents(){
     }
   });
 
-  /* 원두 / 물 — 2분류 탭 · 추가 · 등록 시트 */
+  /* 원두 · 블렌딩 · 물 — 3탭 · 추가 · 등록 시트 */
   $('#btnAddBean').addEventListener('click', function(){
     if (beanTab === '물') openWaterSheet(null);
+    else if (beanTab === '블렌딩') openBeanSheet(null, { src:'brand', title:'블렌딩 추가' });
     else openBeanSheet(null);
   });
   if ($('#beanTabs')) $('#beanTabs').addEventListener('click', function(e){
@@ -13201,6 +14256,101 @@ function bindEvents(){
     if (tab === beanTab) return;
     beanTab = tab;
     renderBeans();
+  });
+
+  /* 블렌딩 탭 — 목적 · 도징 환산 · 추천 조합 등록 */
+  if ($('#blendGoals')) $('#blendGoals').addEventListener('click', function(e){
+    const b = e.target.closest('[data-bgoal]');
+    if (!b) return;
+    const g = b.getAttribute('data-bgoal');
+    if (g === blendState.goal) return;
+    blendState.goal = g;
+    renderBlendPanel();
+  });
+  if ($('#blendDose')) $('#blendDose').addEventListener('input', function(){
+    const v = num(this.value, 0);
+    if (v > 0) blendState.dose = Math.round(clamp(v, 5, 100) * 10) / 10;
+    renderBlendPanel();
+  });
+  if ($('#blendDoseQuick')) $('#blendDoseQuick').addEventListener('click', function(e){
+    const b = e.target.closest('[data-bdose]');
+    if (!b) return;
+    blendState.dose = Math.round(clamp(num(b.getAttribute('data-bdose'), 18.5), 5, 100) * 10) / 10;
+    renderBlendPanel();
+  });
+  if ($('#blendRecoList')) $('#blendRecoList').addEventListener('click', function(e){
+    const b = e.target.closest('[data-breg]');
+    if (!b) return;
+    blendRegisterCombo(num(b.getAttribute('data-breg'), 0));
+  });
+  if ($('#btnBlendCustom')) $('#btnBlendCustom').addEventListener('click', function(){ openBlendSheet(null); });
+  if ($('#btnBlendClose')) $('#btnBlendClose').addEventListener('click', function(){ closeModal('blendModal'); });
+  if ($('#blendModal')) $('#blendModal').addEventListener('click', function(e){ if (e.target === this) closeModal('blendModal'); });
+  if ($('#btnBlendSave')) $('#btnBlendSave').addEventListener('click', saveBlendFromForm);
+  if ($('#btnBlendDelete')) $('#btnBlendDelete').addEventListener('click', function(){
+    const id = blendSheet.editId;
+    const b = id ? beanById(id) : null;
+    if (!b) return;
+    if (!confirm('블렌딩 "' + b.name + '"를 목록에서 삭제할까요? (기록은 그대로 남습니다)')) return;
+    DB.beans = DB.beans.filter(function(x){ return x.id !== id; });
+    saveDB();
+    blendSheet.editId = null;
+    closeModal('blendModal');
+    renderBeans();
+    renderAllBeanSelects();
+    toast('블렌딩을 삭제했습니다');
+  });
+  if ($('#btnBlendAddPart')) $('#btnBlendAddPart').addEventListener('click', addBlendPart);
+  if ($('#blendPartRows')) $('#blendPartRows').addEventListener('click', function(e){
+    const b = e.target.closest('[data-bdelpart]');
+    if (!b) return;
+    removeBlendPart(num(b.getAttribute('data-bdelpart'), 0));
+  });
+  if ($('#blendPartRows')) $('#blendPartRows').addEventListener('change', function(e){
+    if (!e.target.closest('[data-bpart]')) return;
+    readBlendRows();
+    renderBlendOut();
+  });
+  if ($('#blendPartRows')) $('#blendPartRows').addEventListener('input', function(e){
+    if (!e.target.closest('[data-bgrams]')) return;
+    readBlendRows();
+    renderBlendOut();
+  });
+  ['#blendTotalG', '#blendDoseIn'].forEach(function(sel){
+    const el = $(sel); if (el) el.addEventListener('input', function(){ readBlendRows(); renderBlendOut(); });
+  });
+
+  /* 물 탭 — 방식 · 배전도 · 원두 → 정수물·시판물·블렌딩물 비교 */
+  if ($('#waterMethod')) $('#waterMethod').addEventListener('click', function(e){
+    const b = e.target.closest('[data-wmethod]');
+    if (!b) return;
+    const m = b.getAttribute('data-wmethod');
+    if (m === waterPanelState.method) return;
+    waterPanelState.method = m;
+    renderWaterPanel();
+  });
+  if ($('#waterRoast')) $('#waterRoast').addEventListener('click', function(e){
+    const b = e.target.closest('[data-wroast]');
+    if (!b) return;
+    const r = b.getAttribute('data-wroast');
+    if (r === waterPanelState.roast) return;
+    waterPanelState.roast = r;
+    waterPanelState.beanId = '';
+    renderWaterPanel();
+  });
+  if ($('#waterBeanPick')) $('#waterBeanPick').addEventListener('change', function(){
+    waterPanelState.beanId = this.value || '';
+    const b = waterPanelState.beanId ? beanById(waterPanelState.beanId) : null;
+    if (b){
+      const step = roastStepOfBean(b);
+      if (step) waterPanelState.roast = recRoastSpec(step.band || step.jp).key;
+    }
+    renderWaterPanel();
+  });
+  if ($('#waterRecoOut')) $('#waterRecoOut').addEventListener('click', function(e){
+    const b = e.target.closest('[data-wreg]');
+    if (!b) return;
+    registerAdviceWater(b.getAttribute('data-wreg'));
   });
   $('#btnBeanClose').addEventListener('click', function(){ closeModal('beanModal'); });
   $('#btnBeanCancel').addEventListener('click', function(){ closeModal('beanModal'); });
@@ -13390,6 +14540,8 @@ function bindEvents(){
     }
     const beanCard = e.target.closest('[data-beanid]');
     if (beanCard){ openBeanSheet(beanCard.getAttribute('data-beanid')); return; }
+    const blendCard = e.target.closest('[data-blendid]');
+    if (blendCard){ openBlendSheet(blendCard.getAttribute('data-blendid')); return; }
     const waterCard = e.target.closest('[data-waterid]');
     if (waterCard){ openWaterSheet(waterCard.getAttribute('data-waterid')); return; }
   });
