@@ -9381,7 +9381,7 @@
       "type": "전동",
       "burr_type_mm": "코니컬 42mm S2C-042-EI (SUS420 경화강, 58HRC)",
       "material": "알루미늄 합금, ABS",
-      "step_unit": "클릭(다이얼 0.1~2.7 스케일)",
+      "step_unit": "클릭(다이얼 0.1~2.7 스케일, 1회전 30클릭)",
       "micron_per_step": "25",
       "espresso_range": "0.1~0.7",
       "brew_range": "푸어오버 1.7~2.1 / 프렌치프레스 2.3~2.7 (모카 0.6~0.8)",
@@ -9398,14 +9398,14 @@
       "grind_cold_brew": "미확인",
       "grind_micron_range": "미확인",
       "grind_step_um": "25",
-      "grind_source_note": "TIMEMORE Whirly 01S 제조사 권장(에스프레소 0.1~0.7·모카 0.6~0.8·푸어 1.7~2.1·프렌치 2.3~2.7), 에어로프레스 0.9~1.6은 유통(Brave Hardy) 표기 · μm 밴드 = Honest Coffee Guide 표준 밴드",
+      "grind_source_note": "TIMEMORE Whirly 01S 제조사 권장(에스프레소 0.1~0.7·모카 0.6~0.8·푸어 1.7~2.1·프렌치 2.3~2.7), 에어로프레스 0.9~1.6은 유통(Brave Hardy) 표기 · 클릭식 다이얼 — 다이얼 0~9(사이 눈금 2개) · 1회전 30클릭(0.1=3클릭) · 1클릭 25μm → 클릭 수 = 다이얼 × 30 (0.1~0.7 = 3~21클릭 · 0.6~0.8 = 18~24클릭 · 1.7~2.1 = 51~63클릭 · 2.3~2.7 = 69~81클릭). 출처: TIMEMORE Whirly 01S 매뉴얼·pullandpour 리뷰·こまめ家 리뷰(2026-12-18 확인) · μm 밴드 = Honest Coffee Guide 표준 밴드",
       "images": {
         "side": "assets/db/grinders/timemore-whirly-01s_side.png"
       },
       "owned": true,
       "app_default": false,
-      "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"25","source":"TIMEMORE Whirly 01S 제조사 권장(에스프레소 0.1~0.7·모카 0.6~0.8·푸어 1.7~2.1·프렌치 2.3~2.7), 에어로프레스 0.9~1.6은 유통(Brave Hardy) 표기","url":"","note":"","methods":{"espresso":{"u":["0.1","0.7"],"n":[0.1,0.7],"um":[180,380],"notation":"dial"},"moka":{"u":["0.6","0.8"],"n":[0.6,0.8],"um":[360,660],"notation":"dial"},"aeropress":{"u":["0.9","1.6"],"n":[0.9,1.6],"um":[320,960],"notation":"dial"},"pourover":{"u":["1.7","2.1"],"n":[1.7,2.1],"um":[410,930],"notation":"dial"},"french_press":{"u":["2.3","2.7"],"n":[2.3,2.7],"um":[690,1300],"notation":"dial"}}},
-      "search_text": "그라인더 timemore 타임모어 휘리 01s (timemore whirly 01s) 현행(휴대용 배터리) whirly 01s 블랙 화이트 블랙, 화이트 전동 코니컬 42mm s2c-042-ei (sus420 경화강, 58hrc) 알루미늄 합금, abs 클릭(다이얼 0.1~2.7 스케일) 25 0.1~0.7 푸어오버 1.7~2.1 / 프렌치프레스 2.3~2.7 (모카 0.6~0.8) 휴대용 배터리 전동(7.4wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60w 모터, 760g, ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유."
+      "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"25","source":"TIMEMORE Whirly 01S 제조사 권장(에스프레소 0.1~0.7·모카 0.6~0.8·푸어 1.7~2.1·프렌치 2.3~2.7), 에어로프레스 0.9~1.6은 유통(Brave Hardy) 표기","url":"","note":"클릭식 다이얼 — 다이얼 0~9(사이 눈금 2개) · 1회전 30클릭(0.1=3클릭) · 1클릭 25μm → 클릭 수 = 다이얼 × 30 (0.1~0.7 = 3~21클릭 · 0.6~0.8 = 18~24클릭 · 1.7~2.1 = 51~63클릭 · 2.3~2.7 = 69~81클릭). 출처: TIMEMORE Whirly 01S 매뉴얼·pullandpour 리뷰·こまめ家 리뷰(2026-12-18 확인)","methods":{"espresso":{"u":["0.1","0.7"],"n":[0.1,0.7],"um":[180,380],"notation":"dial"},"moka":{"u":["0.6","0.8"],"n":[0.6,0.8],"um":[360,660],"notation":"dial"},"aeropress":{"u":["0.9","1.6"],"n":[0.9,1.6],"um":[320,960],"notation":"dial"},"pourover":{"u":["1.7","2.1"],"n":[1.7,2.1],"um":[410,930],"notation":"dial"},"french_press":{"u":["2.3","2.7"],"n":[2.3,2.7],"um":[690,1300],"notation":"dial"}},"clicks_per_dial":30},
+      "search_text": "그라인더 timemore 타임모어 휘리 01s (timemore whirly 01s) 현행(휴대용 배터리) whirly 01s 블랙 화이트 블랙, 화이트 전동 코니컬 42mm s2c-042-ei (sus420 경화강, 58hrc) 알루미늄 합금, abs 클릭(다이얼 0.1~2.7 스케일, 1회전 30클릭) 25 0.1~0.7 푸어오버 1.7~2.1 / 프렌치프레스 2.3~2.7 (모카 0.6~0.8) 휴대용 배터리 전동(7.4wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60w 모터, 760g, ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유."
     },
     {
       "id": "timemore-c2",

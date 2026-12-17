@@ -168,6 +168,8 @@ html[data-layout="mobile"] .home-wrap{max-width:560px}
 .row.wrap{flex-wrap:wrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* 분쇄도 줄 — 휘리 01S 처럼 '다이얼 2.0 (60클릭)'이 한 줄에 다 보이도록 분쇄도 칸을 넓힌다 */
+.r-grind-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,.95fr) minmax(0,.65fr)}
 .stack{display:flex;flex-direction:column;gap:8px}
 .spacer{flex:1}
 
@@ -1375,7 +1377,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rec-field .input{width:100%}
 .rec-field .field{margin-bottom:4px}
 .rec-field .seg button{min-height:36px;font-size:12px}
-.rec-output{margin-top:12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:#070708}
+.rec-output{margin:0 0 12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:#070708}
 .rec-cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .rec-card{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border-radius:10px;background:var(--surface2);border:1px solid var(--line-soft);min-width:0}
 .rec-card span{font-size:10px;color:var(--dim);letter-spacing:.03em}
@@ -1395,7 +1397,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rec-grind-chart .rgc-unit{font-size:10px;color:var(--dim);font-weight:600}
 .rec-grind-chart table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
 .rec-grind-chart th{font-size:9.5px;font-weight:700;color:var(--dim);text-align:left;padding:2px 0;letter-spacing:.02em}
-.rec-grind-chart td{font-size:11px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);vertical-align:top}
+.rec-grind-chart td{font-size:11px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);vertical-align:top;word-break:keep-all}
 .rec-grind-chart td:nth-child(1){width:34%;color:var(--dim)}
 .rec-grind-chart td:nth-child(2){width:36%;color:#E4E4E7}
 .rec-grind-chart td:nth-child(3){width:30%;text-align:right;font-size:10.5px}
@@ -2194,7 +2196,7 @@ body.expert-dash #expertDash{display:flex}
           </div>
         </div>
       </div>
-      <div class="grid3">
+      <div class="grid3 r-grind-grid">
         <div>
           <label class="field">분쇄도</label>
           <input class="input" id="rGrind" placeholder="1.8 (54클릭)">
@@ -2707,6 +2709,8 @@ body.expert-dash #expertDash{display:flex}
     </div>
 
     <div id="recFormStep" class="rec-form hidden">
+      <!-- 추천 결과·설명 카드가 맨 위 — 새 레시피 시트(#rRecExplain)와 같은 위→아래 구도를 맞춘다 (2026-12-18 마스터 지시) -->
+      <div class="rec-output" id="recOutput"></div>
       <div class="rec-field">
         <label class="field">원두</label>
         <select class="input" id="recBean"></select>
@@ -2765,7 +2769,6 @@ body.expert-dash #expertDash{display:flex}
         <label class="field">물 <span class="hint">(자동 추천 = 원두·배전도·방식에 맞춰 계산)</span></label>
         <select class="input" id="recWaterPick" aria-label="물 선택"></select>
       </div>
-      <div class="rec-output" id="recOutput"></div>
       <div class="sheet-foot">
         <button class="btn ghost" id="btnRecCancel" type="button">닫기</button>
         <button class="btn primary" id="btnRecApply" type="button">이 레시피로 바로 적용</button>
@@ -12452,6 +12455,9 @@ function recipeGearInputFor(name){
   const normName = function(v){ return String(v || '').toLowerCase().replace(/\s+/g, ''); };
   const registeredImmersion = gearByCat('침출 장비').some(function(g){ return normName(g.name) === normName(s); });
   if (registeredImmersion) return '#rImmersion';
+  /* 델타 스위치 같은 밸브 부품은 드리퍼 칸(#rDripper)이 아니라 침출 장비 칸(#rImmersion)으로 넣는다.
+     드리퍼 본체 이름(예: 타임모어 백터 01)에는 스위치·델타가 없으므로 드리퍼는 그대로 #rDripper 로 간다. */
+  if (/스위치|switch|밸브|valve|델타|delta|클레버|clever|gina|지나/i.test(s)) return '#rImmersion';
   const type = recDripperProfile(s).type;
   return (type === 'immersion' || type === 'switch') ? '#rImmersion' : '#rDripper';
 }
@@ -13090,15 +13096,32 @@ function recImmersionForDripper(dripperName){
   const base = recDripperProfile(s);
   /* 밸브가 달린 원추·플랫(백터)만 부품을 붙일 수 있다. 스위치형(하리오 스위치)·침출형은 그 자체가 침출 장비다. */
   if (base.valve !== true) return '';
+  const norm = function(v){ return String(v || '').toLowerCase().replace(/\s+/g, ''); };
+  /* 1) 침출 장비 분류에 등록한 같은 기기 계열(예: 타임모어 백터 01 → 타임모어 백터 + 델타 스위치) */
   const list = recRegisteredImmersion();
   const sameKey = list.filter(function(g){ return recDripperProfile(g.name).key === base.key; })[0];
   if (sameKey) return sameKey.name;
-  const norm = function(v){ return String(v || '').toLowerCase().replace(/\s+/g, ''); };
   const sameName = list.filter(function(g){
     const n = norm(g.name);
     return n && (n.indexOf(norm(s)) >= 0 || norm(s).indexOf(n) >= 0);
   })[0];
-  return sameName ? sameName.name : '';
+  if (sameName) return sameName.name;
+  /* 2) '도구' 탭에 따로 등록한 밸브·스위치 부품(예: 델타 스위치) — 같은 기기 계열만 고른다.
+     다른 회사 드리퍼용 스위치(하리오 스위치 등)는 profile.key 가 달라 걸리지 않는다. */
+  const tools = (DB.gear || []).filter(function(g){
+    if (!g || !g.name) return false;
+    const name = String(g.name).trim();
+    const cat = String(g.cat || '').trim();
+    if (!name || cat === '침출 장비') return false;
+    if (!(cat === '도구' || gearTabForCat(cat) === '도구')) return false;
+    return /스위치|switch|밸브|valve|델타|delta/i.test(name);
+  });
+  const toolSame = tools.filter(function(g){ return recDripperProfile(g.name).key === base.key; })[0];
+  if (toolSame) return String(toolSame.name).trim();
+  /* 3) 등록된 부품이 없어도 이 드리퍼가 기본으로 쓰는 밸브 부품 이름으로 채운다
+     (2026-12-18 마스터 제보: 침출 장비를 따로 등록하지 않아 칸이 '선택 안 함'으로 남았다). */
+  if (base.pairedSwitch) return base.pairedSwitch;
+  return '';
 }
 function recRoastGoal(roastKey){
   if (roastKey === '라이트') return { key:'clarity', label:'산미·향미의 선명함' };
@@ -13293,7 +13316,7 @@ const REC_DRIPPER_PROFILES = [
      델타 스위치를 붙이면 배출(밸브)을 여닫아 뜸·침출 시간을 잡을 수 있다.
      ※ '스위치'가 이름에 들어가 하리오 스위치 프로파일로 먼저 잡히지 않도록 이 항목을 switch 앞에 둔다. */
   { key:'vector', test:/백터|벡터|vector|델타|delta/, type:'cone', valve:true, umAdj:-10, flowAdj:0.25,
-    heights:['4~5cm','4~5cm','3~4cm'], bypassG:0, steepSec:35,
+    heights:['4~5cm','4~5cm','3~4cm'], bypassG:0, steepSec:35, pairedSwitch:'타임모어 델타 스위치',
     summary:'60° 원추·빠른 배수 → 곱게(－10μm), 유량 +0.25, 물높이 4~5cm, 델타 스위치를 닫아 뜸 35초 잠갔다가 열어 배수' },
   { key:'switch', test:/스위치|switch/, type:'switch', umAdj:5, flowAdj:-0.3, heights:['3~4cm','3~4cm','3~4cm'], bypassG:0, steepSec:45,
     summary:'하리오 스위치 → 스위치를 닫고 뜸 동안 담가 둔 뒤 열어 배수, 조금 굵게(+5μm), 낮은 유량' },
@@ -13478,14 +13501,42 @@ function grindUnitFor(notation, fallback){
 }
 /* 세는 단위(클릭·도트·노치)는 숫자 뒤에, 다이얼·회전·눈금은 앞에, μm 는 값에 붙인다 */
 function grindCountUnit(unit){ return /^(클릭|도트|노치)$/.test(String(unit || '')); }
-function grindValueText(value, unit){
+/* 다이얼 눈금 값을 클릭 수로 바꿔 적는다 — 다이얼 눈금이지만 실제로는 클릭을 세는 그라인더(타임모어 휘리 01S 등).
+   분쇄도표의 clicks_per_dial = 다이얼 1.0(1회전)당 클릭 수. 예: 휘리 01S 30 → '2.0'→'60클릭', '1.7~2.1'→'51~63클릭'. */
+function grindDialClicksText(value, clicksPerDial){
+  const cpd = Number(clicksPerDial);
+  if (!(cpd > 0)) return '';
+  const s = String(value == null ? '' : value).trim();
+  if (!s) return '';
+  const nums = s.match(/\d+(?:\.\d+)?/g) || [];
+  if (!nums.length) return '';
+  const clickOf = function(n){
+    const c = Math.round(parseFloat(n) * cpd);
+    return isFinite(c) ? String(c) : '';
+  };
+  if (nums.length === 1){
+    const c = clickOf(nums[0]);
+    return c ? c + '클릭' : '';
+  }
+  if (nums.length === 2){
+    const a = clickOf(nums[0]), b = clickOf(nums[1]);
+    return (a && b) ? (a + '~' + b + '클릭') : '';
+  }
+  return '';
+}
+function grindValueText(value, unit, clicksPerDial){
   const v = String(value == null ? '' : value).trim();
   const u = String(unit || '').trim();
   if (!v) return '';
-  if (!u) return v;
-  if (u === 'μm') return /μm$/.test(v) ? v : v + 'μm';
-  if (grindCountUnit(u)) return v + u;
-  return u + ' ' + v;
+  let text;
+  if (!u) text = v;
+  else if (u === 'μm') text = /μm$/.test(v) ? v : v + 'μm';
+  else if (grindCountUnit(u)) text = v + u;
+  else text = u + ' ' + v;
+  /* 다이얼 표기라도 클릭 수를 함께 보여 준다 — 다이얼 2.0 (60클릭) (2026-12-18 마스터 지시) */
+  const clicks = grindDialClicksText(v, clicksPerDial);
+  if (clicks && !/클릭/.test(text)) text += ' (' + clicks + ')';
+  return text;
 }
 function recGrindFormatPos(pos, notation){
   if (notation === 'rnn'){
@@ -13532,16 +13583,19 @@ function recGrindFromChart(chart, methodKey, um){
      화면에는 기기에서 실제로 읽는 단위가 나간다. */
   const unit = grindUnitFor(notation, chart.unit);
   const isUm = (notation === 'micron');
-  const valueText = isUm ? (/μm$/.test(value) ? value : value + 'μm') : grindValueText(value, unit);
+  /* 다이얼 표기 그라인더 중 클릭 수를 같이 적는 기종(휘리 01S: 1회전 30클릭)은 값·범위 모두 클릭 수를 덧붙인다 */
+  const clicksPerDial = (notation === 'dial' && chart.clicks_per_dial) ? Number(chart.clicks_per_dial) : 0;
+  const valueText = isUm ? (/μm$/.test(value) ? value : value + 'μm') : grindValueText(value, unit, clicksPerDial);
   const rawRange = (String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]);
-  const rangeText = grindValueText(rawRange, unit);
+  const rangeText = grindValueText(rawRange, unit, clicksPerDial);
   const stageLabel = recGrindStageLabel(key);
   const outOfRange = (frac < 0 || frac > 1);
   const umText = um0 + '~' + um1 + 'μm';
-  const rangeDisplay = isUm ? umText : (rangeText + ' (' + umText + ')');
+  const rangeDisplay = isUm ? umText : (clicksPerDial ? (rangeText + ' · ' + umText) : (rangeText + ' (' + umText + ')'));
   return {
     known: true, fromChart: true, methodKey: key, stageLabel: stageLabel,
     units: pos, unit: unit, value: value, valueText: valueText, isUm: isUm,
+    clicksPerDial: clicksPerDial,
     rangeText: rangeText, umText: umText, outOfRange: outOfRange,
     text: valueText + ' · ' + stageLabel + ' ' + rangeDisplay + (outOfRange ? ' — 표 범위 밖' : ''),
     recipeText: valueText,
@@ -13595,10 +13649,11 @@ function recGrindTableRows(chart){
     const notation = m.notation || chart.notation;
     const unit = grindUnitFor(notation, chart.unit);
     const isUm = (notation === 'micron');
+    const clicksPerDial = (notation === 'dial' && chart.clicks_per_dial) ? Number(chart.clicks_per_dial) : 0;
     const umText = m.um[0] + '~' + m.um[1] + 'μm';
     const rawRange = (String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]);
-    /* 설정 열에도 단위를 붙인다 — '16~34클릭' / '다이얼 1.7~2.1' 로 행마다 바로 읽힌다 */
-    const setting = isUm ? umText : grindValueText(rawRange, unit);
+    /* 설정 열에도 단위를 붙인다 — '16~34클릭' / '다이얼 1.7~2.1 (51~63클릭)' 로 행마다 바로 읽힌다 */
+    const setting = isUm ? umText : grindValueText(rawRange, unit, clicksPerDial);
     rows.push({ key: st.key, label: st.label, range: isUm ? umText : rawRange, setting: setting,
       um: umText, unit: unit, known: true });
   });
@@ -13718,6 +13773,41 @@ function recAutoFillFromBean(bean){
   $('#recRoast').value = recRoastSpec(bean.roast).key;
   $('#recProcess').value = recProcessSpec(bean.process).key;
 }
+/* 추천 모달 침출 장비 선택지 — 등록 침출 장비 + 자동 추천한 부품(등록 목록에 없으면 임시 선택지로 보여 준다) */
+function recImmersionOptionsHtml(extraName){
+  const immGear = recRegisteredImmersion();
+  const ex = String(extraName || '').trim();
+  let html = '<option value="">없음 (일반 드립)</option>' + immGear.map(function(g){
+    return '<option value="' + escapeHtml(g.name) + '">' + escapeHtml(g.name) + '</option>';
+  }).join('');
+  if (ex && !immGear.some(function(g){ return g.name === ex; })){
+    html += '<option value="' + escapeHtml(ex) + '">' + escapeHtml(ex) + '</option>';
+  }
+  return html;
+}
+/* 고른 드리퍼에 붙는 침출 장비를 #recImmersion 에 자동 반영 — 사용자가 직접 고른 값(immersionManual)은 지킨다.
+   침출 장비를 따로 등록하지 않은 밸브 드리퍼(백터)는 짝 부품(타임모어 델타 스위치)을 임시 선택지로 채운다. */
+function recUpdateAutoImmersion(){
+  const isel = $('#recImmersion');
+  if (!isel) return '';
+  const dsel = $('#recDripper');
+  const auto = recImmersionForDripper(dsel ? dsel.value : '');
+  const prevAuto = recState.immersionAuto || '';
+  const cur = String(isel.value || '');
+  isel.innerHTML = recImmersionOptionsHtml(auto);
+  const vals = Array.prototype.map.call(isel.options, function(o){ return o.value; });
+  let next;
+  if (!recState.immersionManual){
+    if (auto) next = auto;
+    else if (!cur || cur === prevAuto) next = '';
+    else next = (vals.indexOf(cur) >= 0) ? cur : '';
+  } else {
+    next = (cur && vals.indexOf(cur) >= 0) ? cur : '';
+  }
+  isel.value = next;
+  recState.immersionAuto = auto || '';
+  return next;
+}
 function recFillForm(){
   const beanSel = $('#recBean');
   const beans = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso'; });
@@ -13738,9 +13828,7 @@ function recFillForm(){
   gsel.innerHTML = grinders.map(function(g){ return '<option value="' + escapeHtml(g.name) + '">' + escapeHtml(g.name) + '</option>'; }).join('');
   /* 침출 장비는 드리퍼와 별도 칸 — 기본값은 '없음 (일반 드립)' */
   if (isel){
-    isel.innerHTML = '<option value="">없음 (일반 드립)</option>' + immGear.map(function(g){
-      return '<option value="' + escapeHtml(g.name) + '">' + escapeHtml(g.name) + '</option>';
-    }).join('');
+    isel.innerHTML = recImmersionOptionsHtml('');
     isel.value = (keepI && immGear.some(function(g){ return g.name === keepI; })) ? keepI : '';
   }
   const cur = currentPourRecipe();
@@ -13760,6 +13848,8 @@ function recFillForm(){
   if (doseEl && !(num(doseEl.value, 0) > 0)) doseEl.value = '20';
   /* 모달을 열 때는 등록 장비 중 최적 드리퍼를 자동으로 골라 둔다 */
   recState.dripperManual = false;
+  recState.immersionManual = false;
+  recState.immersionAuto = '';
   recAutoPickDripper();
   recUpdateImmersionNote();
 }
@@ -13769,10 +13859,11 @@ function recAutoPickDripper(){
   if (!dsel) return null;
   const best = recBestDripper($('#recRoast').value, $('#recProcess').value);
   const names = recRegisteredDrippers().map(function(d){ return d.name; });
-  if (!names.length){ dsel.innerHTML = ''; recUpdateAutoNote(null); recUpdateImmersionNote(); return null; }
+  if (!names.length){ dsel.innerHTML = ''; recUpdateAutoNote(null); recUpdateAutoImmersion(); recUpdateImmersionNote(); return null; }
   if (best && !recState.dripperManual) dsel.value = best.name;
   if (names.indexOf(dsel.value) < 0) dsel.value = best ? best.name : names[0];
   recUpdateAutoNote(best);
+  recUpdateAutoImmersion();
   recUpdateImmersionNote();
   return best;
 }
@@ -14038,8 +14129,9 @@ function recGrindChartHtml(rec){
     : (g.known
       ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + pickText + ' (' + escapeHtml(g.stageLabel || '') + ' 구간)</small>'
       : '<small id="recGrindChartPick" class="unknown">목표 ' + rec.um + 'μm — 이 단계는 분쇄도표 미확인, 목표 μm에 맞춰 조정</small>');
+  const cpd = Number(g.clicksPerDial || chart.clicks_per_dial || 0);
   return '<div class="rec-note rec-grind-chart" id="recGrindTable">'
-    + '<b>그라인더 분쇄도표</b> <span class="rgc-unit">' + escapeHtml(g.unit || '') + ' 기준 · 추출 7단계</span>'
+    + '<b>그라인더 분쇄도표</b> <span class="rgc-unit">' + escapeHtml(g.unit || '') + (cpd ? ' 기준 (1회전 ' + cpd + '클릭)' : ' 기준') + ' · 추출 7단계</span>'
     + '<table><thead><tr><th>단계</th><th>설정</th><th>입도</th></tr></thead><tbody>' + body + '</tbody></table>'
     + extra + '</div>';
 }
@@ -14539,11 +14631,17 @@ function bindEvents(){
   const recDripperEl = $('#recDripper');
   if (recDripperEl) recDripperEl.addEventListener('change', function(){
     recState.dripperManual = true;    /* 직접 고른 드리퍼는 그대로 유지 */
+    /* 앞서 자동으로 채워진 침출 장비(예: 백터 → 델타 스위치)는 새 드리퍼 기준으로 다시 계산한다 */
+    const curI = String(($('#recImmersion') || {}).value || '');
+    if (recState.immersionAuto && curI === recState.immersionAuto) recState.immersionManual = false;
     recUpdateAutoNote();
+    recUpdateAutoImmersion();
+    recUpdateImmersionNote();
     renderRecommendOutput();
   });
   const recImmersionEl = $('#recImmersion');
   if (recImmersionEl) recImmersionEl.addEventListener('change', function(){
+    recState.immersionManual = true;   /* 직접 고른 침출 장비는 그대로 유지 */
     recUpdateImmersionNote();
     renderRecommendOutput();
   });
