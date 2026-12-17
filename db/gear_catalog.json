@@ -17,9 +17,9 @@
       "minor": "소분류 — 모델·세대·재질·규격 구분명(제품명)"
     },
     "counts": {
-      "total": 509,
+      "total": 510,
       "by_major": {
-        "드리퍼": 134,
+        "드리퍼": 135,
         "침출장비": 15,
         "그라인더": 97,
         "수동머신": 50,
@@ -53,7 +53,7 @@
   "taxonomy": [
     {
       "major": "드리퍼",
-      "count": 134,
+      "count": 135,
       "mediums": [
         {
           "medium": "HARIO",
@@ -530,6 +530,32 @@
           ]
         },
         {
+          "medium": "ORIGAMI",
+          "count": 5,
+          "minors": [
+            {
+              "minor": "오리가미 드리퍼 S (세라믹)",
+              "id": "origami-dripper-s"
+            },
+            {
+              "minor": "오리가미 드리퍼 M (세라믹)",
+              "id": "origami-dripper-m"
+            },
+            {
+              "minor": "오리가미 에어 S (AS 수지)",
+              "id": "origami-air-s"
+            },
+            {
+              "minor": "오리가미 에어 M (AS 수지)",
+              "id": "origami-air-m"
+            },
+            {
+              "minor": "오리가미 핀 드리퍼 (ORIGAMI Pinn)",
+              "id": "origami-pinn"
+            }
+          ]
+        },
+        {
           "medium": "EPEIOS",
           "count": 4,
           "minors": [
@@ -548,28 +574,6 @@
             {
               "minor": "에페이오스 보텍스 올원 드리퍼 (Vortex All-One, 글래스)",
               "id": "epeios-vortex-all-one-glass"
-            }
-          ]
-        },
-        {
-          "medium": "ORIGAMI",
-          "count": 4,
-          "minors": [
-            {
-              "minor": "오리가미 드리퍼 S (세라믹)",
-              "id": "origami-dripper-s"
-            },
-            {
-              "minor": "오리가미 드리퍼 M (세라믹)",
-              "id": "origami-dripper-m"
-            },
-            {
-              "minor": "오리가미 에어 S (AS 수지)",
-              "id": "origami-air-s"
-            },
-            {
-              "minor": "오리가미 에어 M (AS 수지)",
-              "id": "origami-air-m"
             }
           ]
         },
@@ -4798,6 +4802,36 @@
       "owned": false,
       "app_default": false,
       "search_text": "드리퍼 origami 오리가미 에어 m (as 수지) 수지(에어) m origami dripper air m 클리어 블랙 매트 베이지 매트 그레이 매트 핑크 매트 그린 클리어, 블랙, 매트 베이지, 매트 그레이, 매트 핑크, 매트 그린 m (2~4컵) φ142×h87mm, 바닥구 φ25mm as 수지(내열 100°c) 오리가미 원뿔(컵2)·웨이브(m 2~4컵), 하리오 v60 02, 칼리타 웨이브 185 보통 세라믹(도자기) 대비 약 50% 가볍고 열 손실이 적어 예열 부담 감소. 20리브. 홀더 별매."
+    },
+    {
+      "id": "origami-pinn",
+      "major": "드리퍼",
+      "medium": "ORIGAMI",
+      "minor": "오리가미 핀 드리퍼 (ORIGAMI Pinn)",
+      "name": "오리가미 핀 드리퍼 (ORIGAMI Pinn)",
+      "category": "드리퍼",
+      "brand": "ORIGAMI",
+      "generation_variant": "핀(55° 자기 · LEAVES 콜라보)",
+      "model_code": "ORIGAMI Pinn Dripper + Jig (품번 화이트 78023174 / 블랙 78023181)",
+      "colors": [
+        "화이트(광택 유약)",
+        "매트 블랙(무광·거친 질감)"
+      ],
+      "colors_text": "화이트(광택 유약), 매트 블랙(무광·거친 질감)",
+      "spec_size": "단일 (1~2컵) Φ100×H60mm, 바닥구 내경 Φ28mm(외경 Φ30mm), 약 135g (+전용 지그 20g)",
+      "material": "자기(磁器) — 일본 제작, 내열 120°C",
+      "compatible_filters": "1~2컵 원뿔형 종이 필터 전반(오리가미 콘 필터 2컵 등) — 전용 지그로 55°에 맞춰 접어 사용",
+      "flow_profile": "빠름",
+      "notes": "ORIGAMI × LEAVES COFFEE ROASTERS 공동 개발(2026-04-10 출시, 4,950엔). 일반 오리가미보다 외경 18mm·내경 17mm 작은 Φ100·높이 60mm의 55° 원뿔로 베드를 좁혀 주수 시간차를 줄였고, 부채꼴 리브 10개·터치포인트 20곳, 오리가미보다 약 5mm 큰 바닥구 내경 Φ28mm로 물 고임·막힘을 줄임. 두꺼운 자기는 초반 온도 상승을 늦추고 후반 보온을 지켜 1분 30초 추출(2분 이내 권장)에 맞춤. 화이트는 매끈해 흐름이 깔끔하고 매트 블랙은 거친 질감으로 미세한 제동이 걸린다는 것이 제조사 설명. 지그는 낱개 판매 없음, 나무 홀더(아카시아·사쿠라) 별매. 식세기·전자레인지 가능.",
+      "img_side_slot": "assets/db/drippers/origami-pinn_side.png",
+      "img_top_slot": "assets/db/drippers/origami-pinn_top.png",
+      "images": {
+        "side": "assets/db/drippers/origami-pinn_side.png",
+        "top": "assets/db/drippers/origami-pinn_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 origami 오리가미 핀 드리퍼 (origami pinn) 핀(55° 자기 · leaves 콜라보) origami pinn dripper + jig (품번 화이트 78023174 / 블랙 78023181) 화이트(광택 유약) 매트 블랙(무광·거친 질감) 화이트(광택 유약), 매트 블랙(무광·거친 질감) 단일 (1~2컵) φ100×h60mm, 바닥구 내경 φ28mm(외경 φ30mm), 약 135g (+전용 지그 20g) 자기(磁器) — 일본 제작, 내열 120°c 1~2컵 원뿔형 종이 필터 전반(오리가미 콘 필터 2컵 등) — 전용 지그로 55°에 맞춰 접어 사용 빠름 origami × leaves coffee roasters 공동 개발(2026-04-10 출시, 4,950엔). 일반 오리가미보다 외경 18mm·내경 17mm 작은 φ100·높이 60mm의 55° 원뿔로 베드를 좁혀 주수 시간차를 줄였고, 부채꼴 리브 10개·터치포인트 20곳, 오리가미보다 약 5mm 큰 바닥구 내경 φ28mm로 물 고임·막힘을 줄임. 두꺼운 자기는 초반 온도 상승을 늦추고 후반 보온을 지켜 1분 30초 추출(2분 이내 권장)에 맞춤. 화이트는 매끈해 흐름이 깔끔하고 매트 블랙은 거친 질감으로 미세한 제동이 걸린다는 것이 제조사 설명. 지그는 낱개 판매 없음, 나무 홀더(아카시아·사쿠라) 별매. 식세기·전자레인지 가능."
     },
     {
       "id": "orea-v3-small",

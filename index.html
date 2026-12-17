@@ -7724,19 +7724,33 @@ function renderBeans(){
 const GEAR_TABS = ['드리퍼', '그라인더', '머신', '도구'];
 /* 등록 장비 카드 썸네일 — 장비에 사진이 있으면 보여 주고, 없으면 분류별 실루엣을 그린다.
    · g.img                     : 사용자·가져오기가 채운 이미지 경로
-   · GEAR_IMAGES[catalogId]    : 나중에 DB 사진을 붙일 때 쓰는 매핑 훅(예: 'assets/gear/{id}.png')
-   지금은 이미지 파일이 없어 모두 플레이스홀더로 시작하고, 파일을 넣으면 그대로 나타난다. */
+   · GEAR_IMAGES[catalogId]    : DB 카탈로그 id 로 카툰·사진을 붙이는 매핑 훅(예: 'assets/gear/{id}.png')
+   지금은 오리가미 핀·타임모어 백터 01 두 장만 등록되어 있고, 나머지는 실루엣 플레이스홀더로 뜬다. */
 const GEAR_IMAGES = {
-  /* 오리가미 드리퍼 — 카툰 컷(흰 배경 → 투명 PNG). 색상을 고르면 그 색 카툰이 뜨고, 없으면 화이트. */
-  'origami-dripper-s': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
-  'origami-dripper-m': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
-  'origami-air-s': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
-  'origami-air-m': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } }
+  /* 오리가미 핀(ORIGAMI Pinn) — 마스터가 그려 보낸 카툰 컷(흰 배경 → 투명 PNG).
+     파일명은 첫 오리가미 작업에서 이어졌지만 그림 자체가 'ORIGAMI JAPAN · Pinn' 각인이 있는 핀 드리퍼라
+     핀 모델(origami-pinn)에만 연결한다 — 일반 오리가미 S/M·에어는 모양이 달라 실루엣으로 둔다.
+     색상을 고르면 그 색 카툰이 뜨고, 없으면 화이트. */
+  'origami-pinn': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
+  /* 타임모어 백터 01(01 사이즈 · 블랙) — 카툰 컷(흰 배경 → 투명 PNG) */
+  'timemore-vector-01': 'assets/gear/timemore-vector-01.png'
 };
+/* 이름만으로 카툰을 찾는 규칙 — [정규식, GEAR_IMAGES 키]. catalogId 가 없는 카드용. */
+const GEAR_IMAGE_NAME_RULES = [
+  [/오리가미\s*핀|origami\s*pinn/i, 'origami-pinn'],
+  [/타임모어\s*백터|백터\s*0?1(?![0-9])|crystal\s*eye\s*vector/i, 'timemore-vector-01']
+];
 function gearImageFor(g){
   if (!g) return '';
   if (g.img) return String(g.img);
-  const entry = g.catalogId ? GEAR_IMAGES[g.catalogId] : null;
+  let entry = g.catalogId ? GEAR_IMAGES[g.catalogId] : null;
+  /* catalogId 없이 이름만 등록된 카드(기본 등록 '타임모어 백터 + 델타 스위치', 직접 입력한 '오리가미 핀' 등)도 같은 카툰을 쓴다 */
+  if (!entry){
+    const gname = String(g.name || '');
+    for (let i = 0; i < GEAR_IMAGE_NAME_RULES.length; i++){
+      if (GEAR_IMAGE_NAME_RULES[i][0].test(gname)){ entry = GEAR_IMAGES[GEAR_IMAGE_NAME_RULES[i][1]] || null; break; }
+    }
+  }
   if (!entry) return '';
   if (typeof entry === 'string') return entry;
   /* 색상 매칭 — "매트 블랙"·"Black" 같은 표기도 "블랙" 키로 잡는다(공백·대소문자 무시) */
@@ -7896,6 +7910,7 @@ const GEAR_SERIES_RULES = {
     [/플라워|Flower/i, '플라워'],
     [/(10[1-4])(?!\d)/, function(m){ return m[1]; }],
     [/명문/, '명문'],
+    [/오리가미\s*핀|Pinn/, '핀'],
     [/에어/, '에어'],
     [/브루어\s*V4/i, '브루어 V4'],
     [/브루어\s*V3/i, '브루어 V3'],
@@ -8284,6 +8299,7 @@ const GEAR_WIT = {
   '드리퍼|웨이브': '평평한 베드에 3구 배수 — "무난함"을 이 정도로 완성한 드리퍼도 드물다. 카페의 국민 드리퍼.',
   '드리퍼|명문': '1973년부터 이름값 하는 원뿔. 이름처럼 추출도 명문가 스타일로 느긋하게.',
   '드리퍼|에어': '오리가미의 변신 — 종이 필터를 접어 쓰는 드리퍼라 접는 각도가 곧 취향이다.',
+  '드리퍼|핀': '높이를 6cm로 낮춰 케틀을 코앞까지 들이대는 드리퍼. 55° 좁은 베드에 1분 30초 안에 승부를 걸라는, 기다림을 못 참는 사람의 정답.',
   '드리퍼|오리가미': '종이 필터를 접어 끼우는 드리퍼. 접는 손재주가 스펙이고, 그게 재미다.',
   '드리퍼|브루어': '에이프릴의 얇은 벽과 넓은 바닥 — 물이 머무는 시간을 설계한 드리퍼.',
   '드리퍼|브루어 V3': '오레아의 기본형 — 물길을 깎아 둔 만큼 나머지 변수는 당신 손에 남겨 둔 드리퍼.',
