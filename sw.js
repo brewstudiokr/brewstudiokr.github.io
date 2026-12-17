@@ -1,0 +1,115 @@
+/* BREW STUDIO 서비스워커 — HTML·네비게이션은 Network-First, 나머지 정적 파일은 Cache-First.
+ *
+ * 앱(index.html)은 계속 업데이트되므로 캐시가 새 버전을 가리면 안 된다:
+ *  - 문서/네비게이션 요청: 항상 네트워크를 먼저 시도하고, 성공하면 캐시를 갱신한 뒤 그 응답을 돌려준다.
+ *    네트워크가 실패(오프라인·서버 오류)할 때만 캐시로 폴백한다.
+ *  - 아이콘·매니페스트 같은 정적 파일: 캐시 우선, 없으면 네트워크에서 받아 캐시에 넣는다.
+ *  - 새 워커는 install 에서 바로 대기열을 건너뛰고(skipWaiting), activate 에서 기존 페이지를
+ *    즉시 제어하며(clients.claim) 이전 버전 캐시를 지운다.
+ */
+'use strict';
+
+var CACHE_PREFIX = 'brew-studio-';
+var CACHE_NAME = CACHE_PREFIX + 'v1';
+var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+
+self.addEventListener('install', function (event) {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      /* 하나가 실패해도 설치는 계속한다(오프라인 첫 설치 등) */
+      return Promise.all(
+        CORE_ASSETS.map(function (url) {
+          return cache.add(new Request(url, { cache: 'reload' })).catch(function () {});
+        })
+      );
+    })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.map(function (key) {
+          if (key !== CACHE_NAME && key.indexOf(CACHE_PREFIX) === 0) return caches.delete(key);
+          return null;
+        })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+function isNavigationRequest(request, url) {
+  if (request.mode === 'navigate') return true;
+  if ((request.headers.get('accept') || '').indexOf('text/html') !== -1) return true;
+  return /\.html?$/.test(url.pathname);
+}
+
+function offlineResponse() {
+  return new Response('오프라인 상태입니다. 연결 후 다시 열어 주세요.', {
+    status: 503,
+    statusText: 'Offline',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}
+
+function fromCache(cache, request) {
+  return cache.match(request, { ignoreSearch: true }).then(function (hit) {
+    if (hit) return hit;
+    return cache.match('./index.html').then(function (fallback) {
+      if (fallback) return fallback;
+      return cache.match('./');
+    });
+  });
+}
+
+/* Network-First: 새 버전이 항상 먼저 보인다. 네트워크 실패 시에만 캐시. */
+function networkFirst(request) {
+  return caches.open(CACHE_NAME).then(function (cache) {
+    return fetch(new Request(request, { cache: 'no-store' })).then(function (response) {
+      if (response && response.ok) {
+        cache.put(request, response.clone()).catch(function () {});
+      }
+      return response;
+    }).catch(function () {
+      return fromCache(cache, request).then(function (hit) {
+        return hit || offlineResponse();
+      });
+    });
+  });
+}
+
+/* Cache-First: 아이콘·매니페스트 등 잘 바뀌지 않는 파일. */
+function cacheFirst(request) {
+  return caches.open(CACHE_NAME).then(function (cache) {
+    return cache.match(request, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(request).then(function (response) {
+        if (response && response.ok) {
+          cache.put(request, response.clone()).catch(function () {});
+        }
+        return response;
+      }).catch(function () {
+        return offlineResponse();
+      });
+    });
+  });
+}
+
+self.addEventListener('fetch', function (event) {
+  var request = event.request;
+  if (request.method !== 'GET') return;
+
+  var url;
+  try { url = new URL(request.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return; /* 외부 도메인은 건드리지 않는다 */
+
+  if (isNavigationRequest(request, url)) {
+    event.respondWith(networkFirst(request));
+  } else {
+    event.respondWith(cacheFirst(request));
+  }
+});
