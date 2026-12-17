@@ -11879,6 +11879,7 @@ function recGrindChart(grinderName){
     if (byId && byId.grind) return byId.grind;
   }
   const target = recGrindNorm(s);
+  const targetC = target.replace(/\s+/g, '');
   const withChart = items.filter(function(x){ return x.category === '그라인더' && x.grind; });
   const namesOf = function(it){
     const out = [recGrindNorm(it.minor), recGrindNorm(it.name), recGrindNorm(it.model_code)];
@@ -11888,9 +11889,17 @@ function recGrindChart(grinderName){
   };
   const exact = withChart.filter(function(x){ return namesOf(x).indexOf(target) >= 0; })[0];
   if (exact) return exact.grind;
-  const part = withChart.filter(function(x){
-    return namesOf(x).some(function(n){ return n && (n.indexOf(target) >= 0 || target.indexOf(n) >= 0); });
+  const compactOf = function(it){ return namesOf(it).map(function(n){ return n.replace(/\s+/g, ''); }); };
+  const exactC = withChart.filter(function(x){ return compactOf(x).indexOf(targetC) >= 0; })[0];
+  if (exactC) return exactC.grind;
+  let part = withChart.filter(function(x){
+    return compactOf(x).some(function(n){ return n && targetC && (n.indexOf(targetC) >= 0 || targetC.indexOf(n) >= 0); });
   });
+  if (part.length > 1){
+    /* '코만단테 C40'처럼 구형·신형이 함께 걸리면 현행 모델을 고른다 */
+    const current = part.filter(function(x){ return !/구형|단종|이전 세대/.test(String(x.minor || '')); });
+    if (current.length) part = current;
+  }
   if (part.length === 1) return part[0].grind;
   return null;
 }
