@@ -7733,6 +7733,7 @@ function gearTabOf(g){
   return '도구';
 }
 let gearTab = '드리퍼';
+let gearTabAutoPicked = false;   /* 첫 화면에서만 '장비가 있는 탭'으로 맞춰 준다 — 사용자가 빈 탭을 골랐다면 그대로 둔다 */
 function renderGearTabs(){
   $$('#gearTabs button').forEach(function(b){
     const tab = b.getAttribute('data-gtab');
@@ -7754,10 +7755,13 @@ function renderGear(){
   if (!list) return;
   const cnt = $('#gearCount');
   if (cnt) cnt.textContent = DB.gear.length;
-  /* 탭에 장비가 하나도 없으면 지금 탭 대신 장비가 있는 첫 탭으로 옮겨 간다 */
-  if (DB.gear.length && !DB.gear.some(function(g){ return gearTabOf(g) === gearTab; })){
-    for (let i = 0; i < GEAR_TABS.length; i++){
-      if (DB.gear.some(function(g){ return gearTabOf(g) === GEAR_TABS[i]; })){ gearTab = GEAR_TABS[i]; break; }
+  /* 첫 화면에서 기본 탭에 장비가 없으면 장비가 있는 첫 탭으로 보여 준다 (한 번만) */
+  if (!gearTabAutoPicked){
+    gearTabAutoPicked = true;
+    if (DB.gear.length && !DB.gear.some(function(g){ return gearTabOf(g) === gearTab; })){
+      for (let i = 0; i < GEAR_TABS.length; i++){
+        if (DB.gear.some(function(g){ return gearTabOf(g) === GEAR_TABS[i]; })){ gearTab = GEAR_TABS[i]; break; }
+      }
     }
   }
   renderGearTabs();
