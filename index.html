@@ -8455,6 +8455,7 @@ function fillRecipeSheetFromRecommendation(){
     mode: mode,
     dose: (isFinite(doseNow) && doseNow > 0) ? doseNow : (isEsp ? 18.5 : 20)
   });
+  rec.bean = bean || null;   /* 메모에 '원두 미선택'을 잘못 적지 않도록 */
   if (!roastTxt) setv('#rRoast', rec.roast.key);
   if (isEsp){
     /* 에스프레소는 푸어 단계 모델이 없으므로 온도·비율만 앱 기준으로 채우고
