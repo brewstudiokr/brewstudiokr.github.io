@@ -1071,6 +1071,12 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 #recipeKindToggle button{display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #recipeKindToggle .seg-chk{display:none;font-size:12.5px;font-weight:900;line-height:1}
 #recipeKindToggle button.on .seg-chk{display:inline}
+/* 음용 방식 토글도 같은 ✓ 규칙을 쓴다 (핫/아이스) */
+#rDrinkModeToggle button{display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#rDrinkModeToggle .seg-chk{display:none;font-size:12.5px;font-weight:900;line-height:1}
+#rDrinkModeToggle button.on .seg-chk{display:inline}
+/* 핫일 때 얼음 칸은 비활성 — 눈으로도 '지금 얼음 없음'이 보이게 */
+.input:disabled{opacity:.42;border-style:dashed;cursor:not-allowed}
 /* 레시피 시트 ✨ 추천 채우기 */
 .rec-fill{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px;border-color:rgba(45,212,191,.4);background:var(--cyan-soft);color:var(--teal);font-weight:800;line-height:1.25}
 .rec-fill .rec-fill-sub{font-size:10.5px;font-weight:600;color:var(--dim)}
@@ -1143,6 +1149,16 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rec-step .rs-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
 .rec-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px;padding-left:8px;border-left:2px solid rgba(45,212,191,.4)}
 .rec-note b{color:#E4E4E7}
+/* 등록 드리퍼 최적 자동 선택 안내 (추천 모달 드리퍼 칸 아래) */
+.rec-auto-note{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--teal);line-height:1.35}
+.rec-auto-note.manual{color:var(--dim);font-weight:600}
+/* 드리퍼 선택 이유 · 내 다른 드리퍼 · 다른 성향 추천 */
+.rec-dripper-advice{margin-top:8px}
+.rda-head{font-size:12px;font-weight:800;color:#E4E4E7;margin-bottom:5px;line-height:1.45}
+.rda-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--cyan-soft);color:var(--teal);font-size:10px;font-weight:800;vertical-align:1px;white-space:nowrap}
+.rda-line{font-size:11.5px;line-height:1.55;color:var(--muted);margin:0 0 3px}
+.rda-line b{color:#E7E7EA}
+.rda-sub{margin:8px 0 3px;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
 .rec-hint{font-size:10.5px;color:var(--dim);line-height:1.45;margin-top:7px}
 .rec-empty{font-size:12px;color:var(--dim);padding:8px 2px}
 /* data persistence notice (settings) */
@@ -1645,6 +1661,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
     <div class="hint hidden" id="recipeKindHint" style="margin:-4px 0 10px">레시피 종류를 바꾸면 저장할 때 그 종류로 저장됩니다 · 푸어 단계는 에스프레소로 저장할 때 비워집니다</div>
     <div class="hint" id="recipeKindNote" style="margin:-4px 0 10px">✓ 표시된 종류로 저장됩니다 · 지금은 <b id="recipeKindNow">푸어 레시피</b></div>
     <button class="btn wide rec-fill" id="btnRecipeRecommend" type="button">✨ 레시피 추천 채우기<span class="rec-fill-sub">원두·드리퍼만 골라 두면 온도·분쇄·물량·단계를 자동으로 채웁니다</span></button>
+    <div class="rec-note hidden" id="rRecExplain"></div>
     <div class="stack">
       <div>
         <label class="field">레시피 이름</label>
@@ -1706,6 +1723,14 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           <label class="field">물온도 ℃</label>
           <input class="input" id="rTemp" type="number" inputmode="decimal">
         </div>
+      </div>
+      <div>
+        <label class="field">음용 방식 <span class="hint">(핫은 얼음 0g)</span></label>
+        <div class="seg seg2" id="rDrinkModeToggle" role="group" aria-label="음용 방식">
+          <button type="button" data-mode="hot" class="on" aria-pressed="true"><span class="seg-chk" aria-hidden="true">✓</span><span>🔥 핫 (Hot)</span></button>
+          <button type="button" data-mode="ice" aria-pressed="false"><span class="seg-chk" aria-hidden="true">✓</span><span>🧊 아이스 (Ice)</span></button>
+        </div>
+        <div class="hint" id="rDrinkModeHint" style="margin-top:5px">핫 — 얼음 0g으로 저장됩니다</div>
       </div>
       <div class="grid3">
         <div>
@@ -1999,6 +2024,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
         <div class="rec-field">
           <label class="field">드리퍼</label>
           <select class="input" id="recDripper"></select>
+          <div class="rec-auto-note hidden" id="recAutoNote"></div>
         </div>
         <div class="rec-field">
           <label class="field">그라인더</label>
@@ -7224,6 +7250,99 @@ function onRecipeGearPickChange(pick){
   const modal = $('#recipeModal');
   if (modal && modal.classList.contains('espresso')) updateRecipeSummary();
 }
+/* ---------------- 레시피 시트 음용 방식 (핫 / 아이스) ---------------- */
+/* #recipeModal 의 도징·총수량·얼음 칸 위 토글. 핫이면 얼음은 0g으로 저장되고 입력칸도 잠긴다. */
+function recipeDrinkMode(){
+  const t = $('#rDrinkModeToggle');
+  return (t && t.dataset && t.dataset.mode === 'ice') ? 'ice' : 'hot';
+}
+function setRecipeDrinkModeButtons(mode){
+  const t = $('#rDrinkModeToggle');
+  if (!t) return;
+  t.dataset.mode = (mode === 'ice') ? 'ice' : 'hot';
+  $$('#rDrinkModeToggle button').forEach(function(b){
+    const on = b.getAttribute('data-mode') === t.dataset.mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const hint = $('#rDrinkModeHint');
+  if (hint) hint.textContent = (mode === 'ice')
+    ? '아이스 — 총액량을 온수 60% + 얼음 40%로 나눠 붓습니다'
+    : '핫 — 얼음 0g으로 저장됩니다';
+}
+/* 핫 → 얼음 칸을 잠그고 0으로. 아이스 → 다시 열고 값 복원/기본 60:40 */
+function setRecipeDrinkMode(mode, opts){
+  opts = opts || {};
+  const ice = $('#rIce');
+  if (!ice) return;
+  const want = (mode === 'ice') ? 'ice' : 'hot';
+  if (want === 'hot'){
+    const cur = parseNumStrict(ice.value);
+    if (isFinite(cur) && cur > 0) ice.dataset.prevIce = String(cur);
+    ice.value = '0';
+    ice.disabled = true;
+    setRecipeDrinkModeButtons('hot');
+  } else {
+    ice.disabled = false;
+    const prev = parseNumStrict(ice.dataset.prevIce);
+    const given = parseNumStrict(opts.value);
+    const cur = parseNumStrict(ice.value);
+    if (isFinite(given) && given > 0) ice.value = String(given);
+    else if (isFinite(prev) && prev > 0){ ice.value = String(prev); delete ice.dataset.prevIce; }
+    else if (!(isFinite(cur) && cur > 0)) ice.value = String(defaultRecipeIceFor($('#rWater') ? $('#rWater').value : ''));
+    setRecipeDrinkModeButtons('ice');
+  }
+  updateRecipeSummary();
+}
+/* 레시피를 열 때: ice > 0 이면 아이스, 0/미입력이면 핫으로 초기화 */
+function initRecipeDrinkMode(iceVal){
+  const ice = $('#rIce');
+  if (!ice) return;
+  delete ice.dataset.prevIce;
+  const v = parseNumStrict(iceVal);
+  if (isFinite(v) && v > 0){
+    ice.disabled = false;
+    ice.value = String(v);
+    setRecipeDrinkModeButtons('ice');
+  } else {
+    ice.value = '0';
+    ice.disabled = true;
+    setRecipeDrinkModeButtons('hot');
+  }
+}
+/* 핫 → 아이스 기본값: 앱 추천과 같은 60:40 (온수 water, 얼음 = water × 0.4/0.6) */
+function defaultRecipeIceFor(waterVal){
+  const w = parseNumStrict(waterVal);
+  if (!isFinite(w) || w <= 0) return 100;
+  return Math.max(1, Math.round(w * 0.4 / 0.6));
+}
+/* 얼음 칸을 직접 고치면 토글도 따라간다 — 0으로 지우면 핫, 0 초과면 아이스. 빈 칸은 입력 중으로 본다 */
+function syncRecipeDrinkModeFromIce(){
+  const ice = $('#rIce');
+  if (!ice) return;
+  const raw = String(ice.value || '').trim();
+  const v = parseNumStrict(raw);
+  if (raw !== '' && isFinite(v) && v > 0){
+    ice.disabled = false;
+    setRecipeDrinkModeButtons('ice');
+  } else if (raw !== '' && isFinite(v) && v <= 0){
+    ice.value = '0';
+    ice.disabled = true;
+    setRecipeDrinkModeButtons('hot');
+  } else {
+    ice.disabled = false;
+    setRecipeDrinkModeButtons('hot');
+  }
+}
+/* 요약 줄 뒤에 붙는 아이스 표시 */
+function recipeDrinkSummary(){
+  if (recipeDrinkMode() !== 'ice') return '';
+  const iv = parseNumStrict(($('#rIce') || {}).value);
+  if (!isFinite(iv) || iv <= 0) return '';
+  const w = parseNumStrict(($('#rWater') || {}).value);
+  const total = (isFinite(w) ? w : 0) + iv;
+  return ' · 🧊 얼음 ' + iv + 'g (총 ' + total + 'g)';
+}
 function openRecipeSheet(mode, kindOpt, recipeIdOpt){
   const wantId = (mode === 'edit') ? (recipeIdOpt || currentRecipeId) : null;
   const editRecipe = wantId ? recipeById(wantId) : null;
@@ -7277,17 +7396,25 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
     renderRecipeBeanPicker(pickId);
   }
   setv('#rDripper', r.dripper || '');
-  setv('#rImmersion', r.immersionGear || '');
-  setv('#rGrinder', r.grinder || '');
+  setv('#rImmersion', r.immersionGear || '');  setv('#rGrinder', r.grinder || '');
   setv('#rMachine', r.machine || '');
   setv('#rBasket', r.basket || '');
   resetRecipeGearPicks();
+  /* 드리퍼를 사용자가 직접 고른 것인지 — 편집으로 연 레시피의 드리퍼는 사용자 선택으로 본다 */
+  const dripperInput = $('#rDripper');
+  if (dripperInput && dripperInput.dataset){
+    if (isEdit && String(r.dripper || '').trim()) dripperInput.dataset.userPick = '1';
+    else delete dripperInput.dataset.userPick;
+  }
+  const recExplain = $('#rRecExplain');
+  if (recExplain){ recExplain.innerHTML = ''; recExplain.classList.add('hidden'); }
   setv('#rGrind', r.grind || '');
   setv('#rGrindUm', r.grindUm != null ? r.grindUm : '');
   setv('#rTemp', r.temp);
   setv('#rDose', r.dose);
   setv('#rWater', r.water);
   setv('#rIce', r.ice != null ? r.ice : 0);
+  initRecipeDrinkMode(r.ice != null ? r.ice : 0);
   setv('#rDuration', r.duration != null ? r.duration : '');
   setv('#rMemo', r.memo || '');
   syncRecipeGearPicks();
@@ -7324,7 +7451,12 @@ function readRecipeForm(){
     temp: $('#rTemp').value === '' ? null : num($('#rTemp').value, null),
     dose: $('#rDose').value === '' ? null : num($('#rDose').value, null),
     water: $('#rWater').value === '' ? null : num($('#rWater').value, null),
-    ice: $('#rIce').value === '' ? 0 : num($('#rIce').value, 0),
+    ice: (function(){
+      if (recipeDrinkMode() === 'hot') return 0;   /* 핫은 반드시 0g으로 저장 */
+      const v = parseNumStrict(($('#rIce') || {}).value);
+      if (!isFinite(v) || v <= 0) return defaultRecipeIceFor(($('#rWater') || {}).value);
+      return v;
+    })(),
     duration: ($('#rDuration') && $('#rDuration').value !== '') ? num($('#rDuration').value, null) : null,
     memo: ($('#rMemo') ? ($('#rMemo').value || '').trim() : ''),
     steps: col.steps
@@ -7338,7 +7470,7 @@ function updateRecipeSummary(){
   if (isEsp){
     const r = readRecipeForm();
     out.innerHTML = '추출량 <b>' + (r.water != null ? r.water : '—') + 'g</b> · 비율 ' + ratioStr(r.dose, r.water) +
-      ' · 목표 ' + (r.duration ? fmtClock(r.duration) : '—');
+      ' · 목표 ' + (r.duration ? fmtClock(r.duration) : '—') + recipeDrinkSummary();
     return;
   }
   const col = collectStepRows();
@@ -7351,11 +7483,12 @@ function updateRecipeSummary(){
   const dose = ($('#rDose') || {}).value;
   const ratio = (dose && target) ? (target / num(dose, 0)) : 0;
   out.innerHTML = '합계 <b>' + fmtTargetWeight(target) + 'g</b> · 단계 ' + col.steps.length + '개 · 계획 ' + (dur ? fmtClock(dur) : '—') +
-    (ratio ? ' · 1:' + (Math.round(ratio * 10) / 10) : '');
+    (ratio ? ' · 1:' + (Math.round(ratio * 10) / 10) : '') + recipeDrinkSummary();
 }
 function saveRecipeForm(){
   const isEsp = $('#recipeModal').classList.contains('espresso');
   const data = readRecipeForm();
+  if (recipeDrinkMode() === 'hot') data.ice = 0;   /* 핫 선택 시 얼음은 항상 0 */
   if (!data.name){ toast('레시피 이름을 적어 주세요'); return; }
   if (!isEsp){
     const col = collectStepRows();
@@ -7611,6 +7744,159 @@ function recPickMatchesDripper(pick, dripperName){
   const k = dripperKeyFor(dripperName);
   return !!pick && pick.names.some(function(n){ return dripperKeyFor(n) === k; });
 }
+/* ---------------- 등록 드리퍼 최적 자동 선택 · 드리퍼 설명 ---------------- */
+/* 추천 후보 = 등록한 드리퍼 + 침출 장비(스위치·클레버·GINA 처럼 밸브로 내리는 장비), 이름 중복 제거 */
+function recRegisteredDrippers(){
+  const out = [], seen = {};
+  ['드리퍼', '침출 장비'].forEach(function(cat){
+    gearByCat(cat).forEach(function(g){
+      const name = String((g && g.name) || '').trim();
+      if (!name || seen[name]) return;
+      seen[name] = 1;
+      out.push({ name:name, cat:cat, memo:(g && g.memo) || '' });
+    });
+  });
+  return out;
+}
+function recSameDripperName(a, b){
+  const na = String(a || '').toLowerCase().replace(/\s+/g, '');
+  const nb = String(b || '').toLowerCase().replace(/\s+/g, '');
+  if (!na || !nb) return false;
+  return na === nb || na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0;
+}
+function recRoastGoal(roastKey){
+  if (roastKey === '라이트') return { key:'clarity', label:'산미·향미의 선명함' };
+  if (roastKey === '풀시티' || roastKey === '다크') return { key:'body', label:'바디·묵직함' };
+  return { key:'balance', label:'단맛·균형' };
+}
+/* 드리퍼 구조별 성향 — 원뿔/플랫/스위치/침출 */
+const REC_DRIPPER_TYPE_TEXT = {
+  cone:      { structure:'원뿔', drain:'빠른 배수', trait:'산미·향미' },
+  flat:      { structure:'플랫 베드', drain:'고른·느린 배수', trait:'단맛·균형' },
+  switch:    { structure:'스위치(밸브)', drain:'닫았다 열어 배수', trait:'단맛·바디' },
+  immersion: { structure:'침출', drain:'전량 담그기', trait:'바디·묵직함' }
+};
+/* 배전도 목표(향미·균형·바디) × 드리퍼 구조 → 이 원두에서 어떤 맛을 살리는지 */
+const REC_DRIPPER_FIT_TEXT = {
+  clarity: {
+    cone:      '빠른 원뿔 배수로 추출이 짧아져 약배전의 산미·꽃향이 또렷하게 남습니다',
+    flat:      '플랫 베드의 고른 흐름이 산미를 부드럽게 정리합니다',
+    switch:    '스위치로 시간을 조절해 산미를 살리면서 단맛을 보태는 편입니다',
+    immersion: '침출은 바디가 앞서 약배전의 향미가 조금 둔해질 수 있습니다'
+  },
+  balance: {
+    cone:      '원뿔의 빠른 흐름이 단맛을 밝게 끌어올립니다',
+    flat:      '플랫 베드의 고른 흐름으로 단맛과 균형이 안정적입니다',
+    switch:    '닫아 담그면 단맛이 올라오고, 열어 배수하면 잔탁함을 잡습니다',
+    immersion: '전량 침출로 단맛·바디가 두껍지만 향미는 조금 눌립니다'
+  },
+  body: {
+    cone:      '빠른 배수라 강배전의 쓴맛·탄맛이 드러나기 쉽습니다',
+    flat:      '느린 플랫 배수로 쓴맛을 눌러 묵직한 바디를 냅니다',
+    switch:    '닫아 담가 두면 바디가 두꺼워지고 쓴맛이 부드러워집니다',
+    immersion: '전량 침출로 바디와 단맛이 가장 두껍게 올라옵니다'
+  }
+};
+const REC_PROCESS_FIT_TEXT = {
+  '워시드': '워시드의 깨끗한 산미·향미가 이 흐름에서 잘 드러납니다',
+  '내추럴': '내추럴의 발효 단맛·베리 향이 이 흐름에서 잘 살아납니다',
+  '허니': '허니의 점착 단맛이 이 흐름에서 고르게 풀립니다',
+  '디카페인': '디카페인은 향미가 둔해지기 쉬워 드리퍼보다 분쇄·비율 보정이 더 중요합니다'
+};
+function recDripperType(name){ return recDripperProfile(name).type || 'cone'; }
+function recDripperFit(name, roastKey, processKey){
+  const type = recDripperType(name);
+  const goal = recRoastGoal(roastKey);
+  return {
+    type: type,
+    info: REC_DRIPPER_TYPE_TEXT[type] || REC_DRIPPER_TYPE_TEXT.cone,
+    goal: goal,
+    fit: (REC_DRIPPER_FIT_TEXT[goal.key] || REC_DRIPPER_FIT_TEXT.balance)[type] || '',
+    processFit: REC_PROCESS_FIT_TEXT[processKey] || REC_PROCESS_FIT_TEXT['워시드']
+  };
+}
+/* 점수: 구조 적합도 + 추천 목록 일치 + 가공 보정. 동점이면 먼저 등록한 장비(드리퍼 → 침출)가 남는다 */
+function recDripperScore(name, roastKey, processKey){
+  const prof = recDripperProfile(name);
+  const type = prof.type || 'cone';
+  const goal = recRoastGoal(roastKey);
+  const pick = recDripperPick(roastKey);
+  let score = 0;
+  if (goal.key === 'clarity'){
+    score += ({ cone:40, flat:18, switch:10, immersion:-6 })[type] || 0;
+    score += Math.round((prof.flowAdj || 0) * 20);      /* 빠른 배수일수록 + */
+    score += Math.round(-(prof.umAdj || 0) / 3);         /* 곱게 갈수록 + */
+  } else if (goal.key === 'body'){
+    score += ({ flat:40, immersion:34, switch:26, cone:8 })[type] || 0;
+    score += Math.round(-(prof.flowAdj || 0) * 20);      /* 느린 배수일수록 + */
+    score += Math.round((prof.umAdj || 0) / 3);          /* 굵게 갈수록 + */
+  } else {
+    score += ({ switch:38, cone:30, flat:28, immersion:12 })[type] || 0;
+    score -= Math.abs(prof.flowAdj || 0) * 10;           /* 유량이 튀지 않는 균형 */
+  }
+  if (recPickMatchesDripper(pick, name)) score += 30;
+  if (processKey === '워시드' && type === 'cone') score += 6;
+  if ((processKey === '내추럴' || processKey === '허니') && (type === 'switch' || type === 'flat')) score += 6;
+  return score;
+}
+function recBestDripper(roastKey, processKey){
+  const list = recRegisteredDrippers();
+  let best = null;
+  list.forEach(function(d){
+    const score = recDripperScore(d.name, roastKey, processKey);
+    if (!best || score > best.score) best = { name:d.name, cat:d.cat, score:score };
+  });
+  return best;
+}
+/* 내 등록 장비가 아닌 다른 성향 2종 — 선명함 강조 / 바디·단맛 강조 */
+function recAlternativeDrippers(roastKey, processKey, selectedName){
+  const same = function(a, b){ return recSameDripperName(a, b); };
+  let clarity = same(selectedName, '하리오 V60 02') ? 'OREA Z1 MK2' : '하리오 V60 02';
+  let body = same(selectedName, '칼리타 웨이브 185') ? '프렌치프레스 (French Press)' : '칼리타 웨이브 185';
+  if (same(body, selectedName)) body = '타임모어 백터 + 델타 스위치';
+  if (same(clarity, selectedName)) clarity = '메리타 (Melitta)';
+  return [
+    { name:clarity, tone:'선명함 강조', toneKey:'clarity' },
+    { name:body, tone:'바디·단맛 강조', toneKey:'body' }
+  ].map(function(x){ x.fit = recDripperFit(x.name, roastKey, processKey); return x; });
+}
+/* 선택한 드리퍼 이유 + 내 다른 드리퍼 + 다른 성향 추천 (추천 모달 · 레시피 시트 공용) */
+function recDripperAdviceData(roastKey, processKey, selectedName){
+  const sel = String(selectedName || '').trim();
+  const best = recBestDripper(roastKey, processKey);
+  const others = recRegisteredDrippers().filter(function(d){ return !recSameDripperName(d.name, sel); })
+    .map(function(d){ return { name:d.name, fit:recDripperFit(d.name, roastKey, processKey), score:recDripperScore(d.name, roastKey, processKey) }; })
+    .sort(function(a, b){ return b.score - a.score; })
+    .slice(0, 2);
+  return { sel:sel, best:best, fit:recDripperFit(sel, roastKey, processKey), others:others, alternatives:recAlternativeDrippers(roastKey, processKey, sel) };
+}
+function recDripperAdviceHtml(roastKey, processKey, selectedName, opts){
+  opts = opts || {};
+  const a = recDripperAdviceData(roastKey, processKey, selectedName);
+  if (!a.sel) return '';
+  const esc = escapeHtml;
+  const out = [];
+  if (opts.title) out.push('<div class="rda-sub" style="margin-top:0">' + esc(opts.title) + '</div>');
+  out.push('<div class="rda-head">✨ 선택한 드리퍼 <b>' + esc(a.sel) + '</b>' +
+    '<span class="rda-badge">' + esc(a.fit.info.structure) + ' · ' + esc(a.fit.info.drain) + '</span></div>');
+  if (opts.bestNote && a.best && !recSameDripperName(a.best.name, a.sel)){
+    out.push('<div class="rda-line">✨ 등록 장비 중 최적은 <b>' + esc(a.best.name) + '</b>입니다. 지금은 직접 고른 <b>' + esc(a.sel) + '</b> 기준으로 계산했습니다.</div>');
+  }
+  out.push('<div class="rda-line">목표는 <b>' + esc(a.fit.goal.label) + '</b> — ' + esc(a.fit.fit) + '. ' + esc(a.fit.processFit) + '.</div>');
+  out.push('<div class="rda-sub">내 다른 드리퍼로 내리면</div>');
+  if (a.others.length){
+    a.others.forEach(function(d){
+      out.push('<div class="rda-line"><b>' + esc(d.name) + '</b> <span class="rda-badge">' + esc(d.fit.info.structure) + ' · ' + esc(d.fit.info.trait) + '</span> → ' + esc(d.fit.fit) + '.</div>');
+    });
+  } else {
+    out.push('<div class="rda-line">등록된 다른 드리퍼가 없습니다.</div>');
+  }
+  out.push('<div class="rda-sub">다른 성향 추천</div>');
+  a.alternatives.forEach(function(d){
+    out.push('<div class="rda-line"><b>' + esc(d.name) + '</b> <span class="rda-badge">' + esc(d.tone) + '</span> → ' + esc(d.fit.fit) + '.</div>');
+  });
+  return out.join('');
+}
 
 /* 추천용 내장 장비 목록 (빠른 등록용) */
 const REC_DRIPPER_DB = [
@@ -7630,6 +7916,10 @@ const REC_DRIPPER_PROFILES = [
     summary:'플랫 베드·빠른 배수 → 살짝 곱게(－5μm), 유량 +0.4, 물높이 높게(5~6cm), 마무리 바이패스 15g' },
   { key:'switch', test:/스위치|switch/, type:'switch', umAdj:5, flowAdj:-0.3, heights:['3~4cm','3~4cm','3~4cm'], bypassG:0, steepSec:45,
     summary:'하리오 스위치 → 스위치를 닫고 뜸 동안 담가 둔 뒤 열어 배수, 조금 굵게(+5μm), 낮은 유량' },
+  { key:'clever', test:/클레버|clever/, type:'immersion', umAdj:15, flowAdj:0, heights:['—','—','—'], bypassG:0, steepSec:90, pressSec:30,
+    summary:'종이 필터 침출 → 전량 주입 후 90초 담갔다 30초에 걸쳐 내림' },
+  { key:'gina', test:/gina|지나|고트/, type:'switch', umAdj:5, flowAdj:-0.2, heights:['3~4cm','3~4cm','3~4cm'], bypassG:0, steepSec:45,
+    summary:'밸브 침출 → 뜸 동안 닫아 담갔다 열어 배수, 낮은 유량' },
   { key:'vector', test:/백터|vector|델타|delta/, type:'switch', umAdj:15, flowAdj:-0.2, heights:['3~4cm','3~4cm','3~4cm'], bypassG:0, steepSec:35,
     summary:'플랫 베드·스위치 → 굵게(+15μm), 물높이 낮게(3~4cm), 유량 낮게' },
   { key:'kalita', test:/칼리타|kalita|웨이브|wave/, type:'flat', umAdj:25, flowAdj:-0.4, heights:['3~4cm','3~4cm','2~3cm'], bypassG:0,
@@ -7800,15 +8090,13 @@ function recFillForm(){
   beanSel.value = pick;
 
   const dsel = $('#recDripper'), gsel = $('#recGrinder');
-  const keepD = dsel.value, keepG = gsel.value;
-  const drippers = gearByCat('드리퍼'), grinders = gearByCat('그라인더');
+  const keepG = gsel.value;
+  const drippers = recRegisteredDrippers(), grinders = gearByCat('그라인더');
   dsel.innerHTML = drippers.map(function(g){ return '<option value="' + escapeHtml(g.name) + '">' + escapeHtml(g.name) + '</option>'; }).join('');
   gsel.innerHTML = grinders.map(function(g){ return '<option value="' + escapeHtml(g.name) + '">' + escapeHtml(g.name) + '</option>'; }).join('');
   const cur = currentPourRecipe();
-  const wantD = keepD || (cur && cur.dripper) || '';
-  if (wantD && drippers.some(function(g){ return g.name === wantD; })) dsel.value = wantD;
   const wantG = keepG || (cur && cur.grinder) || '';
-  if (wantG && grinders.some(function(g){ return g.name === wantG; })) gsel.value = wantG;
+  if (wantG) gsel.value = wantG;
 
   if (pick === '__custom__'){
     if (!/^(라이트|시티|미디엄|풀시티|다크)$/.test($('#recRoast').value)) $('#recRoast').value = '미디엄';
@@ -7820,6 +8108,40 @@ function recFillForm(){
   $$('#recModeToggle button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === recState.mode); });
   const doseEl = $('#recDose');
   if (doseEl && !(num(doseEl.value, 0) > 0)) doseEl.value = '20';
+  /* 모달을 열 때는 등록 장비 중 최적 드리퍼를 자동으로 골라 둔다 */
+  recState.dripperManual = false;
+  recAutoPickDripper();
+}
+/* 등록 드리퍼 중 이 배전도·가공에 가장 맞는 드리퍼를 골라 #recDripper 에 반영 */
+function recAutoPickDripper(){
+  const dsel = $('#recDripper');
+  if (!dsel) return null;
+  const best = recBestDripper($('#recRoast').value, $('#recProcess').value);
+  const names = recRegisteredDrippers().map(function(d){ return d.name; });
+  if (!names.length){ dsel.innerHTML = ''; recUpdateAutoNote(null); return null; }
+  if (best && !recState.dripperManual) dsel.value = best.name;
+  if (names.indexOf(dsel.value) < 0) dsel.value = best ? best.name : names[0];
+  recUpdateAutoNote(best);
+  return best;
+}
+/* 드리퍼 칸 아래 안내 — 자동 선택인지, 직접 고른 경우 최적은 무엇인지 */
+function recUpdateAutoNote(best){
+  const note = $('#recAutoNote');
+  if (!note) return;
+  const dsel = $('#recDripper');
+  const sel = dsel ? String(dsel.value || '') : '';
+  best = best || recBestDripper($('#recRoast').value, $('#recProcess').value);
+  if (!sel){ note.classList.add('hidden'); note.textContent = ''; return; }
+  if (best && recSameDripperName(best.name, sel)){
+    note.classList.remove('hidden', 'manual');
+    note.innerHTML = '✨ 등록 장비 중 최적 자동 선택 — <b>' + escapeHtml(sel) + '</b>';
+  } else if (best){
+    note.classList.remove('hidden');
+    note.classList.add('manual');
+    note.innerHTML = '직접 선택 유지 · 등록 장비 최적은 <b>' + escapeHtml(best.name) + '</b>';
+  } else {
+    note.classList.add('hidden'); note.textContent = '';
+  }
 }
 /* ---------------- 스플래시 (앱을 열 때 한 번만) ---------------- */
 const SPLASH = {
@@ -8077,6 +8399,8 @@ function renderRecommendOutput(){
     '</div>' +
     '<ol class="rec-steps" id="recSteps">' + stepsHtml + '</ol>' +
     '<div class="rec-note" id="recWhy">' + why.join('<br>') + '</div>' +
+    '<div class="rec-note rec-dripper-advice" id="recDripperAdvice">' +
+      recDripperAdviceHtml(rs.key, rec.process.key, rec.dripperName, { title:'왜 이 드리퍼인가' }) + '</div>' +
     '<div class="rec-note" id="recBypass"><b>바이패스</b> ' + (rec.bypassG ? ('드로다운 후 서버에 60℃ 물 ' + rec.bypassG + 'g 추가') : '없음') + '</div>' +
     '<div class="rec-hint">클릭·눈금은 참고치예요. 첫 추출이 떫으면 한 칸 굵게, 시거나 밍밍하면 한 칸 곱게 조정하세요.</div>';
   if (applyBtn) applyBtn.disabled = false;
@@ -8106,17 +8430,29 @@ function fillRecipeSheetFromRecommendation(){
   const setv = function(sel, v){ const el = $(sel); if (el && v != null) el.value = v; };
   const bean = sheetSelectedBean();
   const roastTxt = ($('#rRoast') ? String($('#rRoast').value || '').trim() : '') || (bean && bean.roast) || '';
-  const dripper = ($('#rDripper') ? String($('#rDripper').value || '').trim() : '');
+  const roastKey = recRoastSpec(roastTxt).key;
+  const processKey = recProcessSpec((bean && bean.process) || '').key;
   const grinder = ($('#rGrinder') ? String($('#rGrinder').value || '').trim() : '');
   const doseNow = parseNumStrict(($('#rDose') || {}).value);
-  const iceNow = parseNumStrict(($('#rIce') || {}).value);
+  const mode = recipeDrinkMode();
+  const explain = $('#rRecExplain');
+  /* 1) 등록 장비(드리퍼·침출 장비) 중 이 배전도·가공에 가장 잘 맞는 드리퍼를 자동 선택.
+     편집으로 열었거나 사용자가 직접 고른 드리퍼가 있으면 그 선택을 존중한다. */
+  const dripperEl = $('#rDripper');
+  const manualDripper = !!(dripperEl && dripperEl.dataset && dripperEl.dataset.userPick === '1');
+  const bestDripper = recBestDripper(roastKey, processKey);
+  if (!isEsp && bestDripper && !manualDripper){
+    setv('#rDripper', bestDripper.name);
+    syncRecipeGearPicks();
+  }
+  const dripper = ($('#rDripper') ? String($('#rDripper').value || '').trim() : '');
   const rec = buildRecommendation({
     bean: bean,
-    roast: roastTxt,
-    process: (bean && bean.process) || '',
+    roast: roastKey,
+    process: processKey,
     dripper: dripper,
     grinder: grinder,
-    mode: (isFinite(iceNow) && iceNow > 0) ? 'ice' : 'hot',
+    mode: mode,
     dose: (isFinite(doseNow) && doseNow > 0) ? doseNow : (isEsp ? 18.5 : 20)
   });
   if (!roastTxt) setv('#rRoast', rec.roast.key);
@@ -8131,6 +8467,7 @@ function fillRecipeSheetFromRecommendation(){
     setv('#rWater', water);
     setv('#rMemo', '추천 · ' + rec.roast.label + ' → ' + temp + '℃ · 1:2 (' + dose + 'g → ' + water + 'g)'
       + (bean ? ' · ' + bean.name : ' · 원두 미선택 — 배전도 기준'));
+    if (explain){ explain.innerHTML = ''; explain.classList.add('hidden'); }
     updateRecipeSummary();
     toast('추천 값 채움 · ' + temp + '℃ · ' + dose + 'g → ' + water + 'g');
     return;
@@ -8139,6 +8476,7 @@ function fillRecipeSheetFromRecommendation(){
   setv('#rDose', rec.dose);
   setv('#rWater', rec.water);
   setv('#rIce', rec.ice);
+  initRecipeDrinkMode(rec.ice);   /* 핫/아이스 토글도 추천 결과에 맞춘다 */
   setv('#rGrindUm', rec.um);
   if (rec.grinder.known && rec.grinder.recipeText) setv('#rGrind', rec.grinder.recipeText);
   const box = $('#rSteps');
@@ -8148,6 +8486,12 @@ function fillRecipeSheetFromRecommendation(){
     }));
   }
   setv('#rMemo', recMemo(rec));
+  /* 2) 왜 이 드리퍼인지 + 내 다른 드리퍼 비교 + 다른 성향 추천을 시트 안에 그대로 보여 준다 */
+  if (explain){
+    explain.innerHTML = recDripperAdviceHtml(rec.roast.key, rec.process.key, rec.dripperName,
+      { title:'스마트 추천 · 왜 이 드리퍼인가', bestNote:true });
+    explain.classList.toggle('hidden', !explain.innerHTML);
+  }
   updateRecipeSummary();
   toast('추천 레시피를 채웠어요 · ' + rec.temp + '℃ · ' + rec.um + 'μm · ' + fmtClock(rec.totalTime));
 }
@@ -8338,11 +8682,25 @@ function bindEvents(){
       const b = beanById(recBeanEl.value);
       if (b) recAutoFillFromBean(b);
     }
+    recState.dripperManual = false;   /* 원두가 바뀌면 최적 드리퍼를 다시 고른다 */
+    recAutoPickDripper();
     renderRecommendOutput();
   });
-  ['#recRoast', '#recProcess', '#recDripper', '#recGrinder'].forEach(function(sel){
-    const el = $(sel); if (el) el.addEventListener('change', renderRecommendOutput);
+  ['#recRoast', '#recProcess'].forEach(function(sel){
+    const el = $(sel); if (el) el.addEventListener('change', function(){
+      recState.dripperManual = false;
+      recAutoPickDripper();
+      renderRecommendOutput();
+    });
   });
+  const recDripperEl = $('#recDripper');
+  if (recDripperEl) recDripperEl.addEventListener('change', function(){
+    recState.dripperManual = true;    /* 직접 고른 드리퍼는 그대로 유지 */
+    recUpdateAutoNote();
+    renderRecommendOutput();
+  });
+  const recGrinderEl = $('#recGrinder');
+  if (recGrinderEl) recGrinderEl.addEventListener('change', renderRecommendOutput);
   const recDoseEl = $('#recDose'); if (recDoseEl) recDoseEl.addEventListener('input', renderRecommendOutput);
   const recModeEl = $('#recModeToggle');
   if (recModeEl) recModeEl.addEventListener('click', function(e){
@@ -8388,7 +8746,8 @@ function bindEvents(){
       memo: $('#rMemo') ? $('#rMemo').value : '', grind: $('#rGrind') ? $('#rGrind').value : '',
       grindUm: $('#rGrindUm') ? $('#rGrindUm').value : '',
       machine: $('#rMachine') ? $('#rMachine').value : '', basket: $('#rBasket') ? $('#rBasket').value : '',
-      stepRows: snapshotStepRows()
+      stepRows: snapshotStepRows(),
+      drinkMode: recipeDrinkMode(), iceNow: ($('#rIce') || {}).value
     };
     /* 온도·도징·총수량·시간은 종류마다 기본값이 다르므로(푸어 92℃ / 에스프레소 89℃) 새 종류의 기본값을 쓴다 */
     const editId = editingRecipeId;
@@ -8408,6 +8767,16 @@ function bindEvents(){
     if (kind !== 'espresso' && keep.stepRows && keep.stepRows.length){
       const totalG = keep.stepRows.reduce(function(m, r){ return Math.max(m, num(r.targetG, 0)); }, 0);
       if (totalG > 0) set('#rWater', totalG);
+    }
+    /* 음용 방식(핫/아이스)은 종류를 바꿔도 그대로 둔다 */
+    if (keep.drinkMode === 'ice'){
+      const iceEl = $('#rIce');
+      const iv = parseNumStrict(keep.iceNow);
+      if (iceEl){
+        iceEl.disabled = false;
+        iceEl.value = (isFinite(iv) && iv > 0) ? String(iv) : String(defaultRecipeIceFor($('#rWater').value));
+        setRecipeDrinkModeButtons('ice');
+      }
     }
     syncRecipeGearPicks();
     updateRecipeSummary();
@@ -8471,12 +8840,30 @@ function bindEvents(){
   ['#rName', '#rBeanName', '#rDripper', '#rGrinder', '#rGrind', '#rGrindUm', '#rTemp', '#rDose', '#rWater', '#rIce', '#rDuration', '#rMemo'].forEach(function(sel){
     const el = $(sel); if (el) el.addEventListener('input', updateRecipeSummary);
   });
+  /* 음용 방식 토글 — 핫/아이스 전환, 얼음 칸 직접 수정도 토글과 동기화 */
+  const drinkToggle = $('#rDrinkModeToggle');
+  if (drinkToggle) drinkToggle.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-mode]');
+    if (!b) return;
+    const mode = b.getAttribute('data-mode') === 'ice' ? 'ice' : 'hot';
+    if (mode === recipeDrinkMode()) return;
+    setRecipeDrinkMode(mode);
+  });
+  const rIceInput = $('#rIce');
+  if (rIceInput) rIceInput.addEventListener('input', syncRecipeDrinkModeFromIce);
   /* 드리퍼·그라인더·머신·바스켓: <select> 드롭다운 선택 ↔ 입력칸 값 동기화 */
   RECIPE_GEAR_PICKS.forEach(function(def){
     const pick = $(def[0]);
-    if (pick) pick.addEventListener('change', function(){ onRecipeGearPickChange(pick); });
+    if (pick) pick.addEventListener('change', function(){
+      onRecipeGearPickChange(pick);
+      const input = $(def[2]);
+      if (input && input.dataset && String(input.value || '').trim()) input.dataset.userPick = '1';
+    });
     const input = $(def[2]);
-    if (input) input.addEventListener('input', function(){ syncRecipeGearPicks(); });
+    if (input) input.addEventListener('input', function(){
+      syncRecipeGearPicks();
+      if (input.dataset && String(input.value || '').trim()) input.dataset.userPick = '1';
+    });
   });
   /* 직접 입력칸은 '직접 입력...'을 고를 때만 보인다 */
   syncRecipeGearPicks();
