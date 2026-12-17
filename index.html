@@ -1051,7 +1051,15 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .gt-count{position:absolute;top:3px;right:4px;min-width:14px;height:14px;border-radius:999px;background:rgba(4,20,10,.28);color:#04140A;font-size:9px;font-weight:900;line-height:14px;text-align:center;padding:0 3px}
 .seg.gear-tabs button:not(.on) .gt-count{background:transparent;color:var(--green);border:1px solid rgba(34,197,94,.35)}
 .gear-list{display:flex;flex-direction:column}
-.gear-list .item{padding:9px 0}
+.gear-list .item{padding:12px 0;gap:12px;align-items:center}
+/* 등록 장비 카드 — 왼쪽 정사각 썸네일 + 가운데 텍스트 + 오른쪽 배지·삭제 */
+.gear-thumb{flex:none;width:76px;height:76px;border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));display:flex;align-items:center;justify-content:center;overflow:hidden;color:rgba(148,163,184,.42)}
+.gear-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.gear-thumb svg{width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.gear-list .item .nm{font-size:15px;line-height:1.38;letter-spacing:-.01em}
+.gear-list .item .meta{font-size:12.5px;margin-top:3px;line-height:1.35}
+.gear-list .item .notes{font-size:12.5px;margin-top:4px;line-height:1.5}
+.gear-list .item .right{align-self:flex-start;padding-top:2px}
 .gear-cat{font-size:9.5px;font-weight:800;color:var(--teal);background:var(--cyan-soft);border:1px solid rgba(45,212,191,.25);border-radius:999px;padding:1px 7px;white-space:nowrap}
 .gear-cat.db{color:var(--green);background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3)}
 .gear-empty{padding:30px 10px;line-height:1.8}
@@ -1932,7 +1940,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           <option value="드리퍼">드리퍼</option>
           <option value="그라인더">그라인더</option>
           <option value="머신">머신(수동,포터블)</option>
-          <option value="도구">도구 (저울 · 바스켓 · 침출 장비 · 케틀)</option>
+          <option value="도구">도구 (탬퍼 · WDT · 도징 · 저울 · 바스켓 · 케틀)</option>
         </select>
       </div>
       <div>
@@ -7714,6 +7722,57 @@ function renderBeans(){
      그대로 둔다 — 레시피 시트의 장비 드롭다운(gearByCat)이 이 값을 쓴다. 탭은 그 위의 묶음이다.
    ===================================================================== */
 const GEAR_TABS = ['드리퍼', '그라인더', '머신', '도구'];
+/* 등록 장비 카드 썸네일 — 장비에 사진이 있으면 보여 주고, 없으면 분류별 실루엣을 그린다.
+   · g.img                     : 사용자·가져오기가 채운 이미지 경로
+   · GEAR_IMAGES[catalogId]    : 나중에 DB 사진을 붙일 때 쓰는 매핑 훅(예: 'assets/gear/{id}.png')
+   지금은 이미지 파일이 없어 모두 플레이스홀더로 시작하고, 파일을 넣으면 그대로 나타난다. */
+const GEAR_IMAGES = {
+  /* 오리가미 드리퍼 — 카툰 컷(흰 배경 → 투명 PNG). 색상을 고르면 그 색 카툰이 뜨고, 없으면 화이트. */
+  'origami-dripper-s': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
+  'origami-dripper-m': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
+  'origami-air-s': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } },
+  'origami-air-m': { default: 'assets/gear/origami-white.png', colors: { '화이트': 'assets/gear/origami-white.png', '블랙': 'assets/gear/origami-black.png' } }
+};
+function gearImageFor(g){
+  if (!g) return '';
+  if (g.img) return String(g.img);
+  const entry = g.catalogId ? GEAR_IMAGES[g.catalogId] : null;
+  if (!entry) return '';
+  if (typeof entry === 'string') return entry;
+  /* 색상 매칭 — "매트 블랙"·"Black" 같은 표기도 "블랙" 키로 잡는다(공백·대소문자 무시) */
+  const color = String(g.color || '').replace(/\s+/g, '').toLowerCase();
+  const colors = entry.colors || {};
+  if (color){
+    const keys = Object.keys(colors);
+    for (let i = 0; i < keys.length; i++){
+      const key = keys[i].replace(/\s+/g, '').toLowerCase();
+      if (color.indexOf(key) >= 0) return colors[keys[i]];
+    }
+    if (color.indexOf('black') >= 0 && colors['블랙']) return colors['블랙'];
+    if (color.indexOf('white') >= 0 && colors['화이트']) return colors['화이트'];
+  }
+  return entry.default || '';
+}
+const GEAR_THUMB_ICON = {
+  '드리퍼': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-6 14z"/><path d="M8.4 9.5h7.2"/></svg>',
+  '그라인더': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="11" rx="2"/><path d="M12 15v4"/><path d="M9 21h6"/><circle cx="12" cy="9" r="2.2"/></svg>',
+  '머신': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="11" rx="2"/><path d="M8 7V4h8v3"/><path d="M9 13h6"/></svg>',
+  '저울': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 12h8"/><path d="M8 16h4"/></svg>',
+  '바스켓': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.6 12H7.6z"/><path d="M9.5 10.5v5.5M12 10.5V16M14.5 10.5v5.5"/></svg>',
+  '도구': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="4"/><path d="M12 13.5V20"/><path d="M9 20h6"/></svg>'
+};
+function gearThumbGroup(g){
+  const cat = String((g && g.cat) || '').trim();
+  if (cat === '드리퍼' || cat === '그라인더' || cat === '머신' || cat === '저울' || cat === '바스켓') return cat;
+  return '도구';
+}
+function gearThumbHtml(g){
+  const src = gearImageFor(g);
+  const inner = src
+    ? '<img src="' + escapeHtml(src) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+    : (GEAR_THUMB_ICON[gearThumbGroup(g)] || GEAR_THUMB_ICON['도구']);
+  return '<span class="gear-thumb" aria-hidden="true">' + inner + '</span>';
+}
 const GEAR_CAT_TAB = {
   '드리퍼':'드리퍼', '그라인더':'그라인더', '머신':'머신', '수동머신':'머신',
   '침출 장비':'도구', '침출장비':'도구', '저울':'도구', '바스켓':'도구', '케틀':'도구', '기타':'도구',
@@ -7783,6 +7842,7 @@ function renderGear(){
         ? '<span class="gear-cat' + (g.catalogId ? ' db' : '') + '">' + escapeHtml(cat) + '</span>'
         : '';
       return '<div class="item" data-gid="' + escapeHtml(g.id) + '">' +
+        gearThumbHtml(g) +
         '<div class="mid"><div class="nm">' + escapeHtml(g.name) + '</div>' +
           (meta ? '<div class="meta">' + escapeHtml(meta) + '</div>' : '') +
           (g.memo ? '<div class="notes">' + escapeHtml(g.memo) + '</div>' : '') + '</div>' +
