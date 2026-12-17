@@ -8001,6 +8001,8 @@ function gearSeriesFallback(name){
   return '기본';
 }
 function gearSeriesOf(item){
+  /* DB에 series 열이 생기면 그 값을 그대로 존중한다 (지금은 이름에서 뽑는다) */
+  if (item.series) return String(item.series);
   const rules = GEAR_SERIES_RULES[String(item.category || '')] || [];
   const name = String(item.minor || item.name || '');
   const brand = String(item.brand || item.medium || '');
