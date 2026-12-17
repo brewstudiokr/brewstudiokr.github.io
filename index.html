@@ -1121,6 +1121,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .bt-quick{display:flex;gap:4px;margin-left:auto}
 .bt-quick button{min-height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--line-soft);background:#111113;color:var(--muted);font-size:10.5px;font-weight:700}
 .bt-quick button.on{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.16);color:var(--green)}
+.bean-tab-chip{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:var(--green);font-size:10px;font-weight:800;letter-spacing:-.01em;vertical-align:2px}
 .btc-legend{font-size:9.5px;color:var(--dim);letter-spacing:.01em;margin:0 0 6px;text-align:right}
 .bt-list{display:flex;flex-direction:column;gap:8px}
 .bt-card{border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;background:#111113}
@@ -1921,7 +1922,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
       <div class="legacy-wrap">
         <div class="card tight">
           <div class="gear-head">
-            <span class="card-title" id="beanTitle">원두 / 물 <span class="count" id="beanCount">0</span></span>
+            <span class="card-title" id="beanTitle">원두 / 물 <span class="count" id="beanCount">0</span><span class="bean-tab-chip" id="beanTabName">싱글</span></span>
             <span class="spacer"></span>
             <button class="gear-add" id="btnAddBean" type="button">+ 추가</button>
           </div>
@@ -1987,6 +1988,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
             <div class="wt-bean">
               <label class="field">원두 <span class="hint">(고르면 배전도가 따라갑니다)</span></label>
               <select class="input" id="waterBeanPick" aria-label="물 추천 원두"></select>
+              <div class="hint" id="waterBeanNote"></div>
             </div>
             <div id="waterRecoOut"></div>
           </div>
@@ -2884,6 +2886,17 @@ function loadDB(){
       DB.waters = clone(DEFAULT_WATERS);
     }
   }
+  /* 2026-12-17 물 탭 개편 — '기본 정수물(가정용 정수기)' 카드를 기존 기기에도 한 번만 넣어 둔다 */
+  if (!DB.prefs.purifierWaterV1){
+    const hasPur = DB.waters.some(function(w){ return w && (/정수물|정수기/.test(String(w.name || '')) || w.catalogId === 'home-purifier'); });
+    if (!hasPur){
+      DB.waters.push(clone(DEFAULT_WATERS.filter(function(w){ return w.catalogId === 'home-purifier'; })[0]));
+    }
+    DB.prefs.purifierWaterV1 = true;
+    saveDB();
+  }
+  /* 물은 항상 한 종이 '사용 중' — 지웠거나 비어 있으면 첫 물을 사용 중으로 둔다 */
+  if (ensureWaterInUse()) saveDB();
   /* 2026-12-17 정책: 장비는 자동으로 채우지 않는다 — 새 기기는 빈 목록에서 시작하고,
      이미 저장해 둔 장비(DB.gear)는 그대로 유지한다. 기본 장비는 '기본 원두·장비 복원'으로만 넣는다. */
   /* 2026-12-17 '침출 장비' 카테고리 신설 — 이미 장비를 쓰던 기기에만 기본 침출 장비 4종을 한 번 채워 넣는다
@@ -8868,6 +8881,13 @@ function waterCardHtml(w){
     '</div></div>';
 }
 /* 물 표기(TDS)를 prefs 에도 맞춰 둔다 — 추출 화면·레시피가 쓰던 예전 값 */
+function ensureWaterInUse(){
+  const list = DB.waters || [];
+  if (!list.length) return false;
+  if (list.some(function(w){ return w && w.inUse; })) return false;
+  list[0].inUse = true;
+  return true;
+}
 function syncWaterPrefs(){
   const list = DB.waters || [];
   const pick = list.filter(function(w){ return w && w.inUse; })[0] || list[0] || null;
@@ -8951,6 +8971,8 @@ function renderBeans(){
   if (cnt) cnt.textContent = items.length;
   const addBtn = $('#btnAddBean');
   if (addBtn) addBtn.textContent = tab === '물' ? '+ 물 추가' : (tab === '블렌딩' ? '+ 블렌딩 추가' : '+ 싱글 추가');
+  const tabName = $('#beanTabName');
+  if (tabName) tabName.textContent = tab;
   renderBeanTabs();
   const blendPanel = $('#blendPanel'), waterPanel = $('#waterPanel');
   if (blendPanel) blendPanel.hidden = tab !== '블렌딩';
@@ -9686,6 +9708,18 @@ function renderWaterPanel(){
     waterPanelState.beanId = sel.value;
   }
   const bean = waterPanelState.beanId ? beanById(waterPanelState.beanId) : null;
+  const beanNote = $('#waterBeanNote');
+  if (beanNote){
+    if (bean){
+      const step = roastStepOfBean(bean);
+      const notes = String(bean.notes || '').trim();
+      beanNote.innerHTML = escapeHtml(bean.name) + (step ? ' · ' + escapeHtml(step.band + ' #' + step.agtron) : '') +
+        (notes ? ' — ' + escapeHtml(notes) : '') +
+        '<br>물은 <b>산지보다 배전도</b>가 크게 좌우합니다. 내추럴·산미 강한 원두는 KH를 낮게 잡아야 향이 살아납니다.';
+    } else {
+      beanNote.innerHTML = '원두를 고르면 그 <b>배전도</b>에 맞춰 목표 GH·KH가 바뀝니다 (산지·블렌드보다 배전도가 물 선택을 좌우).';
+    }
+  }
   waterAdviceCache = waterAdvice({ method: waterPanelState.method, roast: waterPanelState.roast, bean: bean });
   out.innerHTML = waterAdviceHtml(waterAdviceCache);
   if (WaterFormulaDB.state === 'idle' && typeof loadWaterFormulas === 'function') loadWaterFormulas();
@@ -14532,6 +14566,7 @@ function bindEvents(){
       if (!w) return;
       if (!confirm('물 "' + w.name + '"를 목록에서 삭제할까요?')) return;
       DB.waters = DB.waters.filter(function(x){ return x.id !== id; });
+      if (ensureWaterInUse()) saveDB();
       saveDB();
       syncWaterPrefs();
       renderBeans();
