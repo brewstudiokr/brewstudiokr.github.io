@@ -1174,6 +1174,10 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .wtc-kind{flex:none;font-size:9.5px;font-weight:800;color:var(--teal);background:var(--cyan-soft);border:1px solid rgba(45,212,191,.25);border-radius:999px;padding:1px 6px}
 .wtc-h b{font-size:12px;color:#E4E4E7;flex:1;line-height:1.3}
 .wtc-q{width:100%;font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+/* 블렌딩물 — '시판 생수 A 60% + B 40%' 비율을 가장 먼저 눈에 띄게 */
+.wtc-ratio{margin:5px 0 0;font-size:11.5px;font-weight:900;color:#86EFAC;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.wt-src{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 7px;border-radius:999px;border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.1);color:#86EFAC;font-size:9.5px;font-weight:800}
+.wt-src.multi{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.1);color:#FCD34D}
 .wt-card ul{list-style:none;margin:6px 0 0;padding:0;font-size:10.5px;line-height:1.5}
 .wt-card li{display:flex;gap:4px;margin-top:2px}
 .wt-card li.pro{color:var(--muted)}
@@ -1481,6 +1485,73 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .pkt .dt{color:var(--dim);font-size:9.5px}
 .pkt .dc{color:var(--green);font-size:10px;margin-top:2px}
 .pkt .cd{color:var(--dim);font-size:9.5px;margin-top:1px}
+
+/* ============ 전문가용 가로 회전 대형 계기판 (카운터 시계 스타일) ============
+   설정 토글(기본 ON) + 브루잉/에스프레소 화면 + 기기가 가로(폰·작은 태블릿 가로)일 때만
+   body.expert-dash 가 붙는다. JS 가 그 조건에서만 클래스를 붙이고, CSS 는 세로 화면에서
+   혹시 클래스가 남아 있어도 계기판을 숨겨 원래 화면이 그대로 보이게 한다. */
+#expertDash{display:none}
+body.expert-dash #expertDash{display:flex}
+#expertDash{
+  position:fixed;inset:0;z-index:60;flex-direction:column;gap:6px;
+  padding:calc(6px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));
+  background:#000000;color:#FFFFFF;overflow:hidden;user-select:none;-webkit-user-select:none;
+}
+.ed-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;min-height:30px}
+.ed-badge{display:flex;align-items:baseline;gap:8px;min-width:0}
+.ed-step{font-size:clamp(12px,2.6vh,18px);font-weight:900;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.ed-hnd{font-size:clamp(10px,1.9vh,13px);font-weight:800;color:#A1A1AA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-topright{display:flex;align-items:center;gap:8px;flex:none}
+.ed-pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid #2A2A2E;background:#0A0A0B;color:#A1A1AA;font-size:11.5px;font-weight:800;max-width:44vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ed-pill .dot{width:7px;height:7px;border-radius:50%;background:#52525B;flex:none}
+.ed-pill.on{border-color:rgba(34,197,94,.55);color:#86EFAC}
+.ed-pill.on .dot{background:#22C55E;box-shadow:0 0 8px rgba(34,197,94,.85)}
+.ed-gear{width:34px;height:28px;border-radius:8px;border:1px solid #2A2A2E;background:#0A0A0B;color:#A1A1AA;font-size:14px;font-weight:800;padding:0}
+.ed-grid{flex:1;display:grid;grid-template-columns:1.15fr 1.2fr .8fr;align-items:center;gap:clamp(8px,2vw,26px);min-height:0}
+.ed-cell{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.ed-k{font-size:clamp(8px,1.5vh,11px);font-weight:800;letter-spacing:.16em;color:#52525B}
+.ed-timer{font-family:"Roboto","Noto Sans","Noto Sans CJK KR","Helvetica Neue",-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:clamp(46px,17vh,150px);line-height:.92;font-weight:900;color:#00FF66;letter-spacing:-.02em;text-shadow:0 0 22px rgba(0,255,102,.32);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;white-space:nowrap}
+.ed-weight,.ed-flow{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.ed-weight b,.ed-flow b{font-family:"Roboto","Noto Sans","Noto Sans CJK KR","Helvetica Neue",-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:clamp(34px,11.5vh,96px);line-height:.95;font-weight:900;color:#FFFFFF;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.ed-weight i,.ed-flow i{font-size:clamp(12px,2.4vh,18px);font-style:normal;font-weight:800;color:#A1A1AA}
+.ed-weight em{font-size:clamp(16px,4.6vh,40px);font-style:normal;font-weight:900;color:#FF4D94;font-variant-numeric:tabular-nums;margin-left:2px}
+.ed-weight em.over{animation:pinkBlink 1s infinite}
+.ed-flow b{color:#F87171}
+.ed-flt{font-size:clamp(9px,1.7vh,12px);font-weight:800;color:#22C55E;min-height:1em}
+.ed-bar{flex:none;height:clamp(6px,1.6vh,12px);border-radius:999px;background:#161618;border:1px solid #2A2A2E;overflow:hidden}
+.ed-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#22C55E,#00FF66);transition:width .12s linear}
+.ed-bar i.near{background:linear-gradient(90deg,#F59E0B,#FCD34D)}
+.ed-bar i.over{background:linear-gradient(90deg,#EF4444,#FB7185)}
+.ed-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:20px}
+.ed-next{font-size:clamp(11px,2.1vh,15px);font-weight:800;color:#E4E4E7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-state{font-size:clamp(10px,1.8vh,13px);font-weight:700;color:#71717A;white-space:nowrap;flex:none}
+.ed-btns{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ed-btn{min-height:clamp(42px,11vh,68px);border-radius:14px;border:1px solid #2A2A2E;background:#111113;color:#E4E4E7;font-size:clamp(13px,2.5vh,19px);font-weight:900;letter-spacing:-.01em;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ed-btn:active{transform:scale(.985)}
+.ed-btn.start{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.16);color:#86EFAC}
+.ed-btn.pause{border-color:rgba(245,158,11,.5);color:#FCD34D}
+.ed-btn.cut{border-color:rgba(239,68,68,.6);background:rgba(239,68,68,.14);color:#FCA5A5}
+.ed-btn.done{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.14);color:#99F6E4}
+.ed-btn[disabled]{opacity:.32}
+.ed-btn.on{box-shadow:inset 0 0 0 2px rgba(245,158,11,.75)}
+/* 계기판이 켜진 동안에만 기존 원판·샷잔·그래프·프로파일 목록·상단바를 숨긴다.
+   가로(짧은 화면)에서만 body.expert-dash 가 붙으므로 세로 화면은 손대지 않는다. */
+@media (orientation:landscape) and (max-height:560px){
+  body.expert-dash .topbar{display:none}
+  body.expert-dash #view-brew .recipe-row,
+  body.expert-dash #view-brew .brew-statusline,
+  body.expert-dash #view-brew .brew-main,
+  body.expert-dash #view-espresso .recipe-row,
+  body.expert-dash #view-espresso .brew-statusline,
+  body.expert-dash #view-espresso .brew-main{display:none}
+  body.expert-dash .app{padding:0;max-width:none}
+  .ed-timer{font-size:clamp(46px,18vh,150px)}
+}
+/* 안전장치 — 세로로 돌리면(클래스가 잠깐 남아 있어도) 즉시 원래 화면 */
+@media (orientation:portrait){
+  body.expert-dash #expertDash{display:none}
+}
+@media (max-height:340px){ .ed-hint{display:none} }
 </style>
 
     <!-- ================= BREWING EXTRACTION ================= -->
@@ -2007,6 +2078,50 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
   </main>
 </div>
 
+<!-- ================= 전문가용 가로 회전 대형 계기판 ================= -->
+<div id="expertDash" aria-hidden="true">
+  <div class="ed-top">
+    <div class="ed-badge">
+      <span class="ed-step" id="edStepName">대기</span>
+      <span class="ed-hnd" id="edStepHnd"></span>
+    </div>
+    <div class="ed-topright">
+      <button class="ed-pill" id="edScale" type="button" aria-label="저울 상태 · 설정 열기"><span class="dot"></span><span id="edScaleTxt">저울 없음</span></button>
+      <button class="ed-gear" id="edSettings" type="button" aria-label="설정 열기">⚙</button>
+    </div>
+  </div>
+
+  <div class="ed-grid">
+    <div class="ed-cell">
+      <span class="ed-k">경과 시간</span>
+      <span class="ed-timer mono" id="edTimer">0:00</span>
+    </div>
+    <div class="ed-cell">
+      <span class="ed-k">무게 / 목표</span>
+      <span class="ed-weight mono"><b id="edWeight">0.0</b><i>g</i><em id="edTarget">/ —</em></span>
+    </div>
+    <div class="ed-cell">
+      <span class="ed-k">유속</span>
+      <span class="ed-flow mono"><b id="edFlow">0.0</b><i>g/s</i></span>
+      <span class="ed-flt mono" id="edFlowTarget"></span>
+    </div>
+  </div>
+
+  <div class="ed-bar"><i id="edBar"></i></div>
+  <div class="ed-hint">
+    <span class="ed-next" id="edNext">레시피를 고르면 단계 가이드가 나옵니다</span>
+    <span class="ed-state" id="edState"></span>
+  </div>
+
+  <div class="ed-btns">
+    <button class="ed-btn start" id="edStart" type="button">시작</button>
+    <button class="ed-btn pause" id="edPause" type="button">일시정지</button>
+    <button class="ed-btn cut" id="edCut" type="button">컷</button>
+    <button class="ed-btn tare" id="edTare" type="button">0점</button>
+    <button class="ed-btn done" id="edDone" type="button">완료</button>
+  </div>
+</div>
+
 <!-- ================= RECIPE SHEET ================= -->
 <div class="modal" id="recipeModal">
   <div class="sheet">
@@ -2487,6 +2602,14 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 
       <div class="setting-row">
         <div>
+          <div class="setting-name">전문가용 가로 회전 계기판</div>
+          <div class="setting-sub">브루잉·에스프레소 화면에서 폰을 가로로 돌리면 시간·무게·유속만 큰 디지털 계기판으로 바뀝니다. 세로로 돌리면 원래 화면으로 돌아옵니다.</div>
+        </div>
+        <button id="toggleExpertDash" class="switch on" type="button" role="switch" aria-checked="true" aria-label="전문가용 가로 회전 계기판 켜기/끄기"><i></i></button>
+      </div>
+
+      <div class="setting-row">
+        <div>
           <div class="setting-name">띠롱 알림음 · 카운트다운</div>
           <div class="setting-sub">목표 무게에 가까워지면 띠롱, 카운트다운 비프</div>
         </div>
@@ -2801,6 +2924,7 @@ function defaultPrefs(){
     flow:4, flowPour:4, flowEsp:1.4, virtual:true, parseMode:'auto',
     beanId:null, recipeId:null, pourRecipeId:null, espRecipeId:null, mode:'pour',
     layout:'auto', sound:true, autoTare:true, espAutoStart:true, waterName:'', waterTds:'',
+    expertLandscape:true,
     seedClearedV1:false, immersionGearV1:false
   };
 }
@@ -2928,6 +3052,7 @@ function loadDB(){
   if (DB.prefs.sound == null) DB.prefs.sound = true;
   if (DB.prefs.autoTare == null) DB.prefs.autoTare = true;
   if (DB.prefs.espAutoStart == null) DB.prefs.espAutoStart = true;
+  if (DB.prefs.expertLandscape == null) DB.prefs.expertLandscape = true;
 }
 
 function seedDB(){
@@ -4164,6 +4289,7 @@ const brew = {
   armed: false,
   armedBaseW: 0,
   armedAt: 0,
+  paused: false,   /* 계기판 [일시정지] — 시간·기록만 멈추고 [계속]으로 이어진다 */
   /* 그래프 보호 (#7791) — 들어올림·부딪힘으로 무게가 급락해도 그래프는 마지막 유효 무게에 머문다 */
   lastValidW: 0,
   lastValidT: 0,
@@ -4446,6 +4572,7 @@ function openView(name, opts){
     renderWaterForm();
   }
   updateAutoTareIndicator();
+  if (typeof syncExpertDash === 'function') syncExpertDash();
   try { window.scrollTo(0, 0); } catch (e){}
 }
 function goHome(){
@@ -4454,6 +4581,7 @@ function goHome(){
   $$('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-home'); });
   const back = $('#btnBack'); if (back) back.classList.add('hidden');
   updateAutoTareIndicator();
+  if (typeof syncExpertDash === 'function') syncExpertDash();
   try { window.scrollTo(0, 0); } catch (e){}
 }
 function goBack(){
@@ -4488,6 +4616,9 @@ function updateSettingsUI(){
   const ea = DB.prefs.espAutoStart !== false;
   const te = $('#toggleEspAuto');
   if (te){ te.classList.toggle('on', ea); te.setAttribute('aria-checked', ea ? 'true' : 'false'); }
+  const ex = DB.prefs.expertLandscape !== false;
+  const tx = $('#toggleExpertDash');
+  if (tx){ tx.classList.toggle('on', ex); tx.setAttribute('aria-checked', ex ? 'true' : 'false'); }
   applyLayout();
 }
 function updateConnUI(){
@@ -4513,6 +4644,182 @@ function updateConnUI(){
   }
   updatePourButtonState();
   updateAutoTareIndicator();
+}
+
+/* ---------------- 전문가용 가로 회전 대형 계기판 ----------------
+   설정 토글 `expertLandscape`(기본 ON) · 현재 화면이 브루잉(#view-brew)/에스프레소(#view-espresso) ·
+   기기가 가로(가로 > 세로 · 높이 560px 이하 — 폰·작은 태블릿 가로)일 때 body.expert-dash 를 붙여
+   화면을 큰 디지털 카운터 계기판으로 바꾼다. 세로로 돌리면 resize/orientationchange 가
+   같은 조건을 다시 계산해 클래스를 바로 풀고 원래 그래프·유량·푸어 가이드 화면으로 돌아간다.
+   PWA 설치 여부와 무관하게(일반 https 웹페이지에서도) 같은 innerWidth/innerHeight 로 판단한다. */
+const EXPERT_LANDSCAPE_MAX_H = 560;   /* 이보다 높은 가로 화면(PC 모니터·노트북)은 계기판을 쓰지 않는다 */
+function expertLandscapeOn(){ return !(DB.prefs && DB.prefs.expertLandscape === false); }
+function isLandscapeViewport(){
+  if (typeof window === 'undefined') return false;
+  const vw = num(window.innerWidth, 0), vh = num(window.innerHeight, 0);
+  if (!(vw > 0) || !(vh > 0)) return false;
+  if (vw <= vh) return false;                       /* 세로(portrait) */
+  if (vh > EXPERT_LANDSCAPE_MAX_H) return false;    /* PC·노트북 가로는 제외 */
+  return true;
+}
+function expertDashActive(){
+  if (!expertLandscapeOn()) return false;
+  if (currentView !== 'brew' && currentView !== 'espresso') return false;
+  return isLandscapeViewport();
+}
+function expertDashVisible(){
+  return !!(typeof document !== 'undefined' && document.body && document.body.classList.contains('expert-dash'));
+}
+function syncExpertDash(){
+  if (typeof document === 'undefined' || !document.body) return false;
+  const dash = document.getElementById('expertDash');
+  const on = expertDashActive();
+  document.documentElement.setAttribute('data-expert', expertLandscapeOn() ? 'on' : 'off');
+  document.body.classList.toggle('expert-dash', on);
+  if (dash){
+    dash.classList.toggle('on', on);
+    dash.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  if (on) renderExpertDash();
+  return on;
+}
+/* 지금 단계의 목표 누적 무게 — 시작 전이면 첫 단계, 추출 중이면 현재 단계 */
+function expertPourTargetG(){
+  const phases = pourState.phases || [];
+  if (phases.length){
+    const idx = (pourState.activeIdx >= 0) ? Math.min(pourState.activeIdx, phases.length - 1) : 0;
+    const ph = phases[idx];
+    if (ph && typeof ph.targetCumulativeG === 'number') return ph.targetCumulativeG;
+  }
+  return num(brew.targetTotal, 0);
+}
+function expertDashStep(esp){
+  const o = { name: '대기', hnd: '', next: '', state: '' };
+  if (esp){
+    const phase = espState.phase;
+    const r = currentRecipe();
+    const target = num(brew.targetTotal, 0);
+    const y = espShotYield();
+    o.name = phase === 'pi' ? '프리인퓨전' : (phase === 'extracting' ? '추출 중' : (phase === 'done' ? '샷 완료' : '샷 대기'));
+    o.hnd = r ? (r.name || '에스프레소') : '레시피 없음';
+    if (phase === 'idle') o.next = '샷 시작을 누르거나 첫 방울을 기다립니다';
+    else if (phase === 'pi') o.next = 'PI ' + fmtClock(num(espState.piSec, 0)) + ' · 첫 방울에서 총 시간이 이어집니다';
+    else if (phase === 'extracting'){
+      o.next = target > 0
+        ? ('목표 ' + fmtTargetWeight(target) + 'g 까지 ' + Math.max(0, target - y).toFixed(1) + 'g · 도달하면 자동 컷')
+        : '목표 추출량을 정하면 도달 시 자동 컷';
+    } else o.next = '완료를 누르면 노트로 기록합니다';
+    if (brew.paused) o.hnd = (o.hnd ? o.hnd + ' · ' : '') + '일시정지';
+    o.state = '에스프레소' + (r && r.dose && target ? ' · ' + ratioStr(r.dose, target) : '');
+    return o;
+  }
+  const r = currentPourRecipe();
+  const phases = pourState.phases || [];
+  const idx = (pourState.activeIdx >= 0) ? Math.min(pourState.activeIdx, phases.length - 1) : 0;
+  const ph = phases.length ? phases[idx] : null;
+  const nextPh = phases.length ? phases[idx + 1] : null;
+  if (!r){
+    o.name = brew.running ? '자유 추출' : '레시피 없음';
+    o.hnd = brew.running ? (brew.paused ? '일시정지' : '기록 중') : '레시피를 고르면 가이드가 나옵니다';
+    o.next = brew.running ? '레시피 없이 기록 중 · 컷하면 자동 저장' : '레시피를 고르면 단계 가이드가 나옵니다';
+  } else if (!brew.running && !brew.armed){
+    o.name = ph ? ph.label : '대기';
+    o.hnd = '시작 전';
+    o.next = ph ? ('첫 단계 · ' + fmtTargetWeight(ph.targetCumulativeG) + 'g까지') : '시작을 누르세요';
+  } else if (pourState.kind === 'drawdown'){
+    const remain = Math.max(0, Math.ceil(num(brew.targetDuration, 0) - num(brew.elapsed, 0)));
+    o.name = '드로다운';
+    o.hnd = '배수';
+    o.next = '드로다운 ' + fmtClock(remain) + ' · 목표 ' + fmtClock(num(brew.targetDuration, 0));
+  } else if (pourState.kind === 'rest'){
+    o.name = ph ? ph.label : '대기';
+    o.hnd = brew.paused ? '일시정지' : '다음 푸어 대기';
+    o.next = '다음 푸어까지 ' + fmtClock(num(pourState.countdownSec, 0)) + (nextPh ? ' · ' + nextPh.label : '');
+  } else {
+    o.name = ph ? ph.label : '추출';
+    o.hnd = ph ? (ph.immersion ? '🔒 밸브 닫기 (침출)' : handlingShort(ph.handling)) : '';
+    if (o.hnd === o.name) o.hnd = '';
+    if (brew.paused) o.hnd = (o.hnd ? o.hnd + ' · ' : '') + '일시정지';
+    o.next = ph ? ('목표 ' + fmtTargetWeight(ph.targetCumulativeG) + 'g · ' + (num(ph.flow, 0) > 0 ? num(ph.flow, 0).toFixed(1) : '—') + 'g/s') : '';
+  }
+  o.state = '브루잉' + (r && r.dose && r.water ? ' · ' + ratioStr(r.dose, num(r.water, 0) + num(r.ice, 0)) : '');
+  return o;
+}
+function renderExpertDash(){
+  if (!expertDashVisible()) return;
+  const esp = (brewMode === 'espresso');
+  const tEl = $('#edTimer'), wEl = $('#edWeight'), tgEl = $('#edTarget');
+  const fEl = $('#edFlow'), ftEl = $('#edFlowTarget'), barEl = $('#edBar');
+  const stepEl = $('#edStepName'), hndEl = $('#edStepHnd'), nextEl = $('#edNext'), stateEl = $('#edState');
+  const scaleEl = $('#edScale'), scaleTxt = $('#edScaleTxt');
+
+  const sec = Math.max(0, num(brew.elapsed, 0));
+  const weight = esp ? espShotYield() : dispWeight();
+  const target = esp ? num(brew.targetTotal, 0) : expertPourTargetG();
+  const flow = Math.max(0, num(brew.flow, 0));
+
+  if (tEl) tEl.textContent = esp ? fmtTimer(sec) : fmtClock(sec);
+  if (wEl) wEl.textContent = weight.toFixed(1);
+  if (tgEl){
+    tgEl.textContent = target > 0 ? ('/ ' + fmtTargetWeight(target) + 'g') : '/ —';
+    tgEl.classList.toggle('over', target > 0 && weight > target + 0.05);
+  }
+  if (fEl) fEl.textContent = flow.toFixed(1);
+  if (ftEl) ftEl.textContent = '목표 ' + num(brew.flowTarget, 0).toFixed(1) + 'g/s';
+  if (barEl){
+    const p = target > 0 ? clamp(weight / target, 0, 1) : 0;
+    barEl.style.width = (p * 100).toFixed(1) + '%';
+    barEl.setAttribute('data-progress', String(Math.round(p * 100)));
+    barEl.classList.toggle('over', target > 0 && weight > target + 0.05);
+    barEl.classList.toggle('near', target > 0 && p >= 0.9 && weight <= target + 0.05);
+  }
+  const st = expertDashStep(esp);
+  if (stepEl) stepEl.textContent = st.name;
+  if (hndEl) hndEl.textContent = st.hnd || '';
+  if (nextEl) nextEl.textContent = st.next || '';
+  if (stateEl) stateEl.textContent = st.state || '';
+
+  if (scaleEl){
+    const on = !!BLE.connected;
+    scaleEl.classList.toggle('on', on);
+    if (scaleTxt) scaleTxt.textContent = on ? (BLE.name || '저울 연결됨') : (BLE.connecting ? '연결 중…' : '저울 없음');
+  }
+
+  const running = !!brew.running;
+  const startBtn = $('#edStart'), pauseBtn = $('#edPause'), cutBtn = $('#edCut'), doneBtn = $('#edDone');
+  if (startBtn){ startBtn.disabled = running || !!brew.armed; startBtn.textContent = brew.armed ? '첫 물 대기' : '시작'; }
+  if (pauseBtn){ pauseBtn.disabled = !running; pauseBtn.textContent = brew.paused ? '계속' : '일시정지'; pauseBtn.classList.toggle('on', !!brew.paused); }
+  if (cutBtn) cutBtn.disabled = !running;
+  if (doneBtn) doneBtn.disabled = false;
+}
+/* 일시정지 — 시간·기록을 멈추고 [계속]으로 이어 간다 (추출 중 실수로 멈추면 [계속]) */
+function toggleBrewPause(){
+  if (!brew.running) return;
+  brew.paused = !brew.paused;
+  if (brew.paused) toast('일시정지 — 시간이 멈춥니다');
+  else {
+    brew.prevMeasureW = dispWeight();
+    brew.prevMeasureAt = Date.now();
+    brew.lastFrame = 0;
+    toast('계속 — 시간이 이어집니다');
+  }
+  updateReadouts();
+}
+function expertDashCut(){
+  if (!brew.running) return;
+  if (brewMode === 'espresso'){
+    stopBrew();
+    espState.phase = 'done';
+    espShowCutSign(true);
+    updateReadouts();
+    toast('샷 중단 — [완료]를 누르면 노트로 기록합니다');
+    return;
+  }
+  finishPourCut('manual');
+}
+function expertDashDone(){
+  if (brewMode === 'espresso'){ finishEspresso(); return; }
+  finishPourCut('manual');
 }
 
 /* ---------------- 상태 파생 ---------------- */
@@ -5340,6 +5647,7 @@ function startBrew(){
   pourState.activeIdx = -1;
   pourState.stepChangedAt = Date.now();
   brew.armed = false;
+  brew.paused = false;
   const w0 = round(dispWeight(), 1);
   if (!brew.points.length){
     brew.points.push({ t: 0, w: w0, f: 0 });
@@ -5363,6 +5671,7 @@ function startBrew(){
 function stopBrew(){
   brew.running = false;
   brew.armed = false;
+  brew.paused = false;
   brew.pouring = false;
   /* 에스프레소: 멈춘 순간의 추출량을 고정 — 컷 뒤 떨어지는 잔여 방울이 기록을 부품리지 않게 */
   if (brewMode === 'espresso' && (espState.phase === 'extracting' || espState.phase === 'pi')){
@@ -5386,6 +5695,7 @@ function armPourStart(){
   if (brew.running) return;
   brew.armed = true;
   brew.running = false;
+  brew.paused = false;
   brew.finished = false;
   brew.pouring = false;
   brew.elapsed = 0;
@@ -5576,6 +5886,7 @@ function resetSessionKeepRecipe(){
   brew.lastFrame = 0;
   brew.pouring = false;
   brew.armed = false;
+  brew.paused = false;
   brew.armedBaseW = 0;
   brew.armedAt = 0;
   brew.lastValidW = 0;
@@ -5820,6 +6131,7 @@ function updateReadouts(){
     else renderPourUI();
   }
   updatePourButtonState();
+  if (expertDashVisible()) renderExpertDash();
 }
 
 function drawLiveChart(){
@@ -5871,14 +6183,14 @@ function engineFrame(ts){
   /* 시작 버튼(armed) 후 첫 물 0.5g 이상 감지 → 바로 타이머 시작 (#7819 · #7824) */
   if (brew.armed && !brew.running) maybeStartArmedBrew(dispWeight());
 
-  /* 가상 푸어 적산 */
+  /* 가상 푸어 적산 — 일시정지 중에는 무게도 멈춘다 */
   if (brew.source === 'virtual'){
     const target = brew.pouring ? brew.flowTarget : 0;
     const rate = (target > brew.flowInstant) ? 9 : 26;
     const delta = target - brew.flowInstant;
     const stepAmt = rate * dt;
     brew.flowInstant += Math.abs(delta) <= stepAmt ? delta : Math.sign(delta) * stepAmt;
-    if (brew.pouring && brew.running) brew.rawWeight += brew.flowInstant * dt;
+    if (brew.pouring && brew.running && !brew.paused) brew.rawWeight += brew.flowInstant * dt;
     brew.flow = brew.flowInstant;
   } else {
     const now = Date.now();
@@ -5905,7 +6217,8 @@ function engineFrame(ts){
     }
   }
 
-  if (brew.running){
+  /* 일시정지(계기판) 중에는 시간·포인트 기록이 멈춘다 — [계속]을 누르면 이어서 흐른다 */
+  if (brew.running && !brew.paused){
     brew.elapsed += dt;
     const w = dispWeight();
     if (brew.elapsed - brew.lastRec >= 0.1){
@@ -5914,7 +6227,7 @@ function engineFrame(ts){
     }
     if (brewMode === 'espresso') updateEspressoProgress(w);
     else updatePourState(w);
-  } else if (brew.pouring){
+  } else if (!brew.running && brew.pouring){
     startBrew();
   }
 
@@ -9405,41 +9718,89 @@ const WATER_ADVICE_TARGETS = {
 const WATER_ADVICE_ESPRESSO = { gh:[60, 120], kh:[55, 90], label:'에스프레소 — 진한 바디·둥근 산미' };
 /* 내장 사본 — water_blending_formulas.json 의 presets 와 같은 값. JSON 이 오면 그쪽을 쓴다. */
 const WATER_PRESETS_BUILTIN = [
-  { id:'brew-soft', name:'저경도·부드러운 브루잉',
-    parts:[{ water_id:'volvic', name:'볼빅', pct:70 }, { water_id:'purified', name:'정제수', pct:30 }],
-    result:{ gh_ppm:43.2, kh_ppm:40.8, tds_ppm:91, ph:'약 7.0' },
-    why:'알칼리도 40 부근(SCA 목표)으로 산미를 부드럽게 감싸고, GH 40대라 바디가 가볍지 않은 균형형. 산미가 강한 라이트~중약배전에.' },
-  { id:'brew-clarity', name:'라이트 로스트 클래리티(저경도·저알칼리도)',
-    parts:[{ water_id:'volvic', name:'볼빅', pct:60 }, { water_id:'purified', name:'정제수', pct:40 }],
-    result:{ gh_ppm:37.0, kh_ppm:34.9, tds_ppm:78, ph:'약 7.0' },
-    why:'알칼리도가 낮아 플로럴·시트러스 산미가 또렷하고 깨끗하게 드러남. 약배전 싱글오리진(예가체프·구지·케냐)용.' },
-  { id:'espresso-balance', name:'에스프레소 밸런스',
-    parts:[{ water_id:'fiji', name:'피지', pct:50 }, { water_id:'volvic', name:'볼빅', pct:50 }],
-    result:{ gh_ppm:82.1, kh_ppm:80.6, tds_ppm:175, ph:'약 7.45' },
-    why:'GH 80대·KH 80대로 SCA 권장 범위 안이며, 알칼리도가 있어 에스프레소의 날카로운 산미를 둥글게 만든다. 중배전~중강배전 블렌드용.' },
-  { id:'espresso-scaling-ratio', name:'에비앙 희석 — GH 80 표준수',
-    parts:[{ water_id:'evian', name:'에비앙', pct:26.1 }, { water_id:'purified', name:'정제수', pct:73.9 }],
-    result:{ gh_ppm:80.1, kh_ppm:77.0, tds_ppm:90, ph:'약 7.1' },
-    why:'에비앙 1병(500mL) 비율로 쉽게 맞추는 예: 에비앙 130mL + 정제수 370mL. 알칼리도가 77로 조금 높으므로 산미가 약한 중강배전 이상에 잘 맞는다.' },
-  { id:'korean-daily-soft', name:'데일리 연수 — 삼다수 100%',
+  { id:'brew-clarity', name:'라이트 로스트 클래리티 — 제주 삼다수 60% + 볼빅 40%', ratio_text:'제주 삼다수 60% + 볼빅 40%',
+    parts:[{ water_id:'jeju-samdasoo', name:'제주 삼다수', pct:60 }, { water_id:'volvic', name:'볼빅', pct:40 }],
+    result:{ gh_ppm:35.9, kh_ppm:'미확인(볼빅 40% 기여 23.3 외 나머지 물 HCO3 미표기)', tds_ppm:'미확인', ca_mg_l:6.6, mg_mg_l:4.8, ph:'약 7.5' },
+    why:'삼다수의 낮은 Ca·Mg(GH 19)에 볼빅의 HCO3를 40%만 더해 GH 36·알칼리도 기여 23 — 산미를 감싸되 플로럴·시트러스가 또렷하게 남습니다. 약배전 싱글오리진용.' },
+  { id:'brew-soft', name:'저경도·부드러운 브루잉 — 지리산수 65% + 볼빅 35%', ratio_text:'지리산수 65% + 볼빅 35%',
+    parts:[{ water_id:'jirisansu', name:'지리산수', pct:65 }, { water_id:'volvic', name:'볼빅', pct:35 }],
+    result:{ gh_ppm:61.0, kh_ppm:'미확인(볼빅 35% 기여 20.4 외 나머지 물 HCO3 미표기)', tds_ppm:'미확인', ca_mg_l:17.2, mg_mg_l:4.4, ph:'약 7.7' },
+    why:'지리산수의 GH 61(약경수)을 볼빅으로 35% 눌러 바디가 가볍지 않은 균형형. 두 물 모두 한국에서 바로 사는 단일 수원지라 공장이 바뀌어도 같은 맛이 납니다. 중약~중배전용.' },
+  { id:'brew-balance', name:'중배전 밸런스 — 지리산수 40% + 볼빅 60%', ratio_text:'지리산수 40% + 볼빅 60%',
+    parts:[{ water_id:'jirisansu', name:'지리산수', pct:40 }, { water_id:'volvic', name:'볼빅', pct:60 }],
+    result:{ gh_ppm:61.2, kh_ppm:'미확인(볼빅 60% 기여 34.9 외 나머지 물 HCO3 미표기)', tds_ppm:'미확인', ca_mg_l:15.0, mg_mg_l:5.8, ph:'약 7.4' },
+    why:'볼빅 비중을 늘려 GH 61은 그대로 두고 알칼리도(HCO3)를 조금 올린 조합. 단맛·바디가 두꺼워지고 산미는 둥글어집니다. 중배전·고소한 원두용.' },
+  { id:'espresso-balance', name:'에스프레소 밸런스 — 아쿠아파나 50% + 볼빅 50%', ratio_text:'아쿠아파나 50% + 볼빅 50%',
+    parts:[{ water_id:'acquapanna', name:'아쿠아파나', pct:50 }, { water_id:'volvic', name:'볼빅', pct:50 }],
+    result:{ gh_ppm:84.5, kh_ppm:73.0, tds_ppm:135, ca_mg_l:21.8, mg_mg_l:7.3, ph:'약 7.5' },
+    why:'GH 85·KH 73·TDS 135로 SCA 2009 권장 범위 안이고, 두 물 모두 HCO3 라벨이 있어 KH가 계산되는 조합. 에스프레소의 날카로운 산미를 둥글게. 중배전~강배전·에스프레소용.' },
+  { id:'espresso-scaling-ratio', name:'에스프레소 표준수 — 제주 삼다수 75% + 에비앙 25%', ratio_text:'제주 삼다수 75% + 에비앙 25%',
+    parts:[{ water_id:'jeju-samdasoo', name:'제주 삼다수', pct:75 }, { water_id:'evian', name:'에비앙', pct:25 }],
+    result:{ gh_ppm:90.8, kh_ppm:'미확인(에비앙 25% 기여 73.8 외 나머지 물 HCO3 미표기)', tds_ppm:'미확인', ca_mg_l:22.4, mg_mg_l:8.4, ph:'약 7.6' },
+    why:'삼다수만으로는 알칼리도가 모자라 산미가 날카로울 때, 에비앙 25%로 GH 91·KH 기여 74를 더하는 조합. 1L 기준 삼다수 750mL + 에비앙 250mL로 쉽게 맞출 수 있습니다.' },
+  { id:'korean-body-boost', name:'한국 생수 바디 보강 — 농심 백산수 65% + 피지워터 35%', ratio_text:'농심 백산수 65% + 피지워터 35%',
+    parts:[{ water_id:'baeksansu', name:'농심 백산수', pct:65 }, { water_id:'fiji', name:'피지워터', pct:35 }],
+    result:{ gh_ppm:53.1, kh_ppm:'미확인(피지워터 35% 기여 36.0 외 나머지 물 HCO3 미표기)', tds_ppm:'미확인', ca_mg_l:9.2, mg_mg_l:7.3, ph:'약 7.5' },
+    why:'백산수의 부드러운 GH 26에 피지의 미네랄·HCO3를 35% 더해 GH 53 · KH 기여 36. 바디와 단맛을 올리면서도 라벨 수치가 있는 두 물만 씁니다. 중배전~풀시티용.' },
+  { id:'korean-daily-soft', name:'데일리 연수 — 제주 삼다수 100%', ratio_text:'제주 삼다수 100%',
     parts:[{ water_id:'jeju-samdasoo', name:'제주 삼다수', pct:100 }],
-    result:{ gh_ppm:'13.2~24.4 (중간값 18.8)', kh_ppm:'미확인', tds_ppm:'미확인(개인 실측 35)', ph:7.8 },
-    why:'라벨 Ca·Mg로 계산한 GH가 20 안팎인 대표 연수. 부드럽고 가벼우며 물맛이 커피를 거의 가리지 않는다. HCO3는 라벨 미표기라 KH는 계산 불가.' },
-  { id:'korean-body-boost', name:'한국 생수 바디 보강 — 삼다수 70% + 볼빅 30%',
-    parts:[{ water_id:'jeju-samdasoo', name:'제주 삼다수', pct:70 }, { water_id:'volvic', name:'볼빅', pct:30 }],
-    result:{ gh_ppm:31.7, kh_ppm:'미확인(볼빅 30% 기여분 17.5 외 삼다수분 미표기)', tds_ppm:'미확인', ph:'약 7.5' },
-    why:'GH 30 초반으로 여전히 연수이면서 볼빅의 미네랄·HCO3가 더해진다. TDS를 높이려면 에비앙·피지 비율을 늘린다.' }
+    result:{ gh_ppm:18.8, kh_ppm:'미확인', tds_ppm:'미확인', ca_mg_l:3.2, mg_mg_l:2.6, ph:'약 7.8' },
+    why:'라벨 Ca·Mg로 계산한 GH가 20 안팎인 대표 연수. 부드럽고 가벼우며 물맛이 커피를 거의 가리지 않습니다. HCO3는 라벨 미표기라 KH는 계산 불가 — 진한 바디를 원하면 볼빅·에비앙을 섞습니다.' }
 ];
-/* 라벨 성분표가 공개된 대표 생수 — 등록한 물이 없을 때 후보로 쓴다 */
+/* 라벨 성분표가 공개된 대표 생수 — 등록한 물이 없을 때 후보로 쓴다.
+   single: 단일 수원지(공장이 바뀌어도 미네랄이 같음) / korea: 한국에서 바로 구입 가능 */
 const WATER_BOTTLE_FALLBACK = [
-  { name:'제주 삼다수', catalogId:'jeju-samdasoo', ghText:'13.2~24.4', khText:'미확인', tdsText:'미확인', phText:'7.8', caText:'2.5~4.0', mgText:'1.7~3.5', ghN:18.8, khN:null, caN:3.3, mgN:2.6, fromReg:false },
-  { name:'볼빅 (Volvic)', catalogId:'volvic', ghText:'61.6', khText:'58.2', tdsText:'130', phText:'7.0', caText:'11.5', mgText:'8.0', ghN:61.6, khN:58.2, caN:11.5, mgN:8, fromReg:false },
-  { name:'피지 (FIJI Water)', catalogId:'fiji', ghText:'102.6', khText:'102.9', tdsText:'220', phText:'7.89', caText:'18', mgText:'14', ghN:102.6, khN:102.9, caN:18, mgN:14, fromReg:false },
-  { name:'아쿠아 판나 (Acqua Panna)', catalogId:'acquapanna', ghText:'107.5', khText:'87.7', tdsText:'140', phText:'8.1', caText:'32', mgText:'6.7', ghN:107.5, khN:87.7, caN:32, mgN:6.7, fromReg:false },
-  { name:'강원 평창수', catalogId:'pyeongchangsu', ghText:'42.4~51.7', khText:'미확인', tdsText:'미확인', phText:'7.8', caText:'13.2~16.1', mgText:'2.3~2.8', ghN:47.1, khN:null, caN:14.7, mgN:2.6, fromReg:false },
-  { name:'아이시스 8.0', catalogId:'icis-8.0', ghText:'37.3~93.7', khText:'미확인', tdsText:'미확인', phText:'7.7~8.3', caText:'14.6~25.0', mgText:'0.2~7.6', ghN:65.5, khN:null, caN:19.8, mgN:3.9, fromReg:false },
-  { name:'에비앙 (Evian)', catalogId:'evian', ghText:'306.8', khText:'295.2', tdsText:'345', phText:'7.2', caText:'80', mgText:'26', ghN:306.8, khN:295.2, caN:80, mgN:26, fromReg:false }
+  { name:'제주 삼다수', catalogId:'jeju-samdasoo', ghText:'13.2~24.4', khText:'미확인', tdsText:'미확인', phText:'7.8', caText:'2.5~4.0', mgText:'1.7~3.5', ghN:18.8, khN:null, caN:3.3, mgN:2.6, single:true, korea:true, fromReg:false },
+  { name:'지리산수', catalogId:'jirisansu', ghText:'46.4~74.8', khText:'미확인', tdsText:'미확인', phText:'7.7~8.3', caText:'15.6~25.0', mgText:'1.8~3.0', ghN:60.6, khN:null, caN:20.3, mgN:2.4, single:true, korea:true, fromReg:false },
+  { name:'농심 백산수', catalogId:'baeksansu', ghText:'16.1~36.7', khText:'미확인', tdsText:'미확인', phText:'7.2~7.3', caText:'3.0~5.8', mgText:'2.1~5.4', ghN:26.4, khN:null, caN:4.4, mgN:3.8, single:true, korea:true, fromReg:false },
+  { name:'몽베스트 (MONTBEST)', catalogId:'montbest', ghText:'23.9~35.8', khText:'미확인', tdsText:'미확인', phText:'미확인', caText:'7.6~12.2', mgText:'1.2~1.3', ghN:29.9, khN:null, caN:9.9, mgN:1.25, single:true, korea:true, fromReg:false },
+  { name:'휘오 울림워터', catalogId:'ullim', ghText:'2.1~6.2', khText:'미확인', tdsText:'미확인', phText:'미확인', caText:'0.5~1.0', mgText:'0.2~0.9', ghN:4.1, khN:null, caN:0.75, mgN:0.55, single:true, korea:true, fromReg:false },
+  { name:'볼빅 (Volvic)', catalogId:'volvic', ghText:'61.6', khText:'58.2', tdsText:'130', phText:'7.0', caText:'11.5', mgText:'8.0', ghN:61.6, khN:58.2, caN:11.5, mgN:8, single:true, korea:true, fromReg:false },
+  { name:'피지 (FIJI Water)', catalogId:'fiji', ghText:'102.6', khText:'102.9', tdsText:'220', phText:'7.89', caText:'18', mgText:'14', ghN:102.6, khN:102.9, caN:18, mgN:14, single:true, korea:true, fromReg:false },
+  { name:'아쿠아 판나 (Acqua Panna)', catalogId:'acquapanna', ghText:'107.5', khText:'87.7', tdsText:'140', phText:'8.1', caText:'32', mgText:'6.7', ghN:107.5, khN:87.7, caN:32, mgN:6.7, single:true, korea:true, fromReg:false },
+  { name:'에비앙 (Evian)', catalogId:'evian', ghText:'306.8', khText:'295.2', tdsText:'345', phText:'7.2', caText:'80', mgText:'26', ghN:306.8, khN:295.2, caN:80, mgN:26, single:true, korea:true, fromReg:false },
+  { name:'강원 평창수', catalogId:'pyeongchangsu', ghText:'42.4~51.7', khText:'미확인', tdsText:'미확인', phText:'7.8', caText:'13.2~16.1', mgText:'2.3~2.8', ghN:47.1, khN:null, caN:14.7, mgN:2.6, single:false, korea:true, fromReg:false },
+  { name:'아이시스 8.0', catalogId:'icis-8.0', ghText:'37.3~93.7', khText:'미확인', tdsText:'미확인', phText:'7.7~8.3', caText:'14.6~25.0', mgText:'0.2~7.6', ghN:65.5, khN:null, caN:19.8, mgN:3.9, single:false, korea:true, fromReg:false }
 ];
+/* 단일 수원지 · 한국 판매 여부 — 카탈로그(db/water_catalog.json)의 source_type/korea_sale 과 같은 기준.
+   물 추천은 '한국에서 바로 사는 단일 수원지 생수'를 먼저 본다(다수원지는 공장마다 미네랄이 다르다). */
+const WATER_CATALOG_META = {
+  'jeju-samdasoo': { korea:true, single:true }, 'baeksansu': { korea:true, single:true },
+  'ullim': { korea:true, single:true }, 'montbest': { korea:true, single:true },
+  'jirisansu': { korea:true, single:true }, 'evian': { korea:true, single:true },
+  'volvic': { korea:true, single:true }, 'fiji': { korea:true, single:true },
+  'acquapanna': { korea:true, single:true }, 'sanpellegrino': { korea:true, single:true },
+  'pyeongchangsu': { korea:true, single:false }, 'icis-8.0': { korea:true, single:false },
+  'sparkle': { korea:true, single:false }, 'dongwon-saemmul': { korea:true, single:false },
+  'mountain-valley': { korea:false, single:true }, 'crystal-geyser': { korea:false, single:true },
+  'home-purifier': { korea:false, single:false }, 'purified': { korea:false, single:false }
+};
+function waterMetaFor(catalogId, name){
+  const id = String(catalogId || '');
+  if (WATER_CATALOG_META[id]) return WATER_CATALOG_META[id];
+  const n = String(name || '');
+  if (/삼다수|울림|지리산|백산수|몽베스트|에비앙|볼빅|피지|아쿠아|산펠레그리노/.test(n)) return { korea:true, single:true };
+  if (/아이시스|평창수|스파클|동원샘물/.test(n)) return { korea:true, single:false };
+  return { korea:false, single:false };
+}
+function waterSourceLabel(it){
+  const a = (it && it.avail) || {};
+  if (it && it.key === 'blend') return '시판 생수 비율 조합';
+  if (!a.korea && !a.single) return '';
+  return (a.single ? '단일 수원지' : '다수 수원지(공장별 편차)') + (a.korea ? ' · 한국 판매' : ' · 국내 구매 어려움');
+}
+/* 추천 순위 가점 — 같은 적합도면 한국에서 바로 사는 단일 수원지가 먼저 온다.
+   KH 미확인 감점은 라벨에 HCO3를 안 적는 국내 생수가 과도하게 밀리지 않도록 낮췄다(사실 표기는 유지). */
+function waterAvailBonus(it){
+  if (!it) return 0;
+  if (it.key === 'blend') return 0.7;       /* 시판 생수 비율 조합 — 가장 재현성이 높아 우선 */
+  const a = it.avail || {};
+  let b = 0;
+  if (a.korea) b += 0.2;
+  /* 단일 수원지 가점이 더 크다 — 다수원지는 공장이 바뀌면 미네랄이 달라져 재현이 안 된다 */
+  if (a.single) b += 0.3;
+  return b;
+}
 const WATER_PURIFIER_PROFILE = {
   name:'일반 정수물 (가정용 정수기)', catalogId:'home-purifier',
   ghText:'5~20', khText:'미확인', tdsText:'20~60', phText:'6.5~7.5', caText:'1~5', mgText:'0.5~3',
@@ -9492,7 +9853,9 @@ function waterFit(gh, kh, target){
   const dg = d(gh, target.gh), dk = d(kh, target.kh);
   let dist = 0, unknown = 0;
   if (dg == null){ dist += 1.6; unknown++; } else dist += Math.min(dg, 2.5);
-  if (dk == null){ dist += 1.4; unknown++; } else dist += Math.min(dk, 2.5);
+  /* KH 미확인 감점 — 국내 생수는 라벨에 HCO3를 거의 적지 않는다. 예전 1.4는 해외 생수만 남기는
+     과도한 감점이라 0.6으로 낮췄다(미확인이라는 사실은 카드에 그대로 표기한다). */
+  if (dk == null){ dist += 0.6; unknown++; } else dist += Math.min(dk, 2.5);
   return { dist: Math.round(dist * 100) / 100, dg: dg, dk: dk, unknown: unknown };
 }
 function waterQualityText(it){
@@ -9562,6 +9925,7 @@ function waterPurifierCandidate(target){
     caText: reg ? (reg.ca || '미확인') : p.caText, mgText: reg ? (reg.mg || '미확인') : p.mgText,
     ghN: wNum(reg ? reg.gh : p.ghText), khN: wNum(reg ? reg.kh : p.khText),
     caN: wNum(reg ? reg.ca : p.caText), mgN: wNum(reg ? reg.mg : p.mgText),
+    avail: { korea:false, single:false },
     registered: !!reg, inUse: !!(reg && reg.inUse), rank: 1, regId: reg ? reg.id : ''
   };
 }
@@ -9573,10 +9937,12 @@ function waterBottlePool(){
     if (/조합 기준수|기준수|정제수|증류수|정수물|정수기/.test(t)) return;
     if (seen[w.name]) return;
     seen[w.name] = 1;
+    const meta = waterMetaFor(w.catalogId, w.name);
     out.push({
       name:w.name, catalogId:w.catalogId || '', ghText:w.gh || '미확인', khText:w.kh || '미확인',
       tdsText:w.tds || '미확인', phText:w.ph || '미확인', caText:w.ca || '미확인', mgText:w.mg || '미확인',
       ghN:wNum(w.gh), khN:wNum(w.kh), caN:wNum(w.ca), mgN:wNum(w.mg),
+      single: !!meta.single, korea: !!meta.korea,
       fromReg:true, inUse:!!w.inUse, regId:w.id
     });
   });
@@ -9590,24 +9956,34 @@ function waterBottlePool(){
 function waterBottleCandidate(target){
   const pool = waterBottlePool();
   if (!pool.length) return null;
-  const ranked = pool.map(function(p){ return { p:p, fit: waterFit(p.ghN, p.khN, target) }; })
-    .sort(function(a, b){
-      return (a.fit.dist - b.fit.dist) || (a.fit.unknown - b.fit.unknown) || ((b.p.fromReg ? 1 : 0) - (a.p.fromReg ? 1 : 0));
-    });
-  const best = ranked[0].p;
+  /* 한국에서 바로 사는 단일 수원지 생수를 먼저 본다 — 같은 적합도면 그쪽이 위로 온다 */
+  const scored = pool.map(function(p){
+    const fit = waterFit(p.ghN, p.khN, target);
+    const avail = { korea:!!p.korea, single:!!p.single };
+    const score = fit.dist - waterAvailBonus({ key:'bottle', avail:avail });
+    return { p:p, fit:fit, avail:avail, score:score };
+  }).sort(function(a, b){
+    return (a.score - b.score) || (a.fit.unknown - b.fit.unknown) || ((b.p.fromReg ? 1 : 0) - (a.p.fromReg ? 1 : 0));
+  });
+  const top = scored[0];
+  const best = top.p;
   return {
     key:'bottle', label:'시판 생수', name: best.name, catalogId: best.catalogId || '',
     ghText: best.ghText, khText: best.khText, tdsText: best.tdsText, phText: best.phText,
     caText: best.caText, mgText: best.mgText,
     ghN: best.ghN, khN: best.khN, caN: best.caN, mgN: best.mgN,
-    registered: !!best.fromReg, inUse: !!best.inUse, rank: 2, regId: best.regId || '', altName: (ranked[1] ? ranked[1].p.name : '')
+    avail: top.avail, sourceLabel: waterSourceLabel({ key:'bottle', avail:top.avail }),
+    registered: !!best.fromReg, inUse: !!best.inUse, rank: 2, regId: best.regId || '',
+    altName: (scored[1] ? scored[1].p.name : ''),
+    altNames: scored.slice(1, 4).map(function(x){ return x.p.name; })
   };
 }
 function waterPresetFor(roastKey, method){
   const presets = waterPresets();
   const wantId = method === 'espresso' ? 'espresso-balance'
     : (roastKey === '라이트' ? 'brew-clarity'
-      : ((roastKey === '시티' || roastKey === '미디엄') ? 'brew-soft' : 'espresso-balance'));
+      : (roastKey === '시티' ? 'brew-soft'
+        : (roastKey === '미디엄' ? 'brew-balance' : 'espresso-balance')));
   let pick = presets.filter(function(p){ return p.id === wantId; })[0] || null;
   if (!pick) pick = presets[0] || null;
   return pick;
@@ -9615,15 +9991,19 @@ function waterPresetFor(roastKey, method){
 function waterBlendCandidate(target, roastKey, method){
   const p = waterPresetFor(roastKey, method);
   if (!p) return null;
-  const partsText = (p.parts || []).map(function(x){ return x.name + ' ' + fmtTargetWeight(num(x.pct, 0)) + '%'; }).join(' + ');
+  const partsText = p.ratio_text || (p.parts || []).map(function(x){ return x.name + ' ' + fmtTargetWeight(num(x.pct, 0)) + '%'; }).join(' + ');
   const r = p.result || {};
+  const cText = (r.ca_mg_l == null) ? '' : String(r.ca_mg_l);
+  const mText = (r.mg_mg_l == null) ? '' : String(r.mg_mg_l);
   return {
     key:'blend', label:'블렌딩물', name: p.name,
     ghText: (r.gh_ppm == null) ? '미확인' : String(r.gh_ppm), khText: (r.kh_ppm == null) ? '미확인' : String(r.kh_ppm),
     tdsText: (r.tds_ppm == null) ? '미확인' : String(r.tds_ppm), phText: (r.ph == null) ? '미확인' : String(r.ph),
-    caText: '', mgText: '',
-    ghN: wNum(r.gh_ppm), khN: wNum(r.kh_ppm), caN: null, mgN: null,
-    parts: p.parts || [], partsText: partsText, presetId: p.id, presetWhy: p.why || '',
+    caText: cText, mgText: mText,
+    ghN: wNum(r.gh_ppm), khN: wNum(r.kh_ppm), caN: wNum(r.ca_mg_l), mgN: wNum(r.mg_mg_l),
+    parts: p.parts || [], partsText: partsText, ratioText: partsText,
+    presetId: p.id, presetWhy: p.why || (p.ratio_text ? '' : ''),
+    avail: { korea:true, single:true, blend:true }, sourceLabel:'시판 생수 비율 조합 · 한국 판매',
     registered: false, inUse: false, rank: 3
   };
 }
@@ -9633,12 +10013,22 @@ function waterAdvice(input){
   const roastKey = recRoastSpec(input.roast || '시티').key;
   const target = method === 'espresso' ? WATER_ADVICE_ESPRESSO : (WATER_ADVICE_TARGETS[roastKey] || WATER_ADVICE_TARGETS['미디엄']);
   const items = [];
-  const add = function(it){ if (!it) return; it.fit = waterFit(it.ghN, it.khN, target); it.why = waterWhyText(it, target); const b = waterFitBullets(it, target); it.pros = b.pros; it.cons = b.cons; items.push(it); };
+  const add = function(it){
+    if (!it) return;
+    it.fit = waterFit(it.ghN, it.khN, target);
+    it.why = waterWhyText(it, target);
+    const b = waterFitBullets(it, target);
+    it.pros = b.pros; it.cons = b.cons;
+    if (!it.avail) it.avail = waterMetaFor(it.catalogId, it.name);
+    it.score = it.fit.dist - waterAvailBonus(it);
+    items.push(it);
+  };
   add(waterPurifierCandidate(target));
   add(waterBottleCandidate(target));
   add(waterBlendCandidate(target, roastKey, method));
+  /* 한국에서 바로 사는 단일 수원지(시판 생수 비율 조합 우선)가 같은 적합도면 위로 온다 */
   const ranked = items.slice().sort(function(a, b){
-    return (a.fit.dist - b.fit.dist) || (a.fit.unknown - b.fit.unknown) || (a.rank - b.rank);
+    return (a.score - b.score) || (a.fit.unknown - b.fit.unknown) || (a.rank - b.rank);
   });
   let pick = ranked[0] || null;
   let manual = false;
@@ -9650,9 +10040,11 @@ function waterAdvice(input){
         ghText:w.gh || '미확인', khText:w.kh || '미확인', tdsText:w.tds || '미확인', phText:w.ph || '미확인',
         caText:w.ca || '미확인', mgText:w.mg || '미확인',
         ghN:wNum(w.gh), khN:wNum(w.kh), caN:wNum(w.ca), mgN:wNum(w.mg),
+        avail: waterMetaFor(w.catalogId, w.name),
         registered:true, inUse:!!w.inUse, rank:0, regId:w.id
       };
       own.fit = waterFit(own.ghN, own.khN, target);
+      own.score = own.fit.dist - waterAvailBonus(own);
       own.why = waterWhyText(own, target);
       const b = waterFitBullets(own.key === 'manual' ? { key:'bottle' } : own, target);
       own.pros = b.pros; own.cons = b.cons;
@@ -9669,6 +10061,8 @@ function waterAdviceHtml(adv){
   const banner = pick
     ? '<div class="wt-top"><span class="wt-badge">최우선 추천</span><b id="waterTopName">' + escapeHtml(pick.name) + '</b>' +
       '<span class="wt-q" id="waterTopQ">' + escapeHtml(waterQualityText(pick)) + '</span>' +
+      (pick.ratioText ? '<div class="wtc-ratio" id="waterTopRatio">' + escapeHtml(pick.ratioText) + '</div>' : '') +
+      (pick.sourceLabel ? '<div class="wt-src' + (/다수/.test(pick.sourceLabel) ? ' multi' : '') + '" id="waterTopSrc">' + escapeHtml(pick.sourceLabel) + '</div>' : '') +
       '<p id="waterTopWhy">' + escapeHtml(pick.why) + '</p>' +
       (adv.manual && adv.top && adv.top.key !== pick.key
         ? '<p class="wt-manual" id="waterTopAlt">직접 고른 물입니다 — 자동 추천은 <b>' + escapeHtml(adv.top.name) + '</b> (' + escapeHtml(waterQualityText(adv.top)) + ')</p>' : '') +
@@ -9681,6 +10075,8 @@ function waterAdviceHtml(adv){
     return '<div class="wt-card' + (on ? ' pick' : '') + '" data-wcard="' + escapeHtml(it.key) + '">' +
       '<div class="wtc-h"><span class="wtc-kind">' + escapeHtml(it.label) + '</span><b>' + escapeHtml(it.name) + '</b>' +
       '<span class="wtc-q">' + escapeHtml(waterQualityText(it)) + '</span></div>' +
+      (it.ratioText ? '<div class="wtc-ratio" data-wratio="1">' + escapeHtml(it.ratioText) + '</div>' : '') +
+      (it.sourceLabel ? '<div class="wt-src' + (/다수/.test(it.sourceLabel) ? ' multi' : '') + '">' + escapeHtml(it.sourceLabel) + '</div>' : '') +
       '<ul>' + pros + cons + '</ul>' +
       '<div class="wtc-why">' + escapeHtml(it.why) + '</div>' +
       (it.presetWhy ? '<div class="wtc-why">' + escapeHtml(it.presetWhy) + '</div>' : '') +
@@ -9688,7 +10084,7 @@ function waterAdviceHtml(adv){
         (it.inUse ? '지금 이 물을 사용 중 — 다시 지정' : (it.registered ? '이 물로 바꾸기' : '이 물 등록·사용')) + '</button></div>';
   }).join('');
   return banner + '<div class="wt-cards">' + cards + '</div>' +
-    '<div class="wt-note" id="waterTargetNote">목표 — ' + escapeHtml(adv.target.label) + ' · GH ' + wRangeText(adv.target.gh) + ' · KH ' + wRangeText(adv.target.kh) + ' ppm. 생수 라벨에 HCO3가 없으면 KH는 미확인으로 감점해 계산합니다.</div>';
+    '<div class="wt-note" id="waterTargetNote">목표 — ' + escapeHtml(adv.target.label) + ' · GH ' + wRangeText(adv.target.gh) + ' · KH ' + wRangeText(adv.target.kh) + ' ppm. 한국에서 바로 사는 단일 수원지 생수를 먼저 보고, 생수 라벨에 HCO3가 없으면 KH는 미확인으로 표기합니다(다수 수원지는 공장별 편차).</div>';
 }
 /* 8단계 배전도 → 물 추천이 쓰는 5단계 키 (Agtron 기준으로 어두운 쪽을 정확히) */
 function roastKeyForStep(i){
@@ -12005,7 +12401,12 @@ function onRecipeGearPickChange(pick){
 function recipeGearInputFor(name){
   const s = String(name || '').trim();
   if (!s) return '#rDripper';
-  const registeredImmersion = gearByCat('침출 장비').some(function(g){ return recSameDripperName(g.name, s); });
+  /* 등록 침출 장비와의 비교는 '완전히 같은 이름'으로 한다.
+     예전에는 부분 일치(recSameDripperName)라 드리퍼 '타임모어 백터'가
+     침출 장비 '타임모어 백터 + 델타 스위치'와 같은 것으로 잡혀,
+     추천 채우기가 드리퍼 이름을 침출 장비 칸에 덮어썼다 (2026-12-18 마스터 제보). */
+  const normName = function(v){ return String(v || '').toLowerCase().replace(/\s+/g, ''); };
+  const registeredImmersion = gearByCat('침출 장비').some(function(g){ return normName(g.name) === normName(s); });
   if (registeredImmersion) return '#rImmersion';
   const type = recDripperProfile(s).type;
   return (type === 'immersion' || type === 'switch') ? '#rImmersion' : '#rDripper';
@@ -12871,7 +13272,12 @@ function recEffectiveDripper(dripperName, immersionName){
   out.immersionKey = '';
   out.soak = false;
   const immName = String(immersionName || '').trim();
-  if (!immName) return out;
+  if (!immName){
+    /* 스위치형 드리퍼(하리오 스위치·백터+델타·GINA)는 침출 장비를 따로 고르지 않아도
+       뜸 동안 밸브를 닫는 단계다 — 추천 레시피의 뜸에 침출 체크를 켠다 */
+    if (base.type === 'switch' && base.valve !== false) out.soak = true;
+    return out;
+  }
   const imm = recDripperProfile(immName);
   out.immersionName = immName;
   out.immersionKey = imm.key;
@@ -13634,7 +14040,19 @@ function sheetSelectedBean(){
   const id = el ? el.value : '';
   return (id && beanById(id)) ? beanById(id) : null;
 }
-function fillRecipeSheetFromRecommendation(){
+function fillRecipeSheetFromRecommendation(dbReady){
+  /* 분쇄도표는 장비 DB(db/gear_catalog.json)에 있다. DB가 아직이면 내장 폴백(휘리 1.9 (58클릭))으로
+     계산돼 버리므로, 먼저 DB를 불러온 뒤 다시 계산한다. (2026-12-18 마스터 제보) */
+  if (dbReady !== true && typeof GearDB !== 'undefined' && GearDB.state !== 'ready' && typeof loadGearCatalog === 'function'){
+    const btn = $('#btnRecipeRecommend');
+    if (btn) btn.disabled = true;
+    toast('분쇄도표(장비 DB) 불러오는 중…');
+    loadGearCatalog().then(function(){
+      if (btn) btn.disabled = false;
+      fillRecipeSheetFromRecommendation(true);
+    });
+    return;
+  }
   const isEsp = $('#recipeModal').classList.contains('espresso');
   const setv = function(sel, v){ const el = $(sel); if (el && v != null) el.value = v; };
   const bean = sheetSelectedBean();
@@ -13722,8 +14140,12 @@ function fillRecipeSheetFromRecommendation(){
   if (rec.grinder.known && rec.grinder.recipeText) setv('#rGrind', rec.grinder.recipeText);
   const box = $('#rSteps');
   if (box){
+    /* 침출(밸브 닫기)·단계 온도까지 스냅숏에 넘겨야 체크박스가 실제로 켜진다.
+       (예전에는 immersion/tempC를 빼고 넘겨 메모에만 '밸브 닫기'가 적히고 ☐ 침출은 비어 있었다) */
     box.innerHTML = stepRowsFromSnapshot(rec.steps.map(function(s){
-      return { label:s.label, handling:s.handling, kettleHeight:s.kettleHeight, endSec:s.endTimeSec, targetG:s.targetCumulativeG };
+      return { label:s.label, handling:s.handling, kettleHeight:s.kettleHeight,
+        immersion: !!s.immersion, tempC: (s.tempC != null ? s.tempC : null),
+        endSec:s.endTimeSec, targetG:s.targetCumulativeG };
     }));
   }
   setv('#rMemo', recMemo(rec));
@@ -13759,6 +14181,7 @@ function applyRecommendedRecipe(){
     process: rec.process.key,
     dripper: rec.dripperName,
     immersionGear: rec.immersionName || '',
+    immersion: !!rec.immersionName,
     grinder: rec.grinderName,
     grind: rec.grinder.known ? rec.grinder.recipeText : '',
     grindUm: rec.um,
@@ -13860,6 +14283,32 @@ function bindEvents(){
     if (brewMode === 'espresso') updateEspressoBanner();
     toast('에스프레소 자동 시작 ' + (DB.prefs.espAutoStart ? 'ON — 첫 방울에 시작' : 'OFF — 시작 버튼으로만'));
   });
+  const toggleExpert = $('#toggleExpertDash');
+  if (toggleExpert) toggleExpert.addEventListener('click', function(){
+    DB.prefs.expertLandscape = !(DB.prefs.expertLandscape !== false);
+    updateSettingsUI();
+    saveDB();
+    syncExpertDash();
+    toast('전문가용 가로 계기판 ' + (DB.prefs.expertLandscape ? 'ON — 가로로 돌리면 계기판' : 'OFF — 가로로 돌려도 기존 화면'));
+  });
+  /* 전문가용 가로 계기판 버튼 */
+  const edStartBtn = $('#edStart');
+  if (edStartBtn) edStartBtn.addEventListener('click', onStartButton);
+  const edPauseBtn = $('#edPause');
+  if (edPauseBtn) edPauseBtn.addEventListener('click', toggleBrewPause);
+  const edCutBtn = $('#edCut');
+  if (edCutBtn) edCutBtn.addEventListener('click', expertDashCut);
+  const edTareBtn = $('#edTare');
+  if (edTareBtn) edTareBtn.addEventListener('click', doTare);
+  const edDoneBtn = $('#edDone');
+  if (edDoneBtn) edDoneBtn.addEventListener('click', expertDashDone);
+  const edSettingsBtn = $('#edSettings');
+  if (edSettingsBtn) edSettingsBtn.addEventListener('click', function(){ openModal('settingsModal'); updateSettingsUI(); });
+  const edScalePill = $('#edScale');
+  if (edScalePill) edScalePill.addEventListener('click', function(){ openModal('settingsModal'); updateSettingsUI(); });
+  /* 회전·화면 크기 변화에 바로 반응 — 세로로 돌리면 클래스가 바로 풀려 원래 화면으로 돌아간다 */
+  window.addEventListener('resize', syncExpertDash);
+  window.addEventListener('orientationchange', function(){ setTimeout(syncExpertDash, 60); });
 
   /* 저울 */
   function toggleBle(){
@@ -14665,6 +15114,7 @@ function init(){
   updateSettingsUI();
   updateReadouts();
   updatePourState(dispWeight());
+  syncExpertDash();   /* 앱을 가로로 열어 둔 채 브루잉으로 들어오면 바로 계기판 */
 
   /* 시작은 홈 화면 */
   currentView = 'home';
