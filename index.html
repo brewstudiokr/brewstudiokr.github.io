@@ -494,6 +494,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .profile-legend span::before{content:"";display:inline-block;width:12px;height:2.5px;border-radius:2px;margin-right:4px;vertical-align:3px}
 .profile-legend .lw::before{background:var(--teal)}
 .profile-legend .lf::before{background:var(--red)}
+/* 선택한 레시피 드리퍼의 항공뷰 미리보기 — 프로파일(푸어 가이드) 머리 왼쪽의 작은 알약 */
+.ph-left{display:flex;align-items:center;gap:8px;min-width:0}
+.dripper-top-chip{display:flex;align-items:center;gap:4px;padding:1px 7px 1px 1px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);color:#D4D4D8;font-size:9.5px;font-weight:800;letter-spacing:.02em;line-height:1;cursor:pointer;flex:none}
+.dripper-top-chip img{width:22px;height:22px;object-fit:contain;display:block}
+.dripper-top-chip:active{background:rgba(255,255,255,.13)}
+.dripper-top-chip .dtc-label{opacity:.9}
+/* 항공뷰 크게 보기 시트 */
+.dtm-body{display:flex;justify-content:center;align-items:center;padding:8px 0 2px;border-radius:14px;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.06),rgba(255,255,255,.01) 70%)}
+.dtm-body img{width:min(76vw,300px);height:auto;display:block}
+.dtm-note{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;padding:8px 4px 0}
+.dtm-note b{color:#E4E4E7;font-weight:700}
 .profile-body{display:flex;flex-direction:column;gap:2px}
 .profile-summary{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;font-size:11px;line-height:1.3;color:var(--muted);padding-left:2px}
 .profile-summary div{display:flex;gap:4px;align-items:baseline;min-width:0;white-space:nowrap}
@@ -1066,6 +1077,12 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .gear-empty b{color:var(--green)}
 /* 썸네일 그림이 박스 테두리에 바짝 붙지 않게 6px 여백 — 안쪽에 깔끔히 들어간다 */
 .gear-thumb img{padding:6px;box-sizing:border-box}
+/* 항공뷰가 있는 카드 — 썸네일이 버튼이 되어 위에서 본 그림을 크게 띄운다 */
+button.gear-thumb{position:relative;padding:0;font:inherit;appearance:none;-webkit-appearance:none;cursor:pointer}
+button.gear-thumb:active{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04))}
+button.gear-thumb::after{position:absolute;right:3px;bottom:3px;font-size:8px;font-weight:800;line-height:1;letter-spacing:.02em;padding:2px 3px;border-radius:6px}
+button.gear-thumb.top::after{content:"항공";color:#04140A;background:rgba(255,255,255,.86)}
+button.gear-thumb.side-top::after{content:"항공";color:rgba(255,255,255,.92);background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.28)}
 .thumb-media{padding:6px;box-sizing:border-box}
 
 /* ===== 원두 / 물 — 장비 등록과 같은 카드 구도 + 국기 · 브랜드 마크 썸네일 ===== */
@@ -1482,7 +1499,10 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 
           <div class="profile-card">
             <div class="profile-head">
-              <span class="profile-tab">프로파일</span>
+              <div class="ph-left">
+                <span class="profile-tab">프로파일</span>
+                <button id="btnDripperTop" class="dripper-top-chip hidden" type="button" aria-haspopup="dialog" aria-label="드리퍼 항공뷰 크게 보기"><img id="dripperTopThumb" alt="" width="22" height="22"><span class="dtc-label">항공뷰</span></button>
+              </div>
               <div class="profile-legend">
                 <span class="lw">무게 (g)</span>
                 <span class="lf">유량 (g/s)</span>
@@ -2181,6 +2201,18 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
       <button class="btn ghost" id="btnGearCancel" type="button">취소</button>
       <button class="btn primary" id="btnGearSave" type="button">추가</button>
     </div>
+  </div>
+</div>
+
+<!-- ================= DRIPPER TOP VIEW (항공뷰) SHEET ================= -->
+<div class="modal" id="dripperTopModal" role="dialog" aria-modal="true" aria-label="드리퍼 항공뷰">
+  <div class="sheet dtm-sheet">
+    <div class="sheet-head">
+      <h2 id="dtmTitle">드리퍼 항공뷰</h2>
+      <button class="btn iconbtn ghost" id="btnDtmClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="dtm-body"><img id="dtmImg" alt=""></div>
+    <div class="dtm-note" id="dtmNote">위에서 본 <b>필터 · 원두 베드</b> — 푸어 위치와 물 높이를 잡을 때 봅니다.<br>드리퍼마다 리브·베드 크기가 달라 나선이 닿는 자리가 다릅니다.</div>
   </div>
 </div>
 
@@ -4541,6 +4573,8 @@ function renderPourRecipeInfo(){
   const sumTempEl = $('#sumTemp');
   /* 장비 이름 → 카툰 드리퍼 그림 자동 매칭 (칼리타든 없든 하리오로 폴백) */
   setDripperArt(dripperKeyFor(r ? r.dripper : ''));
+  /* 같은 드리퍼의 항공뷰(위에서 본 그림)가 있으면 푸어 가이드 머리에 미리보기 칩 */
+  renderDripperTopChip(r ? r.dripper : '');
   if (!r){
     setMetaField(metaBean, '—'); setMetaField(metaTool, '—'); setMetaField(metaGrind, '—');
     if (sumDose) sumDose.textContent = '';
@@ -9263,6 +9297,158 @@ function gearImageFor(g){
   }
   return entry.default || '';
 }
+/* =====================================================================
+   항공뷰(위에서 본) 드리퍼 카툰 35종 — 흰 배경을 투명 PNG 로 다듬어 assets/gear-top/ 에 둔다.
+   tools/build-dripper-top.py 가 파일 이름(slug = 대표 카탈로그 id)으로 저장하고, 아래 GEAR_TOP_GROUPS 가
+   "한 그림을 같은 모양의 여러 색·규격이 나눠 쓰는" 관계를 적는다(예: 하리오 V60 01~03, 칼리타 웨이브 155/185).
+   · GEAR_TOP_IMAGES[catalogId] : DB 카탈로그 id → 항공뷰 경로
+   · GEAR_TOP_NAME_RULES       : catalogId 없이 이름만 등록한 카드용 [정규식, slug] — 구체적인 것을 위에 둔다
+   ===================================================================== */
+const GEAR_TOP_DIR = 'assets/gear-top/';
+const GEAR_TOP_GROUPS = {
+  'hario-v60-02-ceramic': [
+      'hario-v60-01-plastic', 'hario-v60-02-plastic', 'hario-v60-03-plastic', 'hario-v60-tritan',
+      'hario-v60-01-ceramic', 'hario-v60-02-ceramic', 'hario-v60-02-ceramic-color',
+      'hario-v60-02-switch-match', 'hario-v60-02-ceramic-metallic', 'hario-v60-01-glass',
+      'hario-v60-02-glass', 'hario-v60-03-glass', 'hario-v60-01-glass-olive', 'hario-v60-02-glass-olive',
+      'hario-v60-02-glass-walnut', 'hario-v60-02-metal-stainless', 'hario-v60-02-metal-matteblack',
+      'hario-v60-02-copper', 'hario-v60-neo-01', 'hario-v60-neo-02', 'hario-v60-ran-02',
+      'hario-v60-kasuya-02', 'hario-v60-japan-collection-02', 'hario-v60-titanium-01',
+      'hario-v60-titanium-02', 'hario-v60-drip-decanter-02', 'hario-w60-02'],
+  'hario-v60-switch-02-glass': [
+      'hario-v60-switch-02-glass', 'hario-v60-switch-02-ceramic', 'hario-v60-switch-03-glass',
+      'hario-v60-mugen-x-switch-02'],
+  'hario-v60-mugen-ceramic': ['hario-v60-mugen-ceramic', 'hario-v60-mugen-plastic'],
+  'kalita-wave-185-steel': [
+      'kalita-wave-155-steel', 'kalita-wave-185-steel', 'kalita-wave-155-glass', 'kalita-wave-185-glass',
+      'kalita-wave-155-copper', 'kalita-wave-185-copper', 'kalita-wave-155-ceramic-ha',
+      'kalita-wave-185-ceramic-ha', 'kalita-wave-155-ceramic-mi', 'kalita-wave-185-ceramic-mi',
+      'kalita-wave-tsubame-black'],
+  'origami-air-s': ['origami-air-s', 'origami-air-m'],
+  'orea-z1-mk2': ['orea-z1-mk2', 'orea-z1-mk1'],
+  'orea-o2': ['orea-o2'],
+  'april-ceramic': ['april-ceramic', 'april-glass', 'april-plastic-v2'],
+  'dragonfly-ct62-01': ['dragonfly-ct62-01', 'dragonfly-ct62-stand'],
+  'torch-mountain': ['torch-mountain'],
+  'contour-drip': ['contour-drip'],
+  'kono-mdn-21': ['kono-md-21', 'kono-md-41', 'kono-mdn-21', 'kono-mdk-21', 'kono-mdk-41'],
+  'cafec-flower-ceramic-01': [
+      'cafec-flower-ceramic-01', 'cafec-flower-ceramic-04', 'cafec-flower-tritan-01',
+      'cafec-flower-tritan-04', 'cafec-flower-oval-101', 'cafec-flower-oval-102', 'cafec-flower-as-01',
+      'cafec-flower-as-04'],
+  'cafec-deep-27': ['cafec-deep-27'],
+  'chemex-classic-6cup': ['chemex-classic-3cup', 'chemex-classic-6cup', 'chemex-classic-8cup', 'chemex-classic-10cup'],
+  'fellow-stagg-x': ['fellow-stagg-x'],
+  'timemore-b75': ['timemore-b75'],
+  'varia-flo-dripper': ['varia-flo-dripper'],
+  'graycano': ['graycano'],
+  'ufo-v3-01-ecozen': ['ufo-v3-01-ecozen', 'ufo-v3-02-tritan', 'ufo-v3-01-centercoffee'],
+  'shelbru-june-dripper': ['shelbru-june-dripper'],
+  'solo-v1-pctg': ['solo-v1-pctg'],
+  'sworksdesign-bottomless-dripper': ['sworksdesign-bottomless-dripper'],
+  'kalita-102-ceramic': [
+      'kalita-101-plastic', 'kalita-102-plastic', 'kalita-101-ceramic', 'kalita-102-ceramic',
+      'kalita-101-ceramic-ha', 'kalita-102-ceramic-ha', 'kalita-101-copper', 'kalita-102-copper',
+      'kalita-101-steel', 'kalita-102-steel', 'kalita-103-pc', 'kalita-103-ceramic', 'kalita-104-pc',
+      'cafec-arita-trapezoid-g101-g102'],
+  'origami-pinn': ['origami-pinn'],
+  'melitta-1x2-ceramic': ['melitta-1x2-ceramic', 'melitta-1x4-ceramic'],
+  'timemore-crystal-eye-01-glass': [
+      'timemore-crystal-eye-01-glass', 'timemore-crystal-eye-02-glass', 'timemore-crystal-eye-01-pctg',
+      'timemore-crystal-eye-02-pctg'],
+  'timemore-vector-01': ['timemore-vector-01'],
+  'orea-v4-narrow': ['orea-v4-narrow', 'orea-v4-wide'],
+  'dragonfly-tri-spin-ct-flat-255': ['dragonfly-tri-spin-ct-flat-255', 'dragonfly-tri-spin-fs-flat-280'],
+  'sinloy-ud71-donut-dripper': ['sinloy-ud71-donut-dripper'],
+  'loveramics-brewers-dripper': ['loveramics-brewers-dripper'],
+  'kinto-oct-brewer-2cups': ['kinto-oct-brewer-2cups', 'kinto-oct-brewer-4cups'],
+  'tricolate': ['tricolate']
+};
+const GEAR_TOP_IMAGES = {};
+for (const topSlug in GEAR_TOP_GROUPS){
+  GEAR_TOP_GROUPS[topSlug].forEach(function(id){ GEAR_TOP_IMAGES[id] = GEAR_TOP_DIR + topSlug + '.png'; });
+}
+/* MHW-3BOMBER 엘프는 아직 DB(gear_catalog.json)에 없어 catalogId 없이 이름으로만 붙인다. */
+const GEAR_TOP_NAME_RULES = [
+  [/오리가미\s*핀|origami\s*pinn/i, 'origami-pinn'],
+  [/오리가미\s*에어|에어\s*[SM]\b|origami\s*air/i, 'origami-air-s'],
+  [/딥\s*27|deep\s*27/i, 'cafec-deep-27'],
+  [/트라이스핀|tri-?spin/i, 'dragonfly-tri-spin-ct-flat-255'],
+  [/CT\s*62/i, 'dragonfly-ct62-01'],
+  [/백터|벡터|vector/i, 'timemore-vector-01'],
+  [/무겐|mugen|원푸어/i, 'hario-v60-mugen-ceramic'],
+  [/스위치|switch/i, 'hario-v60-switch-02-glass'],
+  [/크리스탈\s*아이|crystal\s*eye/i, 'timemore-crystal-eye-01-glass'],
+  [/B75/i, 'timemore-b75'],
+  [/케멕스|chemex/i, 'chemex-classic-6cup'],
+  [/칼리타\s*웨이브|칼리타\s*(?:155|185)|kalita\s*wave|wave\s*(?:155|185)/i, 'kalita-wave-185-steel'],
+  [/(?:칼리타\s*)?10[1-4](?!\d)/, 'kalita-102-ceramic'],
+  [/코노|명문|kono/i, 'kono-mdn-21'],
+  [/카펙\s*플라워|플라워\s*드리퍼|cafec\s*flower|flower/i, 'cafec-flower-ceramic-01'],
+  [/멜리타|melitta|아로마/i, 'melitta-1x2-ceramic'],
+  [/오레아\s*V4|orea\s*v4|브루어\s*V4/i, 'orea-v4-narrow'],
+  [/오레아\s*O2|orea\s*o2/i, 'orea-o2'],
+  [/오레아\s*Z1|orea\s*z1|\bZ1\b/i, 'orea-z1-mk2'],
+  [/에이프릴|april/i, 'april-ceramic'],
+  [/토치\s*마운틴|torch\s*mountain/i, 'torch-mountain'],
+  [/컨투어|contour/i, 'contour-drip'],
+  [/그레이카노|graycano/i, 'graycano'],
+  [/셸브루|shelbru/i, 'shelbru-june-dripper'],
+  [/바리아|varia/i, 'varia-flo-dripper'],
+  [/스웍스|sworks/i, 'sworksdesign-bottomless-dripper'],
+  [/메이즈랩|마젤랩|mazelab|SOLO/i, 'solo-v1-pctg'],
+  [/신로이|도넛|sinloy|UD\s*71/i, 'sinloy-ud71-donut-dripper'],
+  [/러브라믹스|loveramics/i, 'loveramics-brewers-dripper'],
+  [/킨토|kinto|OCT/i, 'kinto-oct-brewer-2cups'],
+  [/엘프|\belf\b/i, 'mhw-3bomber-elf-dripper'],
+  [/트리콜레이트|tricolate/i, 'tricolate'],
+  [/UFO|유에프오/i, 'ufo-v3-01-ecozen'],
+  [/스태그|stagg/i, 'fellow-stagg-x'],
+  [/V60|하리오|hario/i, 'hario-v60-02-ceramic']
+];
+/* 장비 카드·브루잉 화면의 항공뷰 경로. catalogId 가 있으면 그 그림만 보고(다른 제품 그림을 붙이지 않는다),
+   catalogId 가 없는 카드(기본 등록·직접 입력)만 이름 규칙으로 찾는다. */
+function gearTopImageFor(g){
+  if (!g) return '';
+  if (g.catalogId) return GEAR_TOP_IMAGES[g.catalogId] || '';
+  const gname = String(g.name || '');
+  for (let i = 0; i < GEAR_TOP_NAME_RULES.length; i++){
+    if (GEAR_TOP_NAME_RULES[i][0].test(gname)) return GEAR_TOP_DIR + GEAR_TOP_NAME_RULES[i][1] + '.png';
+  }
+  return '';
+}
+/* 브루잉 화면 — 지금 고른 레시피의 드리퍼 항공뷰를 프로파일(푸어 가이드) 머리에 작게 보여 준다.
+   그림이 없는 드리퍼면 칩을 숨긴다(무게·타이머·유량 자리를 건드리지 않는다). */
+function renderDripperTopChip(name){
+  const btn = $('#btnDripperTop'), img = $('#dripperTopThumb');
+  if (!btn || !img) return '';
+  const src = gearTopImageFor({ name: name || '' });
+  if (!src){
+    btn.classList.add('hidden');
+    btn.removeAttribute('data-top-src');
+    btn.removeAttribute('data-top-name');
+    img.removeAttribute('src');
+    img.setAttribute('alt', '');
+    return '';
+  }
+  btn.classList.remove('hidden');
+  btn.setAttribute('data-top-src', src);
+  btn.setAttribute('data-top-name', String(name || ''));
+  img.setAttribute('src', src);
+  img.setAttribute('alt', String(name || '드리퍼') + ' 항공뷰');
+  return src;
+}
+/* 항공뷰를 시트로 크게 — 브루잉 칩과 장비 카드 썸네일이 같이 쓴다 */
+function openDripperTop(src, name){
+  if (!src) return;
+  const img = $('#dtmImg'), title = $('#dtmTitle');
+  if (img){
+    img.setAttribute('src', src);
+    img.setAttribute('alt', String(name || '드리퍼') + ' 항공뷰');
+  }
+  if (title) title.textContent = name ? String(name) + ' · 항공뷰' : '드리퍼 항공뷰';
+  openModal('dripperTopModal');
+}
 const GEAR_THUMB_ICON = {
   '드리퍼': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-6 14z"/><path d="M8.4 9.5h7.2"/></svg>',
   '그라인더': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="11" rx="2"/><path d="M12 15v4"/><path d="M9 21h6"/><circle cx="12" cy="9" r="2.2"/></svg>',
@@ -9276,12 +9462,21 @@ function gearThumbGroup(g){
   if (cat === '드리퍼' || cat === '그라인더' || cat === '머신' || cat === '저울' || cat === '바스켓') return cat;
   return '도구';
 }
+/* 장비 카드 썸네일 — ① 측면 카툰(GEAR_IMAGES) ② 항공뷰(GEAR_TOP_IMAGES · GEAR_TOP_NAME_RULES) ③ 분류 실루엣.
+   항공뷰가 있는 카드는 썸네일이 버튼이 되어 위에서 본 그림을 시트로 크게 띄운다.
+   .top = 항공뷰가 대표 그림, .side-top = 측면이 대표지만 항공뷰도 있다. */
 function gearThumbHtml(g){
-  const src = gearImageFor(g);
+  const side = gearImageFor(g);
+  const top = gearTopImageFor(g);
+  const src = side || top;
   const inner = src
     ? '<img src="' + escapeHtml(src) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
     : (GEAR_THUMB_ICON[gearThumbGroup(g)] || GEAR_THUMB_ICON['도구']);
-  return '<span class="gear-thumb" aria-hidden="true">' + inner + '</span>';
+  if (!top) return '<span class="gear-thumb" aria-hidden="true">' + inner + '</span>';
+  const gname = String((g && g.name) || '드리퍼');
+  return '<button type="button" class="gear-thumb ' + (side ? 'side-top' : 'top') + '"' +
+    ' data-gtop="' + escapeHtml(top) + '" data-gname="' + escapeHtml(gname) + '"' +
+    ' aria-label="' + escapeHtml(gname) + ' 항공뷰 크게 보기" title="항공뷰 보기">' + inner + '</button>';
 }
 const GEAR_CAT_TAB = {
   '드리퍼':'드리퍼', '그라인더':'그라인더', '머신':'머신', '수동머신':'머신',
@@ -12601,6 +12796,12 @@ function bindEvents(){
   });
 
   $('#btnAddGear').addEventListener('click', openGearSheet);
+  /* 드리퍼 항공뷰 — 브루잉 칩이 열고, 시트 밖을 누르면 닫힌다 */
+  if ($('#btnDripperTop')) $('#btnDripperTop').addEventListener('click', function(){
+    openDripperTop(this.getAttribute('data-top-src'), this.getAttribute('data-top-name'));
+  });
+  $('#btnDtmClose').addEventListener('click', function(){ closeModal('dripperTopModal'); });
+  $('#dripperTopModal').addEventListener('click', function(e){ if (e.target === this) closeModal('dripperTopModal'); });
   $('#btnGearClose').addEventListener('click', function(){ closeModal('gearModal'); });
   $('#btnGearCancel').addEventListener('click', function(){ closeModal('gearModal'); });
   $('#gearModal').addEventListener('click', function(e){ if (e.target === this) closeModal('gearModal'); });
@@ -12710,6 +12911,12 @@ function bindEvents(){
   });
 
   $('#gearList').addEventListener('click', function(e){
+    /* 항공뷰가 있는 카드 — 썸네일을 누르면 위에서 본 그림을 크게 띄운다 */
+    const topBtn = e.target.closest('[data-gtop]');
+    if (topBtn){
+      openDripperTop(topBtn.getAttribute('data-gtop'), topBtn.getAttribute('data-gname'));
+      return;
+    }
     const del = e.target.closest('[data-delgear]');
     if (!del) return;
     const id = del.getAttribute('data-delgear');
