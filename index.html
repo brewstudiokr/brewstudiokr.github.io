@@ -8110,7 +8110,8 @@ function roastStepForHint(s){
   const t = String(s == null ? '' : s);
   if (!t) return null;
   const has = function(re){ return re.test(t); };
-  if (/(라이트|약배전)\s*[~\-]\s*(시티|중약)/.test(t)) return ROAST_STEPS[3];
+  /* '약배전~중약배전 (라이트~시티)' 같은 범위는 가운데 단계(#75 미디엄)로 제안 */
+  if (/(라이트|약배전)\s*[~\-]\s*(시티|중약)/.test(t)) return ROAST_STEPS[2];
   if (has(/very\s*light|L-31/i)) return ROAST_STEPS[0];
   if (has(/very\s*dark|이탈리안|italian/i)) return ROAST_STEPS[7];
   if (has(/프렌치|french/i)) return ROAST_STEPS[6];
@@ -8585,15 +8586,6 @@ function originDisplayName(it){
   return (country ? country + ' ' : '') + mid;
 }
 /* 배전도 문자열 정리 — '약배전~중약배전 (라이트~시티)' → '약배전' */
-function shortRoastLevel(s){
-  const t = String(s == null ? '' : s);
-  if (/라이트|약배전|light/i.test(t)) return '약배전';
-  if (/풀시티|중강|full\s*city/i.test(t)) return '중강배전';
-  if (/시티|city/i.test(t)) return '중약배전';
-  if (/미디엄|중배전|medium/i.test(t)) return '중배전';
-  if (/다크|강배전|dark/i.test(t)) return '강배전';
-  return '';
-}
 function firstProcess(s){
   const t = String(s == null ? '' : s).trim();
   if (!t) return '';
