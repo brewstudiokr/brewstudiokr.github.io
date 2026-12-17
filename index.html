@@ -1305,6 +1305,8 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rec-grind-chart td:nth-child(3){width:30%;text-align:right;font-size:10.5px}
 .rec-grind-chart tr.active td{color:#E4E4E7;font-weight:700}
 .rec-grind-chart tr.active td:nth-child(3){color:var(--teal)}
+.rec-grind-chart tr.unknown td{color:var(--dim);opacity:.72}
+.rec-grind-chart tr.unknown td b{font-weight:500}
 .rec-grind-chart small{display:block;margin-top:5px;font-size:10.5px;color:var(--teal);line-height:1.35}
 /* 등록 드리퍼 최적 자동 선택 안내 (추천 모달 드리퍼 칸 아래) */
 .rec-auto-note{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--teal);line-height:1.35}
@@ -10530,7 +10532,7 @@ function gearSpecRows(item){
     /* 2026-12-17: DB 분쇄도표(7단계) — 확인된 단계만 나란히 보여 준다 */
     if (item.grind && item.grind.methods){
       recGrindTableRows(item.grind).forEach(function(r){
-        rows.push([r.label, r.range + ' · ' + r.um]);
+        if (r.known) rows.push([r.label, r.range + ' · ' + r.um]);
       });
       const rng = String(item.grind.range_um || '').replace(/\s*–\s*/g, '~').trim();
       if (rng) rows.push(['입도 범위', rng + 'μm']);
@@ -11982,15 +11984,18 @@ function recGrindMethodKey(dripper, input){
   if (type === 'cone') return 'v60';
   return 'pourover';
 }
-/* 그라인더 상세·추천에 붙는 7단계 분쇄도표 행 */
+/* 그라인더 상세·추천에 붙는 7단계 분쇄도표 행 — 표에 없는 단계도 '미확인'으로 남긴다 */
 function recGrindTableRows(chart){
   if (!chart || !chart.methods) return [];
   const rows = [];
   REC_GRIND_STAGES.forEach(function(st){
     const m = chart.methods[st.key];
-    if (!m) return;
+    if (!m){
+      rows.push({ key: st.key, label: st.label, range: '미확인', um: '—', unit: chart.unit || '', known: false });
+      return;
+    }
     const range = (String(m.u[0]) === String(m.u[1])) ? String(m.u[0]) : (m.u[0] + '~' + m.u[1]);
-    rows.push({ key: st.key, label: st.label, range: range, um: m.um[0] + '~' + m.um[1] + 'μm', unit: chart.unit || '' });
+    rows.push({ key: st.key, label: st.label, range: range, um: m.um[0] + '~' + m.um[1] + 'μm', unit: chart.unit || '', known: true });
   });
   return rows;
 }
@@ -12402,13 +12407,13 @@ function recGrindChartHtml(rec){
   if (!rows.length) return '';
   const activeKey = g.methodKey;
   const body = rows.map(function(r){
-    const on = (r.key === activeKey) ? ' class="active"' : '';
-    return '<tr' + on + '><td>' + escapeHtml(r.label) + '</td><td><b>' + escapeHtml(r.range) + '</b></td><td>' + escapeHtml(r.um) + '</td></tr>';
+    const cls = (r.key === activeKey) ? ' class="active"' : (r.known ? '' : ' class="unknown"');
+    return '<tr' + cls + '><td>' + escapeHtml(r.label) + '</td><td><b>' + escapeHtml(r.range) + '</b></td><td>' + escapeHtml(r.um) + '</td></tr>';
   }).join('');
-  const active = rows.filter(function(r){ return r.key === activeKey; })[0];
+  const active = rows.filter(function(r){ return r.key === activeKey && r.known; })[0];
   const extra = active
-    ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + escapeHtml(active.range) + ' (' + escapeHtml(g.unit) + ')</small>'
-    : '';
+    ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + escapeHtml(g.value + ' ' + (g.unit || '')) + ' (' + escapeHtml(active.label + ' ' + active.range) + ')</small>'
+    : '<small id="recGrindChartPick" class="unknown">목표 ' + rec.um + 'μm — 이 단계는 분쇄도표 미확인, 목표 μm에 맞춰 조정</small>';
   return '<div class="rec-note rec-grind-chart" id="recGrindTable">'
     + '<b>그라인더 분쇄도표</b> <span class="rgc-unit">' + escapeHtml(g.unit || '') + ' 기준 · 추출 7단계</span>'
     + '<table><thead><tr><th>단계</th><th>설정</th><th>입도</th></tr></thead><tbody>' + body + '</tbody></table>'
