@@ -48,6 +48,11 @@ function isNavigationRequest(request, url) {
   return /\.html?$/.test(url.pathname);
 }
 
+/* 데이터 파일(db/*.json)은 내용이 자주 바뀐다 — 정적 자산과 같이 Cache-First로 두면 갱신이 막힌다. */
+function isDataRequest(url) {
+  return /\/db\//.test(url.pathname) || /\.json$/.test(url.pathname);
+}
+
 function offlineResponse() {
   return new Response('오프라인 상태입니다. 연결 후 다시 열어 주세요.', {
     status: 503,
@@ -82,6 +87,28 @@ function networkFirst(request) {
   });
 }
 
+/* DB JSON(db/gear_catalog.json 등)도 Network-First — 캐시를 계속 물리면 DB를 고쳐도 앱이 옛 목록을 보여 준다.
+ * 오프라인일 때만 캐시된 JSON을 쓰고, 그것도 없으면 503(앱은 직접 입력으로 넘어간다). */
+function dataNetworkFirst(request) {
+  return caches.open(CACHE_NAME).then(function (cache) {
+    return fetch(new Request(request, { cache: 'no-store' })).then(function (response) {
+      if (response && response.ok) {
+        cache.put(request, response.clone()).catch(function () {});
+      }
+      return response;
+    }).catch(function () {
+      return cache.match(request, { ignoreSearch: true }).then(function (hit) {
+        if (hit) return hit;
+        return new Response('{"items":[]}', {
+          status: 503,
+          statusText: 'Offline',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' }
+        });
+      });
+    });
+  });
+}
+
 /* Cache-First: 아이콘·매니페스트 등 잘 바뀌지 않는 파일. */
 function cacheFirst(request) {
   return caches.open(CACHE_NAME).then(function (cache) {
@@ -109,6 +136,8 @@ self.addEventListener('fetch', function (event) {
 
   if (isNavigationRequest(request, url)) {
     event.respondWith(networkFirst(request));
+  } else if (isDataRequest(url)) {
+    event.respondWith(dataNetworkFirst(request));
   } else {
     event.respondWith(cacheFirst(request));
   }
