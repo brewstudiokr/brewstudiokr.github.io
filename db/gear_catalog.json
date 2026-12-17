@@ -16,12 +16,12 @@
       "minor": "소분류 — 모델·세대·재질·규격 구분명(제품명)"
     },
     "counts": {
-      "total": 338,
+      "total": 356,
       "by_major": {
         "드리퍼": 134,
         "침출장비": 15,
         "그라인더": 97,
-        "수동머신": 31,
+        "수동머신": 49,
         "바스켓": 28,
         "저울": 33
       }
@@ -1418,11 +1418,11 @@
     },
     {
       "major": "수동머신",
-      "count": 31,
+      "count": 49,
       "mediums": [
         {
           "medium": "Flair Espresso",
-          "count": 11,
+          "count": 12,
           "minors": [
             {
               "minor": "플레어 NEO Flex (2024)",
@@ -1467,12 +1467,46 @@
             {
               "minor": "플레어 58 Plus 2 (Flair 58 Plus 2)",
               "id": "flair-58-plus-2"
+            },
+            {
+              "minor": "플레어 GO (Flair GO)",
+              "id": "flair-go"
+            }
+          ]
+        },
+        {
+          "medium": "CERA+",
+          "count": 6,
+          "minors": [
+            {
+              "minor": "세라플러스 PCM01 (CERA+ PCM01)",
+              "id": "ceraplus-pcm01"
+            },
+            {
+              "minor": "세라플러스 PCM02 차량용 (CERA+ PCM02, 단종)",
+              "id": "ceraplus-pcm02"
+            },
+            {
+              "minor": "세라플러스 PCM03 (CERA+ PCM03)",
+              "id": "ceraplus-pcm03"
+            },
+            {
+              "minor": "세라플러스 PCM03S (CERA+ PCM03S)",
+              "id": "ceraplus-pcm03s"
+            },
+            {
+              "minor": "세라플러스 PCM03S MAX 58mm (CERA+ PCM03S-MAX)",
+              "id": "ceraplus-pcm03s-max"
+            },
+            {
+              "minor": "세라플러스 PCM04A 51mm (CERA+ PCM04A)",
+              "id": "ceraplus-pcm04a"
             }
           ]
         },
         {
           "medium": "Wacaco",
-          "count": 3,
+          "count": 5,
           "minors": [
             {
               "minor": "와카코 피코프레소 (Wacaco Picopresso)",
@@ -1485,6 +1519,72 @@
             {
               "minor": "와카코 미니프레소 GR2 (Wacaco Minipresso GR2)",
               "id": "wacaco-minipresso-gr2"
+            },
+            {
+              "minor": "와카코 미니프레소 NS2 (Wacaco Minipresso NS2)",
+              "id": "wacaco-minipresso-ns2"
+            },
+            {
+              "minor": "와카코 픽사프레소 (Wacaco Pixapresso)",
+              "id": "wacaco-pixapresso"
+            }
+          ]
+        },
+        {
+          "medium": "OutIn",
+          "count": 4,
+          "minors": [
+            {
+              "minor": "아우틴 나노 (OutIn Nano, 1세대)",
+              "id": "outin-nano-1"
+            },
+            {
+              "minor": "아우틴 나노 2 (OutIn Nano 2)",
+              "id": "outin-nano-2"
+            },
+            {
+              "minor": "아우틴 나노 바스켓 플러스 16~18g (OutIn Nano Basket Plus)",
+              "id": "outin-nano-basket-plus"
+            },
+            {
+              "minor": "아우틴 미노 (OutIn Mino)",
+              "id": "outin-mino"
+            }
+          ]
+        },
+        {
+          "medium": "IKAPE",
+          "count": 3,
+          "minors": [
+            {
+              "minor": "아이카프 알카이드 i9 (IKAPE ALKAID i9)",
+              "id": "ikape-alkaid-i9"
+            },
+            {
+              "minor": "아이카프 카포 K2 51mm (IKAPE KAPO K2)",
+              "id": "ikape-kapo-k2"
+            },
+            {
+              "minor": "아이카프 카포 K2 프로 58mm (IKAPE KAPO K2 Pro)",
+              "id": "ikape-kapo-k2-pro"
+            }
+          ]
+        },
+        {
+          "medium": "Staresso",
+          "count": 3,
+          "minors": [
+            {
+              "minor": "스타레소 미라지 SP-300 (Staresso Mirage)",
+              "id": "staresso-sp300-mirage"
+            },
+            {
+              "minor": "스타레소 클래식 SP-200 (STARESSO Classic)",
+              "id": "staresso-sp200-classic"
+            },
+            {
+              "minor": "스타레소 미니 SP-200M (STARESSO Mini / Travel NS)",
+              "id": "staresso-sp200m-mini"
             }
           ]
         },
@@ -1555,6 +1655,16 @@
           ]
         },
         {
+          "medium": "Cafflano",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "카플라노 콤프레소 (Cafflano Kompresso)",
+              "id": "cafflano-kompresso"
+            }
+          ]
+        },
+        {
           "medium": "Elektra",
           "count": 1,
           "minors": [
@@ -1571,16 +1681,6 @@
             {
               "minor": "핸드프레소 와일드 하이브리드 (Handpresso Wild Hybrid)",
               "id": "handpresso-wild-hybrid"
-            }
-          ]
-        },
-        {
-          "medium": "IKAPE",
-          "count": 1,
-          "minors": [
-            {
-              "minor": "아이카프 알카이드 i9 (IKAPE ALKAID i9)",
-              "id": "ikape-alkaid-i9"
             }
           ]
         },
@@ -1611,16 +1711,6 @@
             {
               "minor": "로크 에스프레소 GC (ROK EspressoGC)",
               "id": "rok-espresso-gc"
-            }
-          ]
-        },
-        {
-          "medium": "Staresso",
-          "count": 1,
-          "minors": [
-            {
-              "minor": "스타레소 미라지 SP-300 (Staresso Mirage)",
-              "id": "staresso-sp300-mirage"
             }
           ]
         },
@@ -10385,6 +10475,480 @@
       "owned": false,
       "app_default": false,
       "search_text": "수동머신 handpresso 핸드프레소 와일드 하이브리드 (handpresso wild hybrid) wild hybrid (hpwildhybrid) hpwildhybrid 미확인 44mm ese 포드 또는 7g 분말 7g 플라스틱 본체 수동 펌프·에어 펌프, 16bar, 90°c 물 50ml, 가열 없음 480g(0.5kg), 220×100×70mm, 프랑스, 2년 보증."
+    },
+    {
+      "id": "outin-nano-1",
+      "major": "수동머신",
+      "medium": "OutIn",
+      "minor": "아우틴 나노 (OutIn Nano, 1세대)",
+      "name": "아우틴 나노 (OutIn Nano, 1세대)",
+      "category": "수동머신",
+      "brand": "OutIn",
+      "generation_variant": "Nano 1 (Nano 2와 병행 판매)",
+      "model_code": "Nano 1",
+      "colors": [
+        "스페이스 그레이",
+        "카년 그린",
+        "툰드라 브라운 등"
+      ],
+      "colors_text": "스페이스 그레이, 카년 그린, 툰드라 브라운 등",
+      "portafilter_mm": "미확인 (일체형 바스켓·포터필터, 기본 6~8g)",
+      "dose_range_g": "최대 8g (Basket Plus 사용 시 16~18g)",
+      "material": "식품용 스테인리스 스틸, 식품용 플라스틱",
+      "pressure_preheat_spec": "전동 자체 가열 — 상온수 50mL를 약 200초에 92°C까지, 20bar 자동 펌프 추출, 물 최대 80mL(권장 50mL)",
+      "notes": "670g(제조사)·630g(독립 리뷰), Ø73×230mm, 7500mAh(3S) 리튬 배터리·90W, USB-C 5V/3A(15W 이상 충전기 필요)·12V/24V 차량 충전, IPX4. 분쇄 원두와 NS 오리지널 캡슐 겸용. 상온수 5잔·뜨거운 물 200잔 이상(제조사 랩 테스트), 배터리 2칸 이상이어야 가열 동작. 기내 사용 불가(기내 반입만). 미국 MSRP $169.9.",
+      "img_45_slot": "assets/db/espresso/outin-nano-1_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/outin-nano-1_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 outin 아우틴 나노 (outin nano, 1세대) nano 1 (nano 2와 병행 판매) nano 1 스페이스 그레이 카년 그린 툰드라 브라운 등 스페이스 그레이, 카년 그린, 툰드라 브라운 등 미확인 (일체형 바스켓·포터필터, 기본 6~8g) 최대 8g (basket plus 사용 시 16~18g) 식품용 스테인리스 스틸, 식품용 플라스틱 전동 자체 가열 — 상온수 50ml를 약 200초에 92°c까지, 20bar 자동 펌프 추출, 물 최대 80ml(권장 50ml) 670g(제조사)·630g(독립 리뷰), ø73×230mm, 7500mah(3s) 리튬 배터리·90w, usb-c 5v/3a(15w 이상 충전기 필요)·12v/24v 차량 충전, ipx4. 분쇄 원두와 ns 오리지널 캡슐 겸용. 상온수 5잔·뜨거운 물 200잔 이상(제조사 랩 테스트), 배터리 2칸 이상이어야 가열 동작. 기내 사용 불가(기내 반입만). 미국 msrp $169.9."
+    },
+    {
+      "id": "outin-nano-2",
+      "major": "수동머신",
+      "medium": "OutIn",
+      "minor": "아우틴 나노 2 (OutIn Nano 2)",
+      "name": "아우틴 나노 2 (OutIn Nano 2)",
+      "category": "수동머신",
+      "brand": "OutIn",
+      "generation_variant": "Nano 2 (2026 현행)",
+      "model_code": "Nano 2",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "미확인 (일체형 바스켓, 8g)",
+      "dose_range_g": "최대 8g",
+      "material": "SUS316L 스테인리스 물탱크, 식품용 플라스틱",
+      "pressure_preheat_spec": "전동 자체 가열 120W — 상온수 50mL를 최소 159초에 93°C까지, 21bar 펌프, 물 50~85mL",
+      "notes": "740g, Ø71×236mm, 5000mAh×3(54Wh), 45W USB-C PD 충전(0→100% 약 100분, 5분 충전으로 뜨거운 물 30잔), IPX4. 상온수 9잔·뜨거운 물 600잔 이상(제조사 랩 테스트). NS 오리지널 캡슐 겸용. 1세대 Basket Plus 비호환(Nano 2 전용 Basket Plus는 별도 예고). 미국 정가 $179.99(2026-12 할인 $143.99).",
+      "img_45_slot": "assets/db/espresso/outin-nano-2_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/outin-nano-2_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 outin 아우틴 나노 2 (outin nano 2) nano 2 (2026 현행) nano 2 미확인 미확인 (일체형 바스켓, 8g) 최대 8g sus316l 스테인리스 물탱크, 식품용 플라스틱 전동 자체 가열 120w — 상온수 50ml를 최소 159초에 93°c까지, 21bar 펌프, 물 50~85ml 740g, ø71×236mm, 5000mah×3(54wh), 45w usb-c pd 충전(0→100% 약 100분, 5분 충전으로 뜨거운 물 30잔), ipx4. 상온수 9잔·뜨거운 물 600잔 이상(제조사 랩 테스트). ns 오리지널 캡슐 겸용. 1세대 basket plus 비호환(nano 2 전용 basket plus는 별도 예고). 미국 정가 $179.99(2026-12 할인 $143.99)."
+    },
+    {
+      "id": "outin-nano-basket-plus",
+      "major": "수동머신",
+      "medium": "OutIn",
+      "minor": "아우틴 나노 바스켓 플러스 16~18g (OutIn Nano Basket Plus)",
+      "name": "아우틴 나노 바스켓 플러스 16~18g (OutIn Nano Basket Plus)",
+      "category": "수동머신",
+      "brand": "OutIn",
+      "generation_variant": "Nano 1 전용 더블 샷 바스켓 액세서리",
+      "model_code": "Nano Basket Plus (16-18g)",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "미확인 (Nano 1 포터필터에 장착)",
+      "dose_range_g": "16~18g (더블 샷)",
+      "material": "식품용 스테인리스 스틸 + BPA-free 부품",
+      "pressure_preheat_spec": "해당 없음 (바스켓 액세서리) — 나노 본체의 20bar 자동 추출, 권장 급수 60~80mL",
+      "notes": "머신 미포함 액세서리(태퍼·도징컵·분배툴·바스켓·포터필터 구성). Nano 1과 Nano Traveler·KRUVE·Lotus 기프트 세트 전용, Nano 2 비호환. 기본 6~8g 바스켓(권장 급수 50mL)보다 진한 더블 샷용. 미국 $31.99(정가 $39.99, 2026-12).",
+      "img_45_slot": "assets/db/espresso/outin-nano-basket-plus_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/outin-nano-basket-plus_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 outin 아우틴 나노 바스켓 플러스 16~18g (outin nano basket plus) nano 1 전용 더블 샷 바스켓 액세서리 nano basket plus (16-18g) 미확인 미확인 (nano 1 포터필터에 장착) 16~18g (더블 샷) 식품용 스테인리스 스틸 + bpa-free 부품 해당 없음 (바스켓 액세서리) — 나노 본체의 20bar 자동 추출, 권장 급수 60~80ml 머신 미포함 액세서리(태퍼·도징컵·분배툴·바스켓·포터필터 구성). nano 1과 nano traveler·kruve·lotus 기프트 세트 전용, nano 2 비호환. 기본 6~8g 바스켓(권장 급수 50ml)보다 진한 더블 샷용. 미국 $31.99(정가 $39.99, 2026-12)."
+    },
+    {
+      "id": "outin-mino",
+      "major": "수동머신",
+      "medium": "OutIn",
+      "minor": "아우틴 미노 (OutIn Mino)",
+      "name": "아우틴 미노 (OutIn Mino)",
+      "category": "수동머신",
+      "brand": "OutIn",
+      "generation_variant": "Mino (현행)",
+      "model_code": "OTEM-MO-01",
+      "colors": [
+        "스페이스 그레이 등(전체 색상 미확인)"
+      ],
+      "colors_text": "스페이스 그레이 등(전체 색상 미확인)",
+      "portafilter_mm": "미확인 (일체형 바스켓, 최대 12g)",
+      "dose_range_g": "최대 12g",
+      "material": "식품용 스테인리스·BPA-free 트라이탄 컵·실리콘",
+      "pressure_preheat_spec": "전동 자체 가열 — 상온수 50mL를 149초에 93.3°C 고정, 22bar 펌프, 물 50~70mL",
+      "notes": "685g, Ø67×195mm, 3000mAh×3(32.4Wh), USB-C 20V/1.5A(30W) 충전 — 20→80% 45분·완충 약 90분, IP67, 소음 <60dB(A), -15~45°C 동작. 상온수 6잔·뜨거운 물 500잔 이상(제조사 랩 테스트). NS 오리지널 캡슐 겸용·트라이탄 컵 내장. 기내 사용 불가(기내 반입만).",
+      "img_45_slot": "assets/db/espresso/outin-mino_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/outin-mino_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 outin 아우틴 미노 (outin mino) mino (현행) otem-mo-01 스페이스 그레이 등(전체 색상 미확인) 미확인 (일체형 바스켓, 최대 12g) 최대 12g 식품용 스테인리스·bpa-free 트라이탄 컵·실리콘 전동 자체 가열 — 상온수 50ml를 149초에 93.3°c 고정, 22bar 펌프, 물 50~70ml 685g, ø67×195mm, 3000mah×3(32.4wh), usb-c 20v/1.5a(30w) 충전 — 20→80% 45분·완충 약 90분, ip67, 소음 <60db(a), -15~45°c 동작. 상온수 6잔·뜨거운 물 500잔 이상(제조사 랩 테스트). ns 오리지널 캡슐 겸용·트라이탄 컵 내장. 기내 사용 불가(기내 반입만)."
+    },
+    {
+      "id": "ceraplus-pcm01",
+      "major": "수동머신",
+      "medium": "CERA+",
+      "minor": "세라플러스 PCM01 (CERA+ PCM01)",
+      "name": "세라플러스 PCM01 (CERA+ PCM01)",
+      "category": "수동머신",
+      "brand": "CERA+",
+      "generation_variant": "PCM01 표준형 (무가열)",
+      "model_code": "PCM01",
+      "colors": [
+        "블랙",
+        "화이트"
+      ],
+      "colors_text": "블랙, 화이트",
+      "portafilter_mm": "미확인 (분쇄 바스켓 5~8g·NS 캡슐 어댑터)",
+      "dose_range_g": "5~8g",
+      "material": "식품용 플라스틱 물탱크, 스테인리스 내부",
+      "pressure_preheat_spec": "전동 펌프 최대 20bar(동봉 매뉴얼 표기 15bar), 자체 가열 없음 — 뜨거운 물 사용, 물 최대 120mL",
+      "notes": "500g, 69×69×203mm, 1800mAh(3×600mAh)·6W, USB-C 5V 1.5시간 충전, 추출 약 30초, 충전 1회 약 100잔(제조사). NS 오리지널 캡슐·분쇄 원두 겸용. 제조사 홈페이지는 'Max 20Bar', 동봉 매뉴얼은 추출 압력 15bar·추출 온도 100°C로 적어 수치가 갈림.",
+      "img_45_slot": "assets/db/espresso/ceraplus-pcm01_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ceraplus-pcm01_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 cera+ 세라플러스 pcm01 (cera+ pcm01) pcm01 표준형 (무가열) pcm01 블랙 화이트 블랙, 화이트 미확인 (분쇄 바스켓 5~8g·ns 캡슐 어댑터) 5~8g 식품용 플라스틱 물탱크, 스테인리스 내부 전동 펌프 최대 20bar(동봉 매뉴얼 표기 15bar), 자체 가열 없음 — 뜨거운 물 사용, 물 최대 120ml 500g, 69×69×203mm, 1800mah(3×600mah)·6w, usb-c 5v 1.5시간 충전, 추출 약 30초, 충전 1회 약 100잔(제조사). ns 오리지널 캡슐·분쇄 원두 겸용. 제조사 홈페이지는 'max 20bar', 동봉 매뉴얼은 추출 압력 15bar·추출 온도 100°c로 적어 수치가 갈림."
+    },
+    {
+      "id": "ceraplus-pcm02",
+      "major": "수동머신",
+      "medium": "CERA+",
+      "minor": "세라플러스 PCM02 차량용 (CERA+ PCM02, 단종)",
+      "name": "세라플러스 PCM02 차량용 (CERA+ PCM02, 단종)",
+      "category": "수동머신",
+      "brand": "CERA+",
+      "generation_variant": "PCM02 차량용(12V) — 제조사 단종",
+      "model_code": "PCM02",
+      "colors": [
+        "블랙",
+        "화이트"
+      ],
+      "colors_text": "블랙, 화이트",
+      "portafilter_mm": "미확인 (분쇄 바스켓·NS 캡슐 어댑터)",
+      "dose_range_g": "미확인 (NS 캡슐·분쇄)",
+      "material": "플라스틱·스테인리스",
+      "pressure_preheat_spec": "12V 차량 시거잭에 꽂으면 세라믹 가열(약 4분·최대 96°C), 배터리(1800mAh)만으로는 가열 불가 — 추출은 무선, 물 최대 80mL",
+      "notes": "540g, 69×69×226mm, 90W(12V), 최대 20bar, 충전 1.5시간. NS 캡슐·분쇄 겸용. 차량용 버전이라 시거잭 없이는 물을 데우지 못한다(추출만 배터리). 제조사 페이지에 '더 이상 판매하지 않음' 표기(2026-12).",
+      "img_45_slot": "assets/db/espresso/ceraplus-pcm02_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ceraplus-pcm02_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 cera+ 세라플러스 pcm02 차량용 (cera+ pcm02, 단종) pcm02 차량용(12v) — 제조사 단종 pcm02 블랙 화이트 블랙, 화이트 미확인 (분쇄 바스켓·ns 캡슐 어댑터) 미확인 (ns 캡슐·분쇄) 플라스틱·스테인리스 12v 차량 시거잭에 꽂으면 세라믹 가열(약 4분·최대 96°c), 배터리(1800mah)만으로는 가열 불가 — 추출은 무선, 물 최대 80ml 540g, 69×69×226mm, 90w(12v), 최대 20bar, 충전 1.5시간. ns 캡슐·분쇄 겸용. 차량용 버전이라 시거잭 없이는 물을 데우지 못한다(추출만 배터리). 제조사 페이지에 '더 이상 판매하지 않음' 표기(2026-12)."
+    },
+    {
+      "id": "ceraplus-pcm03",
+      "major": "수동머신",
+      "medium": "CERA+",
+      "minor": "세라플러스 PCM03 (CERA+ PCM03)",
+      "name": "세라플러스 PCM03 (CERA+ PCM03)",
+      "category": "수동머신",
+      "brand": "CERA+",
+      "generation_variant": "PCM03 가열형",
+      "model_code": "PCM03",
+      "colors": [
+        "스페이스 그레이",
+        "화이트",
+        "블랙",
+        "포레스트 그린",
+        "크림"
+      ],
+      "colors_text": "스페이스 그레이, 화이트, 블랙, 포레스트 그린, 크림",
+      "portafilter_mm": "미확인 (3-in-1 — 싱글 7~9g·더블 13~18g 바스켓, NS 캡슐)",
+      "dose_range_g": "7~9g(싱글) / 13~18g(더블)",
+      "material": "ABS 수지 + 알루미늄 합금, 식품용 스테인리스·BPA-free",
+      "pressure_preheat_spec": "세라믹 가열 + 스마트 온도 제어 — 상온수 50mL를 3~4분에 92~96°C, 최대 20bar 동적 압력 조절, 물 최대 80mL",
+      "notes": "640g, 69×69×226mm, 2500mAh×3(27.75Wh·7500mAh), USB-C 2.5~3.5시간 충전, 상온수 5잔·뜨거운 물 200잔 이상(제조사). NS 캡슐·분쇄 겸용, 도징 퍼널·스푼·브러시 동봉. 버튼 한 번으로 가열·추출.",
+      "img_45_slot": "assets/db/espresso/ceraplus-pcm03_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ceraplus-pcm03_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 cera+ 세라플러스 pcm03 (cera+ pcm03) pcm03 가열형 pcm03 스페이스 그레이 화이트 블랙 포레스트 그린 크림 스페이스 그레이, 화이트, 블랙, 포레스트 그린, 크림 미확인 (3-in-1 — 싱글 7~9g·더블 13~18g 바스켓, ns 캡슐) 7~9g(싱글) / 13~18g(더블) abs 수지 + 알루미늄 합금, 식품용 스테인리스·bpa-free 세라믹 가열 + 스마트 온도 제어 — 상온수 50ml를 3~4분에 92~96°c, 최대 20bar 동적 압력 조절, 물 최대 80ml 640g, 69×69×226mm, 2500mah×3(27.75wh·7500mah), usb-c 2.5~3.5시간 충전, 상온수 5잔·뜨거운 물 200잔 이상(제조사). ns 캡슐·분쇄 겸용, 도징 퍼널·스푼·브러시 동봉. 버튼 한 번으로 가열·추출."
+    },
+    {
+      "id": "ceraplus-pcm03s",
+      "major": "수동머신",
+      "medium": "CERA+",
+      "minor": "세라플러스 PCM03S (CERA+ PCM03S)",
+      "name": "세라플러스 PCM03S (CERA+ PCM03S)",
+      "category": "수동머신",
+      "brand": "CERA+",
+      "generation_variant": "PCM03S (PCM03 업그레이드)",
+      "model_code": "PCM03S",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "미확인 (분쇄 바스켓·NS 캡슐)",
+      "dose_range_g": "미확인",
+      "material": "미확인",
+      "pressure_preheat_spec": "가열형 — 최대 20bar, 물 최대 80mL",
+      "notes": "716g, 4500mAh×3(13500mAh), USB-C 2~2.5시간 충전, NS 캡슐·분쇄 겸용. 제조사 라인업 표 기준(2026-12) — 바스켓 용량·가열 온도·재질은 미공개.",
+      "img_45_slot": "assets/db/espresso/ceraplus-pcm03s_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ceraplus-pcm03s_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 cera+ 세라플러스 pcm03s (cera+ pcm03s) pcm03s (pcm03 업그레이드) pcm03s 미확인 미확인 (분쇄 바스켓·ns 캡슐) 가열형 — 최대 20bar, 물 최대 80ml 716g, 4500mah×3(13500mah), usb-c 2~2.5시간 충전, ns 캡슐·분쇄 겸용. 제조사 라인업 표 기준(2026-12) — 바스켓 용량·가열 온도·재질은 미공개."
+    },
+    {
+      "id": "ceraplus-pcm03s-max",
+      "major": "수동머신",
+      "medium": "CERA+",
+      "minor": "세라플러스 PCM03S MAX 58mm (CERA+ PCM03S-MAX)",
+      "name": "세라플러스 PCM03S MAX 58mm (CERA+ PCM03S-MAX)",
+      "category": "수동머신",
+      "brand": "CERA+",
+      "generation_variant": "PCM03S-MAX (φ58 바스켓 특화)",
+      "model_code": "PCM03S-MAX",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "58 (업계 표준 바스켓)",
+      "dose_range_g": "미확인 (58mm 바스켓)",
+      "material": "미확인",
+      "pressure_preheat_spec": "가열형 — 최대 20bar, 물 최대 80mL",
+      "notes": "810g, 4500mAh×3, 2~2.5시간 충전. '포터블 최초의 φ58 바스켓'을 내건 모델(제조사 2026-12 표기). 분쇄 원두·분말 전용(캡슐 미지원). 바스켓 도징·가열 온도는 미공개.",
+      "img_45_slot": "assets/db/espresso/ceraplus-pcm03s-max_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ceraplus-pcm03s-max_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 cera+ 세라플러스 pcm03s max 58mm (cera+ pcm03s-max) pcm03s-max (φ58 바스켓 특화) pcm03s-max 미확인 58 (업계 표준 바스켓) 미확인 (58mm 바스켓) 가열형 — 최대 20bar, 물 최대 80ml 810g, 4500mah×3, 2~2.5시간 충전. '포터블 최초의 φ58 바스켓'을 내건 모델(제조사 2026-12 표기). 분쇄 원두·분말 전용(캡슐 미지원). 바스켓 도징·가열 온도는 미공개."
+    },
+    {
+      "id": "ceraplus-pcm04a",
+      "major": "수동머신",
+      "medium": "CERA+",
+      "minor": "세라플러스 PCM04A 51mm (CERA+ PCM04A)",
+      "name": "세라플러스 PCM04A 51mm (CERA+ PCM04A)",
+      "category": "수동머신",
+      "brand": "CERA+",
+      "generation_variant": "PCM04A 프로페셔널(φ51 스페셜티)",
+      "model_code": "PCM04A",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "51 (네이키드 포터필터·φ51 바스켓)",
+      "dose_range_g": "18~22g",
+      "material": "식품용 스테인리스 스틸(유럽 인증 소재)",
+      "pressure_preheat_spec": "세라믹 가열 — 상온수 80mL를 3~4분에 92~96°C, 최대 20bar, 프리소크 설정, 물 최대 80mL",
+      "notes": "711g, 69×69×220mm, 7500mAh, 2.5~3.5시간 충전, 1회 충전으로 상온수 3잔. 80mL 물·18~22g으로 크레마 45mL. 샤워 스크린·퍽 스크린·WDT·도징 퍼널·탬퍼·컵 동봉. PCM04(비A)는 별도 모델로 라인에 있음.",
+      "img_45_slot": "assets/db/espresso/ceraplus-pcm04a_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ceraplus-pcm04a_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 cera+ 세라플러스 pcm04a 51mm (cera+ pcm04a) pcm04a 프로페셔널(φ51 스페셜티) pcm04a 미확인 51 (네이키드 포터필터·φ51 바스켓) 18~22g 식품용 스테인리스 스틸(유럽 인증 소재) 세라믹 가열 — 상온수 80ml를 3~4분에 92~96°c, 최대 20bar, 프리소크 설정, 물 최대 80ml 711g, 69×69×220mm, 7500mah, 2.5~3.5시간 충전, 1회 충전으로 상온수 3잔. 80ml 물·18~22g으로 크레마 45ml. 샤워 스크린·퍽 스크린·wdt·도징 퍼널·탬퍼·컵 동봉. pcm04(비a)는 별도 모델로 라인에 있음."
+    },
+    {
+      "id": "staresso-sp200-classic",
+      "major": "수동머신",
+      "medium": "Staresso",
+      "minor": "스타레소 클래식 SP-200 (STARESSO Classic)",
+      "name": "스타레소 클래식 SP-200 (STARESSO Classic)",
+      "category": "수동머신",
+      "brand": "Staresso",
+      "generation_variant": "Classic / SP-200 (4세대)",
+      "model_code": "SP-200",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "미확인 (바스켓 8~10g·NS 캡슐 5~6g)",
+      "dose_range_g": "8~10g (캡슐 5~6g)",
+      "material": "스테인리스 304·알루미늄·BPA-free 플라스틱·진공 유리",
+      "pressure_preheat_spec": "수동 피스톤 펌프 15~20bar, 가열 없음 — 뜨거운 물 80mL(92°C 이상 권장), 30~50mL 추출",
+      "notes": "399g(매뉴얼)·400g(유통), 70×70×245mm, 하부 컵 120mL, 보증 1년. NS·L'OR·Peet's·Lavazza·Kimbo 등 5~6g 캡슐 호환(K-cup·Dolce Gusto·Illy 비호환). 압력 밸브 방식 가압 바스켓. 4세대는 펌프 헤드·바스켓·캡슐 슬리브 개선.",
+      "img_45_slot": "assets/db/espresso/staresso-sp200-classic_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/staresso-sp200-classic_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 staresso 스타레소 클래식 sp-200 (staresso classic) classic / sp-200 (4세대) sp-200 미확인 미확인 (바스켓 8~10g·ns 캡슐 5~6g) 8~10g (캡슐 5~6g) 스테인리스 304·알루미늄·bpa-free 플라스틱·진공 유리 수동 피스톤 펌프 15~20bar, 가열 없음 — 뜨거운 물 80ml(92°c 이상 권장), 30~50ml 추출 399g(매뉴얼)·400g(유통), 70×70×245mm, 하부 컵 120ml, 보증 1년. ns·l'or·peet's·lavazza·kimbo 등 5~6g 캡슐 호환(k-cup·dolce gusto·illy 비호환). 압력 밸브 방식 가압 바스켓. 4세대는 펌프 헤드·바스켓·캡슐 슬리브 개선."
+    },
+    {
+      "id": "staresso-sp200m-mini",
+      "major": "수동머신",
+      "medium": "Staresso",
+      "minor": "스타레소 미니 SP-200M (STARESSO Mini / Travel NS)",
+      "name": "스타레소 미니 SP-200M (STARESSO Mini / Travel NS)",
+      "category": "수동머신",
+      "brand": "Staresso",
+      "generation_variant": "Mini / Travel NS (SP-200M)",
+      "model_code": "SP-200M",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "미확인 (바스켓 8~10g·NS 캡슐)",
+      "dose_range_g": "8~10g",
+      "material": "스테인리스·알루미늄·플라스틱",
+      "pressure_preheat_spec": "수동 피스톤 펌프 15~20bar, 가열 없음, 물 50~80mL",
+      "notes": "340g, 접힘 60×60×160mm·펼침 70×210mm, 보증 1년. 2026년형은 NS 캡슐 전용(분쇄 미지원)으로 바뀌었고 구형은 분쇄·캡슐 겸용. 유통 표기에 물 용량 80mL·110mL가 섞여 있음.",
+      "img_45_slot": "assets/db/espresso/staresso-sp200m-mini_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/staresso-sp200m-mini_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 staresso 스타레소 미니 sp-200m (staresso mini / travel ns) mini / travel ns (sp-200m) sp-200m 미확인 미확인 (바스켓 8~10g·ns 캡슐) 8~10g 스테인리스·알루미늄·플라스틱 수동 피스톤 펌프 15~20bar, 가열 없음, 물 50~80ml 340g, 접힘 60×60×160mm·펼침 70×210mm, 보증 1년. 2026년형은 ns 캡슐 전용(분쇄 미지원)으로 바뀌었고 구형은 분쇄·캡슐 겸용. 유통 표기에 물 용량 80ml·110ml가 섞여 있음."
+    },
+    {
+      "id": "wacaco-minipresso-ns2",
+      "major": "수동머신",
+      "medium": "Wacaco",
+      "minor": "와카코 미니프레소 NS2 (Wacaco Minipresso NS2)",
+      "name": "와카코 미니프레소 NS2 (Wacaco Minipresso NS2)",
+      "category": "수동머신",
+      "brand": "Wacaco",
+      "generation_variant": "NS2 (캡슐 전용, 2세대)",
+      "model_code": "Minipresso NS2",
+      "colors": [
+        "스톤 베이지 등"
+      ],
+      "colors_text": "스톤 베이지 등",
+      "portafilter_mm": "미확인 (NS 오리지널 캡슐 전용)",
+      "dose_range_g": "NS 캡슐(5~6g) — 분쇄 미지원",
+      "material": "PA66·바이오매스 PP·스테인리스·실리콘",
+      "pressure_preheat_spec": "수동 펌프 최대 18bar, 가열 없음 — 뜨거운 물 80mL, 최대 60mL 추출",
+      "notes": "290g, 60×70×129mm(1세대보다 30% 짧음), 보증 1년. 이중벽 단열·내장 컵. 분쇄 원두용이 아닌 캡슐 전용(분쇄 모델은 Minipresso GR2).",
+      "img_45_slot": "assets/db/espresso/wacaco-minipresso-ns2_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/wacaco-minipresso-ns2_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 wacaco 와카코 미니프레소 ns2 (wacaco minipresso ns2) ns2 (캡슐 전용, 2세대) minipresso ns2 스톤 베이지 등 미확인 (ns 오리지널 캡슐 전용) ns 캡슐(5~6g) — 분쇄 미지원 pa66·바이오매스 pp·스테인리스·실리콘 수동 펌프 최대 18bar, 가열 없음 — 뜨거운 물 80ml, 최대 60ml 추출 290g, 60×70×129mm(1세대보다 30% 짧음), 보증 1년. 이중벽 단열·내장 컵. 분쇄 원두용이 아닌 캡슐 전용(분쇄 모델은 minipresso gr2)."
+    },
+    {
+      "id": "wacaco-pixapresso",
+      "major": "수동머신",
+      "medium": "Wacaco",
+      "minor": "와카코 픽사프레소 (Wacaco Pixapresso)",
+      "name": "와카코 픽사프레소 (Wacaco Pixapresso)",
+      "category": "수동머신",
+      "brand": "Wacaco",
+      "generation_variant": "Pixapresso (브랜드 첫 전동 포터블)",
+      "model_code": "Pixapresso",
+      "colors": [
+        "다크 버건디 등"
+      ],
+      "colors_text": "다크 버건디 등",
+      "portafilter_mm": "44 (φ44 바스켓, 가압 포터필터)",
+      "dose_range_g": "8~16g (조절식 바스켓)",
+      "material": "PP·PA6T·PBT·스테인리스·실리콘",
+      "pressure_preheat_spec": "전동 자체 가열 — 상온수 55mL를 약 180초에 88/92/96°C(3단 선택), 20bar 펌프, 물 최대 120mL",
+      "notes": "755g, 74×74×181mm, 3000mAh×3(12V·100W 출력), USB 5V/3A 2.5시간 충전, 상온수 5잔. NS 오리지널 캡슐 겸용. 100mL·300mL 컵 2개·스쿱·퍼널·브러시 동봉, LED 터치 디스플레이, 1분 자동 전원 차단, 보증 1년. 기내 사용 불가(기내 반입만).",
+      "img_45_slot": "assets/db/espresso/wacaco-pixapresso_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/wacaco-pixapresso_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 wacaco 와카코 픽사프레소 (wacaco pixapresso) pixapresso (브랜드 첫 전동 포터블) pixapresso 다크 버건디 등 44 (φ44 바스켓, 가압 포터필터) 8~16g (조절식 바스켓) pp·pa6t·pbt·스테인리스·실리콘 전동 자체 가열 — 상온수 55ml를 약 180초에 88/92/96°c(3단 선택), 20bar 펌프, 물 최대 120ml 755g, 74×74×181mm, 3000mah×3(12v·100w 출력), usb 5v/3a 2.5시간 충전, 상온수 5잔. ns 오리지널 캡슐 겸용. 100ml·300ml 컵 2개·스쿱·퍼널·브러시 동봉, led 터치 디스플레이, 1분 자동 전원 차단, 보증 1년. 기내 사용 불가(기내 반입만)."
+    },
+    {
+      "id": "cafflano-kompresso",
+      "major": "수동머신",
+      "medium": "Cafflano",
+      "minor": "카플라노 콤프레소 (Cafflano Kompresso)",
+      "name": "카플라노 콤프레소 (Cafflano Kompresso)",
+      "category": "수동머신",
+      "brand": "Cafflano",
+      "generation_variant": "Kompresso (유압식)",
+      "model_code": "Kompresso",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "미확인 (바스켓 10~15g)",
+      "dose_range_g": "10~15g (제조사 팁 권장 12~14g)",
+      "material": "ECOZEN 바이오플라스틱(비BPA)·스테인리스",
+      "pressure_preheat_spec": "파스칼 원리 유압 압축 — 손으로 쥐어 9bar 이상, 가열 없음, 물 65~70mL(최대 80mL 표기), 30~35초 추출",
+      "notes": "178g, 약 100×180mm, 필터·소모품 교체 없음. 10~15g 분쇄로 35~40g 추출(제조사 팁). 에스프레소용 고운 분쇄 권장, 모카 분쇄는 15g·강하게 탬핑. 자체적으로 '세계에서 가장 가볍고 작은 휴대용 에스프레소 메이커'를 표방.",
+      "img_45_slot": "assets/db/espresso/cafflano-kompresso_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/cafflano-kompresso_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 cafflano 카플라노 콤프레소 (cafflano kompresso) kompresso (유압식) kompresso 미확인 미확인 (바스켓 10~15g) 10~15g (제조사 팁 권장 12~14g) ecozen 바이오플라스틱(비bpa)·스테인리스 파스칼 원리 유압 압축 — 손으로 쥐어 9bar 이상, 가열 없음, 물 65~70ml(최대 80ml 표기), 30~35초 추출 178g, 약 100×180mm, 필터·소모품 교체 없음. 10~15g 분쇄로 35~40g 추출(제조사 팁). 에스프레소용 고운 분쇄 권장, 모카 분쇄는 15g·강하게 탬핑. 자체적으로 '세계에서 가장 가볍고 작은 휴대용 에스프레소 메이커'를 표방."
+    },
+    {
+      "id": "flair-go",
+      "major": "수동머신",
+      "medium": "Flair Espresso",
+      "minor": "플레어 GO (Flair GO)",
+      "name": "플레어 GO (Flair GO)",
+      "category": "수동머신",
+      "brand": "Flair Espresso",
+      "generation_variant": "GO (접이식 여행용 — Grounds/Pods 두 모델)",
+      "model_code": "Flair GO",
+      "colors": [
+        "컬러웨이 여러 종(목록 미확인)"
+      ],
+      "colors_text": "컬러웨이 여러 종(목록 미확인)",
+      "portafilter_mm": "40 (바텀리스 2-in-1 포터필터 / Pods 모델은 NS 포드 포터필터)",
+      "dose_range_g": "12~18g",
+      "material": "항공용 6061 알루미늄 프레임·밀링 스테인리스",
+      "pressure_preheat_spec": "수동 레버, 내장 압력 게이지(6~9bar 존 표시), 얇은 벽 실린더로 예열 불필요, 급수 60mL·최대 45mL 추출",
+      "notes": "케이스 포함 1.67kg(프레임 2lb). 접힘 89×178×83mm, 펼침 305×125×262mm(레버 세우면 515mm), 케이스 253×135×104mm. 6개 피벗 접이·락핀·마찰 잠금. 기내 반입 가능. Flair 첫 포드 지원 모델. 보증 기간은 미확인.",
+      "img_45_slot": "assets/db/espresso/flair-go_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/flair-go_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 flair espresso 플레어 go (flair go) go (접이식 여행용 — grounds/pods 두 모델) flair go 컬러웨이 여러 종(목록 미확인) 40 (바텀리스 2-in-1 포터필터 / pods 모델은 ns 포드 포터필터) 12~18g 항공용 6061 알루미늄 프레임·밀링 스테인리스 수동 레버, 내장 압력 게이지(6~9bar 존 표시), 얇은 벽 실린더로 예열 불필요, 급수 60ml·최대 45ml 추출 케이스 포함 1.67kg(프레임 2lb). 접힘 89×178×83mm, 펼침 305×125×262mm(레버 세우면 515mm), 케이스 253×135×104mm. 6개 피벗 접이·락핀·마찰 잠금. 기내 반입 가능. flair 첫 포드 지원 모델. 보증 기간은 미확인."
+    },
+    {
+      "id": "ikape-kapo-k2",
+      "major": "수동머신",
+      "medium": "IKAPE",
+      "minor": "아이카프 카포 K2 51mm (IKAPE KAPO K2)",
+      "name": "아이카프 카포 K2 51mm (IKAPE KAPO K2)",
+      "category": "수동머신",
+      "brand": "IKAPE",
+      "generation_variant": "KAPO K2 (51mm 그룹헤드)",
+      "model_code": "KAPO K2",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "51 (바텀리스, 동일 규격 바스켓으로 교체 가능)",
+      "dose_range_g": "14~18g (권장 16g)",
+      "material": "알루미늄·스테인리스(메시 샤워 스크린)",
+      "pressure_preheat_spec": "전동 자체 가열 — 60mL 상온수를 약 3분에 93~96°C, 20bar 전자 펌프, 3~5초 프리인퓨전, 물 최대 80mL",
+      "notes": "780g, 224×73mm, 13500mAh(USB-C·QC2.0/PD3.1), 상온수 6~8잔·뜨거운 물 최대 500잔. 블루투스 앱으로 온도·유량·프리인퓨전·추출 시간·예약 설정. 50mL 물로 30~35mL 추출(본체가 15~20mL 소모). 도징 퍼널·탬퍼·퍽 스크린·컵·스탠드 동봉.",
+      "img_45_slot": "assets/db/espresso/ikape-kapo-k2_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ikape-kapo-k2_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 ikape 아이카프 카포 k2 51mm (ikape kapo k2) kapo k2 (51mm 그룹헤드) kapo k2 미확인 51 (바텀리스, 동일 규격 바스켓으로 교체 가능) 14~18g (권장 16g) 알루미늄·스테인리스(메시 샤워 스크린) 전동 자체 가열 — 60ml 상온수를 약 3분에 93~96°c, 20bar 전자 펌프, 3~5초 프리인퓨전, 물 최대 80ml 780g, 224×73mm, 13500mah(usb-c·qc2.0/pd3.1), 상온수 6~8잔·뜨거운 물 최대 500잔. 블루투스 앱으로 온도·유량·프리인퓨전·추출 시간·예약 설정. 50ml 물로 30~35ml 추출(본체가 15~20ml 소모). 도징 퍼널·탬퍼·퍽 스크린·컵·스탠드 동봉."
+    },
+    {
+      "id": "ikape-kapo-k2-pro",
+      "major": "수동머신",
+      "medium": "IKAPE",
+      "minor": "아이카프 카포 K2 프로 58mm (IKAPE KAPO K2 Pro)",
+      "name": "아이카프 카포 K2 프로 58mm (IKAPE KAPO K2 Pro)",
+      "category": "수동머신",
+      "brand": "IKAPE",
+      "generation_variant": "KAPO K2 Pro (58mm 그룹헤드)",
+      "model_code": "KAPO K2 Pro",
+      "colors": [],
+      "colors_text": "미확인",
+      "portafilter_mm": "58 (바텀리스, 동일 규격 바스켓으로 교체 가능)",
+      "dose_range_g": "18~20g (권장 18g)",
+      "material": "알루미늄·스테인리스",
+      "pressure_preheat_spec": "전동 자체 가열 — 60mL 상온수를 약 3분에 약 93°C, 20bar 전자 펌프, 3~5초 프리인퓨전, 물 최대 80mL",
+      "notes": "약 820g(유통 표기 814~820g), 227×76mm. K2와 가열·펌프·배터리(13500mAh)는 같고 그룹헤드·바스켓만 58mm. 58mm 도징·탬핑 도구를 그대로 쓸 수 있고 퍽이 얇아 더 고운 분쇄가 가능. 뜨거운 물 사용 시 400잔 이상.",
+      "img_45_slot": "assets/db/espresso/ikape-kapo-k2-pro_45.png",
+      "images": {
+        "angle45": "assets/db/espresso/ikape-kapo-k2-pro_45.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "수동머신 ikape 아이카프 카포 k2 프로 58mm (ikape kapo k2 pro) kapo k2 pro (58mm 그룹헤드) kapo k2 pro 미확인 58 (바텀리스, 동일 규격 바스켓으로 교체 가능) 18~20g (권장 18g) 알루미늄·스테인리스 전동 자체 가열 — 60ml 상온수를 약 3분에 약 93°c, 20bar 전자 펌프, 3~5초 프리인퓨전, 물 최대 80ml 약 820g(유통 표기 814~820g), 227×76mm. k2와 가열·펌프·배터리(13500mah)는 같고 그룹헤드·바스켓만 58mm. 58mm 도징·탬핑 도구를 그대로 쓸 수 있고 퍽이 얇아 더 고운 분쇄가 가능. 뜨거운 물 사용 시 400잔 이상."
     },
     {
       "id": "ims-big-bang-21-5",

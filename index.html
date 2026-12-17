@@ -1046,6 +1046,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .seg.gear-tabs{grid-template-columns:repeat(4,1fr);margin:0 0 6px;padding:4px}
 .seg.gear-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:5px 2px;line-height:1.2;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .seg.gear-tabs .gt-sub{font-size:9px;font-weight:600;opacity:.7;letter-spacing:-.01em}
+.seg.gear-tabs .gt-sub-mach{font-size:7.5px;letter-spacing:-.03em;white-space:nowrap}
 .seg.gear-tabs button.on .gt-sub{opacity:.82}
 .gt-count{position:absolute;top:3px;right:4px;min-width:14px;height:14px;border-radius:999px;background:rgba(4,20,10,.28);color:#04140A;font-size:9px;font-weight:900;line-height:14px;text-align:center;padding:0 3px}
 .seg.gear-tabs button:not(.on) .gt-count{background:transparent;color:var(--green);border:1px solid rgba(34,197,94,.35)}
@@ -1708,7 +1709,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           <div class="seg gear-tabs" id="gearTabs" role="tablist" aria-label="장비 분류">
             <button type="button" role="tab" data-gtab="드리퍼" aria-selected="true" class="on">드리퍼<span class="gt-sub">Dripper</span></button>
             <button type="button" role="tab" data-gtab="그라인더" aria-selected="false">그라인더<span class="gt-sub">Grinder</span></button>
-            <button type="button" role="tab" data-gtab="머신" aria-selected="false">머신<span class="gt-sub">Espresso</span></button>
+            <button type="button" role="tab" data-gtab="머신" aria-selected="false" title="머신(수동,포터블)">머신<span class="gt-sub gt-sub-mach">(수동,포터블)</span></button>
             <button type="button" role="tab" data-gtab="도구" aria-selected="false">도구<span class="gt-sub">Tools</span></button>
           </div>
           <div class="rb-tab-note" id="gearTabNote"></div>
@@ -1930,7 +1931,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
         <select class="input" id="gCat" aria-label="장비 분류">
           <option value="드리퍼">드리퍼</option>
           <option value="그라인더">그라인더</option>
-          <option value="머신">머신 (수동 에스프레소)</option>
+          <option value="머신">머신(수동,포터블)</option>
           <option value="도구">도구 (저울 · 바스켓 · 침출 장비 · 케틀)</option>
         </select>
       </div>
@@ -7931,8 +7932,18 @@ const GEAR_SERIES_RULES = {
   ],
   '수동머신': [
     [/알카이드|ALKAID/i, '알카이드'],
+    /* 포터블 라인 — 브랜드마다 '나노·미니·클래식' 이름이 겹쳐 브랜드 조건을 먼저 건다 */
+    [/Nano|나노/i, '아우틴 나노', /OutIn|아우틴/i],
+    [/Mino|미노/i, '아우틴 미노', /OutIn|아우틴/i],
+    [/PCM/i, '세라플러스 PCM', /CERA|세라/i],
+    [/SP-?\s?200\s?M/i, '스타레소 미니', /Staresso|스타레소/i],
+    [/SP-?\s?200|Classic|클래식/i, '스타레소 클래식', /Staresso|스타레소/i],
+    [/Kompresso|콤프레소/i, '카플라노 콤프레소'],
+    [/Pixapresso|픽사프레소/i, '픽사프레소'],
+    [/Kapo|카포/i, '아이카프 카포'],
     [/58/, '58 시리즈'],
     [/2GO/i, '2GO'],
+    [/GO\b/i, 'GO', /Flair|플레어/i],
     [/49/, '49'],
     [/NEO/i, 'NEO'],
     [/클래식|Classic/i, '클래식'],
@@ -8207,6 +8218,16 @@ const GEAR_WIT = {
   '그라인더|미니': '미니라는 이름의 그라인더 — 작아도 제 몫은 한다.',
   '그라인더|모토': '부쿠 모토80 — 80mm 버를 손바닥 크기에. 앱 연동까지 되는 요즘 손밀.',
   '수동머신|58 시리즈': '플레어 58 — 58mm 바스켓을 그대로 쓰는 수동 머신. 카페 레시피를 집으로 가져오는 다리.',
+  '수동머신|아우틴 나노': '아우틴 나노 — 물병만 한 몸에 히터와 20bar 펌프를 넣었다. "커피는 집에서"라는 말이 힘을 잃는 순간.',
+  '수동머신|아우틴 미노': '아우틴 미노 — 22bar에 IP67. 주머니에 들어가는데 물은 스스로 끓인다.',
+  '수동머신|세라플러스 PCM': '세라플러스 PCM — 세라믹 히터로 3분 만에 92°C. 포터블에도 "온도"라는 변수를 남겨 둔 쪽.',
+  '수동머신|스타레소 클래식': '스타레소 클래식 — 손으로 20bar까지 짜내는 원조. 팔뚝이 그라인더보다 중요했던 시대의 물건.',
+  '수동머신|스타레소 미니': '스타레소 미니 — 클래식을 접어 340g. 2026년형은 캡슐만 받으니 분쇄 이야기는 접어 두자.',
+  '수동머신|픽사프레소': '와카코 픽사프레소 — 브랜드 첫 전동. 피코프레소의 진지함에 히터를 얹었다.',
+  '수동머신|카플라노 콤프레소': '카플라노 콤프레소 — 파스칼의 원리로 178g이 9bar를 만든다. 가장 가벼운 "진짜" 에스프레소.',
+  '수동머신|아이카프 카포': '아이카프 카포 K2 — 51mm 바텀리스에 블루투스 앱까지. 휴대용인데 다이얼인을 시킨다.',
+  '수동머신|GO': '플레어 GO — 여섯 개 피벗으로 접히는 레버. 케이스에 넣으면 1.67kg, 펴면 6~9bar 존.',
+  '수동머신|미라지': '스타레소 미라지 — 3세대째 접이식 스탠드. 캡슐과 분쇄를 모두 받는 팔방미인.',
   '수동머신|NEO': '플레어 NEO — 입문용이라는 말이 무색하게 58mm 계열의 문을 활짝 열어 둔다.',
   '수동머신|2GO': '플레어 2GO — 들고 다니는 에스프레소. 캠핑의 품격.',
   '수동머신|로봇': '카페랫 로봇 — 팔 힘으로 9bar를 만드는 순수함. 전기 없이도 진지하다.',
@@ -8252,7 +8273,7 @@ const GEAR_WIT_BY_CAT = {
   '드리퍼': '한 줄로 정리되는 드리퍼. 결국 중요한 건 드리퍼보다 붓는 손.',
   '침출장비': '밸브 하나로 커피의 성격이 바뀐다. 닫으면 침출, 열면 드립.',
   '그라인더': '분쇄도 하나로 맛이 바뀐다는 걸 아는 사람의 장비.',
-  '수동머신': '전기 없이 9bar를 만드는 낭만. 팔이 아플수록 샷이 진해진다.',
+  '수동머신': '전기 없이 9bar를 만드는 낭만, 혹은 배터리로 물을 끓이는 포터블. 팔이 아프거나 짐이 가벼울수록 샷이 진해진다.',
   '바스켓': '바스켓 하나로 추출이 달라진다 — 구멍의 세계는 생각보다 깊다.',
   '저울': '0.1g의 차이를 기록하는 물건. 커피는 결국 숫자와 취향 사이.',
   '*': '이름만 들어도 물길이 그려지는 장비. 결국 중요한 건 장비보다 손.'
@@ -8730,8 +8751,9 @@ function setRecipeGearValue(name, opts){
 }
 /* ---------------- 레시피 시트 음용 방식 (핫 / 아이스) ---------------- */
 /* #recipeModal 의 도징·총수량·얼음 칸 위 토글. 핫이면 얼음은 0g으로 저장되고 입력칸도 잠긴다.
-   에스프레소는 아이스를 고르면 🧊 칠링볼이 자동으로 켜지고 얼음 없이(0g) 추출량을 약 90%로 응축한다. */
-const ESP_ICE_YIELD_RATIO = 0.9;   /* 1:2.0 37g → 1:1.8 약 33g */
+   에스프레소는 아이스를 고르면 🧊 칠링볼이 자동으로 켜지고 얼음 없이(0g) 냉각한다.
+   칠링볼은 추출이 끝난 뒤 식히는 도구라 얼음처럼 녹아 희석되지 않으므로,
+   추출량은 핫과 똑같이 100% 그대로 둔다 (90% 응축 없음). */
 function isEspSheet(){
   const m = $('#recipeModal');
   return !!(m && m.classList.contains('espresso'));
@@ -8739,11 +8761,6 @@ function isEspSheet(){
 function espChillingBallOn(){
   const cb = $('#rEspChillingBall');
   return !!(cb && cb.checked);
-}
-function espIceYieldFor(hotVal){
-  const w = parseNumStrict(hotVal);
-  if (!isFinite(w) || w <= 0) return null;
-  return Math.round(w * ESP_ICE_YIELD_RATIO);
 }
 function renderEspChillingBall(){
   const wrap = $('#rEspChillingWrap'), cb = $('#rEspChillingBall'), hint = $('#rEspChillingHint');
@@ -8757,7 +8774,7 @@ function renderEspChillingBall(){
   wrap.classList.toggle('on', ice && cb.checked);
   wrap.classList.toggle('off', !ice);
   if (hint) hint.textContent = ice
-    ? (cb.checked ? '추출량을 약 90%로 줄이고 얼음은 넣지 않습니다 (0g)' : '끄면 얼음 g을 직접 넣을 수 있습니다')
+    ? (cb.checked ? '얼음 없이 볼로 식힙니다 · 추출량은 핫과 같습니다 (얼음 0g)' : '끄면 얼음 g을 직접 넣을 수 있습니다')
     : '아이스 (Ice)를 고르면 자동으로 켜집니다';
 }
 function recipeDrinkMode(){
@@ -8776,14 +8793,14 @@ function setRecipeDrinkModeButtons(mode){
   const hint = $('#rDrinkModeHint');
   if (hint) hint.textContent = (mode === 'ice')
     ? (isEspSheet()
-      ? '아이스 — 🧊 칠링볼로 식히고 추출량을 약 90%로 줄입니다 (얼음 0g)'
+      ? '아이스 — 🧊 칠링볼로 식히고 추출량은 그대로 둡니다 (얼음 0g)'
       : '아이스 — 총액량을 온수 60% + 얼음 40%로 나눠 붓습니다')
     : '핫 — 얼음 0g으로 저장됩니다';
   const wl = $('#rWaterLabel');
-  if (wl) wl.textContent = (mode === 'ice' && isEspSheet() && espChillingBallOn()) ? '추출량 g (아이스 응축)' : '총수량 g (물)';
+  if (wl) wl.textContent = (mode === 'ice' && isEspSheet() && espChillingBallOn()) ? '추출량 g' : '총수량 g (물)';
 }
 /* 핫 → 얼음 칸을 잠그고 0으로. 아이스 → 다시 열고 값 복원/기본 60:40.
-   에스프레소는 아이스에서 칠링볼 ON · 얼음 0g · 추출량 90% 응축 (핫으로 돌리면 추출량 복원) */
+   에스프레소는 아이스에서 칠링볼 ON · 얼음 0g — 추출량은 핫과 같은 값 그대로 (볼은 희석하지 않는다) */
 function setRecipeDrinkMode(mode, opts){
   opts = opts || {};
   const ice = $('#rIce');
@@ -8797,25 +8814,14 @@ function setRecipeDrinkMode(mode, opts){
     if (isFinite(cur) && cur > 0) ice.dataset.prevIce = String(cur);
     ice.value = '0';
     ice.disabled = true;
-    if (esp && water){
-      /* 아이스에서 줄였던 추출량을 핫 기준(1:2)으로 되돌린다 */
-      const base = parseNumStrict(water.dataset.hotWater);
-      const dose = parseNumStrict(($('#rDose') || {}).value);
-      if (isFinite(base) && base > 0) water.value = String(base);
-      else if (isFinite(dose) && dose > 0) water.value = String(Math.round(dose * 2 * 10) / 10);
-      delete water.dataset.hotWater;
-    }
+    /* 추출량은 건드리지 않는다 — 핫/아이스가 같은 추출량을 쓴다 */
+    if (water && water.dataset) delete water.dataset.hotWater;
     if (cb) cb.checked = false;
     setRecipeDrinkModeButtons('hot');
   } else {
     if (esp && water){
-      /* 핫 기준 추출량을 기억해 두고 90%로 응축 — 칠링볼은 얼음을 녹이지 않는다 */
-      if (water.dataset.hotWater == null){
-        const cur = parseNumStrict(water.value);
-        if (isFinite(cur) && cur > 0) water.dataset.hotWater = String(cur);
-      }
-      const yielded = espIceYieldFor(water.dataset.hotWater);
-      if (yielded != null) water.value = String(yielded);
+      /* 에스프레소 아이스 + 칠링볼: 얼음을 넣지 않고(0g) 볼로 식힌다. 추출량은 핫과 동일하게 유지 */
+      if (water.dataset) delete water.dataset.hotWater;
       if (cb) cb.checked = true;
       ice.value = '0';
       ice.disabled = true;
@@ -8850,11 +8856,8 @@ function initRecipeDrinkMode(iceVal, opts){
     ice.disabled = true;
     setRecipeDrinkModeButtons('ice');
     if (cb) cb.checked = true;
-    /* 저장된 추출량은 이미 90% 응축값 — 핫으로 돌릴 때 쓸 기준을 도징(1:2)으로 잡아 둔다 */
-    if (water){
-      const dose = parseNumStrict(($('#rDose') || {}).value);
-      if (isFinite(dose) && dose > 0) water.dataset.hotWater = String(Math.round(dose * 2 * 10) / 10);
-    }
+    /* 저장된 추출량을 그대로 쓴다 — 칠링볼은 얼음을 녹이지 않아 희석이 없다 */
+    if (water && water.dataset) delete water.dataset.hotWater;
   } else if (isFinite(v) && v > 0){
     ice.disabled = false;
     ice.value = String(v);
@@ -10182,24 +10185,24 @@ function fillRecipeSheetFromRecommendation(){
        분쇄·샷 시간은 지금 값을 그대로 둔다 (기기마다 다름). */
     const temp = recEspressoTemp(rec.roast.key);
     const dose = (isFinite(doseNow) && doseNow > 0) ? doseNow : 18.5;
-    const hotWater = Math.round(dose * 2 * 10) / 10;
+    const water = Math.round(dose * 2 * 10) / 10;
     const iceEsp = (mode === 'ice');
-    /* 아이스(에스프레소)는 얼음을 넣지 않고 🧊 칠링볼로 냉각 — 추출량을 핫의 90%로 응축한다 */
-    const water = (iceEsp && espIceYieldFor(hotWater)) ? espIceYieldFor(hotWater) : hotWater;
+    /* 아이스(에스프레소)는 얼음을 넣지 않고 🧊 칠링볼로 식힌다 — 희석이 없으므로 추출량은 1:2 그대로 */
     setv('#rTemp', temp);
     setv('#rDose', dose);
     setv('#rWater', water);
     if (iceEsp){
       const cb = $('#rEspChillingBall'); if (cb) cb.checked = true;
       const ie = $('#rIce'); if (ie){ ie.value = '0'; ie.disabled = true; }
-      if ($('#rWater') && $('#rWater').dataset) $('#rWater').dataset.hotWater = String(hotWater);
+      if ($('#rWater') && $('#rWater').dataset) delete $('#rWater').dataset.hotWater;
       setRecipeDrinkModeButtons('ice');
       renderEspChillingBall();
     } else {
       const cb = $('#rEspChillingBall'); if (cb) cb.checked = false;
       renderEspChillingBall();
     }
-    setv('#rMemo', '추천 · ' + rec.roast.label + ' → ' + temp + '℃ · ' + (iceEsp ? '1:1.8 아이스 칠링볼' : '1:2') + ' (' + dose + 'g → ' + water + 'g)'
+    setv('#rMemo', '추천 · ' + rec.roast.label + ' → ' + temp + '℃ · 1:2 (' + dose + 'g → ' + water + 'g)'
+      + (iceEsp ? ' · 🧊 칠링볼(얼음 0g, 추출량 유지)' : '')
       + (bean ? ' · ' + bean.name : ' · 원두 미선택 — 배전도 기준'));
     if (explain){ explain.innerHTML = ''; explain.classList.add('hidden'); }
     updateRecipeSummary();
@@ -10595,24 +10598,16 @@ function bindEvents(){
   });
   const rIceInput = $('#rIce');
   if (rIceInput) rIceInput.addEventListener('input', syncRecipeDrinkModeFromIce);
-  /* 🧊 칠링볼 — 에스프레소 아이스에서만 동작. 켜면 얼음 0g · 추출량 90%, 끄면 핫 추출량 복원 + 얼음칸 열림 */
+  /* 🧊 칠링볼 — 에스프레소 아이스에서만 동작. 켜면 얼음 0g으로 볼 냉각, 끄면 얼음칸 열림.
+     추출량은 켜고 끄는 것과 무관하게 그대로 — 볼은 추출 후 냉각이라 희석이 없다 */
   const rChill = $('#rEspChillingBall');
   if (rChill) rChill.addEventListener('change', function(){
     const water = $('#rWater');
     if (isEspSheet() && water){
+      if (water.dataset) delete water.dataset.hotWater;
       if (rChill.checked){
-        if (water.dataset && water.dataset.hotWater == null){
-          const cur = parseNumStrict(water.value);
-          if (isFinite(cur) && cur > 0) water.dataset.hotWater = String(cur);
-        }
-        const y = espIceYieldFor(water.dataset ? water.dataset.hotWater : water.value);
-        if (y != null) water.value = String(y);
         if (rIceInput){ rIceInput.value = '0'; rIceInput.disabled = true; }
-      } else {
-        const base = parseNumStrict(water.dataset ? water.dataset.hotWater : '');
-        if (isFinite(base) && base > 0) water.value = String(base);
-        if (rIceInput) rIceInput.disabled = false;
-      }
+      } else if (rIceInput) rIceInput.disabled = false;
     }
     renderEspChillingBall();
     setRecipeDrinkModeButtons(recipeDrinkMode());
