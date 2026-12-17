@@ -13116,7 +13116,12 @@ function recImmersionForDripper(dripperName){
     if (!(cat === '도구' || gearTabForCat(cat) === '도구')) return false;
     return /스위치|switch|밸브|valve|델타|delta/i.test(name);
   });
-  const toolSame = tools.filter(function(g){ return recDripperProfile(g.name).key === base.key; })[0];
+  const toolSame = tools.filter(function(g){ return recDripperProfile(g.name).key === base.key; })[0]
+    || (base.key === 'vector' ? tools.filter(function(g){
+      /* 이름에 '스위치'만 쓴 범용 표기 — 다른 브랜드 명칭(하리오·V60·GINA… )이 없을 때만 백터의 델타 스위치로 본다 */
+      const n = String(g.name || '').toLowerCase();
+      return recDripperProfile(g.name).key === 'switch' && !/하리오|hario|v60|gina|지나|고트|클레버|clever|에어로|프렌치/.test(n);
+    })[0] : null);
   if (toolSame) return String(toolSame.name).trim();
   /* 3) 등록된 부품이 없어도 이 드리퍼가 기본으로 쓰는 밸브 부품 이름으로 채운다
      (2026-12-18 마스터 제보: 침출 장비를 따로 등록하지 않아 칸이 '선택 안 함'으로 남았다). */
