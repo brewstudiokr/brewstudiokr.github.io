@@ -2180,7 +2180,7 @@ function defaultPrefs(){
     flow:4, flowPour:4, flowEsp:1.4, virtual:true, parseMode:'auto',
     beanId:null, recipeId:null, pourRecipeId:null, espRecipeId:null, mode:'pour',
     layout:'auto', sound:true, autoTare:true, espAutoStart:true, waterName:'', waterTds:'',
-    seedClearedV1:false
+    seedClearedV1:false, immersionGearV1:false
   };
 }
 
@@ -2236,6 +2236,14 @@ function loadDB(){
   }
   if (!DB.beans.length) DB.beans = clone(DEFAULT_BEANS);
   if (!DB.gear.length) DB.gear = clone(DEFAULT_GEAR);
+  /* 2026-12-17 '침출 장비' 카테고리 신설 — 이미 쓰던 기기에는 기본 침출 장비 4종만 한 번 채워 넣는다
+     (기존 장비·원두·기록은 건드리지 않는다). */
+  if (!DB.prefs.immersionGearV1){
+    if (!DB.gear.some(function(g){ return g.cat === '침출 장비'; })){
+      DEFAULT_GEAR.filter(function(g){ return g.cat === '침출 장비'; }).forEach(function(g){ DB.gear.push(clone(g)); });
+    }
+    DB.prefs.immersionGearV1 = true;
+  }
   /* 예전 버전의 단일 recipeId → 모드별로 이관 */
   if (!DB.prefs.pourRecipeId && DB.prefs.recipeId){
     const oldR = recipeById(DB.prefs.recipeId);
