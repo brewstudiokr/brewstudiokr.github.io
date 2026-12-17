@@ -12412,7 +12412,7 @@ function recGrindChartHtml(rec){
   }).join('');
   const active = rows.filter(function(r){ return r.key === activeKey && r.known; })[0];
   const extra = active
-    ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + escapeHtml(g.value + ' ' + (g.unit || '')) + ' (' + escapeHtml(active.label + ' ' + active.range) + ')</small>'
+    ? '<small id="recGrindChartPick">목표 ' + rec.um + 'μm → ' + escapeHtml((g.unit || '') + ' ' + g.value) + ' (' + escapeHtml(active.label + ' ' + active.range) + ')</small>'
     : '<small id="recGrindChartPick" class="unknown">목표 ' + rec.um + 'μm — 이 단계는 분쇄도표 미확인, 목표 μm에 맞춰 조정</small>';
   return '<div class="rec-note rec-grind-chart" id="recGrindTable">'
     + '<b>그라인더 분쇄도표</b> <span class="rgc-unit">' + escapeHtml(g.unit || '') + ' 기준 · 추출 7단계</span>'
