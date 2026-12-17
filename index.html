@@ -8674,6 +8674,16 @@ function beanSheetIdentity(){
   if (pick === 'none') return { brand: null, iso: '' };
   if (item && item.kind === 'blend') return { brand: brandMarkFor(item.brand || item.major), iso: '' };
   if (item && item.kind === 'origin') return { brand: null, iso: item.iso || '' };
+  /* 직접 입력 — 고른 대분류(로스터리/나라)를 먼저 따른다. 이름은 그다음. */
+  const majorVal = ($('#bMajor') && $('#bMajor').value) || '';
+  if (beanSheet.src === 'brand' && majorVal){
+    const byMajor = brandMarkFor(majorVal);
+    if (byMajor) return { brand: byMajor, iso: '' };
+  }
+  if (beanSheet.src === 'origin' && majorVal){
+    const iso = isoForCountry(majorVal);
+    if (iso) return { brand: null, iso: iso };
+  }
   const name = ($('#bName') && $('#bName').value) || '';
   const brand = brandMarkFor(name);
   if (brand) return { brand: brand, iso: '' };
@@ -12530,6 +12540,7 @@ function bindEvents(){
     renderBeanSheetOptions();
     renderBeanDesc(null);
     renderProcessPick(null);
+    renderBeanPeek();
   });
   if ($('#bSearch')) $('#bSearch').addEventListener('input', function(){ renderBeanSearchHits($('#bSearch').value); });
   if ($('#bSearchHits')) $('#bSearchHits').addEventListener('click', function(e){
@@ -12537,7 +12548,9 @@ function bindEvents(){
     if (!b) return;
     applyBeanDbItem(BeanDB.byId[b.getAttribute('data-bhit')]);
   });
-  if ($('#bMajor')) $('#bMajor').addEventListener('change', function(){ renderBeanMediumOptions(); });
+  if ($('#bMajor')) $('#bMajor').addEventListener('change', function(){ renderBeanMediumOptions(); renderBeanPeek(); });
+  if ($('#bName')) $('#bName').addEventListener('input', function(){ renderBeanPeek(); });
+  if ($('#bCountryText')) $('#bCountryText').addEventListener('input', function(){ renderBeanPeek(); });
   if ($('#bMedium')) $('#bMedium').addEventListener('change', function(){ renderBeanMinorOptions(); });
   if ($('#bMinor')) $('#bMinor').addEventListener('change', function(){
     const it = BeanDB.byId[$('#bMinor').value];
