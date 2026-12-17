@@ -1064,6 +1064,81 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .gear-cat.db{color:var(--green);background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3)}
 .gear-empty{padding:30px 10px;line-height:1.8}
 .gear-empty b{color:var(--green)}
+/* 썸네일 그림이 박스 테두리에 바짝 붙지 않게 6px 여백 — 안쪽에 깔끔히 들어간다 */
+.gear-thumb img{padding:6px;box-sizing:border-box}
+.thumb-media{padding:6px;box-sizing:border-box}
+
+/* ===== 원두 / 물 — 장비 등록과 같은 카드 구도 + 국기 · 브랜드 마크 썸네일 ===== */
+.seg.gear-tabs.bean-tabs{grid-template-columns:repeat(2,1fr)}
+.seg.gear-tabs.bean-tabs button{min-height:48px}
+.bean-thumb{flex:none;width:76px;height:76px;border-radius:14px;border:1px solid var(--line-soft);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bean-thumb svg{display:block}
+.bean-thumb svg.flag-img{width:66px;height:auto;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.bean-thumb svg.mark-img{width:100%;height:100%}
+.bean-thumb .bean-iso{font-size:15px;font-weight:900;letter-spacing:.06em;color:var(--muted)}
+.bean-thumb .bean-dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7A5438,#2C1D14);box-shadow:inset 0 -4px 7px rgba(0,0,0,.55)}
+.gear-list .item .nm-row{display:flex;align-items:center;gap:5px;min-width:0}
+.degas-line{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;border-radius:999px;padding:2.5px 8px;margin-top:6px;letter-spacing:-.01em;white-space:nowrap;max-width:100%}
+.degas-line.wait{color:#FCD34D;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.32)}
+.degas-line.done{color:#86EFAC;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.34)}
+.degas-line.fresh{color:#93C5FD;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.32)}
+.degas-line.off{color:var(--dim);background:var(--surface2);border:1px solid var(--line-soft);font-weight:700}
+.degas-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.075);margin-top:6px;overflow:hidden}
+.degas-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D97706,#FCD34D)}
+.degas-bar.done i{background:linear-gradient(90deg,#15803D,#4ADE80)}
+.degas-banner{margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.09);color:#BBF7D0;font-size:12px;line-height:1.55}
+.degas-banner[hidden]{display:none}
+.degas-banner b{color:#fff}
+.degas-banner .db-row{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.degas-banner .db-pill{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45);color:#DCFCE7}
+.water-notes{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.water-min{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.water-min span{font-size:10px;line-height:1.3;color:var(--muted);background:#111113;border:1px solid var(--line-soft);border-radius:6px;padding:2px 5px;white-space:nowrap}
+.water-min b{color:var(--dim);font-weight:700;margin-right:2px}
+.water-use{font-size:9.5px;font-weight:800;color:#04140A;background:var(--green);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.degas-preview{border:1px solid rgba(34,197,94,.32);border-radius:12px;background:rgba(34,197,94,.05);padding:9px 11px;font-size:11.5px;line-height:1.55;color:#A7F3D0}
+.degas-preview[hidden]{display:none}
+.degas-preview .dp-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800;color:#DCFCE7}
+.degas-preview .dp-sub{color:var(--dim);margin-top:3px}
+.degas-chips{display:flex;flex-wrap:wrap;gap:5px}
+.degas-chip{font-size:11px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;line-height:1.2}
+.degas-chip.on{color:#04140A;background:var(--green);border-color:var(--green)}
+.degas-toggle{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);font-size:12.5px;font-weight:700;color:var(--text);line-height:1.35}
+.degas-toggle input{width:18px;height:18px;accent-color:var(--green);flex:none;margin-top:1px}
+.degas-toggle small{display:block;font-size:10.5px;font-weight:600;color:var(--dim);margin-top:2px}
+/* 배전도 8단계 — 원두 색 스와치(마스터 색상표) + Agtron(#) 선택 리스트 */
+.roast-list{display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;padding:6px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface2);-webkit-overflow-scrolling:touch}
+.roast-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:6px 8px;color:var(--text);line-height:1.25}
+.roast-item:active{background:rgba(255,255,255,.04)}
+.roast-item.on{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.1)}
+.ri-bean{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 -3px 5px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);position:relative}
+.ri-bean::after{content:"";position:absolute;left:50%;top:12%;width:2px;height:76%;transform:translateX(-50%);border-radius:2px;background:rgba(0,0,0,.38)}
+.ri-main{flex:1;min-width:0}
+.ri-main b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.ri-main b i{font-style:normal;color:var(--green);font-weight:900;margin-left:3px}
+.ri-sub{display:block;font-size:10.5px;color:var(--dim);margin-top:1px}
+.ri-chk{flex:none;width:16px;height:16px;border-radius:5px;border:1px solid var(--line);font-size:10px;line-height:14px;text-align:center;color:transparent}
+.roast-item.on .ri-chk{background:var(--green);border-color:var(--green);color:#04140A}
+.roast-note{font-size:11px;line-height:1.5;color:var(--dim);margin-top:6px}
+.roast-note b{color:#A7F3D0}
+.roast-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px 2px 5px;margin-top:5px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);white-space:nowrap}
+.roast-chip .rc-dot{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 -2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.15)}
+.bean-manual[hidden]{display:none}
+.bean-manual{border:1px dashed var(--line);border-radius:12px;padding:9px 10px;background:rgba(255,255,255,.02)}
+.bm-title{font-size:10.5px;color:var(--dim);margin-bottom:6px;letter-spacing:-.01em}
+.bm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bm-grid input:nth-child(1){grid-column:1/-1}
+.bean-peek{display:flex;align-items:center;gap:10px}
+.bean-peek .bean-thumb{width:56px;height:56px;border-radius:12px}
+.bean-peek .bean-thumb svg.flag-img{width:48px}
+.bean-peek .bp-text{font-size:11px;color:var(--dim);line-height:1.4}
+.roast-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:5px;min-width:0}
+.roast-row .roast-chip{margin-top:0;flex:none}
+.roast-taste{font-size:10.5px;color:var(--dim);line-height:1.3}
+.bean-bell svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.bean-bell.on{color:var(--amber)}
+.bean-bell.on svg{opacity:1}
+.roast-list{max-height:236px}
 
 /* 장비 등록 시트 — 대분류 → 중분류 → 소분류 */
 .gdb-pick{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface2)}
@@ -1730,26 +1805,18 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
     <section class="view" id="view-beans">
       <div class="legacy-wrap">
         <div class="card tight">
-          <div class="row-between mb4">
-            <span class="card-title" style="margin:0">원두 <span class="count" id="beanCount">0</span></span>
-            <button class="linkish" id="btnAddBean" type="button">+ 추가</button>
+          <div class="gear-head">
+            <span class="card-title" id="beanTitle">원두 / 물 <span class="count" id="beanCount">0</span></span>
+            <span class="spacer"></span>
+            <button class="gear-add" id="btnAddBean" type="button">+ 추가</button>
           </div>
-          <div id="beanList"></div>
-        </div>
-
-        <div class="card tight">
-          <div class="card-title">물</div>
-          <div class="stack">
-            <div>
-              <label class="field">사용하는 물</label>
-              <input class="input" id="waterName" placeholder="예: 아쿠아코드 / 생수 / 정수">
-            </div>
-            <div>
-              <label class="field">TDS (ppm, 선택)</label>
-              <input class="input" id="waterTds" type="number" inputmode="decimal" placeholder="예: 80">
-            </div>
+          <div class="seg gear-tabs bean-tabs" id="beanTabs" role="tablist" aria-label="원두 · 물 분류">
+            <button type="button" role="tab" data-btab="원두" aria-selected="true" class="on">원두<span class="gt-sub">Bean</span></button>
+            <button type="button" role="tab" data-btab="물" aria-selected="false">물<span class="gt-sub">Water</span></button>
           </div>
-          <div class="hint" style="margin-top:8px">원두와 물 정보는 이 기기에 저장됩니다.</div>
+          <div class="rb-tab-note" id="beanTabNote"></div>
+          <div class="degas-banner" id="degasBanner" hidden></div>
+          <div class="gear-list" id="beanList"></div>
         </div>
 
         <div class="card tight">
@@ -1888,40 +1955,169 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
   </div>
 </div>
 
-<!-- ================= BEAN SHEET ================= -->
+<!-- ================= BEAN SHEET (산지 / 로스터리·브랜드 → 디게싱 알람) ================= -->
 <div class="modal" id="beanModal">
-  <div class="sheet">
+  <div class="sheet gear-sheet">
     <div class="sheet-head">
-      <h2>원두 추가</h2>
+      <h2 id="beanSheetTitle">원두 추가</h2>
       <button class="btn iconbtn ghost" id="btnBeanClose" type="button">✕</button>
     </div>
     <div class="stack">
-      <div>
-        <label class="field">이름</label>
-        <input class="input" id="bName" placeholder="예: #18 케냐 키린야가 AA">
-      </div>
-      <div class="grid2">
-        <div>
-          <label class="field">배전도</label>
-          <input class="input" id="bRoast" placeholder="시티 / 풀시티">
-        </div>
-        <div>
-          <label class="field">가공법</label>
-          <input class="input" id="bProcess" placeholder="워시드 / 내추럴 / 디카페인">
-        </div>
+      <div class="seg seg2" id="beanSrcTabs" role="group" aria-label="원두 DB 갈래">
+        <button type="button" data-bsrc="origin" class="on" aria-pressed="true">산지 원두 · 국기</button>
+        <button type="button" data-bsrc="brand" aria-pressed="false">로스터리 · 브랜드</button>
       </div>
       <div>
-        <label class="field">로스팅 날짜</label>
-        <input class="input" id="bDate" type="date">
+        <label class="field">DB에서 찾기 <span class="hint">국가·지역·농장 / 로스터리·블렌드</span></label>
+        <input class="input" id="bSearch" type="search" placeholder="예: 구지, 게이샤, 프릳츠, 올드독, 스타벅스" autocomplete="off" enterkeyhint="search">
+        <div class="gdb-hits" id="bSearchHits" hidden></div>
+        <div class="gdb-dbstate" id="bDbState">원두 DB 불러오는 중…</div>
+      </div>
+      <div class="gdb-pick">
+        <div>
+          <label class="field"><span class="gdb-lv">대분류</span><span id="bLv1">국가</span></label>
+          <select class="input" id="bMajor" aria-label="대분류 (국가 · 로스터리)"></select>
+        </div>
+        <div>
+          <label class="field"><span class="gdb-lv">중분류</span><span id="bLv2">지역</span></label>
+          <select class="input" id="bMedium" aria-label="중분류 (지역 · 배전도)"></select>
+        </div>
+        <div>
+          <label class="field"><span class="gdb-lv">소분류</span><span id="bLv3">농장 · 지역 대표</span></label>
+          <select class="input" id="bMinor" aria-label="소분류 (농장 · 블렌드)"></select>
+        </div>
+        <div>
+          <label class="field"><span class="gdb-lv">공정</span>가공방식</label>
+          <select class="input" id="bProcessPick" aria-label="가공방식"></select>
+        </div>
+      </div>
+      <div class="bean-manual" id="bManual">
+        <div class="bm-title">직접 입력 — DB에 없는 나라 · 지역 · 농장도 여기에</div>
+        <div class="bm-grid">
+          <input class="input" id="bCountryText" list="countryList" placeholder="나라 (예: 케냐)" aria-label="나라 직접 입력">
+          <input class="input" id="bRegionText" placeholder="지역 (예: 니에리)" aria-label="지역 직접 입력">
+          <input class="input" id="bFarmText" placeholder="농장 (예: 키린야가)" aria-label="농장 직접 입력">
+        </div>
+      </div>
+      <div class="gdb-desc" id="bDbDesc" hidden>
+        <div class="gdb-desc-head"><span class="gdb-desc-name" id="bDbName"></span><span class="gdb-desc-series" id="bDbSeries"></span></div>
+        <p class="gdb-wit" id="bDbWit"></p>
+        <div class="gdb-specs" id="bDbSpecs"></div>
+      </div>
+      <div class="bean-peek" id="bPeek" aria-hidden="true"></div>
+      <div>
+        <label class="field">이름 <span class="hint">비우고 저장하면 나라·지역·농장으로 만들어 줍니다</span></label>
+        <input class="input" id="bName" placeholder="예: 케냐 니에리 키린야가 · 프릳츠 올드독">
+      </div>
+      <div>
+        <label class="field">배전도 <span class="hint">8단계 · Agtron #</span></label>
+        <div class="roast-list" id="bRoastChips" role="radiogroup" aria-label="배전도 8단계 (Agtron)"></div>
+        <input type="hidden" id="bRoast">
+        <input type="hidden" id="bAgtron">
+        <div class="roast-note" id="bRoastNote"></div>
+      </div>
+      <div>
+        <label class="field">가공법 <span class="hint">고르거나 직접 입력</span></label>
+        <input class="input" id="bProcess" list="processList" placeholder="워시드 / 내추럴 / 허니 / 디카페인">
+      </div>
+      <div>
+        <label class="field">썸네일 <span class="hint">국기 / 브랜드 마크</span></label>
+        <select class="input" id="bFlagPick" aria-label="썸네일 국기 · 브랜드"></select>
       </div>
       <div>
         <label class="field">컵 노트</label>
         <input class="input" id="bNotes" placeholder="예: 베리, 꿀, 크림 바디">
       </div>
+      <div class="grid2">
+        <div>
+          <label class="field">로스팅일</label>
+          <input class="input" id="bDate" type="date">
+        </div>
+        <div>
+          <label class="field">권장 디게싱 <span class="hint">일</span></label>
+          <input class="input" id="bDegasDays" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="자동 (배전도)">
+        </div>
+      </div>
+      <div class="degas-chips" id="bDegasChips"></div>
+      <div class="degas-preview" id="bDegasPreview" hidden></div>
+      <label class="degas-toggle" for="bDegasAlarm">
+        <input type="checkbox" id="bDegasAlarm">
+        <span>디게싱 완료 알람 받기<small>완료일·하루 전에 앱 알림(토스트)과 웹 알림으로 알려 드립니다</small></span>
+      </label>
+      <div class="hint" id="bAlarmHint">알람을 켜면 완료일을 앱이 기억하고, 앱을 열 때 완료·임박 원두를 알려 드립니다.</div>
     </div>
     <div class="sheet-foot">
       <button class="btn ghost" id="btnBeanCancel" type="button">취소</button>
       <button class="btn primary" id="btnBeanSave" type="button">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WATER SHEET (시판 생수 / 조합 기준수) ================= -->
+<div class="modal" id="waterModal">
+  <div class="sheet gear-sheet">
+    <div class="sheet-head">
+      <h2 id="waterSheetTitle">물 추가</h2>
+      <button class="btn iconbtn ghost" id="btnWaterClose" type="button">✕</button>
+    </div>
+    <div class="stack">
+      <div>
+        <label class="field">DB에서 찾기 <span class="hint">생수 · 조합 기준수</span></label>
+        <input class="input" id="wSearch" type="search" placeholder="예: 삼다수, 에비앙, 볼빅, Third Wave" autocomplete="off" enterkeyhint="search">
+        <div class="gdb-hits" id="wSearchHits" hidden></div>
+        <div class="gdb-dbstate" id="wDbState">물 DB 불러오는 중…</div>
+      </div>
+      <div class="gdb-pick">
+        <div>
+          <label class="field"><span class="gdb-lv">대분류</span>갈래</label>
+          <select class="input" id="wMajor" aria-label="대분류 (갈래)"></select>
+        </div>
+        <div>
+          <label class="field"><span class="gdb-lv">중분류</span>제조사</label>
+          <select class="input" id="wBrand" aria-label="중분류 (제조사)"></select>
+        </div>
+        <div>
+          <label class="field"><span class="gdb-lv">소분류</span>제품</label>
+          <select class="input" id="wMinor" aria-label="소분류 (제품)"></select>
+        </div>
+      </div>
+      <div class="gdb-desc" id="wDbDesc" hidden>
+        <div class="gdb-desc-head"><span class="gdb-desc-name" id="wDbName"></span><span class="gdb-desc-series" id="wDbSeries"></span></div>
+        <p class="gdb-wit" id="wDbWit"></p>
+        <div class="gdb-specs" id="wDbSpecs"></div>
+      </div>
+      <div>
+        <label class="field">이름 <span class="hint">직접 입력 — DB에 없는 물도 여기에</span></label>
+        <input class="input" id="wName" placeholder="예: 제주 삼다수 / 정제수 50 + 에비앙 50">
+      </div>
+      <div>
+        <label class="field">브랜드 · 제조사</label>
+        <input class="input" id="wBrandName" placeholder="예: 광동제약">
+      </div>
+      <div class="grid2">
+        <div><label class="field">TDS (ppm)</label><input class="input" id="wTds" inputmode="decimal" placeholder="예: 35"></div>
+        <div><label class="field">pH</label><input class="input" id="wPh" inputmode="decimal" placeholder="예: 7.8"></div>
+      </div>
+      <div class="grid2">
+        <div><label class="field">Ca (mg/L)</label><input class="input" id="wCa" inputmode="decimal" placeholder="예: 3.0"></div>
+        <div><label class="field">Mg (mg/L)</label><input class="input" id="wMg" inputmode="decimal" placeholder="예: 2.5"></div>
+      </div>
+      <div class="grid2">
+        <div><label class="field">GH (ppm)</label><input class="input" id="wGh" inputmode="decimal" placeholder="예: 20"></div>
+        <div><label class="field">KH (ppm)</label><input class="input" id="wKh" inputmode="decimal" placeholder="예: 25"></div>
+      </div>
+      <div>
+        <label class="field">맛 성향 · 용도</label>
+        <input class="input" id="wNotes" placeholder="예: 부드러운 연수 · 데일리 · 라이트 로스트에 잘 맞음">
+      </div>
+      <label class="degas-toggle" for="wInUse">
+        <input type="checkbox" id="wInUse">
+        <span>지금 사용하는 물로 지정<small>추출 화면·레시피가 이 물을 기준으로 표시됩니다</small></span>
+      </label>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="btnWaterCancel" type="button">취소</button>
+      <button class="btn primary" id="btnWaterSave" type="button">추가</button>
     </div>
   </div>
 </div>
@@ -2210,6 +2406,8 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 </div>
 
 <datalist id="dripperList"></datalist>
+<datalist id="countryList"></datalist>
+<datalist id="processList"><option value="워시드"></option><option value="내추럴"></option><option value="허니"></option><option value="무산소 발효"></option><option value="디카페인"></option><option value="블렌드"></option></datalist>
 <datalist id="immersionList"></datalist>
 <datalist id="grinderList"></datalist>
 <datalist id="machineList"></datalist>
@@ -2357,7 +2555,7 @@ const SCORE_DEFS = [
 /* ---------------------------------------------------------------------
    상태
    --------------------------------------------------------------------- */
-const DB = { beans: [], gear: [], recipes: [], logs: [], prefs: {} };
+const DB = { beans: [], waters: [], gear: [], recipes: [], logs: [], prefs: {} };
 
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 
@@ -2371,9 +2569,10 @@ function defaultPrefs(){
 }
 
 function normalizeDB(raw){
-  const out = { beans:[], gear:[], recipes:[], logs:[], prefs: defaultPrefs() };
+  const out = { beans:[], waters:[], gear:[], recipes:[], logs:[], prefs: defaultPrefs() };
   if (!raw || typeof raw !== 'object') return out;
   if (Array.isArray(raw.beans)) out.beans = raw.beans.filter(function(b){ return b && b.name; });
+  if (Array.isArray(raw.waters)) out.waters = raw.waters.filter(function(w){ return w && w.name; });
   if (Array.isArray(raw.gear)) out.gear = raw.gear.filter(function(g){ return g && g.name; });
   if (Array.isArray(raw.recipes)) out.recipes = raw.recipes.filter(function(r){ return r && r.name && Array.isArray(r.steps); });
   if (Array.isArray(raw.logs)) out.logs = raw.logs.filter(function(l){ return l && l.id; });
@@ -2429,7 +2628,7 @@ function loadDB(){
   if (!raw){ seedDB(); return; }
   try {
     const parsed = normalizeDB(JSON.parse(raw));
-    DB.beans = parsed.beans; DB.gear = parsed.gear; DB.recipes = parsed.recipes;
+    DB.beans = parsed.beans; DB.waters = parsed.waters; DB.gear = parsed.gear; DB.recipes = parsed.recipes;
     DB.logs = parsed.logs; DB.prefs = parsed.prefs;
   } catch (e){ seedDB(); return; }
   if (!DB.prefs.seedClearedV1){
@@ -2437,6 +2636,19 @@ function loadDB(){
     saveDB();
   }
   if (!DB.beans.length) DB.beans = clone(DEFAULT_BEANS);
+  /* 물은 카드 목록으로 관리한다 — 예전 prefs.waterName/Tds 만 있던 기기는 그 값을 물 카드로 옮긴다 */
+  if (!DB.waters.length){
+    const legacyName = String(DB.prefs.waterName || '').trim();
+    const legacyTds = (DB.prefs.waterTds === '' || DB.prefs.waterTds == null) ? '' : String(DB.prefs.waterTds);
+    if (legacyName){
+      DB.waters = [{ id: uid('water'), name: legacyName, brand: '', major: '', origin: '', catalogId: '',
+        tds: legacyTds, ph: '', ca: '', mg: '', gh: '', kh: '',
+        notes: '예전 설정에서 옮긴 물', inUse: true, custom: true }];
+      saveDB();
+    } else {
+      DB.waters = clone(DEFAULT_WATERS);
+    }
+  }
   /* 2026-12-17 정책: 장비는 자동으로 채우지 않는다 — 새 기기는 빈 목록에서 시작하고,
      이미 저장해 둔 장비(DB.gear)는 그대로 유지한다. 기본 장비는 '기본 원두·장비 복원'으로만 넣는다. */
   /* 2026-12-17 '침출 장비' 카테고리 신설 — 이미 장비를 쓰던 기기에만 기본 침출 장비 4종을 한 번 채워 넣는다
@@ -2472,6 +2684,7 @@ function loadDB(){
 
 function seedDB(){
   DB.beans = clone(DEFAULT_BEANS);
+  DB.waters = clone(DEFAULT_WATERS);
   /* 장비는 빈 목록으로 시작 — 사용자가 등록한 것만 보인다 */
   DB.gear = [];
   DB.recipes = clone(SEED_RECIPES);
@@ -7684,37 +7897,1318 @@ function drawOpenLogCharts(){
     drawChart(c, draftChartData(log), { height: 170, live: false, xMin: Math.max(60, Math.ceil((log.duration || 60) / 15) * 15), showBand: false });
   });
 }
-function renderWaterForm(){
-  const wn = $('#waterName'), wt = $('#waterTds');
-  if (wn) wn.value = DB.prefs.waterName || '';
-  if (wt) wt.value = (DB.prefs.waterTds === '' || DB.prefs.waterTds == null) ? '' : DB.prefs.waterTds;
+/* =====================================================================
+   원두 / 물 — 장비 등록(#view-tools)과 같은 구도
+     · 제목 + 총개수 · [+ 추가] · 2분류 탭(원두 / 물) · 카드 목록(#beanList)
+     · 원두 카드 썸네일 76×76 : 싱글오리진은 국기(SVG), 로스터리·브랜드는 브랜드 마크
+     · DB : db/beans_catalog.json(200) + db/roastery_blends_catalog.json(35) + db/water_catalog.json(18)
+     · 디게싱 : 로스팅일 + 권장 일수 → 시작일 ~ 완료일 · D-day 배지 · 완료 알람(토스트·웹알림)
+   ===================================================================== */
+const BEAN_TABS = ['원두', '물'];
+let beanTab = '원두';
+
+/* ---------------- 국기 SVG (60×40) ----------------
+   외부 CDN·이모지 폰트에 기대지 않고 앱 안에 그려 넣는다 — 안드로이드/iOS/PC 어디서나 같은 모양. */
+const FLAG_SVG = {
+  ET: '<rect width="60" height="13.4" fill="#078930"/><rect y="13.4" width="60" height="13.2" fill="#FCDD09"/><rect y="26.6" width="60" height="13.4" fill="#DA121A"/><circle cx="30" cy="20" r="9.6" fill="#0F47AF"/><path d="M30 14.4l1.6 4.4 4.7.1-3.8 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.8-2.8 4.7-.1z" fill="#FCDD09"/>',
+  CO: '<rect width="60" height="20" fill="#FCD116"/><rect y="20" width="60" height="10" fill="#003893"/><rect y="30" width="60" height="10" fill="#CE1126"/>',
+  BR: '<rect width="60" height="40" fill="#009C3B"/><path d="M30 3.6 56.4 20 30 36.4 3.6 20Z" fill="#FFDF00"/><circle cx="30" cy="20" r="8" fill="#002776"/><path d="M22.4 18.4c4.8-2.2 10.4-2.2 15.2 0" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  CR: '<rect width="60" height="6.7" fill="#002B7F"/><rect y="6.7" width="60" height="6.6" fill="#FFFFFF"/><rect y="13.3" width="60" height="13.4" fill="#CE1126"/><rect y="26.7" width="60" height="6.6" fill="#FFFFFF"/><rect y="33.3" width="60" height="6.7" fill="#002B7F"/>',
+  PA: '<rect width="30" height="20" fill="#FFFFFF"/><rect x="30" width="30" height="20" fill="#DA121A"/><rect y="20" width="30" height="20" fill="#005293"/><rect x="30" y="20" width="30" height="20" fill="#FFFFFF"/><path d="M15 7l2 4.6 5 .4-3.8 3.1 1.2 4.9-4.4-2.7-4.4 2.7 1.2-4.9-3.8-3.1 5-.4z" fill="#005293"/><path d="M45 27l2 4.6 5 .4-3.8 3.1 1.2 4.9-4.4-2.7-4.4 2.7 1.2-4.9-3.8-3.1 5-.4z" fill="#DA121A"/>',
+  KE: '<rect width="60" height="13.3" fill="#000000"/><rect y="13.3" width="60" height="1.4" fill="#FFFFFF"/><rect y="14.7" width="60" height="10.6" fill="#BB0000"/><rect y="25.3" width="60" height="1.4" fill="#FFFFFF"/><rect y="26.7" width="60" height="13.3" fill="#006600"/><path d="M30 10.5c3.6 3.6 3.6 14 0 18-3.6-4-3.6-14.4 0-18z" fill="#BB0000" stroke="#FFFFFF" stroke-width="1.1"/>',
+  GT: '<rect width="60" height="40" fill="#4997D0"/><rect x="15" width="30" height="40" fill="#FFFFFF"/><circle cx="30" cy="20" r="6.5" fill="none" stroke="#5C8A45" stroke-width="1.6"/><path d="M27.6 18.2h4.8v4.6h-4.8z" fill="#8AC1E3"/>',
+  HN: '<rect width="60" height="10" fill="#0073CF"/><rect y="10" width="60" height="20" fill="#FFFFFF"/><rect y="30" width="60" height="10" fill="#0073CF"/><circle cx="18" cy="16" r="1.9" fill="#0073CF"/><circle cx="42" cy="16" r="1.9" fill="#0073CF"/><circle cx="30" cy="20" r="1.9" fill="#0073CF"/><circle cx="18" cy="24" r="1.9" fill="#0073CF"/><circle cx="42" cy="24" r="1.9" fill="#0073CF"/>',
+  RW: '<rect width="60" height="20" fill="#00A1DE"/><rect y="20" width="60" height="10" fill="#FAD201"/><rect y="30" width="60" height="10" fill="#20603D"/><circle cx="46" cy="11" r="5" fill="#E5BE01"/>',
+  ID: '<rect width="60" height="20" fill="#CE1126"/><rect y="20" width="60" height="20" fill="#FFFFFF"/>',
+  SV: '<rect width="60" height="13.3" fill="#0F47AF"/><rect y="13.3" width="60" height="13.4" fill="#FFFFFF"/><rect y="26.7" width="60" height="13.3" fill="#0F47AF"/><path d="M27 17.6h6l-3 5.2z" fill="#0F47AF"/>',
+  BO: '<rect width="60" height="13.3" fill="#D52B1E"/><rect y="13.3" width="60" height="13.4" fill="#F9E300"/><rect y="26.7" width="60" height="13.3" fill="#007934"/>',
+  BI: '<rect width="60" height="40" fill="#1EB53A"/><path d="M0 0h60L30 20Z" fill="#CE1126"/><path d="M0 40h60L30 20Z" fill="#CE1126"/><path d="M0 0l60 40M60 0L0 40" stroke="#FFFFFF" stroke-width="7"/><circle cx="30" cy="20" r="8.2" fill="#FFFFFF"/><circle cx="30" cy="17.4" r="1.5" fill="#CE1126"/><circle cx="27" cy="22.4" r="1.5" fill="#CE1126"/><circle cx="33" cy="22.4" r="1.5" fill="#CE1126"/>',
+  YE: '<rect width="60" height="13.3" fill="#CE1126"/><rect y="13.3" width="60" height="13.4" fill="#FFFFFF"/><rect y="26.7" width="60" height="13.3" fill="#000000"/>',
+  NI: '<rect width="60" height="13.3" fill="#0067C6"/><rect y="13.3" width="60" height="13.4" fill="#FFFFFF"/><rect y="26.7" width="60" height="13.3" fill="#0067C6"/><path d="M27 17.8h6l-3 4.8z" fill="#0067C6"/>',
+  PE: '<rect width="20" height="40" fill="#D91023"/><rect x="20" width="20" height="40" fill="#FFFFFF"/><rect x="40" width="20" height="40" fill="#D91023"/>',
+  MX: '<rect width="20" height="40" fill="#006847"/><rect x="20" width="20" height="40" fill="#FFFFFF"/><rect x="40" width="20" height="40" fill="#CE1126"/><path d="M30 16.4c2.6 0 4.4 1.7 4.4 3.7s-1.8 3.6-4.4 3.6-4.4-1.6-4.4-3.6 1.8-3.7 4.4-3.7z" fill="#8B5E3C"/>',
+  TZ: '<rect width="60" height="40" fill="#00A3DD"/><path d="M0 0h60L0 40z" fill="#1EB53A"/><path d="M0 40L60 0" stroke="#FCD116" stroke-width="13"/><path d="M0 40L60 0" stroke="#000000" stroke-width="8"/>',
+  IN: '<rect width="60" height="13.3" fill="#FF9933"/><rect y="13.3" width="60" height="13.4" fill="#FFFFFF"/><rect y="26.7" width="60" height="13.3" fill="#138808"/><circle cx="30" cy="20" r="4.2" fill="none" stroke="#000080" stroke-width="1.4"/><circle cx="30" cy="20" r="7" fill="none" stroke="#000080" stroke-width=".8"/>',
+  CN: '<rect width="60" height="40" fill="#DE2910"/><path d="M12 8l2.2 6.4 6.8.1-5.5 4 2.1 6.5-5.6-4-5.6 4 2.1-6.5-5.5-4 6.8-.1z" fill="#FFDE00"/><circle cx="23" cy="7" r="1.7" fill="#FFDE00"/><circle cx="26.5" cy="10.5" r="1.7" fill="#FFDE00"/><circle cx="26.5" cy="15.5" r="1.7" fill="#FFDE00"/><circle cx="23" cy="19" r="1.7" fill="#FFDE00"/>',
+  US: '<rect width="60" height="40" fill="#FFFFFF"/><g fill="#B22234"><rect width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.31" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.62" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.5" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="6" cy="5" r="1.1"/><circle cx="12" cy="5" r="1.1"/><circle cx="18" cy="5" r="1.1"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="21" cy="9" r="1.1"/><circle cx="6" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="18" cy="13" r="1.1"/><circle cx="9" cy="17" r="1.1"/><circle cx="15" cy="17" r="1.1"/><circle cx="21" cy="17" r="1.1"/></g>',
+  JM: '<rect width="60" height="40" fill="#009B3A"/><path d="M0 0l60 40M60 0L0 40" stroke="#FED100" stroke-width="7"/>',
+  EC: '<rect width="60" height="20" fill="#FFDD00"/><rect y="20" width="60" height="10" fill="#034EA2"/><rect y="30" width="60" height="10" fill="#ED1C24"/><circle cx="30" cy="20" r="4.2" fill="#7A5C3E"/>',
+  TW: '<rect width="60" height="40" fill="#FE0000"/><rect width="30" height="20" fill="#000095"/><circle cx="15" cy="10" r="5.4" fill="#FFFFFF"/><path d="M15 2.4v2.6M15 15v2.6M7.4 10h2.6M20 10h2.6" stroke="#FFFFFF" stroke-width="1.3"/>',
+  PG: '<rect width="60" height="40" fill="#CE1126"/><path d="M60 0v40H0z" fill="#000000"/><g fill="#FFFFFF"><circle cx="40" cy="30" r="1.6"/><circle cx="47" cy="26" r="1.6"/><circle cx="52" cy="32" r="1.6"/><circle cx="44" cy="35" r="1.6"/><circle cx="54" cy="23" r="1.6"/></g><path d="M16 12c5 1 8 4 9 8-3 1-6 0-8-2-2-2-2-4-1-6z" fill="#FCD116"/>'
+};
+
+/* 나라 이름 → ISO 두 글자 (카탈로그 25개국 + 자주 쓰는 산지) */
+const COUNTRY_ISO = {
+  '에티오피아':'ET', '콜롬비아':'CO', '브라질':'BR', '코스타리카':'CR', '파나마':'PA', '케냐':'KE',
+  '과테말라':'GT', '온두라스':'HN', '르완다':'RW', '인도네시아':'ID', '엘살바도르':'SV', '볼리비아':'BO',
+  '부룬디':'BI', '예멘':'YE', '니카라과':'NI', '페루':'PE', '멕시코':'MX', '탄자니아':'TZ', '인도':'IN',
+  '중국':'CN', '미국':'US', '자메이카':'JM', '에콰도르':'EC', '대만':'TW', '파푸아뉴기니':'PG',
+  '베트남':'VN', '태국':'TH', '필리핀':'PH', '호주':'AU', '도미니카공화국':'DO', '아이티':'HT',
+  '쿠바':'CU', '우간다':'UG', '말라위':'MW', '짐바브웨':'ZW', '잠비아':'ZM', '카메룬':'CM', '콩고':'CD'
+};
+/* 긴 이름부터 찾는다 — '인도'가 '인도네시아' 안에서 먼저 걸리지 않게 */
+const COUNTRY_NAMES_LONG_FIRST = Object.keys(COUNTRY_ISO).sort(function(a, b){ return b.length - a.length; });
+
+function isoForCountry(name){
+  const s = String(name == null ? '' : name).replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  const keys = COUNTRY_NAMES_LONG_FIRST;
+  for (let i = 0; i < keys.length; i++){
+    if (s === keys[i] || s.indexOf(keys[i]) >= 0) return COUNTRY_ISO[keys[i]];
+  }
+  const up = s.toUpperCase();
+  if (/^[A-Z]{2}$/.test(up)) return up;
+  return '';
+}
+function countryNameForIso(iso){
+  const code = String(iso || '').toUpperCase();
+  if (!code) return '';
+  const keys = Object.keys(COUNTRY_ISO);
+  for (let i = 0; i < keys.length; i++) if (COUNTRY_ISO[keys[i]] === code) return keys[i];
+  return code;
+}
+function detectCountryFromName(name){
+  const s = String(name || '');
+  if (!s) return '';
+  for (let i = 0; i < COUNTRY_NAMES_LONG_FIRST.length; i++){
+    const k = COUNTRY_NAMES_LONG_FIRST[i];
+    if (s.indexOf(k) >= 0) return COUNTRY_ISO[k];
+  }
+  return '';
+}
+/* 카드 알람 버튼 아이콘 — 이모지 대신 앱 색에 맞춘 얇은 종 */
+const BELL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a5.4 5.4 0 0 0-5.4 5.4c0 3.2-.8 4.6-1.6 5.5-.4.4-.1 1.1.4 1.1h13.2c.5 0 .8-.7.4-1.1-.8-.9-1.6-2.3-1.6-5.5A5.4 5.4 0 0 0 12 3.5z"/><path d="M9.8 17.6a2.3 2.3 0 0 0 4.4 0"/></svg>';
+/* '🇰🇪 케냐' → '케냐' (선택지에는 국기 이모지를 빼고 이름만) */
+function countryLabel(s){
+  return String(s == null ? '' : s).replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim();
+}
+function flagSvg(iso){
+  const code = String(iso || '').toUpperCase();
+  const body = FLAG_SVG[code];
+  if (!body) return '';
+  return '<svg class="flag-img" viewBox="0 0 60 40" role="img" aria-label="국기 ' + escapeHtml(code) + '">' + body + '</svg>';
 }
 
-/* ---------------- 원두 / 장비 ---------------- */
+/* ---------------- 브랜드 마크 (로스터리 · 스타벅스 · 알리 원두) ----------------
+   상표 이미지를 그대로 쓰지 않고, 브랜드별 시그니처 컬러 + 모노그램/심볼로 앱 안에서 그린다. */
+const STARBUCKS_MARK = '<svg class="mark-img" viewBox="0 0 76 76" role="img" aria-label="스타벅스"><rect width="76" height="76" fill="#00704A"/><circle cx="38" cy="38" r="27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><path d="M38 17c4.4 4 6.6 9 6.6 13.6 0 5.6-3 9.6-6.6 13.4-3.6-3.8-6.6-7.8-6.6-13.4C31.4 26 33.6 21 38 17z" fill="#FFFFFF"/><path d="M24.4 31.6c4.2 2.6 7.4 7.4 7.6 13.8-5.4-.6-9.6-4.4-11-9-.6-2 .2-3.4 3.4-4.8z" fill="#FFFFFF"/><path d="M51.6 31.6c-4.2 2.6-7.4 7.4-7.6 13.8 5.4-.6 9.6-4.4 11-9 .6-2-.2-3.4-3.4-4.8z" fill="#FFFFFF"/><path d="M32 40.4c1.9-1.6 10.1-1.6 12 0-1.4 3.4-4 5.4-6 6.6-2-1.2-4.6-3.2-6-6.6z" fill="#00704A"/><circle cx="33.6" cy="33.4" r="1.5" fill="#00704A"/><circle cx="42.4" cy="33.4" r="1.5" fill="#00704A"/></svg>';
+const ALIEXPRESS_MARK = '<svg class="mark-img" viewBox="0 0 76 76" role="img" aria-label="알리익스프레스"><rect width="76" height="76" fill="#FF4747"/><path d="M20 30h36l-4.3 27H24.3z" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/><path d="M29.2 30c0-6.2 3.9-10.4 8.8-10.4S46.8 23.8 46.8 30" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><text x="38" y="50.5" text-anchor="middle" font-size="13.5" font-weight="900" fill="#FFFFFF" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif">Ali</text></svg>';
+const BRAND_MARKS = [
+  { id:'starbucks',  re:/스타벅스|starbucks/i,                  label:'스타벅스',      special:'starbucks' },
+  { id:'aliexpress', re:/알리(익스프레스)?\s*원두|알리|aliexpress/i, label:'알리 원두',   special:'aliexpress' },
+  { id:'terarosa',   re:/테라로사|terarosa/i,                    label:'테라로사',      mono:'TR',  fg:'#F4E8CF', bg:'#1F3D2B' },
+  { id:'fritz',      re:/프릳츠|fritz/i,                         label:'프릳츠',        mono:'F',   fg:'#EFE3CB', bg:'#152B4A' },
+  { id:'momos',      re:/모모스|momos/i,                         label:'모모스커피',    mono:'M',   fg:'#FFFFFF', bg:'#C0282D' },
+  { id:'namusairo',  re:/나무사이로|namusairo/i,                 label:'나무사이로',    mono:'N',   fg:'#EDE3CE', bg:'#2E4A3C' },
+  { id:'anthracite', re:/앤트러사이트|anthracite/i,              label:'앤트러사이트',  mono:'A',   fg:'#EDEDED', bg:'#17181A' },
+  { id:'beanbros',   re:/빈브라더스|bean\s*brothers/i,           label:'빈브라더스',    mono:'BB',  fg:'#F2F2F2', bg:'#1F2A44' },
+  { id:'center',     re:/센터커피|center\s*coffee/i,             label:'센터커피',      mono:'C',   fg:'#FFFFFF', bg:'#2A2A2A' },
+  { id:'libre',      re:/커피리브레|coffee\s*libre/i,            label:'커피리브레',    mono:'CL',  fg:'#F6E7CE', bg:'#7A1F1F' },
+  { id:'felt',       re:/펠트커피|펠트|felt\s*coffee/i,           label:'펠트커피',      mono:'FE',  fg:'#1F1F1F', bg:'#E8B04B' },
+  { id:'180',        re:/180\s*커피|180\s*coffee/i,              label:'180커피로스터스', mono:'180', fg:'#F5F5F5', bg:'#1D3B2A' },
+  { id:'blackup',    re:/블랙업|blackup/i,                       label:'블랙업커피',    mono:'BU',  fg:'#FFFFFF', bg:'#101010' },
+  { id:'lowkey',     re:/로우키|lowkey/i,                        label:'로우키',        mono:'L',   fg:'#F2E9D8', bg:'#3A3A3A' },
+  { id:'deux',       re:/듁스|듀크스|deux/i,                      label:'듁스',          mono:'D',   fg:'#FFFFFF', bg:'#334155' },
+  { id:'elcafe',     re:/엘카페|el\s*cafe/i,                     label:'엘카페',        mono:'EL',  fg:'#FFFFFF', bg:'#4B3A2A' },
+  { id:'standard',   re:/스탠다드|standard/i,                    label:'스탠다드',      mono:'S',   fg:'#111111', bg:'#D9D9D9' }
+];
+const EXTRA_BRANDS = ['starbucks', 'aliexpress'];
+
+function brandMarkFor(name){
+  const s = String(name == null ? '' : name);
+  if (!s) return null;
+  for (let i = 0; i < BRAND_MARKS.length; i++) if (BRAND_MARKS[i].re.test(s)) return BRAND_MARKS[i];
+  return null;
+}
+function brandById(id){
+  for (let i = 0; i < BRAND_MARKS.length; i++) if (BRAND_MARKS[i].id === id) return BRAND_MARKS[i];
+  return null;
+}
+function brandShortName(name){
+  return String(name == null ? '' : name).replace(/\s*\(.*$/, '').trim();
+}
+function brandMarkSvg(b){
+  if (!b) return '';
+  if (b.special === 'starbucks') return STARBUCKS_MARK;
+  if (b.special === 'aliexpress') return ALIEXPRESS_MARK;
+  const mono = String(b.mono || brandShortName(b.label).slice(0, 1) || '?');
+  const fs = mono.length >= 3 ? 20 : (mono.length === 2 ? 25 : 32);
+  return '<svg class="mark-img" viewBox="0 0 76 76" aria-hidden="true">' +
+    '<rect width="76" height="76" fill="' + b.bg + '"/>' +
+    '<circle cx="38" cy="38" r="28" fill="none" stroke="' + b.fg + '" stroke-opacity=".45" stroke-width="1.6"/>' +
+    '<text x="38" y="' + (38 + fs * 0.35).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" font-weight="900" fill="' + b.fg + '" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif">' + escapeHtml(mono) + '</text>' +
+    '</svg>';
+}
+
+/* 물 썸네일 — 물방울 심볼 */
+const WATER_THUMB_SVG = '<svg class="mark-img" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" fill="#0B1622"/><path d="M38 15c9.4 11 15.4 19.2 15.4 26.4C53.4 50.4 46.6 57 38 57s-15.4-6.6-15.4-15.6C22.6 34.2 28.6 26 38 15z" fill="#2EA8E0"/><path d="M31.4 38.6c1.7-3.5 4.4-6.8 6.8-9.6" stroke="#BAE6FD" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85"/><path d="M44.6 42.4c0 2.8-1.9 5-4.4 5.8" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/></svg>';
+
+/* ---------------- 카드 썸네일 결정 ----------------
+   · b.brandId / 이름에서 브랜드가 잡히면 브랜드 마크 (스타벅스·알리·로스터리)
+   · 아니면 국가 국기 — 국가 칸이 없던 예전 원두도 이름에서 나라를 찾아 국기를 붙인다 */
+function beanIdentityOf(b){
+  if (!b) return { brand: null, iso: '' };
+  const brand = (b.brandId ? brandById(b.brandId) : null) || brandMarkFor(b.brand || '') || brandMarkFor(b.name || '');
+  if (brand) return { brand: brand, iso: '' };
+  const iso = b.countryCode || isoForCountry(b.country || '') || detectCountryFromName(b.name || '');
+  return { brand: null, iso: iso };
+}
+function beanThumbHtml(b){
+  const idn = beanIdentityOf(b);
+  if (idn.brand) return '<span class="bean-thumb" aria-hidden="true">' + brandMarkSvg(idn.brand) + '</span>';
+  if (idn.iso && FLAG_SVG[idn.iso]) return '<span class="bean-thumb" aria-hidden="true">' + flagSvg(idn.iso) + '</span>';
+  if (idn.iso) return '<span class="bean-thumb" aria-hidden="true"><span class="bean-iso">' + escapeHtml(idn.iso) + '</span></span>';
+  return '<span class="bean-thumb" aria-hidden="true"><span class="bean-dot"></span></span>';
+}
+function waterThumbHtml(){
+  return '<span class="bean-thumb" aria-hidden="true">' + WATER_THUMB_SVG + '</span>';
+}
+
+/* ---------------- 디게싱 계산 ----------------
+   디카페인 7일 · 약배전 12일(10~14) · 중약(시티) 9일(7~10) · 중배전 7일 · 중강(풀시티) 6일 · 강배전 5일
+   → 등록할 때 자동 제안하고 사용자가 직접 고칠 수 있다. */
+/* ---------------- 배전도 8단계 (마스터 표 · 색상표) ----------------
+   ① #95 Very Light · 라이트 L-31.2   ② #85 Light · 시나몬 L-27.3
+   ③ #75 Moderately Light · 미디엄 L-24.2   ④ #65 Light Medium · 하이 L-21.5
+   ⑤ #55 Medium · 시티 L-18.5   ⑥ #45 Moderately Dark · 풀시티 L-16.8
+   ⑦ #35 Dark · 프렌치 L-15.5   ⑧ #25 Very Dark · 이탈리안 L-14.2
+   · band  : 앱의 추천·추출 로직이 쓰는 5단계(약 · 중약 · 중 · 중강 · 강) 매핑
+   · color : 마스터 색상표 그대로 — 선택 스와치 · 모달 요약 · 원두 카드 칩
+   · days  : 그 배전도에 맞는 권장 디게싱 일수 */
+const ROAST_STEPS = [
+  { i:1, agtron:95, en:'Very Light',      jp:'라이트',  code:'L-31.2', band:'약배전',   color:'#C47F27', days:12,
+    note:'너무 새콤한 신맛만 — 향과 바디가 거의 없는 단계', short:'향·바디 거의 없음' },
+  { i:2, agtron:85, en:'Light',           jp:'시나몬',  code:'L-27.3', band:'약배전',   color:'#B47125', days:11,
+    note:'신맛이 강하고, 품종 특성이 나타나며 바디가 생기기 시작하는 단계', short:'신맛 강 · 바디 시작' },
+  { i:3, agtron:75, en:'Moderately Light', jp:'미디엄', code:'L-24.2', band:'중약배전', color:'#A05F22', days:10,
+    note:'산뜻한 신맛 · 품종 특성이 강하고 바디가 형성되는 단계', short:'산뜻한 신맛 · 바디 형성' },
+  { i:4, agtron:65, en:'Light Medium',    jp:'하이',    code:'L-21.5', band:'중배전',   color:'#8C4E1F', days:9,
+    note:'신맛이 풍부하고, 품종 특성은 약해지지만 바디가 풍부해지는 단계', short:'신맛 풍부 · 바디 풍부' },
+  { i:5, agtron:55, en:'Medium',          jp:'시티',    code:'L-18.5', band:'중강배전', color:'#7A421C', days:7,
+    note:'신맛이 중화되기 시작 — 바디가 풍부해지고 표면에 오일이 도는 단계', short:'신맛 중화 · 오일 생성' },
+  { i:6, agtron:45, en:'Moderately Dark', jp:'풀시티',  code:'L-16.8', band:'중강배전', color:'#64351A', days:6,
+    note:'쓴맛·탄맛이 생기고 바디가 좋아지는 단계', short:'쓴맛·탄맛 · 바디 좋음' },
+  { i:7, agtron:35, en:'Dark',            jp:'프렌치',  code:'L-15.5', band:'강배전',   color:'#522B17', days:5,
+    note:'쓴맛이 강해지고 신맛은 거의 사라지는 단계', short:'쓴맛 강 · 산미 거의 없음' },
+  { i:8, agtron:25, en:'Very Dark',       jp:'이탈리안', code:'L-14.2', band:'강배전',   color:'#3E2114', days:4,
+    note:'탄맛·쓴맛 위주 — 산미 없이 묵직함만 남는 단계', short:'탄맛 위주 · 산미 없음' }
+];
+function roastStepByIndex(i){ return ROAST_STEPS[i - 1] || null; }
+function roastStepByAgtron(a){
+  const n = parseInt(a, 10);
+  if (!isFinite(n)) return null;
+  for (let i = 0; i < ROAST_STEPS.length; i++) if (ROAST_STEPS[i].agtron === n) return ROAST_STEPS[i];
+  let best = null, gap = 999;
+  for (let i = 0; i < ROAST_STEPS.length; i++){
+    const g = Math.abs(ROAST_STEPS[i].agtron - n);
+    if (g < gap){ gap = g; best = ROAST_STEPS[i]; }
+  }
+  return best;
+}
+/* DB의 배전도 문장('약배전~중약배전 (라이트~시티)', '미디엄 다크 (중강배전)' …) → 8단계 중 하나 */
+function roastStepForHint(s){
+  const t = String(s == null ? '' : s);
+  if (!t) return null;
+  const has = function(re){ return re.test(t); };
+  if (/(라이트|약배전)\s*[~\-]\s*(시티|중약)/.test(t)) return ROAST_STEPS[3];
+  if (has(/very\s*light|L-31/i)) return ROAST_STEPS[0];
+  if (has(/very\s*dark|이탈리안|italian/i)) return ROAST_STEPS[7];
+  if (has(/프렌치|french/i)) return ROAST_STEPS[6];
+  if (has(/풀\s*시티|full\s*city|moderately\s*dark|중강/i)) return ROAST_STEPS[5];
+  if (has(/시티|city/i)) return ROAST_STEPS[4];
+  if (has(/하이|light\s*medium/i)) return ROAST_STEPS[3];
+  if (has(/시나몬|cinnamon/i)) return ROAST_STEPS[1];
+  if (has(/미디엄|medium/i)) return ROAST_STEPS[2];
+  if (has(/라이트|light/i)) return ROAST_STEPS[0];
+  if (has(/강배전|다크|dark/i)) return ROAST_STEPS[6];
+  if (has(/중강/)) return ROAST_STEPS[5];
+  if (has(/중약/)) return ROAST_STEPS[2];
+  if (has(/중배전/)) return ROAST_STEPS[3];
+  if (has(/약배전/)) return ROAST_STEPS[0];
+  return null;
+}
+/* 원두 카드·레시피의 배전도 → 8단계 */
+function roastStepOfBean(b){
+  if (!b) return null;
+  const a = parseInt(b.agtron, 10);
+  if (isFinite(a)){ const s = roastStepByAgtron(a); if (s) return s; }
+  if (b.roastName){
+    for (let i = 0; i < ROAST_STEPS.length; i++) if (ROAST_STEPS[i].jp === b.roastName) return ROAST_STEPS[i];
+  }
+  const hint = roastStepForHint(b.roast || '');
+  if (hint) return hint;
+  return null;
+}
+/* 카드용 배전도 색 칩 — '중약배전 #75 · 미디엄' */
+function roastChipHtml(b){
+  const step = roastStepOfBean(b);
+  if (!step){
+    return (b && b.roast) ? '<span class="roast-chip">' + escapeHtml(b.roast) + '</span>' : '';
+  }
+  return '<span class="roast-chip"><span class="rc-dot" style="background:' + step.color + '"></span>' +
+    escapeHtml(step.band) + ' #' + step.agtron + ' · ' + escapeHtml(step.jp) + '</span>';
+}
+function defaultDegasDays(bean){
+  const p = ((bean && bean.process) || '') + ' ' + ((bean && bean.name) || '');
+  if (/디카페인|decaf/i.test(p)) return 7;
+  const step = roastStepOfBean(bean);
+  return step ? step.days : 7;
+}
+function renderRoastList(){
+  const box = $('#bRoastChips');
+  if (!box) return;
+  const cur = beanSheet.roastIdx || 0;
+  box.innerHTML = ROAST_STEPS.map(function(s){
+    const on = cur === s.i;
+    return '<button class="roast-item' + (on ? ' on' : '') + '" type="button" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" data-roast="' + s.i + '">' +
+      '<span class="ri-bean" style="background:' + s.color + '"></span>' +
+      '<span class="ri-main"><b>' + escapeHtml(s.en) + ' <i>#' + s.agtron + '</i></b>' +
+        '<span class="ri-sub">' + escapeHtml(s.band + ' · ' + s.jp + ' ' + s.code) + '</span></span>' +
+      '<span class="ri-chk" aria-hidden="true">✓</span></button>';
+  }).join('');
+}
+function renderRoastNote(){
+  const box = $('#bRoastNote');
+  if (!box) return;
+  const step = roastStepByIndex(beanSheet.roastIdx || 0);
+  if (!step){
+    box.innerHTML = '배전도를 고르면 그 단계의 맛·바디와 권장 디게싱 일수를 함께 보여 드립니다.';
+    return;
+  }
+  box.innerHTML = '<span class="roast-chip"><span class="rc-dot" style="background:' + step.color + '"></span>' +
+    escapeHtml(step.band) + ' #' + step.agtron + ' · ' + escapeHtml(step.jp) + '</span>' +
+    '<br><b>' + escapeHtml(step.note) + '</b> · 권장 디게싱 ' + step.days + '일';
+}
+function selectRoastStep(i, keepDays){
+  const step = roastStepByIndex(i || 0);
+  beanSheet.roastIdx = step ? step.i : 0;
+  if ($('#bRoast')) $('#bRoast').value = step ? step.band : '';
+  if ($('#bAgtron')) $('#bAgtron').value = step ? String(step.agtron) : '';
+  if (step && $('#bDegasDays') && !keepDays) $('#bDegasDays').value = String(step.days);
+  renderRoastList();
+  renderRoastNote();
+  renderBeanDegasChips();
+  renderBeanDegasPreview();
+}
+/* 가공방식 — 산지 DB의 가공법 + 공통 목록 */
+const COMMON_PROCESSES = ['워시드', '내추럴', '허니', '무산소 발효', '디카페인', '블렌드'];
+function renderProcessPick(item){
+  const sel = $('#bProcessPick');
+  if (!sel) return;
+  const list = [];
+  const raw = (item && item.processes) ? String(item.processes) : '';
+  raw.split(/[,·/]/).forEach(function(p){
+    const v = String(p || '').trim();
+    if (v && list.indexOf(v) < 0) list.push(v);
+  });
+  COMMON_PROCESSES.forEach(function(p){ if (list.indexOf(p) < 0) list.push(p); });
+  const cur = (($('#bProcess') && $('#bProcess').value) || '').trim();
+  sel.innerHTML = '<option value="">고르세요</option>' +
+    list.map(function(p){ return gearSelectOptionHtml(p, p); }).join('');
+  sel.value = list.indexOf(cur) >= 0 ? cur : '';
+}
+function fillBeanManual(country, region, farm){
+  if ($('#bCountryText')) $('#bCountryText').value = country || '';
+  if ($('#bRegionText')) $('#bRegionText').value = region || '';
+  if ($('#bFarmText')) $('#bFarmText').value = farm || '';
+}
+function fillCountryList(){
+  const dl = $('#countryList');
+  if (!dl || dl.childElementCount) return;
+  dl.innerHTML = Object.keys(COUNTRY_ISO).map(function(name){
+    return '<option value="' + escapeHtml(name) + '">';
+  }).join('');
+}
+
+function beanDegasDays(b){
+  const n = parseInt(b && b.degasDays, 10);
+  return (isFinite(n) && n >= 0) ? n : defaultDegasDays(b);
+}
+function addDaysISO(iso, days){
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d.getTime())) return '';
+  d.setDate(d.getDate() + (days || 0));
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function shortDate(iso){
+  const s = String(iso || '');
+  return s.length >= 10 ? s.slice(5, 7) + '.' + s.slice(8, 10) : '';
+}
+function beanDegas(b){
+  const days = beanDegasDays(b);
+  const start = (b && b.roastDate) ? String(b.roastDate).slice(0, 10) : '';
+  const end = start ? addDaysISO(start, days) : '';
+  if (!start){
+    return { days: days, start: '', end: '', d: null, state: 'none', label: '로스팅일 없음 · ' + days + '일 권장', pct: 0 };
+  }
+  const d = dayDiff(start);
+  let state = 'wait', label = '';
+  if (!(d > 0)){ state = 'fresh'; label = '방금 로스팅 · ' + shortDate(start) + ' ~ ' + shortDate(end); }
+  else if (d >= days){ state = 'done'; label = '🔥 디게싱 완료 (' + shortDate(end) + '~)'; }
+  else { state = 'wait'; label = '디게싱 ' + shortDate(start) + ' ~ ' + shortDate(end) + ' · D-' + (days - d); }
+  const pct = days > 0 ? Math.max(0, Math.min(100, Math.round(d / days * 100))) : 100;
+  return { days: days, start: start, end: end, d: d, state: state, label: label, pct: pct };
+}
+
+/* ---------------- 원두 / 물 화면 ---------------- */
+function renderBeanTabs(){
+  $$('#beanTabs button').forEach(function(b){
+    const tab = b.getAttribute('data-btab');
+    const on = tab === beanTab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    const n = tab === '원두' ? DB.beans.length : DB.waters.length;
+    let c = b.querySelector('.gt-count');
+    if (n){
+      if (!c){ c = document.createElement('span'); c.className = 'gt-count'; b.appendChild(c); }
+      c.textContent = n;
+    } else if (c){ c.parentNode.removeChild(c); }
+  });
+  const note = $('#beanTabNote');
+  if (note){
+    note.innerHTML = beanTab === '원두'
+      ? '내가 등록한 원두만 — 싱글오리진은 <b>국기</b>, 로스터리·브랜드 원두는 <b>브랜드 마크</b>로 보여 줍니다. 카드를 누르면 수정·디게싱 알람을 바꿉니다.'
+      : '내가 등록한 물만 — <b>Ca · Mg · KH · GH · TDS · pH</b>와 맛 성향을 카드에서 바로 봅니다.';
+  }
+}
+function beanCardHtml(b){
+  const dg = beanDegas(b);
+  const idn = beanIdentityOf(b);
+  const step = roastStepOfBean(b);
+  const meta = [b.brand ? brandShortName(b.brand) : '', b.process, b.grams ? b.grams + 'g' : '']
+    .filter(function(v){ return v && String(v).trim(); }).join(' · ');
+  const cls = dg.state === 'wait' ? 'wait' : (dg.state === 'done' ? 'done' : (dg.state === 'fresh' ? 'fresh' : 'off'));
+  const badge = idn.brand
+    ? '<span class="gear-cat db">브랜드</span>'
+    : (idn.iso ? '<span class="gear-cat">' + escapeHtml(countryNameForIso(idn.iso)) + '</span>' : '');
+  const alarm = b.degasAlarm ? '<span class="gear-cat db" title="디게싱 알람 켜짐">알람</span>' : '';
+  const roastLine = (step || b.roast)
+    ? '<div class="roast-row">' + roastChipHtml(b) + (step ? '<span class="roast-taste">' + escapeHtml(step.short) + '</span>' : '') + '</div>'
+    : '';
+  return '<div class="item" data-beanid="' + escapeHtml(b.id) + '">' +
+    beanThumbHtml(b) +
+    '<div class="mid">' +
+      '<div class="nm">' + escapeHtml(b.name) + '</div>' +
+      (meta ? '<div class="meta">' + escapeHtml(meta) + '</div>' : '') +
+      (b.notes ? '<div class="notes">' + escapeHtml(b.notes) + '</div>' : '') +
+      roastLine +
+      '<div class="degas-line ' + cls + '">' + escapeHtml(dg.label) + '</div>' +
+      (dg.state === 'none' ? '' : '<div class="degas-bar' + (dg.state === 'done' ? ' done' : '') + '"><i style="width:' + dg.pct + '%"></i></div>') +
+    '</div>' +
+    '<div class="right">' + badge + alarm +
+      '<button class="btn iconbtn ghost bean-bell' + (b.degasAlarm ? ' on' : '') + '" type="button" data-alarmbean="' + escapeHtml(b.id) + '" aria-label="디게싱 알람 켜기/끄기">' + BELL_SVG + '</button>' +
+      '<button class="btn iconbtn ghost" type="button" data-delbean="' + escapeHtml(b.id) + '" aria-label="삭제">✕</button>' +
+    '</div></div>';
+}
+
+function waterCardHtml(w){
+  const min = [
+    ['Ca', w.ca], ['Mg', w.mg], ['KH', w.kh], ['GH', w.gh], ['TDS', w.tds], ['pH', w.ph]
+  ].filter(function(r){ return r[1] !== '' && r[1] != null && r[1] !== undefined; })
+   .map(function(r){ return '<span><b>' + r[0] + '</b>' + escapeHtml(String(r[1])) + '</span>'; }).join('');
+  const meta = [w.brand, w.origin].filter(function(v){ return v && String(v).trim(); }).join(' · ');
+  return '<div class="item" data-waterid="' + escapeHtml(w.id) + '">' +
+    waterThumbHtml() +
+    '<div class="mid">' +
+      '<div class="nm">' + escapeHtml(w.name) + '</div>' +
+      (meta ? '<div class="meta">' + escapeHtml(meta) + '</div>' : '') +
+      (w.notes ? '<div class="notes water-notes">' + escapeHtml(w.notes) + '</div>' : '') +
+      (min ? '<div class="water-min">' + min + '</div>' : '') +
+    '</div>' +
+    '<div class="right">' + (w.inUse ? '<span class="water-use">사용 중</span>' : '') +
+      '<button class="btn iconbtn ghost" type="button" data-delwater="' + escapeHtml(w.id) + '" aria-label="삭제">✕</button>' +
+    '</div></div>';
+}
+/* 물 표기(TDS)를 prefs 에도 맞춰 둔다 — 추출 화면·레시피가 쓰던 예전 값 */
+function syncWaterPrefs(){
+  const list = DB.waters || [];
+  const pick = list.filter(function(w){ return w && w.inUse; })[0] || list[0] || null;
+  const name = pick ? pick.name : '';
+  let tds = pick ? pick.tds : '';
+  if (tds !== '' && tds != null){
+    const n = parseFloat(String(tds).replace(/[^0-9.]/g, ''));
+    tds = isFinite(n) ? n : '';
+  }
+  let changed = false;
+  if (DB.prefs.waterName !== name){ DB.prefs.waterName = name; changed = true; }
+  if (String(DB.prefs.waterTds == null ? '' : DB.prefs.waterTds) !== String(tds)){ DB.prefs.waterTds = tds; changed = true; }
+  if (changed) saveDB();
+}
+function renderDegasBanner(){
+  const el = $('#degasBanner');
+  if (!el) return;
+  const al = degasAlerts();
+  if (!al.done.length && !al.soon.length){ el.hidden = true; el.innerHTML = ''; return; }
+  const rows = [];
+  al.done.forEach(function(it){
+    rows.push('<div class="db-row"><span class="db-pill">완료</span><b>' + escapeHtml(it.b.name) + '</b> 디게싱 끝 — ' +
+      escapeHtml(shortDate(it.dg.end)) + '~ 지금이 마시기 좋은 때입니다</div>');
+  });
+  al.soon.forEach(function(it){
+    rows.push('<div class="db-row"><span class="db-pill">D-' + (it.dg.days - it.dg.d) + '</span><b>' + escapeHtml(it.b.name) + '</b> ' +
+      escapeHtml(shortDate(it.dg.end)) + ' 디게싱 완료 예정</div>');
+  });
+  el.hidden = false;
+  el.innerHTML = '<b>디게싱 알람</b>' + rows.join('');
+}
+/* 알람이 켜진 원두 중 '완료(3일 이내)' 와 '하루 전' 만 골라 낸다 */
+function degasAlerts(){
+  const out = { done: [], soon: [] };
+  (DB.beans || []).forEach(function(b){
+    if (!b || !b.degasAlarm) return;
+    const dg = beanDegas(b);
+    if (dg.d == null) return;
+    if (dg.state === 'done' && (dg.d - dg.days) <= 3) out.done.push({ b: b, dg: dg });
+    else if (dg.state === 'wait' && (dg.days - dg.d) <= 1) out.soon.push({ b: b, dg: dg });
+  });
+  return out;
+}
+/* 앱을 열 때 한 번 — 배너 + 토스트 + (허용했으면) 웹 알림. 같은 원두는 하루 한 번만 */
+function checkDegasAlerts(quiet){
+  renderDegasBanner();
+  const al = degasAlerts();
+  if (!al.done.length && !al.soon.length) return;
+  const first = al.done[0] || al.soon[0];
+  if (!quiet){
+    toast(al.done.length
+      ? '디게싱 완료 — ' + first.b.name + (al.done.length > 1 ? ' 외 ' + (al.done.length - 1) + '개' : '')
+      : '디게싱 완료 임박 — ' + first.b.name + ' D-' + (first.dg.days - first.dg.d), 3600);
+  }
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  if (!DB.prefs.degasNotified || typeof DB.prefs.degasNotified !== 'object') DB.prefs.degasNotified = {};
+  const seen = DB.prefs.degasNotified;
+  const today = todayISO();
+  let changed = false;
+  al.done.concat(al.soon).forEach(function(it){
+    if (seen[it.b.id] === today) return;
+    try {
+      new Notification('BREW STUDIO · 디게싱 알람', {
+        body: it.b.name + ' — ' + it.dg.label,
+        tag: 'degas-' + it.b.id
+      });
+    } catch (e){}
+    seen[it.b.id] = today;
+    changed = true;
+  });
+  if (changed) saveDB();
+}
 function renderBeans(){
   const list = $('#beanList');
   if (!list) return;
   const cnt = $('#beanCount');
-  if (cnt) cnt.textContent = DB.beans.length;
-  if (!DB.beans.length){ list.innerHTML = '<div class="empty">원두가 없습니다</div>'; return; }
-  list.innerHTML = DB.beans.map(function(b, idx){
-    const dg = degasInfo(b);
-    const isEsp = beanKind(b) === 'espresso';
-    const cls = dg.state === 'ok' ? 'ok' : (dg.state === 'wait' ? 'wait' : 'past');
-    const badge = isEsp
-      ? '<span class="badge" style="color:var(--amber);border-color:rgba(245,158,11,.3)">에스프레소</span>'
-      : (dg.state === 'unknown' ? '' : '<span class="badge ' + cls + '">' + escapeHtml(dg.label) + '</span>');
-    const meta = [b.roast, b.process, b.grams ? b.grams + 'g' : '', b.roastDate ? '로스팅 ' + b.roastDate.slice(5).replace('-', '/') : '', dg.d != null ? dg.d + '일차' : ''].filter(Boolean).join(' · ');
-    return '<div class="item">' +
-      '<span class="no">' + escapeHtml(b.no || String(idx + 1).padStart(2, '0')) + '</span>' +
-      '<div class="mid"><div class="nm">' + escapeHtml(b.name) + '</div>' +
-        '<div class="meta">' + escapeHtml(meta) + '</div>' +
-        (b.notes ? '<div class="notes">' + escapeHtml(b.notes) + '</div>' : '') + '</div>' +
-      '<div class="right">' + badge + '<button class="btn iconbtn ghost" type="button" data-delbean="' + b.id + '" aria-label="삭제">✕</button></div>' +
-    '</div>';
-  }).join('');
+  if (cnt) cnt.textContent = (DB.beans.length + DB.waters.length);
+  renderBeanTabs();
+  const items = beanTab === '원두' ? DB.beans : DB.waters;
+  if (!items.length){
+    list.innerHTML = beanTab === '원두'
+      ? '<div class="empty gear-empty">등록된 원두가 없습니다 · <b>+ 추가</b>로 산지(국기)나 로스터리 원두를 등록해 보세요</div>'
+      : '<div class="empty gear-empty">등록된 물이 없습니다 · <b>+ 추가</b>로 마시는 생수나 조합 기준수를 등록해 보세요</div>';
+    renderDegasBanner();
+    return;
+  }
+  list.innerHTML = beanTab === '원두'
+    ? DB.beans.map(beanCardHtml).join('')
+    : DB.waters.map(waterCardHtml).join('');
   fillDatalists();
+  renderDegasBanner();
 }
+/* 예전 이름 유지 — 물 프리퍼런스만 맞춰 둔다(입력칸은 이제 물 등록 시트 안에 있다) */
+function renderWaterForm(){ syncWaterPrefs(); }
+
+/* =====================================================================
+   원두 DB — db/beans_catalog.json(산지 200) + db/roastery_blends_catalog.json(35)
+   · 대분류(국가 / 로스터리) → 중분류(지역 / 배전도) → 소분류(농장·지역 대표 / 블렌드)
+   ===================================================================== */
+const BEAN_DB_PATHS = { origin: 'db/beans_catalog.json', blends: 'db/roastery_blends_catalog.json' };
+const BeanDB = { state: 'idle', originItems: [], blendItems: [], brands: [], byId: {}, error: '', promise: null };
+const beanSheet = { src: 'origin', itemId: null, editId: null, pick: '', roastIdx: 0 };
+
+function loadBeanCatalog(){
+  if (BeanDB.promise) return BeanDB.promise;
+  if (typeof fetch !== 'function'){
+    BeanDB.state = 'error'; BeanDB.error = 'fetch 없음';
+    renderBeanDbState();
+    return Promise.resolve(null);
+  }
+  BeanDB.state = 'loading';
+  renderBeanDbState();
+  const one = function(url){
+    return fetch(url).then(function(res){
+      if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+      return res.json();
+    });
+  };
+  BeanDB.promise = Promise.all([one(BEAN_DB_PATHS.origin), one(BEAN_DB_PATHS.blends)]).then(function(res){
+    const o = (res[0] && Array.isArray(res[0].items)) ? res[0].items : [];
+    const bl = (res[1] && Array.isArray(res[1].items)) ? res[1].items : [];
+    BeanDB.originItems = o.filter(function(it){ return it && (it.major || it.minor); }).map(function(it){
+      it.kind = 'origin';
+      it.country = it.country || String(it.major || '').replace(/[^\uAC00-\uD7A3A-Za-z\s]/g, '').trim();
+      it.label = it.minor || it.medium || it.country;
+      it.iso = isoForCountry(it.country);
+      return it;
+    });
+    BeanDB.blendItems = bl.filter(function(it){ return it && (it.major || it.minor); }).map(function(it){
+      it.kind = 'blend';
+      it.brand = it.roastery || it.major;
+      it.label = it.blend_name || it.minor;
+      return it;
+    });
+    BeanDB.byId = {};
+    BeanDB.originItems.forEach(function(it){ BeanDB.byId[it.id] = it; });
+    BeanDB.blendItems.forEach(function(it){ BeanDB.byId[it.id] = it; });
+    BeanDB.brands = beanBrandList();
+    BeanDB.state = (BeanDB.originItems.length || BeanDB.blendItems.length) ? 'ready' : 'error';
+    if (BeanDB.state !== 'ready') BeanDB.error = '항목 없음';
+    renderBeanDbState();
+    renderBeanSheetOptions();
+    return BeanDB;
+  }).catch(function(e){
+    BeanDB.state = 'error';
+    BeanDB.error = (e && e.message) ? e.message : '불러오기 실패';
+    BeanDB.promise = null;
+    renderBeanDbState();
+    renderBeanSheetOptions();
+    return null;
+  });
+  return BeanDB.promise;
+}
+/* 로스터리 목록 — 스타벅스·알리 원두를 맨 앞에 두고, 그 뒤에 DB 로스터리(가나다) */
+function beanBrandList(){
+  const out = [];
+  EXTRA_BRANDS.forEach(function(id){
+    const m = brandById(id);
+    if (m) out.push({ major: m.label, label: m.label, brandId: m.id, extra: true });
+  });
+  BeanDB.blendItems.forEach(function(it){
+    const major = it.major || it.brand || '';
+    if (!major) return;
+    if (out.some(function(x){ return x.major === major; })) return;
+    out.push({ major: major, label: brandShortName(major), brandId: (brandMarkFor(major) || {}).id || '' });
+  });
+  const head = out.filter(function(x){ return x.extra; });
+  const rest = out.filter(function(x){ return !x.extra; }).sort(function(a, b){ return String(a.label).localeCompare(String(b.label), 'ko'); });
+  return head.concat(rest);
+}
+const BEAN_DB_PLACEHOLDER = '원두 DB를 불러오지 못했습니다 — 아래 이름에 직접 적어 등록하세요';
+function renderBeanDbState(){
+  const el = $('#bDbState');
+  if (!el) return;
+  el.classList.toggle('err', BeanDB.state === 'error');
+  if (BeanDB.state === 'ready') el.textContent = '산지 ' + BeanDB.originItems.length + '종 · 로스터리 블렌드 ' + BeanDB.blendItems.length + '종 — 고르면 품종·가공·배전도·디게싱이 자동으로 채워집니다';
+  else if (BeanDB.state === 'loading') el.textContent = '원두 DB 불러오는 중…';
+  else if (BeanDB.state === 'error') el.textContent = BEAN_DB_PLACEHOLDER + (BeanDB.error ? ' (' + BeanDB.error + ')' : '');
+  else el.textContent = '원두 DB는 시트를 열 때 한 번만 불러옵니다';
+}
+function beanSourceItems(){ return beanSheet.src === 'brand' ? BeanDB.blendItems : BeanDB.originItems; }
+function beanMajorList(){
+  if (beanSheet.src === 'brand'){
+    if (BeanDB.state !== 'ready') return BeanDB.brands.map(function(x){ return x.major; });
+    return BeanDB.brands.map(function(x){ return x.major; });
+  }
+  const out = [];
+  BeanDB.originItems.forEach(function(it){ if (it.major && out.indexOf(it.major) < 0) out.push(it.major); });
+  return out;
+}
+function beanMediumList(major){
+  const out = [];
+  beanSourceItems().forEach(function(it){
+    if (major && it.major !== major) return;
+    const m = it.medium || '';
+    if (m && out.indexOf(m) < 0) out.push(m);
+  });
+  out.sort(function(a, b){ return String(a).localeCompare(String(b), 'ko'); });
+  return out;
+}
+function beanMinorList(major, medium){
+  return beanSourceItems().filter(function(it){
+    if (major && it.major !== major) return false;
+    if (medium && (it.medium || '') !== medium) return false;
+    return true;
+  }).sort(function(a, b){ return String(a.label).localeCompare(String(b.label), 'ko'); });
+}
+function renderBeanSrcTabs(){
+  $$('#beanSrcTabs button').forEach(function(b){
+    const on = b.getAttribute('data-bsrc') === beanSheet.src;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  /* 나라·지역·농장 직접 입력은 산지 원두에서만 — 브랜드는 로스터리·블렌드로 고른다 */
+  const manual = $('#bManual');
+  if (manual) manual.hidden = beanSheet.src === 'brand';
+}
+function renderBeanSheetOptions(){
+  const major = $('#bMajor'), medium = $('#bMedium'), minor = $('#bMinor');
+  if (!major) return;
+  const ready = BeanDB.state === 'ready' || BeanDB.brands.length > 0;
+  const lv1 = $('#bLv1'), lv2 = $('#bLv2'), lv3 = $('#bLv3');
+  if (lv1) lv1.textContent = beanSheet.src === 'brand' ? '로스터리' : '국가';
+  if (lv2) lv2.textContent = beanSheet.src === 'brand' ? '배전도' : '지역';
+  if (lv3) lv3.textContent = beanSheet.src === 'brand' ? '블렌드' : '농장 · 지역 대표';
+  const keepItem = beanSheet.itemId ? BeanDB.byId[beanSheet.itemId] : null;
+  const keepMajor = keepItem && keepItem.kind === (beanSheet.src === 'brand' ? 'blend' : 'origin') ? keepItem.major : null;
+  const majors = ready ? beanMajorList() : [];
+  setGearSelect(major, '<option value="">' + (ready ? (beanSheet.src === 'brand' ? '로스터리를 고르세요' : '국가를 고르세요') : 'DB 없음 — 직접 입력') + '</option>' +
+    majors.map(function(m){ return gearSelectOptionHtml(m, countryLabel(m)); }).join(''), keepMajor);
+  renderBeanMediumOptions();
+}
+function renderBeanMediumOptions(){
+  const major = $('#bMajor'), medium = $('#bMedium');
+  if (!major || !medium) return;
+  const ready = BeanDB.state === 'ready';
+  const cur = major.value || '';
+  const keepItem = beanSheet.itemId ? BeanDB.byId[beanSheet.itemId] : null;
+  const keep = keepItem && keepItem.major === cur ? keepItem.medium : null;
+  const list = (ready && cur) ? beanMediumList(cur) : [];
+  setGearSelect(medium, '<option value="">' + (cur ? (list.length ? (beanSheet.src === 'brand' ? '배전도를 고르세요' : '지역을 고르세요') : '항목 없음 — 직접 입력') : '위에서 먼저 고르세요') + '</option>' +
+    list.map(function(m){ return gearSelectOptionHtml(m, m); }).join(''), keep);
+  renderBeanMinorOptions();
+}
+function renderBeanMinorOptions(){
+  const major = $('#bMajor'), medium = $('#bMedium'), minor = $('#bMinor');
+  if (!major || !medium || !minor) return;
+  const ready = BeanDB.state === 'ready';
+  const mj = major.value || '', md = medium.value || '';
+  const list = (ready && mj) ? beanMinorList(mj, md) : [];
+  const keep = beanSheet.itemId;
+  setGearSelect(minor, '<option value="">' + (mj ? (list.length ? (beanSheet.src === 'brand' ? '블렌드를 고르세요' : '농장을 고르세요') : '이 지역에 항목이 없습니다 — 직접 입력') : '위에서 먼저 고르세요') + '</option>' +
+    list.map(function(it){ return gearSelectOptionHtml(it.id, it.label); }).join(''), keep);
+}
+/* 산지 원두 표시 이름 — '에티오피아 구지' 처럼 국가 + 농장/지역 */
+function originDisplayName(it){
+  if (!it) return '';
+  const country = it.country || '';
+  let mid = String(it.minor || it.label || '').replace(/\s*지역\s*대표$/, '').trim();
+  if (!mid) mid = String(it.medium || '').trim();
+  if (!mid) return country;
+  if (country && mid.indexOf(country) === 0) return mid;
+  return (country ? country + ' ' : '') + mid;
+}
+/* 배전도 문자열 정리 — '약배전~중약배전 (라이트~시티)' → '약배전' */
+function shortRoastLevel(s){
+  const t = String(s == null ? '' : s);
+  if (/라이트|약배전|light/i.test(t)) return '약배전';
+  if (/풀시티|중강|full\s*city/i.test(t)) return '중강배전';
+  if (/시티|city/i.test(t)) return '중약배전';
+  if (/미디엄|중배전|medium/i.test(t)) return '중배전';
+  if (/다크|강배전|dark/i.test(t)) return '강배전';
+  return '';
+}
+function firstProcess(s){
+  const t = String(s == null ? '' : s).trim();
+  if (!t) return '';
+  return t.split(/[,·/]/)[0].trim();
+}
+function degasDaysFromRange(s){
+  const m = String(s == null ? '' : s).match(/(\d+)\s*[~-]\s*(\d+)/);
+  if (m) return Math.round((parseInt(m[1], 10) + parseInt(m[2], 10)) / 2);
+  const one = String(s == null ? '' : s).match(/(\d+)/);
+  return one ? parseInt(one[1], 10) : 0;
+}
+function renderBeanDesc(item){
+  const box = $('#bDbDesc');
+  if (!box) return;
+  if (!item){ box.hidden = true; return; }
+  box.hidden = false;
+  const name = $('#bDbName'), series = $('#bDbSeries'), wit = $('#bDbWit'), specs = $('#bDbSpecs');
+  if (name) name.textContent = item.kind === 'blend' ? (item.blend_name || item.label) : originDisplayName(item);
+  if (series) series.textContent = item.kind === 'blend'
+    ? [brandShortName(item.brand || item.major), item.medium].filter(Boolean).join(' · ')
+    : [item.country, item.medium].filter(Boolean).join(' · ');
+  if (wit){
+    const line = item.kind === 'blend'
+      ? (item.tasting_notes || '')
+      : ((item.roast_notes && (item.roast_notes.medium || item.roast_notes.light)) || '');
+    wit.textContent = line ? '“' + line + '”' : '';
+  }
+  if (specs){
+    const rows = item.kind === 'blend'
+      ? [
+          ['구성', item.composition],
+          ['배전', item.roast_level],
+          ['용도', item.recommended_use],
+          ['밸런스', item.body_acidity_balance]
+        ]
+      : [
+          ['품종', item.varieties],
+          ['가공', item.processes],
+          ['고도', item.altitude_m ? item.altitude_m + 'm' : ''],
+          ['배전', item.roast_level_default],
+          ['디게싱', item.degassing_days_recommended ? item.degassing_days_recommended + '일' : ''],
+          ['용도', item.purpose]
+        ];
+    specs.innerHTML = rows.filter(function(r){ return r[1]; }).map(function(r){
+      return '<span class="gdb-spec"><b>' + escapeHtml(r[0]) + '</b>' + escapeHtml(String(r[1])) + '</span>';
+    }).join('');
+  }
+}
+function renderBeanSearchHits(q){
+  const box = $('#bSearchHits');
+  if (!box) return;
+  const s = String(q || '').trim().toLowerCase();
+  if (s.length < 2 || BeanDB.state !== 'ready'){ box.hidden = true; box.innerHTML = ''; return; }
+  const hits = BeanDB.originItems.concat(BeanDB.blendItems).filter(function(it){
+    const hay = String(it.search_text || (it.major + ' ' + it.medium + ' ' + it.label)).toLowerCase();
+    return hay.indexOf(s) >= 0;
+  }).sort(function(a, b){
+    const an = String(a.label || '').toLowerCase(), bn = String(b.label || '').toLowerCase();
+    const as = an.indexOf(s) >= 0 ? 0 : 1, bs = bn.indexOf(s) >= 0 ? 0 : 1;
+    return as - bs;
+  }).slice(0, 20);
+  if (!hits.length){
+    box.hidden = false;
+    box.innerHTML = '<div class="gdb-dbstate">‘' + escapeHtml(String(q).trim()) + '’ 검색 결과 없음 — 아래 이름에 직접 적어 등록하세요</div>';
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = hits.map(function(it){
+    const sub = it.kind === 'blend'
+      ? [brandShortName(it.brand || it.major), it.medium, it.blend_name].filter(Boolean).join(' · ')
+      : [it.country, it.medium, it.minor].filter(Boolean).join(' · ');
+    const tag = it.kind === 'blend' ? '브랜드' : (it.iso || '산지');
+    return '<button class="gdb-hit" type="button" data-bhit="' + escapeHtml(it.id) + '"><b>' + escapeHtml(it.label) + '</b>' +
+      '<span class="hit-sub">' + escapeHtml(tag + ' · ' + sub) + '</span></button>';
+  }).join('');
+}
+/* 등록 화면 미리보기 썸네일 + 디게싱 날짜 */
+function beanSheetIdentity(){
+  const item = beanSheet.itemId ? BeanDB.byId[beanSheet.itemId] : null;
+  const pick = beanSheet.pick || 'auto';
+  if (pick.indexOf('brand:') === 0){
+    const m = brandById(pick.slice(6));
+    return { brand: m || null, iso: '' };
+  }
+  if (pick.indexOf('flag:') === 0) return { brand: null, iso: pick.slice(5) };
+  if (pick === 'none') return { brand: null, iso: '' };
+  if (item && item.kind === 'blend') return { brand: brandMarkFor(item.brand || item.major), iso: '' };
+  if (item && item.kind === 'origin') return { brand: null, iso: item.iso || '' };
+  const name = ($('#bName') && $('#bName').value) || '';
+  const brand = brandMarkFor(name);
+  if (brand) return { brand: brand, iso: '' };
+  return { brand: null, iso: detectCountryFromName(name) };
+}
+function renderBeanPeek(){
+  const box = $('#bPeek');
+  if (!box) return;
+  const idn = beanSheetIdentity();
+  const svg = idn.brand ? brandMarkSvg(idn.brand) : (idn.iso ? flagSvg(idn.iso) : '');
+  const text = idn.brand
+    ? '브랜드 마크 · ' + idn.brand.label
+    : (idn.iso ? '국기 · ' + (countryNameForIso(idn.iso) || idn.iso) : '원두 아이콘 — 아래 썸네일에서 국기나 브랜드를 고를 수 있습니다');
+  box.innerHTML = '<span class="bean-thumb">' + (svg || '<span class="bean-dot"></span>') + '</span>' +
+    '<span class="bp-text">' + escapeHtml(text) + '</span>';
+}
+function renderBeanDegasPreview(){
+  const box = $('#bDegasPreview');
+  if (!box) return;
+  const dateEl = $('#bDate'), daysEl = $('#bDegasDays');
+  const dateStr = dateEl ? dateEl.value : '';
+  const typed = daysEl ? parseInt(daysEl.value, 10) : NaN;
+  const roast = ($('#bRoast') && $('#bRoast').value) || '';
+  const days = isFinite(typed) && typed >= 0 ? typed : defaultDegasDays({ roast: roast, name: ($('#bName') && $('#bName').value) || '' });
+  if (!dateStr){
+    box.hidden = false;
+    box.innerHTML = '<div class="dp-top">로스팅일을 넣으면 디게싱 시작일·완료일을 계산합니다</div>' +
+      '<div class="dp-sub">권장 ' + days + '일 기준</div>';
+    return;
+  }
+  const end = addDaysISO(dateStr, days);
+  const d = dayDiff(dateStr);
+  let line = '';
+  if (!(d > 0)) line = '방금 로스팅 — 오늘부터 디게싱 ' + days + '일';
+  else if (d >= days) line = '디게싱 완료 — ' + shortDate(end) + '부터 적기';
+  else line = 'D-' + (days - d) + ' · ' + shortDate(end) + ' 완료';
+  box.hidden = false;
+  box.innerHTML = '<div class="dp-top">디게싱 ' + escapeHtml(shortDate(dateStr)) + ' ~ ' + escapeHtml(shortDate(end)) + ' (' + days + '일)' +
+    '<span class="degas-line ' + (d >= days ? 'done' : (d > 0 ? 'wait' : 'fresh')) + '" style="margin-top:0">' + escapeHtml(line) + '</span></div>' +
+    '<div class="dp-sub">권장 ' + days + '일 · 열 때마다 완료·임박 원두를 알려 드립니다</div>';
+}
+function renderBeanDegasChips(){
+  const box = $('#bDegasChips');
+  if (!box) return;
+  const cur = $('#bDegasDays') ? ($('#bDegasDays').value || '') : '';
+  const roast = ($('#bRoast') && $('#bRoast').value) || '';
+  const auto = defaultDegasDays({ roast: roast });
+  const opts = [5, 7, 10, 12, 14];
+  if (opts.indexOf(auto) < 0) opts.push(auto);
+  opts.sort(function(a, b){ return a - b; });
+  box.innerHTML = opts.map(function(n){
+    return '<button class="degas-chip' + (String(n) === String(cur) ? ' on' : '') + '" type="button" data-bdays="' + n + '">' + n + '일' +
+      (n === auto ? ' · 배전도 추천' : '') + '</button>';
+  }).join('');
+}
+function fillBeanFlagPick(){
+  const sel = $('#bFlagPick');
+  if (!sel) return;
+  const flags = Object.keys(FLAG_SVG).map(function(iso){
+    return '<option value="flag:' + iso + '">' + escapeHtml(countryNameForIso(iso)) + ' 국기</option>';
+  }).join('');
+  const brands = BRAND_MARKS.map(function(b){
+    return '<option value="brand:' + b.id + '">' + escapeHtml(b.label) + ' 마크</option>';
+  }).join('');
+  sel.innerHTML = '<option value="auto">자동 — 이름에서 찾기</option>' +
+    '<option value="none">없음 (원두 아이콘)</option>' +
+    '<optgroup label="국기">' + flags + '</optgroup>' +
+    '<optgroup label="브랜드">' + brands + '</optgroup>';
+}
+function applyBeanDbItem(item){
+  if (!item) return;
+  beanSheet.itemId = item.id;
+  beanSheet.src = item.kind === 'blend' ? 'brand' : 'origin';
+  const brandEntry = item.kind === 'blend' ? brandMarkFor(item.brand || item.major) : null;
+  beanSheet.pick = item.kind === 'blend'
+    ? (brandEntry ? 'brand:' + brandEntry.id : 'auto')
+    : (item.iso ? 'flag:' + item.iso : 'auto');
+  renderBeanSrcTabs();
+  renderBeanSheetOptions();
+  const major = $('#bMajor'), medium = $('#bMedium'), minor = $('#bMinor');
+  if (major) major.value = item.major || '';
+  renderBeanMediumOptions();
+  if (medium) medium.value = item.medium || '';
+  renderBeanMinorOptions();
+  if (minor) minor.value = item.id;
+  const step = roastStepForHint(item.kind === 'blend' ? item.roast_level : item.roast_level_default);
+  if (item.kind === 'blend'){
+    if ($('#bName')) $('#bName').value = item.blend_name || item.label || '';
+    if ($('#bProcess')) $('#bProcess').value = '블렌드';
+    if ($('#bNotes')) $('#bNotes').value = item.tasting_notes || '';
+    fillBeanManual('', '', '');
+  } else {
+    if ($('#bName')) $('#bName').value = originDisplayName(item);
+    if ($('#bProcess')) $('#bProcess').value = firstProcess(item.processes);
+    if ($('#bNotes')) $('#bNotes').value = (item.roast_notes && (item.roast_notes.medium || item.roast_notes.light)) || '';
+    fillBeanManual(item.country || '', item.medium || '', String(item.minor || '').replace(/\s*지역\s*대표$/, '').trim());
+  }
+  renderProcessPick(item);
+  if ($('#bFlagPick')){
+    const opts = $$('#bFlagPick option').map(function(o){ return o.value; });
+    $('#bFlagPick').value = opts.indexOf(beanSheet.pick) >= 0 ? beanSheet.pick : 'auto';
+  }
+  if (step) selectRoastStep(step.i); else selectRoastStep(0);
+  renderBeanDesc(item);
+  renderBeanPeek();
+  const hits = $('#bSearchHits');
+  if (hits){ hits.hidden = true; hits.innerHTML = ''; }
+}
+function openBeanSheet(editId){
+  beanSheet.editId = editId || null;
+  beanSheet.itemId = null;
+  beanSheet.pick = '';
+  beanSheet.roastIdx = 0;
+  const b = editId ? beanById(editId) : null;
+  const title = $('#beanSheetTitle'), saveBtn = $('#btnBeanSave');
+  if (title) title.textContent = b ? '원두 편집' : '원두 추가';
+  if (saveBtn) saveBtn.textContent = b ? '저장' : '추가';
+  ['#bSearch', '#bName', '#bRoast', '#bAgtron', '#bProcess', '#bNotes', '#bDegasDays',
+   '#bCountryText', '#bRegionText', '#bFarmText'].forEach(function(sel){
+    const el = $(sel); if (el) el.value = '';
+  });
+  const hits = $('#bSearchHits'); if (hits){ hits.hidden = true; hits.innerHTML = ''; }
+  if ($('#bDate')) $('#bDate').value = b && b.roastDate ? String(b.roastDate).slice(0, 10) : todayISO();
+  if ($('#bDegasAlarm')) $('#bDegasAlarm').checked = b ? !!b.degasAlarm : false;
+  fillCountryList();
+  fillBeanFlagPick();
+  if (b){
+    beanSheet.src = (b.brandId || b.brand) ? 'brand' : 'origin';
+    beanSheet.itemId = (b.catalogId && BeanDB.byId[b.catalogId]) ? b.catalogId : null;
+    beanSheet.pick = b.brandId ? 'brand:' + b.brandId
+      : (b.countryCode ? 'flag:' + b.countryCode
+        : ((beanIdentityOf(b).brand ? 'brand:' + beanIdentityOf(b).brand.id : (beanIdentityOf(b).iso ? 'flag:' + beanIdentityOf(b).iso : 'auto'))));
+    if ($('#bName')) $('#bName').value = b.name || '';
+    if ($('#bProcess')) $('#bProcess').value = b.process || '';
+    if ($('#bNotes')) $('#bNotes').value = b.notes || '';
+    if ($('#bDegasDays')) $('#bDegasDays').value = isFinite(parseInt(b.degasDays, 10)) ? String(parseInt(b.degasDays, 10)) : '';
+    fillBeanManual(b.country || countryNameForIso(b.countryCode) || '', b.medium || '', b.minor || '');
+    const step = roastStepOfBean(b);
+    if (step) selectRoastStep(step.i, true);
+  } else {
+    beanSheet.src = 'origin';
+    beanSheet.pick = 'auto';
+    fillBeanManual('', '', '');
+    selectRoastStep(0);
+  }
+  if ($('#bFlagPick')){
+    const opts = $$('#bFlagPick option').map(function(o){ return o.value; });
+    $('#bFlagPick').value = opts.indexOf(beanSheet.pick) >= 0 ? beanSheet.pick : 'auto';
+  }
+  renderProcessPick(beanSheet.itemId ? BeanDB.byId[beanSheet.itemId] : null);
+  renderBeanSrcTabs();
+  renderBeanDbState();
+  renderBeanSheetOptions();
+  renderBeanDesc(beanSheet.itemId ? BeanDB.byId[beanSheet.itemId] : null);
+  renderBeanPeek();
+  renderBeanDegasChips();
+  renderBeanDegasPreview();
+  updateBeanAlarmHint();
+  if (typeof loadBeanCatalog === 'function') loadBeanCatalog();
+  openModal('beanModal');
+}
+
+function updateBeanAlarmHint(){
+  const hint = $('#bAlarmHint');
+  if (!hint) return;
+  const on = $('#bDegasAlarm') && $('#bDegasAlarm').checked;
+  let perm = '';
+  try { perm = (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported'; } catch (e){ perm = 'unsupported'; }
+  if (!on){ hint.textContent = '알람을 켜면 완료일을 앱이 기억하고, 앱을 열 때 완료·임박 원두를 알려 드립니다.'; return; }
+  if (perm === 'granted') hint.textContent = '웹 알림이 허용되어 있습니다 — 앱을 열 때 완료·임박 원두를 알림으로도 보냅니다.';
+  else if (perm === 'denied') hint.textContent = '브라우저에서 알림이 차단되어 있습니다 — 앱 안 배너와 토스트로만 알려 드립니다. (브라우저 설정 → 알림 허용)';
+  else if (perm === 'unsupported') hint.textContent = '이 브라우저는 웹 알림을 지원하지 않습니다 — 앱 안 배너와 토스트로 알려 드립니다.';
+  else hint.textContent = '저장하면 웹 알림 권한을 물어봅니다 — 허용하면 앱 밖에서도 알림을 받습니다.';
+}
+function requestDegasPermission(){
+  const hint = $('#bAlarmHint');
+  try {
+    if (typeof Notification === 'undefined'){
+      if (hint) hint.textContent = '이 브라우저는 웹 알림을 지원하지 않습니다 — 앱 안 배너와 토스트로 알려 드립니다.';
+      return Promise.resolve('unsupported');
+    }
+    if (Notification.permission === 'granted'){
+      if (hint) hint.textContent = '웹 알림이 허용되어 있습니다 — 앱을 열 때 완료·임박 원두를 알림으로도 보냅니다.';
+      return Promise.resolve('granted');
+    }
+    if (Notification.permission === 'denied'){
+      if (hint) hint.textContent = '브라우저에서 알림이 차단되어 있습니다 — 앱 안 배너와 토스트로만 알려 드립니다. (브라우저 설정 → 알림 허용)';
+      return Promise.resolve('denied');
+    }
+    const p = Notification.requestPermission();
+    return Promise.resolve(p).then(function(res){
+      if (hint) hint.textContent = res === 'granted'
+        ? '웹 알림이 허용되었습니다 — 완료·임박 원두를 알림으로도 보냅니다.'
+        : '알림 권한을 허용하지 않아 앱 안 배너·토스트로만 알려 드립니다.';
+      return res;
+    }).catch(function(){
+      if (hint) hint.textContent = '알림 권한을 받지 못했습니다 — 앱 안 배너·토스트로 알려 드립니다.';
+      return 'error';
+    });
+  } catch (e){
+    if (hint) hint.textContent = '알림 권한을 받지 못했습니다 — 앱 안 배너·토스트로 알려 드립니다.';
+    return Promise.resolve('error');
+  }
+}
+function saveBeanFromForm(){
+  const countryText = (($('#bCountryText') && $('#bCountryText').value) || '').trim();
+  const regionText = (($('#bRegionText') && $('#bRegionText').value) || '').trim();
+  const farmText = (($('#bFarmText') && $('#bFarmText').value) || '').trim();
+  let name = (($('#bName') && $('#bName').value) || '').trim();
+  if (!name){
+    name = [countryText, regionText, farmText].filter(Boolean).join(' ').trim();
+    if (!name){ toast('원두 이름을 적어 주세요'); return; }
+    if ($('#bName')) $('#bName').value = name;
+  }
+  const item = beanSheet.itemId ? BeanDB.byId[beanSheet.itemId] : null;
+  const idn = beanSheetIdentity();
+  const step = roastStepByIndex(beanSheet.roastIdx || 0);
+  const roast = step ? step.band : (($('#bRoast') && $('#bRoast').value) || '').trim();
+  const process = (($('#bProcess') && $('#bProcess').value) || '').trim();
+  const typedDays = parseInt(($('#bDegasDays') && $('#bDegasDays').value) || '', 10);
+  const days = (isFinite(typedDays) && typedDays >= 0) ? typedDays : defaultDegasDays({ agtron: step ? step.agtron : '', roastName: step ? step.jp : '', roast: roast, process: process, name: name });
+  const alarm = !!($('#bDegasAlarm') && $('#bDegasAlarm').checked);
+  const isoFromText = countryText ? isoForCountry(countryText) : '';
+  const countryCode = idn.iso || isoFromText || '';
+  const data = {
+    name: name,
+    roast: roast,
+    agtron: step ? step.agtron : '',
+    roastName: step ? step.jp : '',
+    roastEn: step ? step.en : '',
+    roastLevel: step ? (step.band + ' #' + step.agtron + ' · ' + step.jp) : '',
+    process: process,
+    notes: (($('#bNotes') && $('#bNotes').value) || '').trim(),
+    roastDate: ($('#bDate') && $('#bDate').value) || todayISO(),
+    degasDays: days,
+    degasAlarm: alarm,
+    country: countryText || (countryCode ? countryNameForIso(countryCode) : ''),
+    countryCode: countryCode,
+    flag: countryCode,
+    region: regionText,
+    medium: regionText,
+    minor: farmText,
+    brand: idn.brand ? idn.brand.label : '',
+    brandId: idn.brand ? idn.brand.id : '',
+    catalogId: item ? item.id : '',
+    catalog: item ? item.kind : '',
+    source: item ? 'db' : 'custom'
+  };
+  const existing = beanSheet.editId ? beanById(beanSheet.editId) : null;
+  if (existing){
+    Object.keys(data).forEach(function(k){ existing[k] = data[k]; });
+    toast('원두를 수정했습니다 · ' + beanDegas(existing).label);
+  } else {
+    const maxNo = DB.beans.reduce(function(a, b){
+      const n = parseInt(b.no, 10);
+      return isFinite(n) && n > a ? n : a;
+    }, 0);
+    data.id = uid('bean');
+    data.no = String(maxNo + 1).padStart(2, '0');
+    data.grams = 20;
+    data.kind = 'pour';
+    data.custom = !item;
+    DB.beans.push(data);
+    toast('원두를 추가했습니다 · ' + beanDegas(data).label);
+  }
+  saveDB();
+  renderBeans();
+  renderAllBeanSelects();
+  renderPourRecipeInfo();
+  closeModal('beanModal');
+  if (alarm){
+    requestDegasPermission();
+    checkDegasAlerts(true);
+  }
+}
+
+/* =====================================================================
+   물 DB — db/water_catalog.json (시판 생수 14 · 조합 기준수 4)
+   ===================================================================== */
+const WATER_DB_PATH = 'db/water_catalog.json';
+const WaterDB = { state: 'idle', items: [], byId: {}, error: '', promise: null };
+const waterSheet = { itemId: null, editId: null };
+
+function loadWaterCatalog(){
+  if (WaterDB.promise) return WaterDB.promise;
+  if (typeof fetch !== 'function'){
+    WaterDB.state = 'error'; WaterDB.error = 'fetch 없음';
+    renderWaterDbState();
+    return Promise.resolve(null);
+  }
+  WaterDB.state = 'loading';
+  renderWaterDbState();
+  WaterDB.promise = fetch(WATER_DB_PATH).then(function(res){
+    if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+    return res.json();
+  }).then(function(data){
+    const items = (data && Array.isArray(data.items)) ? data.items : [];
+    WaterDB.items = items.filter(function(it){ return it && (it.name || it.minor); });
+    WaterDB.byId = {};
+    WaterDB.items.forEach(function(it){ WaterDB.byId[it.id] = it; });
+    WaterDB.state = WaterDB.items.length ? 'ready' : 'error';
+    if (!WaterDB.items.length) WaterDB.error = '항목 없음';
+    renderWaterDbState();
+    renderWaterSheetOptions();
+    return WaterDB;
+  }).catch(function(e){
+    WaterDB.state = 'error';
+    WaterDB.error = (e && e.message) ? e.message : '불러오기 실패';
+    WaterDB.promise = null;
+    renderWaterDbState();
+    renderWaterSheetOptions();
+    return null;
+  });
+  return WaterDB.promise;
+}
+function renderWaterDbState(){
+  const el = $('#wDbState');
+  if (!el) return;
+  el.classList.toggle('err', WaterDB.state === 'error');
+  if (WaterDB.state === 'ready') el.textContent = '물 DB ' + WaterDB.items.length + '종 — 고르면 미네랄(Ca · Mg · GH · KH · TDS · pH)이 채워집니다';
+  else if (WaterDB.state === 'loading') el.textContent = '물 DB 불러오는 중…';
+  else if (WaterDB.state === 'error') el.textContent = '물 DB를 불러오지 못했습니다 — 아래 이름에 직접 적어 등록하세요' + (WaterDB.error ? ' (' + WaterDB.error + ')' : '');
+  else el.textContent = '물 DB는 시트를 열 때 한 번만 불러옵니다';
+}
+function waterMajorList(){
+  const out = [];
+  WaterDB.items.forEach(function(it){ if (it.major && out.indexOf(it.major) < 0) out.push(it.major); });
+  return out;
+}
+function waterBrandList(major){
+  const out = [];
+  WaterDB.items.forEach(function(it){
+    if (major && it.major !== major) return;
+    const b = it.brand || it.medium || '';
+    if (b && out.indexOf(b) < 0) out.push(b);
+  });
+  out.sort(function(a, b){ return String(a).localeCompare(String(b), 'ko'); });
+  return out;
+}
+function waterItemList(major, brand){
+  return WaterDB.items.filter(function(it){
+    if (major && it.major !== major) return false;
+    if (brand && (it.brand || it.medium || '') !== brand) return false;
+    return true;
+  }).sort(function(a, b){ return String(a.name || a.minor).localeCompare(String(b.name || b.minor), 'ko'); });
+}
+function renderWaterSheetOptions(){
+  const major = $('#wMajor'), brand = $('#wBrand'), minor = $('#wMinor');
+  if (!major) return;
+  const ready = WaterDB.state === 'ready';
+  const keep = waterSheet.itemId ? WaterDB.byId[waterSheet.itemId] : null;
+  setGearSelect(major, '<option value="">' + (ready ? '갈래를 고르세요' : 'DB 없음 — 직접 입력') + '</option>' +
+    waterMajorList().map(function(m){ return gearSelectOptionHtml(m, m); }).join(''), keep ? keep.major : null);
+  renderWaterBrandOptions();
+}
+function renderWaterBrandOptions(){
+  const major = $('#wMajor'), brand = $('#wBrand');
+  if (!major || !brand) return;
+  const ready = WaterDB.state === 'ready';
+  const cur = major.value || '';
+  const keep = waterSheet.itemId && WaterDB.byId[waterSheet.itemId] && (waterSheet.itemId ? WaterDB.byId[waterSheet.itemId].major === cur : false)
+    ? (WaterDB.byId[waterSheet.itemId].brand || WaterDB.byId[waterSheet.itemId].medium) : null;
+  const list = (ready && cur) ? waterBrandList(cur) : [];
+  setGearSelect(brand, '<option value="">' + (cur ? (list.length ? '제조사를 고르세요' : '항목 없음 — 직접 입력') : '위에서 먼저 고르세요') + '</option>' +
+    list.map(function(b){ return gearSelectOptionHtml(b, b); }).join(''), keep);
+  renderWaterMinorOptions();
+}
+function renderWaterMinorOptions(){
+  const major = $('#wMajor'), brand = $('#wBrand'), minor = $('#wMinor');
+  if (!major || !brand || !minor) return;
+  const ready = WaterDB.state === 'ready';
+  const list = (ready && major.value) ? waterItemList(major.value, brand.value) : [];
+  setGearSelect(minor, '<option value="">' + (major.value ? (list.length ? '제품을 고르세요' : '이 제조사에 제품이 없습니다 — 직접 입력') : '위에서 먼저 고르세요') + '</option>' +
+    list.map(function(it){ return gearSelectOptionHtml(it.id, it.name || it.minor); }).join(''), waterSheet.itemId);
+}
+function waterValue(v){
+  if (v == null) return '';
+  const s = String(v).trim();
+  return /미확인/.test(s) ? '' : s;
+}
+function applyWaterItem(it){
+  if (!it) return;
+  waterSheet.itemId = it.id;
+  renderWaterSheetOptions();
+  const major = $('#wMajor'), brand = $('#wBrand'), minor = $('#wMinor');
+  if (major) major.value = it.major || '';
+  renderWaterBrandOptions();
+  if (brand) brand.value = it.brand || it.medium || '';
+  renderWaterMinorOptions();
+  if (minor) minor.value = it.id;
+  if ($('#wName')) $('#wName').value = it.name || it.minor || '';
+  if ($('#wBrandName')) $('#wBrandName').value = it.brand || it.medium || '';
+  const m = it.minerals || {}, h = it.hardness || {};
+  if ($('#wTds')) $('#wTds').value = waterValue(h.tds_ppm);
+  if ($('#wPh')) $('#wPh').value = waterValue(h.ph);
+  if ($('#wCa')) $('#wCa').value = waterValue(m.ca_mg_l);
+  if ($('#wMg')) $('#wMg').value = waterValue(m.mg_mg_l);
+  if ($('#wGh')) $('#wGh').value = waterValue(h.gh_ppm);
+  if ($('#wKh')) $('#wKh').value = waterValue(h.kh_ppm);
+  if ($('#wNotes')) $('#wNotes').value = it.notes || '';
+  renderWaterDesc(it);
+  const hits = $('#wSearchHits');
+  if (hits){ hits.hidden = true; hits.innerHTML = ''; }
+}
+function renderWaterDesc(it){
+  const box = $('#wDbDesc');
+  if (!box) return;
+  if (!it){ box.hidden = true; return; }
+  box.hidden = false;
+  const name = $('#wDbName'), series = $('#wDbSeries'), wit = $('#wDbWit'), specs = $('#wDbSpecs');
+  if (name) name.textContent = it.name || it.minor || '';
+  if (series) series.textContent = [it.major, it.brand || it.medium].filter(Boolean).join(' · ');
+  if (wit) wit.textContent = it.origin ? '“' + it.origin + '”' : '';
+  if (specs){
+    const m = it.minerals || {}, h = it.hardness || {};
+    const rows = [
+      ['Ca', waterValue(m.ca_mg_l)], ['Mg', waterValue(m.mg_mg_l)], ['Na', waterValue(m.na_mg_l)],
+      ['GH', waterValue(h.gh_ppm)], ['KH', waterValue(h.kh_ppm)], ['TDS', waterValue(h.tds_ppm)], ['pH', waterValue(h.ph)]
+    ];
+    specs.innerHTML = rows.filter(function(r){ return r[1]; }).map(function(r){
+      return '<span class="gdb-spec"><b>' + r[0] + '</b>' + escapeHtml(String(r[1])) + '</span>';
+    }).join('');
+  }
+}
+function renderWaterSearchHits(q){
+  const box = $('#wSearchHits');
+  if (!box) return;
+  const s = String(q || '').trim().toLowerCase();
+  if (s.length < 2 || WaterDB.state !== 'ready'){ box.hidden = true; box.innerHTML = ''; return; }
+  const hits = WaterDB.items.filter(function(it){
+    const hay = String(it.search_text || (it.major + ' ' + (it.brand || it.medium) + ' ' + (it.name || it.minor))).toLowerCase();
+    return hay.indexOf(s) >= 0;
+  }).sort(function(a, b){
+    const an = String(a.name || a.minor || '').toLowerCase(), bn = String(b.name || b.minor || '').toLowerCase();
+    const as = an.indexOf(s) >= 0 ? 0 : 1, bs = bn.indexOf(s) >= 0 ? 0 : 1;
+    return as - bs;
+  }).slice(0, 20);
+  if (!hits.length){
+    box.hidden = false;
+    box.innerHTML = '<div class="gdb-dbstate">‘' + escapeHtml(String(q).trim()) + '’ 검색 결과 없음 — 아래 이름에 직접 적어 등록하세요</div>';
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = hits.map(function(it){
+    const sub = [it.major, it.brand || it.medium].filter(Boolean).join(' · ');
+    return '<button class="gdb-hit" type="button" data-whit="' + escapeHtml(it.id) + '"><b>' + escapeHtml(it.name || it.minor) + '</b>' +
+      '<span class="hit-sub">' + escapeHtml(sub) + '</span></button>';
+  }).join('');
+}
+function openWaterSheet(editId){
+  waterSheet.editId = editId || null;
+  waterSheet.itemId = null;
+  const w = editId ? waterById(editId) : null;
+  const title = $('#waterSheetTitle'), saveBtn = $('#btnWaterSave');
+  if (title) title.textContent = w ? '물 편집' : '물 추가';
+  if (saveBtn) saveBtn.textContent = w ? '저장' : '추가';
+  ['#wSearch', '#wName', '#wBrandName', '#wTds', '#wPh', '#wCa', '#wMg', '#wGh', '#wKh', '#wNotes'].forEach(function(sel){
+    const el = $(sel); if (el) el.value = '';
+  });
+  const hits = $('#wSearchHits'); if (hits){ hits.hidden = true; hits.innerHTML = ''; }
+  if (w){
+    waterSheet.itemId = w.catalogId || null;
+    if ($('#wName')) $('#wName').value = w.name || '';
+    if ($('#wBrandName')) $('#wBrandName').value = w.brand || '';
+    if ($('#wTds')) $('#wTds').value = w.tds == null ? '' : w.tds;
+    if ($('#wPh')) $('#wPh').value = w.ph == null ? '' : w.ph;
+    if ($('#wCa')) $('#wCa').value = w.ca == null ? '' : w.ca;
+    if ($('#wMg')) $('#wMg').value = w.mg == null ? '' : w.mg;
+    if ($('#wGh')) $('#wGh').value = w.gh == null ? '' : w.gh;
+    if ($('#wKh')) $('#wKh').value = w.kh == null ? '' : w.kh;
+    if ($('#wNotes')) $('#wNotes').value = w.notes || '';
+  }
+  if ($('#wInUse')) $('#wInUse').checked = w ? !!w.inUse : !DB.waters.some(function(x){ return x && x.inUse; });
+  renderWaterDbState();
+  renderWaterSheetOptions();
+  renderWaterDesc(waterSheet.itemId ? WaterDB.byId[waterSheet.itemId] : null);
+  if (typeof loadWaterCatalog === 'function') loadWaterCatalog();
+  openModal('waterModal');
+}
+function saveWaterFromForm(){
+  const name = (($('#wName') && $('#wName').value) || '').trim();
+  if (!name){ toast('물 이름을 적어 주세요'); return; }
+  const item = waterSheet.itemId ? WaterDB.byId[waterSheet.itemId] : null;
+  const inUse = !!($('#wInUse') && $('#wInUse').checked);
+  const val = function(sel){ const el = $(sel); return el ? String(el.value || '').trim() : ''; };
+  const data = {
+    name: name,
+    brand: val('#wBrandName'),
+    major: item ? (item.major || '') : '',
+    origin: item ? (item.origin || '') : '',
+    catalogId: item ? item.id : '',
+    tds: val('#wTds'), ph: val('#wPh'),
+    ca: val('#wCa'), mg: val('#wMg'), gh: val('#wGh'), kh: val('#wKh'),
+    notes: val('#wNotes'),
+    inUse: inUse
+  };
+  if (inUse) DB.waters.forEach(function(x){ if (x) x.inUse = false; });
+  const existing = waterSheet.editId ? waterById(waterSheet.editId) : null;
+  if (existing){
+    Object.keys(data).forEach(function(k){ existing[k] = data[k]; });
+    toast('물을 수정했습니다');
+  } else {
+    data.id = uid('water');
+    data.custom = !item;
+    DB.waters.push(data);
+    toast('물을 추가했습니다');
+  }
+  saveDB();
+  syncWaterPrefs();
+  renderBeans();
+  closeModal('waterModal');
+}
+function waterById(id){
+  for (let i = 0; i < DB.waters.length; i++) if (DB.waters[i].id === id) return DB.waters[i];
+  return null;
+}
+/* 기본 물 2종 — 처음 쓰는 기기도 빈 화면 대신 바로 쓸 수 있게 (DB에서 고른 것과 같은 값) */
+const DEFAULT_WATERS = [
+  { id: 'water_jeju', name: '제주 삼다수', brand: '제주특별자치도개발공사 (판매: 광동제약)', major: '시판 생수',
+    origin: '제주 제주시 조천읍 (한라산 화산암반수)', catalogId: 'jeju-samdasoo',
+    tds: '', ph: '7.8', ca: '2.5~4.0', mg: '1.7~3.5', gh: '13.2~24.4', kh: '',
+    notes: '부드러운 연수 · 데일리 · 물맛이 커피를 거의 가리지 않음', inUse: true, custom: false },
+  { id: 'water_purified', name: '정제수 / 증류수 (기준)', brand: '기준수', major: '조합 기준수',
+    origin: '', catalogId: 'purified', tds: '0', ph: '', ca: '0', mg: '0', gh: '0', kh: '0',
+    notes: '미네랄 없음 — 다른 물과 섞어 목표 GH·KH를 맞출 때 쓰는 기준수', inUse: false, custom: false }
+];
+
 /* =====================================================================
    장비 등록 — 레시피북과 같은 구도(제목 · 분류 탭 · 카드 목록) + DB(대분류→중분류→소분류)
    · 화면 탭은 4개: 드리퍼 / 그라인더 / 머신 / 도구(저울·바스켓·침출 장비·케틀·기타).
@@ -9368,7 +10862,7 @@ function deleteCurrentRecipe(){
 function exportJSON(){
   const payload = {
     app: 'pour-studio', version: 1, exportedAt: new Date().toISOString(),
-    beans: DB.beans, gear: DB.gear, recipes: DB.recipes, logs: DB.logs, prefs: DB.prefs
+    beans: DB.beans, waters: DB.waters, gear: DB.gear, recipes: DB.recipes, logs: DB.logs, prefs: DB.prefs
   };
   try {
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -9391,13 +10885,20 @@ function importJSONText(text){
     toast('이 백업 파일이 아닌 것 같습니다');
     return;
   }
-  const added = { beans: 0, gear: 0, recipes: 0, logs: 0 };
+  const added = { beans: 0, waters: 0, gear: 0, recipes: 0, logs: 0 };
   (Array.isArray(data.beans) ? data.beans : []).forEach(function(b){
     if (!b || !b.name) return;
     if (DB.beans.some(function(x){ return x.id === b.id || x.name === b.name; })) return;
     if (!b.id) b.id = uid('bean');
     DB.beans.push(b);
     added.beans++;
+  });
+  (Array.isArray(data.waters) ? data.waters : []).forEach(function(w){
+    if (!w || !w.name) return;
+    if (DB.waters.some(function(x){ return x.id === w.id || x.name === w.name; })) return;
+    if (!w.id) w.id = uid('water');
+    DB.waters.push(w);
+    added.waters++;
   });
   (Array.isArray(data.gear) ? data.gear : []).forEach(function(g){
     if (!g || !g.name) return;
@@ -9429,32 +10930,9 @@ function importJSONText(text){
   renderHistory();
   renderRecipeMetaAll();
   renderEspressoSteps();
-  toast('가져오기 완료 — 기록 ' + added.logs + ' · 원두 ' + added.beans + ' · 레시피 ' + added.recipes);
-}
-function addBeanFromForm(){
-  const name = ($('#bName').value || '').trim();
-  if (!name){ toast('원두 이름을 적어 주세요'); return; }
-  const maxNo = DB.beans.reduce(function(a, b){
-    const n = parseInt(b.no, 10);
-    return isFinite(n) && n > a ? n : a;
-  }, 0);
-  DB.beans.push({
-    id: uid('bean'),
-    no: String(maxNo + 1).padStart(2, '0'),
-    name: name,
-    roast: ($('#bRoast').value || '').trim(),
-    process: ($('#bProcess').value || '').trim(),
-    notes: ($('#bNotes').value || '').trim(),
-    roastDate: $('#bDate').value || todayISO(),
-    grams: 20,
-    custom: true
-  });
-  saveDB();
+  syncWaterPrefs();
   renderBeans();
-  renderAllBeanSelects();
-  renderPourRecipeInfo();
-  closeModal('beanModal');
-  toast('원두를 추가했습니다');
+  toast('가져오기 완료 — 기록 ' + added.logs + ' · 원두 ' + added.beans + ' · 물 ' + added.waters + ' · 레시피 ' + added.recipes);
 }
 function addGearFromForm(){
   const name = ($('#gName').value || '').trim();
@@ -11030,15 +12508,92 @@ function bindEvents(){
     }
   });
 
-  /* 원두 / 장비 / 물 */
+  /* 원두 / 물 — 2분류 탭 · 추가 · 등록 시트 */
   $('#btnAddBean').addEventListener('click', function(){
-    $('#bName').value = ''; $('#bRoast').value = ''; $('#bProcess').value = ''; $('#bNotes').value = ''; $('#bDate').value = todayISO();
-    openModal('beanModal');
+    if (beanTab === '물') openWaterSheet(null);
+    else openBeanSheet(null);
+  });
+  if ($('#beanTabs')) $('#beanTabs').addEventListener('click', function(e){
+    const b = e.target.closest('[data-btab]');
+    if (!b) return;
+    const tab = b.getAttribute('data-btab');
+    if (tab === beanTab) return;
+    beanTab = tab;
+    renderBeans();
   });
   $('#btnBeanClose').addEventListener('click', function(){ closeModal('beanModal'); });
   $('#btnBeanCancel').addEventListener('click', function(){ closeModal('beanModal'); });
   $('#beanModal').addEventListener('click', function(e){ if (e.target === this) closeModal('beanModal'); });
-  $('#btnBeanSave').addEventListener('click', addBeanFromForm);
+  $('#btnBeanSave').addEventListener('click', saveBeanFromForm);
+
+  /* 원두 시트 — 산지(국기) / 로스터리·브랜드 갈래 + 대분류 → 중분류 → 소분류 + 가공방식 */
+  if ($('#beanSrcTabs')) $('#beanSrcTabs').addEventListener('click', function(e){
+    const b = e.target.closest('[data-bsrc]');
+    if (!b) return;
+    const src = b.getAttribute('data-bsrc');
+    if (src === beanSheet.src) return;
+    beanSheet.src = src;
+    beanSheet.itemId = null;
+    renderBeanSrcTabs();
+    renderBeanSheetOptions();
+    renderBeanDesc(null);
+    renderProcessPick(null);
+  });
+  if ($('#bSearch')) $('#bSearch').addEventListener('input', function(){ renderBeanSearchHits($('#bSearch').value); });
+  if ($('#bSearchHits')) $('#bSearchHits').addEventListener('click', function(e){
+    const b = e.target.closest('[data-bhit]');
+    if (!b) return;
+    applyBeanDbItem(BeanDB.byId[b.getAttribute('data-bhit')]);
+  });
+  if ($('#bMajor')) $('#bMajor').addEventListener('change', function(){ renderBeanMediumOptions(); });
+  if ($('#bMedium')) $('#bMedium').addEventListener('change', function(){ renderBeanMinorOptions(); });
+  if ($('#bMinor')) $('#bMinor').addEventListener('change', function(){
+    const it = BeanDB.byId[$('#bMinor').value];
+    if (it) applyBeanDbItem(it);
+  });
+  if ($('#bProcessPick')) $('#bProcessPick').addEventListener('change', function(){
+    if (this.value && $('#bProcess')) $('#bProcess').value = this.value;
+  });
+  if ($('#bRoastChips')) $('#bRoastChips').addEventListener('click', function(e){
+    const b = e.target.closest('[data-roast]');
+    if (!b) return;
+    selectRoastStep(parseInt(b.getAttribute('data-roast'), 10));
+  });
+  if ($('#bDegasChips')) $('#bDegasChips').addEventListener('click', function(e){
+    const b = e.target.closest('[data-bdays]');
+    if (!b) return;
+    if ($('#bDegasDays')) $('#bDegasDays').value = b.getAttribute('data-bdays');
+    renderBeanDegasChips();
+    renderBeanDegasPreview();
+  });
+  if ($('#bDegasDays')) $('#bDegasDays').addEventListener('input', function(){ renderBeanDegasChips(); renderBeanDegasPreview(); });
+  if ($('#bDate')) $('#bDate').addEventListener('change', function(){ renderBeanDegasPreview(); });
+  if ($('#bFlagPick')) $('#bFlagPick').addEventListener('change', function(){
+    beanSheet.pick = this.value;
+    renderBeanPeek();
+  });
+  if ($('#bDegasAlarm')) $('#bDegasAlarm').addEventListener('change', function(){
+    updateBeanAlarmHint();
+    if (this.checked) requestDegasPermission();
+  });
+
+  /* 물 시트 — 시판 생수 / 조합 기준수 */
+  $('#btnWaterClose').addEventListener('click', function(){ closeModal('waterModal'); });
+  $('#btnWaterCancel').addEventListener('click', function(){ closeModal('waterModal'); });
+  $('#waterModal').addEventListener('click', function(e){ if (e.target === this) closeModal('waterModal'); });
+  $('#btnWaterSave').addEventListener('click', saveWaterFromForm);
+  if ($('#wSearch')) $('#wSearch').addEventListener('input', function(){ renderWaterSearchHits($('#wSearch').value); });
+  if ($('#wSearchHits')) $('#wSearchHits').addEventListener('click', function(e){
+    const b = e.target.closest('[data-whit]');
+    if (!b) return;
+    applyWaterItem(WaterDB.byId[b.getAttribute('data-whit')]);
+  });
+  if ($('#wMajor')) $('#wMajor').addEventListener('change', function(){ renderWaterBrandOptions(); });
+  if ($('#wBrand')) $('#wBrand').addEventListener('change', function(){ renderWaterMinorOptions(); });
+  if ($('#wMinor')) $('#wMinor').addEventListener('change', function(){
+    const it = WaterDB.byId[$('#wMinor').value];
+    if (it) applyWaterItem(it);
+  });
 
   $('#btnAddGear').addEventListener('click', openGearSheet);
   $('#btnGearClose').addEventListener('click', function(){ closeModal('gearModal'); });
@@ -11101,19 +12656,54 @@ function bindEvents(){
 
   $('#beanList').addEventListener('click', function(e){
     const del = e.target.closest('[data-delbean]');
-    if (!del) return;
-    const id = del.getAttribute('data-delbean');
-    const b = beanById(id);
-    if (!b) return;
-    if (!confirm('원두 "' + b.name + '"를 목록에서 삭제할까요? (기록은 그대로 남습니다)')) return;
-    DB.beans = DB.beans.filter(function(x){ return x.id !== id; });
-    if (selectedBeanId === id) selectedBeanId = DB.beans.length ? DB.beans[0].id : null;
-    saveDB();
-    renderBeans();
-    renderAllBeanSelects();
-    renderPourRecipeInfo();
-    toast('원두를 삭제했습니다');
+    if (del){
+      const id = del.getAttribute('data-delbean');
+      const b = beanById(id);
+      if (!b) return;
+      if (!confirm('원두 "' + b.name + '"를 목록에서 삭제할까요? (기록은 그대로 남습니다)')) return;
+      DB.beans = DB.beans.filter(function(x){ return x.id !== id; });
+      if (selectedBeanId === id) selectedBeanId = DB.beans.length ? DB.beans[0].id : null;
+      saveDB();
+      renderBeans();
+      renderAllBeanSelects();
+      renderPourRecipeInfo();
+      toast('원두를 삭제했습니다');
+      return;
+    }
+    const alarmBtn = e.target.closest('[data-alarmbean]');
+    if (alarmBtn){
+      const b = beanById(alarmBtn.getAttribute('data-alarmbean'));
+      if (!b) return;
+      b.degasAlarm = !b.degasAlarm;
+      saveDB();
+      renderBeans();
+      if (b.degasAlarm){
+        toast('디게싱 알람 켜짐 · ' + beanDegas(b).label);
+        requestDegasPermission();
+      } else {
+        toast('디게싱 알람 껐습니다');
+      }
+      return;
+    }
+    const delWater = e.target.closest('[data-delwater]');
+    if (delWater){
+      const id = delWater.getAttribute('data-delwater');
+      const w = waterById(id);
+      if (!w) return;
+      if (!confirm('물 "' + w.name + '"를 목록에서 삭제할까요?')) return;
+      DB.waters = DB.waters.filter(function(x){ return x.id !== id; });
+      saveDB();
+      syncWaterPrefs();
+      renderBeans();
+      toast('물을 삭제했습니다');
+      return;
+    }
+    const beanCard = e.target.closest('[data-beanid]');
+    if (beanCard){ openBeanSheet(beanCard.getAttribute('data-beanid')); return; }
+    const waterCard = e.target.closest('[data-waterid]');
+    if (waterCard){ openWaterSheet(waterCard.getAttribute('data-waterid')); return; }
   });
+
   $('#gearList').addEventListener('click', function(e){
     const del = e.target.closest('[data-delgear]');
     if (!del) return;
@@ -11127,12 +12717,6 @@ function bindEvents(){
     toast('장비를 삭제했습니다');
   });
   $('#btnRestore').addEventListener('click', restoreDefaults);
-
-  const wn = $('#waterName'); if (wn) wn.addEventListener('change', function(){ DB.prefs.waterName = wn.value; saveDB(); });
-  const wt = $('#waterTds'); if (wt) wt.addEventListener('change', function(){
-    DB.prefs.waterTds = wt.value === '' ? '' : num(wt.value, 0);
-    saveDB();
-  });
 
   window.addEventListener('resize', function(){ drawLiveChart(); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) drawLiveChart(); });
@@ -11179,6 +12763,7 @@ function init(){
   renderGear();
   renderHistory();
   renderWaterForm();
+  checkDegasAlerts();
   reloadPlan();
   if (brewMode === 'espresso') setFlowTarget(num(DB.prefs.flowEsp, 1.4), true);
   else setFlowTarget((pourState.phases.length && pourState.phases[0].flow > 0) ? pourState.phases[0].flow : num(DB.prefs.flowPour, 4), true);

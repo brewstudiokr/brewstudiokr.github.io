@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "title": "BREW STUDIO 물 조합식(블렌딩) 계산 공식 및 추천 프리셋",
+    "version": "1.0",
+    "created": "2026-12-17",
+    "units": {
+      "ca_mg_l": "mg/L",
+      "mg_mg_l": "mg/L",
+      "na_mg_l": "mg/L",
+      "k_mg_l": "mg/L",
+      "hco3_mg_l": "mg/L",
+      "gh_ppm": "mg/L as CaCO3 (ppm)",
+      "kh_ppm": "mg/L as CaCO3 (ppm)",
+      "tds_ppm": "mg/L (ppm)",
+      "ph": "무단위"
+    },
+    "disclaimer": "GH·KH는 성분표의 Ca·Mg·HCO3로 계산한 값이며, 라벨에 HCO3가 없는 생수는 KH를 '미확인'으로 둔다. 실제 추출 결과는 원두·로스팅·분쇄도에 따라 달라진다.",
+    "sources": [
+      "SCAA Water Quality Handbook (2nd ed., 2011) — https://img1.wsimg.com/blobby/go/d7a07bff-f1c6-494d-a95d-37285142f420/SCA%20Water%20Quality%20Handbook.pdf",
+      "SCAA Water Standard (V.21NOV2009A) — https://www.urbansaqua.com/wp-content/uploads/2023/09/www.urbansaqua.com-robust-ro-drinking-water-systems-water-standards.pdf",
+      "SCA Standard 102-2024 요약 — https://dailyextraction.com/water/sca-water-standard/",
+      "에비앙 공식 성분표 — https://www.evian.com/fr/produits/composition-eau-evian/",
+      "Volvic 공식 성분(UK) — https://www.volvic.co.uk/products/natural-mineral-water/volvic-natural-mineral-water/natural-mineral-water-15l/",
+      "FIJI Water 2025 Quality Report — https://connect.live-oasis.com/storage/v1/object/public/website/items/147/Fiji%20Water%20Quality%20Report%202025.pdf",
+      "워터아틀라스 생수 성분표 — https://wateratlas.co.kr/bottled-water"
+    ]
+  },
+  "formulas": [
+    {
+      "key": "gh_from_ca_mg",
+      "name": "총경도(GH, as CaCO3)",
+      "expression": "GH(ppm) = 2.497 × Ca(mg/L) + 4.118 × Mg(mg/L)",
+      "explanation": "Ca·Mg의 원자량에서 나온 환산계수(CaCO3 기준). Ca만 알면 GH를 계산할 수 있다.",
+      "example": "에비앙: 2.497×80 + 4.118×26 = 306.8 ppm"
+    },
+    {
+      "key": "kh_from_hco3",
+      "name": "탄산염경도(KH, as CaCO3)",
+      "expression": "KH(ppm) ≈ 0.820 × HCO3(mg/L)",
+      "explanation": "HCO3⁻가 탄산염 알칼리도의 거의 전부일 때의 근사식(0.5 × 100 / 61.02 ≈ 0.82). 커피 산미를 완충하는 정도(알칼리도)를 나타낸다.",
+      "example": "볼빅: 0.820×71 = 58.2 ppm"
+    },
+    {
+      "key": "alkalinity_from_kh",
+      "name": "총알칼리도 ↔ KH",
+      "expression": "총알칼리도(mg/L as CaCO3) ≈ KH(ppm) = 0.820 × HCO3",
+      "explanation": "물 쪽에서 말하는 '알칼리도(KH)'와 커피 쪽의 '총알칼리도'는 같은 CaCO3 환산 단위로 비교한다."
+    },
+    {
+      "key": "mixing_weighted_average",
+      "name": "혼합수 성분 — 가중평균",
+      "expression": "C_mix = Σ(C_i × V_i) / Σ V_i",
+      "explanation": "A수 V_A mL와 B수 V_B mL를 섞을 때 모든 성분(Ca·Mg·Na·K·HCO3·TDS)에 같은 식을 적용한다. GH·KH는 각 성분 혼합값에 첫 두 식을 다시 적용해도 같은 결과가 나온다(선형).",
+      "example": "볼빅 700mL + 정제수 300mL → GH = 0.7×61.6 + 0.3×0 = 43.1, KH = 0.7×58.2 = 40.7, TDS = 0.7×130 = 91"
+    },
+    {
+      "key": "target_ratio",
+      "name": "목표 GH를 만드는 배합비(2종 혼합)",
+      "expression": "A의 비율 = (GH_target − GH_B) / (GH_A − GH_B),  B의 비율 = 1 − A의 비율",
+      "explanation": "GH가 다른 두 물을 섞어 목표 GH를 맞출 때. KH·TDS도 같은 비율로 가중평균된다.",
+      "example": "에비앙(GH 306.8) + 정제수(0)로 GH 80 만들기: 80 / 306.8 = 0.261 → 에비앙 26.1% + 정제수 73.9% → GH 80.1, KH 77.0, TDS 90"
+    },
+    {
+      "key": "tds_mix",
+      "name": "혼합 TDS",
+      "expression": "TDS_mix = Σ(TDS_i × V_i) / Σ V_i  (부피 기준 가중평균, 밀도 차 무시)",
+      "explanation": "라벨 TDS가 없으면 계산하지 않고 '미확인'으로 둔다. TDS는 GH·KH와 달리 이온 조성을 말해주지 않으므로 참고값."
+    }
+  ],
+  "targets": {
+    "sca_2009_brewing": {
+      "label": "SCAA Water for Brewing Specialty Coffee (2009) — 커피 추출 권장",
+      "tds_mg_l": {
+        "target": 150,
+        "range": "75~250"
+      },
+      "calcium_hardness_mg_l_as_caco3": {
+        "target": 68,
+        "range": "17~85"
+      },
+      "total_alkalinity_mg_l_as_caco3": {
+        "target": 40,
+        "note": "40 부근"
+      },
+      "ph": {
+        "target": 7.0,
+        "range": "6.5~7.5"
+      },
+      "sodium_mg_l": {
+        "target": 10,
+        "note": "10 부근"
+      },
+      "chlorine": "0 mg/L"
+    },
+    "sca_2024_cupping": {
+      "label": "SCA Standard 102-2024 (Coffee Value Assessment) — 컵핑 용수",
+      "calcium_hardness_ppm_as_caco3": "50~175",
+      "alkalinity_ppm_as_caco3": "40~70",
+      "ph": "6~8",
+      "chlorine": "없음"
+    }
+  },
+  "presets": [
+    {
+      "id": "brew-soft",
+      "name": "저경도·부드러운 브루잉",
+      "parts": [
+        {
+          "water_id": "volvic",
+          "name": "볼빅",
+          "pct": 70
+        },
+        {
+          "water_id": "purified",
+          "name": "정제수",
+          "pct": 30
+        }
+      ],
+      "result": {
+        "gh_ppm": 43.2,
+        "kh_ppm": 40.8,
+        "tds_ppm": 91,
+        "ph": "약 7.0"
+      },
+      "why": "알칼리도 40 부근(SCA 2009 목표)으로 산미를 부드럽게 감싸고, GH 40대라 바디가 가볍지 않은 균형형. 산미가 강한 라이트~중약배전에."
+    },
+    {
+      "id": "brew-clarity",
+      "name": "라이트 로스트 클래리티(저경도·저알칼리도)",
+      "parts": [
+        {
+          "water_id": "volvic",
+          "name": "볼빅",
+          "pct": 60
+        },
+        {
+          "water_id": "purified",
+          "name": "정제수",
+          "pct": 40
+        }
+      ],
+      "result": {
+        "gh_ppm": 37.0,
+        "kh_ppm": 34.9,
+        "tds_ppm": 78,
+        "ph": "약 7.0"
+      },
+      "why": "알칼리도가 낮아 플로럴·시트러스 산미가 또렷하고 깨끗하게 드러남. 약배전 싱글오리진(예가체프·구지·케냐)용."
+    },
+    {
+      "id": "espresso-balance",
+      "name": "에스프레소 밸런스",
+      "parts": [
+        {
+          "water_id": "fiji",
+          "name": "피지",
+          "pct": 50
+        },
+        {
+          "water_id": "volvic",
+          "name": "볼빅",
+          "pct": 50
+        }
+      ],
+      "result": {
+        "gh_ppm": 82.1,
+        "kh_ppm": 80.6,
+        "tds_ppm": 175,
+        "ph": "약 7.45"
+      },
+      "why": "GH 80대·KH 80대·TDS 175로 SCA 2009 권장 TDS(75~250)·경도(17~85) 안에 들면서, 알칼리도가 어느 정도 있어 에스프레소의 날카로운 산미를 둥글게 만든다. 중배전~중강배전 블렌드용."
+    },
+    {
+      "id": "espresso-scaling-ratio",
+      "name": "에비앙 희석 — GH 80 표준수",
+      "parts": [
+        {
+          "water_id": "evian",
+          "name": "에비앙",
+          "pct": 26.1
+        },
+        {
+          "water_id": "purified",
+          "name": "정제수",
+          "pct": 73.9
+        }
+      ],
+      "result": {
+        "gh_ppm": 80.1,
+        "kh_ppm": 77.0,
+        "tds_ppm": 90,
+        "ph": "약 7.1"
+      },
+      "why": "에비앙 1병(500mL) 비율로 쉽게 맞추는 예: 에비앙 130mL + 정제수 370mL. 알칼리도가 77로 조금 높으므로 산미가 약한 중강배전 이상에 잘 맞는다. (KH를 40~50으로 낮추고 싶으면 에비앙 비율을 14~17%로 줄인다.)"
+    },
+    {
+      "id": "korean-daily-soft",
+      "name": "데일리 연수 — 삼다수 100%",
+      "parts": [
+        {
+          "water_id": "jeju-samdasoo",
+          "name": "제주 삼다수",
+          "pct": 100
+        }
+      ],
+      "result": {
+        "gh_ppm": "13.2~24.4 (중간값 18.8)",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인(개인 실측 35)",
+        "ph": 7.8
+      },
+      "why": "라벨 Ca·Mg로 계산한 GH가 20 안팎인 대표 연수. 부드럽고 가벼우며 물맛이 커피를 거의 가리지 않는다. HCO3(알칼리도)는 라벨 미표기라 KH는 계산 불가 — 진한 바디·알칼리도를 원하면 미네랄이 있는 물과 섞는다.",
+      "example": "삼다수 80% + 에비앙 20% → GH 76.4 (에비앙 20%분 KH 기여 59.0; 삼다수분 KH 미확인으로 총 KH 계산 불가)"
+    },
+    {
+      "id": "korean-body-boost",
+      "name": "한국 생수 바디 보강 — 삼다수 70% + 볼빅 30%",
+      "parts": [
+        {
+          "water_id": "jeju-samdasoo",
+          "name": "제주 삼다수",
+          "pct": 70
+        },
+        {
+          "water_id": "volvic",
+          "name": "볼빅",
+          "pct": 30
+        }
+      ],
+      "result": {
+        "gh_ppm": 31.7,
+        "kh_ppm": "미확인(볼빅 30% 기여분 17.5 외 삼다수분 미표기)",
+        "tds_ppm": "미확인",
+        "ph": "약 7.5"
+      },
+      "why": "GH 30 초반으로 여전히 연수이면서 볼빅의 미네랄·HCO3가 더해진다. TDS를 높이려면 에비앙·피지 비율을 늘린다."
+    }
+  ],
+  "worked_examples": [
+    {
+      "goal": "에비앙 + 정제수로 목표 GH 80 맞추기",
+      "steps": [
+        "GH_에비앙 = 2.497×80 + 4.118×26 = 306.8 ppm",
+        "목표 GH 80 → 에비앙 비율 = (80 − 0) / (306.8 − 0) = 0.2607 (26.1%)",
+        "500mL 기준: 에비앙 130mL + 정제수 370mL",
+        "KH = 0.261 × (0.820×360) = 77.0 ppm, TDS = 0.261 × 345 = 90 ppm"
+      ]
+    },
+    {
+      "goal": "피지 + 볼빅 50:50",
+      "steps": [
+        "GH = 0.5×102.6 + 0.5×61.6 = 82.1 ppm",
+        "KH = 0.5×102.9 + 0.5×58.2 = 80.6 ppm",
+        "TDS = 0.5×220 + 0.5×130 = 175 ppm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1130 @@
+{
+  "meta": {
+    "title": "BREW STUDIO 물 카탈로그 — 시판 생수 / 조합 기준수",
+    "version": "1.0",
+    "created": "2026-12-17",
+    "generated_by": "db/build_db.py",
+    "sources": [
+      "water_catalog.csv",
+      "water_blending_formulas.json"
+    ],
+    "levels": {
+      "major": "대분류 — 시판 생수 / 조합 기준수",
+      "medium": "중분류 — brand(제조사)",
+      "minor": "소분류 — name(제품명)"
+    },
+    "counts": {
+      "total": 18,
+      "by_major": {
+        "시판 생수": 14,
+        "조합 기준수": 4
+      }
+    },
+    "units": {
+      "ca_mg_l": "mg/L",
+      "mg_mg_l": "mg/L",
+      "na_mg_l": "mg/L",
+      "k_mg_l": "mg/L",
+      "hco3_mg_l": "mg/L",
+      "gh_ppm": "mg/L as CaCO3 (ppm)",
+      "kh_ppm": "mg/L as CaCO3 (ppm)",
+      "tds_ppm": "mg/L (ppm)",
+      "ph": "무단위"
+    },
+    "blending_reference": {
+      "file": "water_blending_formulas.json",
+      "version": "1.0",
+      "formula_keys": [
+        "gh_from_ca_mg",
+        "kh_from_hco3",
+        "alkalinity_from_kh",
+        "mixing_weighted_average",
+        "target_ratio",
+        "tds_mix"
+      ],
+      "preset_ids": [
+        "brew-soft",
+        "brew-clarity",
+        "espresso-balance",
+        "espresso-scaling-ratio",
+        "korean-daily-soft",
+        "korean-body-boost"
+      ],
+      "targets": {
+        "sca_2009_brewing": "SCAA Water for Brewing Specialty Coffee (2009) — 커피 추출 권장",
+        "sca_2024_cupping": "SCA Standard 102-2024 (Coffee Value Assessment) — 컵핑 용수"
+      }
+    },
+    "fields": {
+      "minerals": "Ca·Mg·Na·K·HCO3 (mg/L)",
+      "hardness": "GH·KH (mg/L as CaCO3 = ppm) · TDS(ppm) · pH",
+      "blend.formula_keys": "이 물에 적용 가능한 공식 키(HCO3·TDS 미확인이면 해당 식 제외)",
+      "blend.presets": "이 물이 들어가는 프리셋 — ref는 water_blending_formulas.json#presets/{id}",
+      "search_text": "소문자 검색 문자열"
+    }
+  },
+  "taxonomy": [
+    {
+      "major": "시판 생수",
+      "count": 14,
+      "mediums": [
+        {
+          "medium": "Acqua Panna (Nestlé Waters)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "아쿠아 판나 (Acqua Panna)",
+              "id": "acquapanna"
+            }
+          ]
+        },
+        {
+          "medium": "CG Roxane",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "크리스탈 가이저 (Crystal Geyser)",
+              "id": "crystal-geyser"
+            }
+          ]
+        },
+        {
+          "medium": "Evian (다논)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "에비앙 (Evian)",
+              "id": "evian"
+            }
+          ]
+        },
+        {
+          "medium": "FIJI Water",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "피지 (FIJI Water)",
+              "id": "fiji"
+            }
+          ]
+        },
+        {
+          "medium": "Mountain Valley Spring Company",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "마운틴 밸리 (Mountain Valley Spring Water)",
+              "id": "mountain-valley"
+            }
+          ]
+        },
+        {
+          "medium": "Sanpellegrino (Nestlé Waters)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "산펠레그리노 (S.Pellegrino)",
+              "id": "sanpellegrino"
+            }
+          ]
+        },
+        {
+          "medium": "Volvic (다논)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "볼빅 (Volvic)",
+              "id": "volvic"
+            }
+          ]
+        },
+        {
+          "medium": "농심",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "백산수",
+              "id": "baeksansu"
+            }
+          ]
+        },
+        {
+          "medium": "동원F&B",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "동원샘물",
+              "id": "dongwon-saemmul"
+            }
+          ]
+        },
+        {
+          "medium": "롯데칠성음료",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "아이시스 8.0",
+              "id": "icis-8.0"
+            }
+          ]
+        },
+        {
+          "medium": "스파클(주)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "스파클 (SPARKLE)",
+              "id": "sparkle"
+            }
+          ]
+        },
+        {
+          "medium": "제주특별자치도개발공사 (판매: 광동제약)",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "제주 삼다수",
+              "id": "jeju-samdasoo"
+            }
+          ]
+        },
+        {
+          "medium": "한국청정음료",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "몽베스트 (MONTBEST)",
+              "id": "montbest"
+            }
+          ]
+        },
+        {
+          "medium": "해태에이치티비",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "강원 평창수",
+              "id": "pyeongchangsu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "major": "조합 기준수",
+      "count": 4,
+      "mediums": [
+        {
+          "medium": "Third Wave Water",
+          "count": 3,
+          "minors": [
+            {
+              "minor": "Third Wave Water 클래식 라이트 로스트 프로파일",
+              "id": "third-wave-water-classic-light"
+            },
+            {
+              "minor": "Third Wave Water 미디엄 로스트 프로파일",
+              "id": "third-wave-water-medium"
+            },
+            {
+              "minor": "Third Wave Water 에스프레소 머신 프로파일",
+              "id": "third-wave-water-espresso"
+            }
+          ]
+        },
+        {
+          "medium": "기준수",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "정제수 / 증류수 (기준)",
+              "id": "purified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "jeju-samdasoo",
+      "major": "시판 생수",
+      "medium": "제주특별자치도개발공사 (판매: 광동제약)",
+      "minor": "제주 삼다수",
+      "name": "제주 삼다수",
+      "brand": "제주특별자치도개발공사 (판매: 광동제약)",
+      "origin": "제주 제주시 조천읍 (한라산 화산암반수)",
+      "minerals": {
+        "ca_mg_l": "2.5~4.0",
+        "mg_mg_l": "1.7~3.5",
+        "na_mg_l": "4.0~7.2",
+        "k_mg_l": "1.5~3.4",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "13.2~24.4",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인",
+        "ph": "7.8"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": [
+          {
+            "ref": "water_blending_formulas.json#presets/korean-daily-soft",
+            "id": "korean-daily-soft",
+            "name": "데일리 연수 — 삼다수 100%",
+            "pct": 100,
+            "parts": [
+              {
+                "water_id": "jeju-samdasoo",
+                "name": "제주 삼다수",
+                "pct": 100
+              }
+            ],
+            "result": {
+              "gh_ppm": "13.2~24.4 (중간값 18.8)",
+              "kh_ppm": "미확인",
+              "tds_ppm": "미확인(개인 실측 35)",
+              "ph": 7.8
+            },
+            "why": "라벨 Ca·Mg로 계산한 GH가 20 안팎인 대표 연수. 부드럽고 가벼우며 물맛이 커피를 거의 가리지 않는다. HCO3(알칼리도)는 라벨 미표기라 KH는 계산 불가 — 진한 바디·알칼리도를 원하면 미네랄이 있는 물과 섞는다."
+          },
+          {
+            "ref": "water_blending_formulas.json#presets/korean-body-boost",
+            "id": "korean-body-boost",
+            "name": "한국 생수 바디 보강 — 삼다수 70% + 볼빅 30%",
+            "pct": 70,
+            "parts": [
+              {
+                "water_id": "jeju-samdasoo",
+                "name": "제주 삼다수",
+                "pct": 70
+              },
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 30
+              }
+            ],
+            "result": {
+              "gh_ppm": 31.7,
+              "kh_ppm": "미확인(볼빅 30% 기여분 17.5 외 삼다수분 미표기)",
+              "tds_ppm": "미확인",
+              "ph": "약 7.5"
+            },
+            "why": "GH 30 초반으로 여전히 연수이면서 볼빅의 미네랄·HCO3가 더해진다. TDS를 높이려면 에비앙·피지 비율을 늘린다."
+          }
+        ]
+      },
+      "notes": "라벨 무기물질 범위 기준. GH는 공식 계산(중간값 18.8). TDS는 개인 실측 35ppm(비공식·참고). HCO3·TDS는 라벨 미표기. 연수·약알칼리.",
+      "search_text": "시판 생수 제주특별자치도개발공사 (판매: 광동제약) 제주 삼다수 제주 제주시 조천읍 (한라산 화산암반수) 2.5~4.0 1.7~3.5 4.0~7.2 1.5~3.4 미확인 13.2~24.4 미확인 미확인 7.8 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average water_blending_formulas.json#presets/korean-daily-soft korean-daily-soft 데일리 연수 — 삼다수 100% 100 jeju-samdasoo 제주 삼다수 100 13.2~24.4 (중간값 18.8) 미확인 미확인(개인 실측 35) 7.8 라벨 ca·mg로 계산한 gh가 20 안팎인 대표 연수. 부드럽고 가벼우며 물맛이 커피를 거의 가리지 않는다. hco3(알칼리도)는 라벨 미표기라 kh는 계산 불가 — 진한 바디·알칼리도를 원하면 미네랄이 있는 물과 섞는다. water_blending_formulas.json#presets/korean-body-boost korean-body-boost 한국 생수 바디 보강 — 삼다수 70% + 볼빅 30% 70 jeju-samdasoo 제주 삼다수 70 volvic 볼빅 30 31.7 미확인(볼빅 30% 기여분 17.5 외 삼다수분 미표기) 미확인 약 7.5 gh 30 초반으로 여전히 연수이면서 볼빅의 미네랄·hco3가 더해진다. tds를 높이려면 에비앙·피지 비율을 늘린다. 라벨 무기물질 범위 기준. gh는 공식 계산(중간값 18.8). tds는 개인 실측 35ppm(비공식·참고). hco3·tds는 라벨 미표기. 연수·약알칼리."
+    },
+    {
+      "id": "icis-8.0",
+      "major": "시판 생수",
+      "medium": "롯데칠성음료",
+      "minor": "아이시스 8.0",
+      "name": "아이시스 8.0",
+      "brand": "롯데칠성음료",
+      "origin": "복수 수원지: 전북 순창 쌍치·경북 청도 각북·충북 청주 미원 등 (병 라벨 확인)",
+      "minerals": {
+        "ca_mg_l": "14.6~25.0",
+        "mg_mg_l": "0.2~7.6",
+        "na_mg_l": "1.9~23.9",
+        "k_mg_l": "0.3~1.1",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "37.3~93.7",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인",
+        "ph": "7.7~8.3"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "물디비·라벨의 수원지별 범위 통합. 수원지별 경도: 순창 42.0~55.1 / 청도 72.7~93.7 / 청주 61.6~84.2. 평균 pH 8.0. TDS 개인 실측 91~103ppm(청도산·비공식).",
+      "search_text": "시판 생수 롯데칠성음료 아이시스 8.0 복수 수원지: 전북 순창 쌍치·경북 청도 각북·충북 청주 미원 등 (병 라벨 확인) 14.6~25.0 0.2~7.6 1.9~23.9 0.3~1.1 미확인 37.3~93.7 미확인 미확인 7.7~8.3 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 물디비·라벨의 수원지별 범위 통합. 수원지별 경도: 순창 42.0~55.1 / 청도 72.7~93.7 / 청주 61.6~84.2. 평균 ph 8.0. tds 개인 실측 91~103ppm(청도산·비공식)."
+    },
+    {
+      "id": "baeksansu",
+      "major": "시판 생수",
+      "medium": "농심",
+      "minor": "백산수",
+      "name": "백산수",
+      "brand": "농심",
+      "origin": "중국 길림성 안도현 백두산 내두천 (해발 670m)",
+      "minerals": {
+        "ca_mg_l": "3.0~5.8",
+        "mg_mg_l": "2.1~5.4",
+        "na_mg_l": "4.0~12.0",
+        "k_mg_l": "1.4~5.3",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "16.1~36.7",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인",
+        "ph": "7.2~7.3"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "농심 공식 라벨 기준. 실리카 40.6~48 mg/L. TDS 개인 실측 44ppm(비공식). HCO3 라벨 미표기.",
+      "search_text": "시판 생수 농심 백산수 중국 길림성 안도현 백두산 내두천 (해발 670m) 3.0~5.8 2.1~5.4 4.0~12.0 1.4~5.3 미확인 16.1~36.7 미확인 미확인 7.2~7.3 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 농심 공식 라벨 기준. 실리카 40.6~48 mg/l. tds 개인 실측 44ppm(비공식). hco3 라벨 미표기."
+    },
+    {
+      "id": "pyeongchangsu",
+      "major": "시판 생수",
+      "medium": "해태에이치티비",
+      "minor": "강원 평창수",
+      "name": "강원 평창수",
+      "brand": "해태에이치티비",
+      "origin": "강원 평창군 봉평면 진조리 222 (해발 640m)",
+      "minerals": {
+        "ca_mg_l": "13.2~16.1",
+        "mg_mg_l": "2.3~2.8",
+        "na_mg_l": "5.5~6.6",
+        "k_mg_l": "0.6~0.7",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "42.4~51.7",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인",
+        "ph": "7.8"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "물디비 라벨 기준. 2025년 병 표기 Ca 13.94~19.99·Mg 2.39~2.79로 출처별 미세 차이. TDS 개인 실측 70ppm(비공식). HCO3 라벨 미표기.",
+      "search_text": "시판 생수 해태에이치티비 강원 평창수 강원 평창군 봉평면 진조리 222 (해발 640m) 13.2~16.1 2.3~2.8 5.5~6.6 0.6~0.7 미확인 42.4~51.7 미확인 미확인 7.8 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 물디비 라벨 기준. 2025년 병 표기 ca 13.94~19.99·mg 2.39~2.79로 출처별 미세 차이. tds 개인 실측 70ppm(비공식). hco3 라벨 미표기."
+    },
+    {
+      "id": "evian",
+      "major": "시판 생수",
+      "medium": "Evian (다논)",
+      "minor": "에비앙 (Evian)",
+      "name": "에비앙 (Evian)",
+      "brand": "Evian (다논)",
+      "origin": "프랑스 에비앙레뱅 카샤 스프링",
+      "minerals": {
+        "ca_mg_l": "80",
+        "mg_mg_l": "26",
+        "na_mg_l": "6.5",
+        "k_mg_l": "1",
+        "hco3_mg_l": "360"
+      },
+      "hardness": {
+        "gh_ppm": "306.8",
+        "kh_ppm": "295.2",
+        "tds_ppm": "345",
+        "ph": "7.2"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "kh_from_hco3",
+          "alkalinity_from_kh",
+          "mixing_weighted_average",
+          "target_ratio",
+          "tds_mix"
+        ],
+        "presets": [
+          {
+            "ref": "water_blending_formulas.json#presets/espresso-scaling-ratio",
+            "id": "espresso-scaling-ratio",
+            "name": "에비앙 희석 — GH 80 표준수",
+            "pct": 26.1,
+            "parts": [
+              {
+                "water_id": "evian",
+                "name": "에비앙",
+                "pct": 26.1
+              },
+              {
+                "water_id": "purified",
+                "name": "정제수",
+                "pct": 73.9
+              }
+            ],
+            "result": {
+              "gh_ppm": 80.1,
+              "kh_ppm": 77.0,
+              "tds_ppm": 90,
+              "ph": "약 7.1"
+            },
+            "why": "에비앙 1병(500mL) 비율로 쉽게 맞추는 예: 에비앙 130mL + 정제수 370mL. 알칼리도가 77로 조금 높으므로 산미가 약한 중강배전 이상에 잘 맞는다. (KH를 40~50으로 낮추고 싶으면 에비앙 비율을 14~17%로 줄인다.)"
+          }
+        ]
+      },
+      "notes": "에비앙 공식 성분표(2024~2025 확인). GH·KH는 공식 Ca·Mg·HCO3로 계산. TDS=180℃ 건조잔류물 345. 질산염 3.8, 황산염 14, 염화물 10, 실리카 15.",
+      "search_text": "시판 생수 evian (다논) 에비앙 (evian) 프랑스 에비앙레뱅 카샤 스프링 80 26 6.5 1 360 306.8 295.2 345 7.2 water_blending_formulas.json gh_from_ca_mg kh_from_hco3 alkalinity_from_kh mixing_weighted_average target_ratio tds_mix water_blending_formulas.json#presets/espresso-scaling-ratio espresso-scaling-ratio 에비앙 희석 — gh 80 표준수 26.1 evian 에비앙 26.1 purified 정제수 73.9 80.1 77.0 90 약 7.1 에비앙 1병(500ml) 비율로 쉽게 맞추는 예: 에비앙 130ml + 정제수 370ml. 알칼리도가 77로 조금 높으므로 산미가 약한 중강배전 이상에 잘 맞는다. (kh를 40~50으로 낮추고 싶으면 에비앙 비율을 14~17%로 줄인다.) 에비앙 공식 성분표(2024~2025 확인). gh·kh는 공식 ca·mg·hco3로 계산. tds=180℃ 건조잔류물 345. 질산염 3.8, 황산염 14, 염화물 10, 실리카 15."
+    },
+    {
+      "id": "volvic",
+      "major": "시판 생수",
+      "medium": "Volvic (다논)",
+      "minor": "볼빅 (Volvic)",
+      "name": "볼빅 (Volvic)",
+      "brand": "Volvic (다논)",
+      "origin": "프랑스 오베르뉴 클레르빅 스프링",
+      "minerals": {
+        "ca_mg_l": "11.5",
+        "mg_mg_l": "8.0",
+        "na_mg_l": "11.6",
+        "k_mg_l": "6.2",
+        "hco3_mg_l": "71"
+      },
+      "hardness": {
+        "gh_ppm": "61.6",
+        "kh_ppm": "58.2",
+        "tds_ppm": "130",
+        "ph": "7.0"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "kh_from_hco3",
+          "alkalinity_from_kh",
+          "mixing_weighted_average",
+          "target_ratio",
+          "tds_mix"
+        ],
+        "presets": [
+          {
+            "ref": "water_blending_formulas.json#presets/brew-soft",
+            "id": "brew-soft",
+            "name": "저경도·부드러운 브루잉",
+            "pct": 70,
+            "parts": [
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 70
+              },
+              {
+                "water_id": "purified",
+                "name": "정제수",
+                "pct": 30
+              }
+            ],
+            "result": {
+              "gh_ppm": 43.2,
+              "kh_ppm": 40.8,
+              "tds_ppm": 91,
+              "ph": "약 7.0"
+            },
+            "why": "알칼리도 40 부근(SCA 2009 목표)으로 산미를 부드럽게 감싸고, GH 40대라 바디가 가볍지 않은 균형형. 산미가 강한 라이트~중약배전에."
+          },
+          {
+            "ref": "water_blending_formulas.json#presets/brew-clarity",
+            "id": "brew-clarity",
+            "name": "라이트 로스트 클래리티(저경도·저알칼리도)",
+            "pct": 60,
+            "parts": [
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 60
+              },
+              {
+                "water_id": "purified",
+                "name": "정제수",
+                "pct": 40
+              }
+            ],
+            "result": {
+              "gh_ppm": 37.0,
+              "kh_ppm": 34.9,
+              "tds_ppm": 78,
+              "ph": "약 7.0"
+            },
+            "why": "알칼리도가 낮아 플로럴·시트러스 산미가 또렷하고 깨끗하게 드러남. 약배전 싱글오리진(예가체프·구지·케냐)용."
+          },
+          {
+            "ref": "water_blending_formulas.json#presets/espresso-balance",
+            "id": "espresso-balance",
+            "name": "에스프레소 밸런스",
+            "pct": 50,
+            "parts": [
+              {
+                "water_id": "fiji",
+                "name": "피지",
+                "pct": 50
+              },
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 50
+              }
+            ],
+            "result": {
+              "gh_ppm": 82.1,
+              "kh_ppm": 80.6,
+              "tds_ppm": 175,
+              "ph": "약 7.45"
+            },
+            "why": "GH 80대·KH 80대·TDS 175로 SCA 2009 권장 TDS(75~250)·경도(17~85) 안에 들면서, 알칼리도가 어느 정도 있어 에스프레소의 날카로운 산미를 둥글게 만든다. 중배전~중강배전 블렌드용."
+          },
+          {
+            "ref": "water_blending_formulas.json#presets/korean-body-boost",
+            "id": "korean-body-boost",
+            "name": "한국 생수 바디 보강 — 삼다수 70% + 볼빅 30%",
+            "pct": 30,
+            "parts": [
+              {
+                "water_id": "jeju-samdasoo",
+                "name": "제주 삼다수",
+                "pct": 70
+              },
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 30
+              }
+            ],
+            "result": {
+              "gh_ppm": 31.7,
+              "kh_ppm": "미확인(볼빅 30% 기여분 17.5 외 삼다수분 미표기)",
+              "tds_ppm": "미확인",
+              "ph": "약 7.5"
+            },
+            "why": "GH 30 초반으로 여전히 연수이면서 볼빅의 미네랄·HCO3가 더해진다. TDS를 높이려면 에비앙·피지 비율을 늘린다."
+          }
+        ]
+      },
+      "notes": "프랑스 라벨 값. 영국 라벨은 Ca 12·Mg 8·Na 12·K 6·HCO3 74로 표기(현지 유통본 차이). TDS=180℃ 건조잔류물 130. 실리카 31.7.",
+      "search_text": "시판 생수 volvic (다논) 볼빅 (volvic) 프랑스 오베르뉴 클레르빅 스프링 11.5 8.0 11.6 6.2 71 61.6 58.2 130 7.0 water_blending_formulas.json gh_from_ca_mg kh_from_hco3 alkalinity_from_kh mixing_weighted_average target_ratio tds_mix water_blending_formulas.json#presets/brew-soft brew-soft 저경도·부드러운 브루잉 70 volvic 볼빅 70 purified 정제수 30 43.2 40.8 91 약 7.0 알칼리도 40 부근(sca 2009 목표)으로 산미를 부드럽게 감싸고, gh 40대라 바디가 가볍지 않은 균형형. 산미가 강한 라이트~중약배전에. water_blending_formulas.json#presets/brew-clarity brew-clarity 라이트 로스트 클래리티(저경도·저알칼리도) 60 volvic 볼빅 60 purified 정제수 40 37.0 34.9 78 약 7.0 알칼리도가 낮아 플로럴·시트러스 산미가 또렷하고 깨끗하게 드러남. 약배전 싱글오리진(예가체프·구지·케냐)용. water_blending_formulas.json#presets/espresso-balance espresso-balance 에스프레소 밸런스 50 fiji 피지 50 volvic 볼빅 50 82.1 80.6 175 약 7.45 gh 80대·kh 80대·tds 175로 sca 2009 권장 tds(75~250)·경도(17~85) 안에 들면서, 알칼리도가 어느 정도 있어 에스프레소의 날카로운 산미를 둥글게 만든다. 중배전~중강배전 블렌드용. water_blending_formulas.json#presets/korean-body-boost korean-body-boost 한국 생수 바디 보강 — 삼다수 70% + 볼빅 30% 30 jeju-samdasoo 제주 삼다수 70 volvic 볼빅 30 31.7 미확인(볼빅 30% 기여분 17.5 외 삼다수분 미표기) 미확인 약 7.5 gh 30 초반으로 여전히 연수이면서 볼빅의 미네랄·hco3가 더해진다. tds를 높이려면 에비앙·피지 비율을 늘린다. 프랑스 라벨 값. 영국 라벨은 ca 12·mg 8·na 12·k 6·hco3 74로 표기(현지 유통본 차이). tds=180℃ 건조잔류물 130. 실리카 31.7."
+    },
+    {
+      "id": "fiji",
+      "major": "시판 생수",
+      "medium": "FIJI Water",
+      "minor": "피지 (FIJI Water)",
+      "name": "피지 (FIJI Water)",
+      "brand": "FIJI Water",
+      "origin": "피지 비티레부 야카라 계곡",
+      "minerals": {
+        "ca_mg_l": "18",
+        "mg_mg_l": "14",
+        "na_mg_l": "16",
+        "k_mg_l": "4.6",
+        "hco3_mg_l": "125.5"
+      },
+      "hardness": {
+        "gh_ppm": "102.6",
+        "kh_ppm": "102.9",
+        "tds_ppm": "220",
+        "ph": "7.89"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "kh_from_hco3",
+          "alkalinity_from_kh",
+          "mixing_weighted_average",
+          "target_ratio",
+          "tds_mix"
+        ],
+        "presets": [
+          {
+            "ref": "water_blending_formulas.json#presets/espresso-balance",
+            "id": "espresso-balance",
+            "name": "에스프레소 밸런스",
+            "pct": 50,
+            "parts": [
+              {
+                "water_id": "fiji",
+                "name": "피지",
+                "pct": 50
+              },
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 50
+              }
+            ],
+            "result": {
+              "gh_ppm": 82.1,
+              "kh_ppm": 80.6,
+              "tds_ppm": 175,
+              "ph": "약 7.45"
+            },
+            "why": "GH 80대·KH 80대·TDS 175로 SCA 2009 권장 TDS(75~250)·경도(17~85) 안에 들면서, 알칼리도가 어느 정도 있어 에스프레소의 날카로운 산미를 둥글게 만든다. 중배전~중강배전 블렌드용."
+          }
+        ]
+      },
+      "notes": "FIJI 2025 품질보고서(2025.02 시료) 기준. 라벨 FAQ값은 Ca 18·Mg 15·Na 18·K 4.9·HCO3 152·TDS 222·pH 7.7 (GH 106.7/KH 124.6). 실리카 88 mg/L.",
+      "search_text": "시판 생수 fiji water 피지 (fiji water) 피지 비티레부 야카라 계곡 18 14 16 4.6 125.5 102.6 102.9 220 7.89 water_blending_formulas.json gh_from_ca_mg kh_from_hco3 alkalinity_from_kh mixing_weighted_average target_ratio tds_mix water_blending_formulas.json#presets/espresso-balance espresso-balance 에스프레소 밸런스 50 fiji 피지 50 volvic 볼빅 50 82.1 80.6 175 약 7.45 gh 80대·kh 80대·tds 175로 sca 2009 권장 tds(75~250)·경도(17~85) 안에 들면서, 알칼리도가 어느 정도 있어 에스프레소의 날카로운 산미를 둥글게 만든다. 중배전~중강배전 블렌드용. fiji 2025 품질보고서(2025.02 시료) 기준. 라벨 faq값은 ca 18·mg 15·na 18·k 4.9·hco3 152·tds 222·ph 7.7 (gh 106.7/kh 124.6). 실리카 88 mg/l."
+    },
+    {
+      "id": "dongwon-saemmul",
+      "major": "시판 생수",
+      "medium": "동원F&B",
+      "minor": "동원샘물",
+      "name": "동원샘물",
+      "brand": "동원F&B",
+      "origin": "복수 수원지: 충북 괴산 불정면(표기값 기준) 등",
+      "minerals": {
+        "ca_mg_l": "20.9~54.9",
+        "mg_mg_l": "4.0~13.0",
+        "na_mg_l": "1.3~8.4",
+        "k_mg_l": "0.5~2.3",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "68.7~190.6",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인",
+        "ph": "7.4"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "동원몰 2026 상품고시(괴산 공장 라벨) 기준. 수원지별 상이(연천 51.3~84.9, 완주 70.5~111.9). GH 최대 190.6으로 국내 생수 중 경수에 가까움. TDS 개인 실측 133ppm(괴산·비공식).",
+      "search_text": "시판 생수 동원f&b 동원샘물 복수 수원지: 충북 괴산 불정면(표기값 기준) 등 20.9~54.9 4.0~13.0 1.3~8.4 0.5~2.3 미확인 68.7~190.6 미확인 미확인 7.4 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 동원몰 2026 상품고시(괴산 공장 라벨) 기준. 수원지별 상이(연천 51.3~84.9, 완주 70.5~111.9). gh 최대 190.6으로 국내 생수 중 경수에 가까움. tds 개인 실측 133ppm(괴산·비공식)."
+    },
+    {
+      "id": "crystal-geyser",
+      "major": "시판 생수",
+      "medium": "CG Roxane",
+      "minor": "크리스탈 가이저 (Crystal Geyser)",
+      "name": "크리스탈 가이저 (Crystal Geyser)",
+      "brand": "CG Roxane",
+      "origin": "미국 캘리포니아 위드 비간 스프링 (2026 보고서)",
+      "minerals": {
+        "ca_mg_l": "5.9",
+        "mg_mg_l": "5.2",
+        "na_mg_l": "11",
+        "k_mg_l": "1.2",
+        "hco3_mg_l": "56"
+      },
+      "hardness": {
+        "gh_ppm": "36.1",
+        "kh_ppm": "45.9",
+        "tds_ppm": "100",
+        "ph": "7.4"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "kh_from_hco3",
+          "alkalinity_from_kh",
+          "mixing_weighted_average",
+          "target_ratio",
+          "tds_mix"
+        ],
+        "presets": []
+      },
+      "notes": "대표값으로 Weed(Beaughan) 2026 보고서 사용. 수원지 7곳(캘리포니아·테네시·아칸소 등)마다 값이 크게 다름 — 라벨의 수원지 확인 필수(예: Johnstown NY Ca 52·Mg 11·pH 8.0).",
+      "search_text": "시판 생수 cg roxane 크리스탈 가이저 (crystal geyser) 미국 캘리포니아 위드 비간 스프링 (2026 보고서) 5.9 5.2 11 1.2 56 36.1 45.9 100 7.4 water_blending_formulas.json gh_from_ca_mg kh_from_hco3 alkalinity_from_kh mixing_weighted_average target_ratio tds_mix 대표값으로 weed(beaughan) 2026 보고서 사용. 수원지 7곳(캘리포니아·테네시·아칸소 등)마다 값이 크게 다름 — 라벨의 수원지 확인 필수(예: johnstown ny ca 52·mg 11·ph 8.0)."
+    },
+    {
+      "id": "sanpellegrino",
+      "major": "시판 생수",
+      "medium": "Sanpellegrino (Nestlé Waters)",
+      "minor": "산펠레그리노 (S.Pellegrino)",
+      "name": "산펠레그리노 (S.Pellegrino)",
+      "brand": "Sanpellegrino (Nestlé Waters)",
+      "origin": "이탈리아 롬바르디아 산 펠레그리노 테르메",
+      "minerals": {
+        "ca_mg_l": "160",
+        "mg_mg_l": "47",
+        "na_mg_l": "30",
+        "k_mg_l": "2.1",
+        "hco3_mg_l": "244"
+      },
+      "hardness": {
+        "gh_ppm": "593.1",
+        "kh_ppm": "200.1",
+        "tds_ppm": "880",
+        "ph": "5.4"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "kh_from_hco3",
+          "alkalinity_from_kh",
+          "mixing_weighted_average",
+          "target_ratio",
+          "tds_mix"
+        ],
+        "presets": []
+      },
+      "notes": "US 2025 수질보고서: TDS 880·pH 5.4(탄산 판매 기준)·Ca 160·Mg 47·Na 30·K 2.1·알칼리도 170 as CaCO3. HCO3 244는 2019 영국 유통 기술사양서(파비아대 분석) 값으로, 보고서 알칼리도 170과 환산값이 다름. 탄산수라 pH는 원수 7.6~7.7.",
+      "search_text": "시판 생수 sanpellegrino (nestlé waters) 산펠레그리노 (s.pellegrino) 이탈리아 롬바르디아 산 펠레그리노 테르메 160 47 30 2.1 244 593.1 200.1 880 5.4 water_blending_formulas.json gh_from_ca_mg kh_from_hco3 alkalinity_from_kh mixing_weighted_average target_ratio tds_mix us 2025 수질보고서: tds 880·ph 5.4(탄산 판매 기준)·ca 160·mg 47·na 30·k 2.1·알칼리도 170 as caco3. hco3 244는 2019 영국 유통 기술사양서(파비아대 분석) 값으로, 보고서 알칼리도 170과 환산값이 다름. 탄산수라 ph는 원수 7.6~7.7."
+    },
+    {
+      "id": "acquapanna",
+      "major": "시판 생수",
+      "medium": "Acqua Panna (Nestlé Waters)",
+      "minor": "아쿠아 판나 (Acqua Panna)",
+      "name": "아쿠아 판나 (Acqua Panna)",
+      "brand": "Acqua Panna (Nestlé Waters)",
+      "origin": "이탈리아 토스카나 스카르페리아 판나 스프링",
+      "minerals": {
+        "ca_mg_l": "32",
+        "mg_mg_l": "6.7",
+        "na_mg_l": "7",
+        "k_mg_l": "0.89",
+        "hco3_mg_l": "107"
+      },
+      "hardness": {
+        "gh_ppm": "107.5",
+        "kh_ppm": "87.7",
+        "tds_ppm": "140",
+        "ph": "8.1"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "kh_from_hco3",
+          "alkalinity_from_kh",
+          "mixing_weighted_average",
+          "target_ratio",
+          "tds_mix"
+        ],
+        "presets": []
+      },
+      "notes": "US 2025 수질보고서: TDS 140·pH 8.1·Ca 32·Mg 6.7·Na 7·K 0.89·알칼리도 92 as CaCO3. HCO3 107은 2024 이탈리아 라벨/파비아대 분석 값(2018년 타사 분석은 123).",
+      "search_text": "시판 생수 acqua panna (nestlé waters) 아쿠아 판나 (acqua panna) 이탈리아 토스카나 스카르페리아 판나 스프링 32 6.7 7 0.89 107 107.5 87.7 140 8.1 water_blending_formulas.json gh_from_ca_mg kh_from_hco3 alkalinity_from_kh mixing_weighted_average target_ratio tds_mix us 2025 수질보고서: tds 140·ph 8.1·ca 32·mg 6.7·na 7·k 0.89·알칼리도 92 as caco3. hco3 107은 2024 이탈리아 라벨/파비아대 분석 값(2018년 타사 분석은 123)."
+    },
+    {
+      "id": "mountain-valley",
+      "major": "시판 생수",
+      "medium": "Mountain Valley Spring Company",
+      "minor": "마운틴 밸리 (Mountain Valley Spring Water)",
+      "name": "마운틴 밸리 (Mountain Valley Spring Water)",
+      "brand": "Mountain Valley Spring Company",
+      "origin": "미국 아칸소 오아치타 산맥 스프링",
+      "minerals": {
+        "ca_mg_l": "67",
+        "mg_mg_l": "7.1",
+        "na_mg_l": "미확인",
+        "k_mg_l": "1.3",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "196.5",
+        "kh_ppm": "미확인",
+        "tds_ppm": "220",
+        "ph": "7.3"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average",
+          "target_ratio",
+          "tds_mix"
+        ],
+        "presets": []
+      },
+      "notes": "2020 품질보고서(NSF): Ca 67·Mg 7.1·K 1.3·TDS 220·pH 7.3, 총알칼리도 190~200 as CaCO3. HCO3·Na은 보고서 발췌에 없어 미확인. 2018 보고서: Ca 70·Mg 7.3·K 1.4·TDS 230·pH 7.39.",
+      "search_text": "시판 생수 mountain valley spring company 마운틴 밸리 (mountain valley spring water) 미국 아칸소 오아치타 산맥 스프링 67 7.1 미확인 1.3 미확인 196.5 미확인 220 7.3 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average target_ratio tds_mix 2020 품질보고서(nsf): ca 67·mg 7.1·k 1.3·tds 220·ph 7.3, 총알칼리도 190~200 as caco3. hco3·na은 보고서 발췌에 없어 미확인. 2018 보고서: ca 70·mg 7.3·k 1.4·tds 230·ph 7.39."
+    },
+    {
+      "id": "montbest",
+      "major": "시판 생수",
+      "medium": "한국청정음료",
+      "minor": "몽베스트 (MONTBEST)",
+      "name": "몽베스트 (MONTBEST)",
+      "brand": "한국청정음료",
+      "origin": "경기 포천시 이동면 장암리 (국망봉 화강암반수)",
+      "minerals": {
+        "ca_mg_l": "7.6~12.2",
+        "mg_mg_l": "1.2~1.3",
+        "na_mg_l": "5.1~6.7",
+        "k_mg_l": "0.4~0.7",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "23.9~35.8",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인",
+        "ph": "미확인"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "제조사 공식 무기물질 함량(라벨) 기준. 규소(Si) 7.0~9.4·불소 0.5~0.6. 경도 공식 표기 약 43mg/L(물디비 범위 23.9~35.8). pH·TDS·HCO3 미표기.",
+      "search_text": "시판 생수 한국청정음료 몽베스트 (montbest) 경기 포천시 이동면 장암리 (국망봉 화강암반수) 7.6~12.2 1.2~1.3 5.1~6.7 0.4~0.7 미확인 23.9~35.8 미확인 미확인 미확인 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 제조사 공식 무기물질 함량(라벨) 기준. 규소(si) 7.0~9.4·불소 0.5~0.6. 경도 공식 표기 약 43mg/l(물디비 범위 23.9~35.8). ph·tds·hco3 미표기."
+    },
+    {
+      "id": "sparkle",
+      "major": "시판 생수",
+      "medium": "스파클(주)",
+      "minor": "스파클 (SPARKLE)",
+      "name": "스파클 (SPARKLE)",
+      "brand": "스파클(주)",
+      "origin": "충남 천안시 동남구 성남면 (대정) 등 위탁 수원지",
+      "minerals": {
+        "ca_mg_l": "20.6~63.2",
+        "mg_mg_l": "3.7~13.8",
+        "na_mg_l": "5.7~14.8",
+        "k_mg_l": "0.7~2.7",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "66.7~214.6",
+        "kh_ppm": "미확인",
+        "tds_ppm": "미확인",
+        "ph": "6.8~7.2"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "제조사 공식(천안 수원지) 무기물질 범위. 불소 0.0~1.1. 물디비 기준 수원지별 차이 큼(울산 Ca 8.5~44.8, 공주 7.7~28.7). HCO3·TDS 미표기.",
+      "search_text": "시판 생수 스파클(주) 스파클 (sparkle) 충남 천안시 동남구 성남면 (대정) 등 위탁 수원지 20.6~63.2 3.7~13.8 5.7~14.8 0.7~2.7 미확인 66.7~214.6 미확인 미확인 6.8~7.2 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 제조사 공식(천안 수원지) 무기물질 범위. 불소 0.0~1.1. 물디비 기준 수원지별 차이 큼(울산 ca 8.5~44.8, 공주 7.7~28.7). hco3·tds 미표기."
+    },
+    {
+      "id": "purified",
+      "major": "조합 기준수",
+      "medium": "기준수",
+      "minor": "정제수 / 증류수 (기준)",
+      "name": "정제수 / 증류수 (기준)",
+      "brand": "—",
+      "origin": "—",
+      "minerals": {
+        "ca_mg_l": "0",
+        "mg_mg_l": "0",
+        "na_mg_l": "0",
+        "k_mg_l": "0",
+        "hco3_mg_l": "0"
+      },
+      "hardness": {
+        "gh_ppm": "0",
+        "kh_ppm": "0",
+        "tds_ppm": "0",
+        "ph": "7 (이론)"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "kh_from_hco3",
+          "alkalinity_from_kh",
+          "mixing_weighted_average",
+          "tds_mix"
+        ],
+        "presets": [
+          {
+            "ref": "water_blending_formulas.json#presets/brew-soft",
+            "id": "brew-soft",
+            "name": "저경도·부드러운 브루잉",
+            "pct": 30,
+            "parts": [
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 70
+              },
+              {
+                "water_id": "purified",
+                "name": "정제수",
+                "pct": 30
+              }
+            ],
+            "result": {
+              "gh_ppm": 43.2,
+              "kh_ppm": 40.8,
+              "tds_ppm": 91,
+              "ph": "약 7.0"
+            },
+            "why": "알칼리도 40 부근(SCA 2009 목표)으로 산미를 부드럽게 감싸고, GH 40대라 바디가 가볍지 않은 균형형. 산미가 강한 라이트~중약배전에."
+          },
+          {
+            "ref": "water_blending_formulas.json#presets/brew-clarity",
+            "id": "brew-clarity",
+            "name": "라이트 로스트 클래리티(저경도·저알칼리도)",
+            "pct": 40,
+            "parts": [
+              {
+                "water_id": "volvic",
+                "name": "볼빅",
+                "pct": 60
+              },
+              {
+                "water_id": "purified",
+                "name": "정제수",
+                "pct": 40
+              }
+            ],
+            "result": {
+              "gh_ppm": 37.0,
+              "kh_ppm": 34.9,
+              "tds_ppm": 78,
+              "ph": "약 7.0"
+            },
+            "why": "알칼리도가 낮아 플로럴·시트러스 산미가 또렷하고 깨끗하게 드러남. 약배전 싱글오리진(예가체프·구지·케냐)용."
+          },
+          {
+            "ref": "water_blending_formulas.json#presets/espresso-scaling-ratio",
+            "id": "espresso-scaling-ratio",
+            "name": "에비앙 희석 — GH 80 표준수",
+            "pct": 73.9,
+            "parts": [
+              {
+                "water_id": "evian",
+                "name": "에비앙",
+                "pct": 26.1
+              },
+              {
+                "water_id": "purified",
+                "name": "정제수",
+                "pct": 73.9
+              }
+            ],
+            "result": {
+              "gh_ppm": 80.1,
+              "kh_ppm": 77.0,
+              "tds_ppm": 90,
+              "ph": "약 7.1"
+            },
+            "why": "에비앙 1병(500mL) 비율로 쉽게 맞추는 예: 에비앙 130mL + 정제수 370mL. 알칼리도가 77로 조금 높으므로 산미가 약한 중강배전 이상에 잘 맞는다. (KH를 40~50으로 낮추고 싶으면 에비앙 비율을 14~17%로 줄인다.)"
+          }
+        ]
+      },
+      "notes": "미네랄 0 기준(RO·증류수). 공기 접촉 시 CO2로 pH가 약 5.8까지 내려갈 수 있음. 단독 추출은 산미 과다·바디 부족 우려 — 미네랄 블렌딩 베이스로 사용.",
+      "search_text": "조합 기준수 기준수 정제수 / 증류수 (기준) — 0 0 0 0 0 0 0 0 7 (이론) water_blending_formulas.json gh_from_ca_mg kh_from_hco3 alkalinity_from_kh mixing_weighted_average tds_mix water_blending_formulas.json#presets/brew-soft brew-soft 저경도·부드러운 브루잉 30 volvic 볼빅 70 purified 정제수 30 43.2 40.8 91 약 7.0 알칼리도 40 부근(sca 2009 목표)으로 산미를 부드럽게 감싸고, gh 40대라 바디가 가볍지 않은 균형형. 산미가 강한 라이트~중약배전에. water_blending_formulas.json#presets/brew-clarity brew-clarity 라이트 로스트 클래리티(저경도·저알칼리도) 40 volvic 볼빅 60 purified 정제수 40 37.0 34.9 78 약 7.0 알칼리도가 낮아 플로럴·시트러스 산미가 또렷하고 깨끗하게 드러남. 약배전 싱글오리진(예가체프·구지·케냐)용. water_blending_formulas.json#presets/espresso-scaling-ratio espresso-scaling-ratio 에비앙 희석 — gh 80 표준수 73.9 evian 에비앙 26.1 purified 정제수 73.9 80.1 77.0 90 약 7.1 에비앙 1병(500ml) 비율로 쉽게 맞추는 예: 에비앙 130ml + 정제수 370ml. 알칼리도가 77로 조금 높으므로 산미가 약한 중강배전 이상에 잘 맞는다. (kh를 40~50으로 낮추고 싶으면 에비앙 비율을 14~17%로 줄인다.) 미네랄 0 기준(ro·증류수). 공기 접촉 시 co2로 ph가 약 5.8까지 내려갈 수 있음. 단독 추출은 산미 과다·바디 부족 우려 — 미네랄 블렌딩 베이스로 사용."
+    },
+    {
+      "id": "third-wave-water-classic-light",
+      "major": "조합 기준수",
+      "medium": "Third Wave Water",
+      "minor": "Third Wave Water 클래식 라이트 로스트 프로파일",
+      "name": "Third Wave Water 클래식 라이트 로스트 프로파일",
+      "brand": "Third Wave Water",
+      "origin": "미국 — 미네랄 첨가제(증류수·RO수 1갤런에 1스틱)",
+      "minerals": {
+        "ca_mg_l": "미확인",
+        "mg_mg_l": "미확인",
+        "na_mg_l": "미확인",
+        "k_mg_l": "미확인",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "미확인",
+        "kh_ppm": "미확인",
+        "tds_ppm": "약 150",
+        "ph": "미확인"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "제조사 공개 성분: 황산마그네슘·구연산칼슘·염화나트륨. TDS 약 150mg/L, 알칼리도 36~40mg/L(as CaCO3). 개별 미네랄 함량은 제조사 비공개(미확인). 라이트~미디엄 로스트·수동/드립용.",
+      "search_text": "조합 기준수 third wave water third wave water 클래식 라이트 로스트 프로파일 미국 — 미네랄 첨가제(증류수·ro수 1갤런에 1스틱) 미확인 미확인 미확인 미확인 미확인 미확인 미확인 약 150 미확인 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 제조사 공개 성분: 황산마그네슘·구연산칼슘·염화나트륨. tds 약 150mg/l, 알칼리도 36~40mg/l(as caco3). 개별 미네랄 함량은 제조사 비공개(미확인). 라이트~미디엄 로스트·수동/드립용."
+    },
+    {
+      "id": "third-wave-water-medium",
+      "major": "조합 기준수",
+      "medium": "Third Wave Water",
+      "minor": "Third Wave Water 미디엄 로스트 프로파일",
+      "name": "Third Wave Water 미디엄 로스트 프로파일",
+      "brand": "Third Wave Water",
+      "origin": "미국 — 미네랄 첨가제(증류수·RO수 1갤런에 1스틱)",
+      "minerals": {
+        "ca_mg_l": "미확인",
+        "mg_mg_l": "미확인",
+        "na_mg_l": "미확인",
+        "k_mg_l": "미확인",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "미확인",
+        "kh_ppm": "미확인",
+        "tds_ppm": "약 150",
+        "ph": "미확인"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "제조사 공개 성분: 황산마그네슘·구연산칼슘·중탄산칼륨. TDS 약 150mg/L, 알칼리도 약 80mg/L(as CaCO3). 개별 함량 미공개(미확인).",
+      "search_text": "조합 기준수 third wave water third wave water 미디엄 로스트 프로파일 미국 — 미네랄 첨가제(증류수·ro수 1갤런에 1스틱) 미확인 미확인 미확인 미확인 미확인 미확인 미확인 약 150 미확인 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 제조사 공개 성분: 황산마그네슘·구연산칼슘·중탄산칼륨. tds 약 150mg/l, 알칼리도 약 80mg/l(as caco3). 개별 함량 미공개(미확인)."
+    },
+    {
+      "id": "third-wave-water-espresso",
+      "major": "조합 기준수",
+      "medium": "Third Wave Water",
+      "minor": "Third Wave Water 에스프레소 머신 프로파일",
+      "name": "Third Wave Water 에스프레소 머신 프로파일",
+      "brand": "Third Wave Water",
+      "origin": "미국 — 미네랄 첨가제(증류수·RO수 1갤런에 1스틱)",
+      "minerals": {
+        "ca_mg_l": "미확인",
+        "mg_mg_l": "미확인",
+        "na_mg_l": "미확인",
+        "k_mg_l": "미확인",
+        "hco3_mg_l": "미확인"
+      },
+      "hardness": {
+        "gh_ppm": "미확인",
+        "kh_ppm": "미확인",
+        "tds_ppm": "약 150",
+        "ph": "미확인"
+      },
+      "blend": {
+        "formulas_file": "water_blending_formulas.json",
+        "formula_keys": [
+          "gh_from_ca_mg",
+          "mixing_weighted_average"
+        ],
+        "presets": []
+      },
+      "notes": "제조사 공개 성분: 황산마그네슘·구연산칼슘·중탄산칼륨. TDS 약 150mg/L, 알칼리도 약 85~94mg/L(as CaCO3). 염화물 없음(보일러 보호 목적). 개별 함량 미공개(미확인).",
+      "search_text": "조합 기준수 third wave water third wave water 에스프레소 머신 프로파일 미국 — 미네랄 첨가제(증류수·ro수 1갤런에 1스틱) 미확인 미확인 미확인 미확인 미확인 미확인 미확인 약 150 미확인 water_blending_formulas.json gh_from_ca_mg mixing_weighted_average 제조사 공개 성분: 황산마그네슘·구연산칼슘·중탄산칼륨. tds 약 150mg/l, 알칼리도 약 85~94mg/l(as caco3). 염화물 없음(보일러 보호 목적). 개별 함량 미공개(미확인)."
+    }
+  ]
+}
