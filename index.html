@@ -867,22 +867,9 @@ select.esp-bean-select{
 .esp-cut-sign span{display:block;margin-top:-2px;font-size:9px;font-weight:800;color:#FDE68A;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 @keyframes cutBlink{0%,100%{opacity:1}50%{opacity:.3}}
 .esp-clipdef{position:absolute;width:0;height:0;overflow:hidden}
-/* ---- 레시피 시트: 등록한 장비를 칩으로 바로 고르기 (#8227) ---- */
-.chip-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.chip-row:empty{display:none}
+/* ---- 레시피 시트: 등록한 장비는 <select> 드롭다운으로만 고른다 (아래 칩 목록 없음) ---- */
 .r-gear-custom{display:none;margin-top:6px}
 .r-gear-custom.on{display:block}
-.gear-chip{
-  display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:0 9px;
-  border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:#D4D4D8;
-  font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;
-  transition:background .12s ease,border-color .12s ease,color .12s ease;
-}
-.gear-chip .chk{display:none;font-size:9px;font-weight:900;line-height:1}
-.gear-chip.on{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.6);color:#99F6E4}
-.gear-chip.on .chk{display:inline}
-.gear-chip:active{transform:scale(.97)}
-.chip-hint{margin-top:3px;font-size:10.5px;color:var(--dim);line-height:1.25}
 @media (prefers-reduced-motion:reduce){
   .esp-cut-sign b,.esp-yield.cut .vy-now,.esp-yield.cut .vy-target{animation:none}
   .esp-glass-stream::after{animation:none}
@@ -1680,20 +1667,17 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           <label class="field">드리퍼</label>
           <select class="input" id="rDripperPick" aria-label="드리퍼 선택"></select>
           <input class="input r-gear-custom" id="rDripper" list="dripperList" placeholder="드리퍼 직접 입력" aria-label="드리퍼 직접 입력">
-          <div class="chip-row" id="rDripperChips"></div>
         </div>
         <div>
           <label class="field">그라인더</label>
           <select class="input" id="rGrinderPick" aria-label="그라인더 선택"></select>
           <input class="input r-gear-custom" id="rGrinder" list="grinderList" placeholder="그라인더 직접 입력" aria-label="그라인더 직접 입력">
-          <div class="chip-row" id="rGrinderChips"></div>
         </div>
       </div>
       <div class="pour-only">
         <label class="field">침출 장비 <span class="hint">(스위치·클레버처럼 밸브로 침출하는 장비)</span></label>
         <select class="input" id="rImmersionPick" aria-label="침출 장비 선택"></select>
         <input class="input r-gear-custom" id="rImmersion" list="immersionList" placeholder="예: 하리오 스위치 (V60 Switch)" aria-label="침출 장비 직접 입력">
-        <div class="chip-row" id="rImmersionChips"></div>
       </div>
       <div class="esp-only">
         <div class="grid2">
@@ -1701,13 +1685,11 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
             <label class="field">머신</label>
             <select class="input" id="rMachinePick" aria-label="머신 선택"></select>
             <input class="input r-gear-custom" id="rMachine" list="machineList" placeholder="아이카프 알카이드 i9" aria-label="머신 직접 입력">
-            <div class="chip-row" id="rMachineChips"></div>
           </div>
           <div>
             <label class="field">바스켓</label>
             <select class="input" id="rBasketPick" aria-label="바스켓 선택"></select>
             <input class="input r-gear-custom" id="rBasket" list="basketList" placeholder="IMS 빅뱅 18~20g" aria-label="바스켓 직접 입력">
-            <div class="chip-row" id="rBasketChips"></div>
           </div>
         </div>
       </div>
@@ -6918,7 +6900,8 @@ function renderGear(){
     }).join('') + '</div>';
   }).join('');
   fillDatalists();
-  if (typeof renderRecipeGearChips === 'function' && $('#recipeModal') && $('#recipeModal').classList.contains('open')) renderRecipeGearChips();
+  /* 장비 목록이 바뀌면 열려 있는 레시피 시트의 드롭다운 선택지를 다시 채운다 */
+  if (typeof syncRecipeGearPicks === 'function' && $('#recipeModal') && $('#recipeModal').classList.contains('open')) syncRecipeGearPicks();
 }
 function fillDatalists(){
   const d = $('#dripperList'), g = $('#grinderList'), m = $('#machineList'), b = $('#basketList');
@@ -7170,16 +7153,9 @@ function nextStepRowDefaults(){
   }
   return { label:'푸어', handling:'써클 푸어 (원두까지)', kettleHeight:'4~5cm', immersion:false, startSec:end, endSec:end + 30, targetG:target + 50 };
 }
-/* ---------------- 레시피 시트 — 등록한 장비를 칩으로 바로 고르기 (#8227) -------------
-   "에스프레소 레시피 작성도 머신 그라인더 등 고를 때 체크박스가 없다" → 등록 장비(장비 화면)를
-   머신·그라인더·바스켓·드리퍼 칩으로 띄워 한 번에 고르고, 직접 입력도 그대로 쓸 수 있게 한다. */
-var RECIPE_GEAR_CHIPS = [
-  ['#rDripperChips', '드리퍼', '#rDripper'],
-  ['#rImmersionChips', '침출 장비', '#rImmersion'],
-  ['#rGrinderChips', '그라인더', '#rGrinder'],
-  ['#rMachineChips', '머신', '#rMachine'],
-  ['#rBasketChips', '바스켓', '#rBasket']
-];
+/* ---------------- 레시피 시트 — 등록한 장비는 <select> 드롭다운으로만 고른다 -------------
+   드롭다운 아래에 장비 이름을 칩으로 한 번 더 나열하던 목록(#rDripperChips 등)은 없앴다.
+   장비가 늘면 시트가 아래로 길어지기만 하고, 고르는 길은 드롭다운 하나로 충분하다. */
 /* 드리퍼·그라인더·머신·바스켓: datalist 대신 <select> 드롭다운(화살표 → 체크 선택).
    모바일에서 datalist 가 안 열리거나 체크 UI 가 안 뜨던 문제를 없앤다.
    고른 값은 기존 입력칸(#rDripper 등)과 항상 동기화한다 — 다른 코드·테스트가 그 값을 읽는다. */
@@ -7193,10 +7169,6 @@ var RECIPE_GEAR_PICKS = [
 var RECIPE_GEAR_CUSTOM = '__custom__';
 function recipeGearPickDef(pickSel){
   for (var i = 0; i < RECIPE_GEAR_PICKS.length; i++) if (RECIPE_GEAR_PICKS[i][0] === pickSel) return RECIPE_GEAR_PICKS[i];
-  return null;
-}
-function recipeGearPickForInput(inputSel){
-  for (var i = 0; i < RECIPE_GEAR_PICKS.length; i++) if (RECIPE_GEAR_PICKS[i][2] === inputSel) return RECIPE_GEAR_PICKS[i];
   return null;
 }
 function syncRecipeGearPick(def){
@@ -7248,39 +7220,7 @@ function onRecipeGearPickChange(pick){
   }
   if (pick.dataset) delete pick.dataset.custom;
   input.value = pick.value || '';
-  renderRecipeGearChips();
-  const modal = $('#recipeModal');
-  if (modal && modal.classList.contains('espresso')) updateRecipeSummary();
-}
-function renderRecipeGearChips(){
-  RECIPE_GEAR_CHIPS.forEach(function(def){
-    const box = $(def[0]), input = $(def[2]);
-    if (!box || !input) return;
-    const cur = String(input.value || '').trim();
-    const items = gearByCat(def[1]);
-    if (!items.length){
-      box.innerHTML = '<span class="chip-hint">등록된 ' + escapeHtml(def[1]) + ' 없음 — 장비 화면에서 추가</span>';
-      return;
-    }
-    box.innerHTML = items.map(function(g){
-      const on = (g.name === cur);
-      return '<button type="button" class="gear-chip' + (on ? ' on' : '') + '"' +
-        ' data-gear-for="' + def[2] + '" data-gear-val="' + escapeHtml(g.name) + '"' +
-        ' aria-pressed="' + (on ? 'true' : 'false') + '"><span class="chk" aria-hidden="true">✓</span>' + escapeHtml(g.name) + '</button>';
-    }).join('');
-  });
   syncRecipeGearPicks();
-}
-function pickRecipeGearChip(btn){
-  if (!btn) return;
-  const input = $(btn.getAttribute('data-gear-for') || '');
-  if (!input) return;
-  const val = btn.getAttribute('data-gear-val') || '';
-  /* 켜진 칩을 다시 누르면 해제(직접 입력) */
-  input.value = (String(input.value || '').trim() === val) ? '' : val;
-  const gdef = recipeGearPickForInput('#' + input.id);
-  if (gdef){ const pick = $(gdef[0]); if (pick && pick.dataset) delete pick.dataset.custom; }
-  renderRecipeGearChips();
   const modal = $('#recipeModal');
   if (modal && modal.classList.contains('espresso')) updateRecipeSummary();
 }
@@ -7350,7 +7290,7 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
   setv('#rIce', r.ice != null ? r.ice : 0);
   setv('#rDuration', r.duration != null ? r.duration : '');
   setv('#rMemo', r.memo || '');
-  renderRecipeGearChips();
+  syncRecipeGearPicks();
   const box = $('#rSteps');
   if (box){
     let rowsIn = (r.steps && r.steps.length) ? recipeFormRowsFromSteps(r.steps) : [];
@@ -8469,7 +8409,7 @@ function bindEvents(){
       const totalG = keep.stepRows.reduce(function(m, r){ return Math.max(m, num(r.targetG, 0)); }, 0);
       if (totalG > 0) set('#rWater', totalG);
     }
-    renderRecipeGearChips();
+    syncRecipeGearPicks();
     updateRecipeSummary();
   });
   $('#btnRecipeEdit').addEventListener('click', function(){
@@ -8501,13 +8441,6 @@ function bindEvents(){
 
   /* 레시피 시트 */
   $('#btnRecipeClose').addEventListener('click', function(){ closeModal('recipeModal'); });
-  /* 등록 장비 칩 — 한 번 누르면 그 칸이 채워지고, 켜진 칩을 다시 누르면 직접 입력으로 돌아간다 */
-  const recipeModalEl = $('#recipeModal');
-  if (recipeModalEl) recipeModalEl.addEventListener('click', function(e){
-    const chip = e.target.closest('.gear-chip');
-    if (!chip || !recipeModalEl.contains(chip)) return;
-    pickRecipeGearChip(chip);
-  });
   $('#recipeModal').addEventListener('click', function(e){ if (e.target === this) closeModal('recipeModal'); });
   $('#btnRecipeSave').addEventListener('click', saveRecipeForm);
   const recFillBtn = $('#btnRecipeRecommend');
@@ -8543,7 +8476,7 @@ function bindEvents(){
     const pick = $(def[0]);
     if (pick) pick.addEventListener('change', function(){ onRecipeGearPickChange(pick); });
     const input = $(def[2]);
-    if (input) input.addEventListener('input', function(){ renderRecipeGearChips(); });
+    if (input) input.addEventListener('input', function(){ syncRecipeGearPicks(); });
   });
   /* 직접 입력칸은 '직접 입력...'을 고를 때만 보인다 */
   syncRecipeGearPicks();
