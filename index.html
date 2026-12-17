@@ -9220,7 +9220,13 @@ function createBlendBean(opt){
   };
   if (opt.editId){
     const old = beanById(opt.editId);
-    if (old){ Object.keys(data).forEach(function(k){ old[k] = data[k]; }); saveDB(); return old; }
+    if (old){
+      data.no = old.no || data.no;
+      data.createdAt = num(old.createdAt, 0) || Date.now();
+      Object.keys(data).forEach(function(k){ old[k] = data[k]; });
+      saveDB();
+      return old;
+    }
   }
   DB.beans.push(data);
   saveDB();
@@ -9257,7 +9263,7 @@ const blendSheet = { editId:null, rows:[] };
 function blendSheetBeans(){ return soloBeans(); }
 function blendRowsFromBean(b){
   if (!b || !Array.isArray(b.parts) || !b.parts.length) return [];
-  return b.parts.map(function(p){ return { beanId:p.beanId, grams: Math.round(num(p.pct, 0) * 10) / 10 }; });
+  return b.parts.map(function(p){ return { beanId:p.beanId, grams: Math.round(num(p.pct, 0) * 100) / 10 }; });
 }
 function openBlendSheet(editId){
   const b = editId ? beanById(editId) : null;
