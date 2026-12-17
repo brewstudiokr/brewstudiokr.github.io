@@ -1159,6 +1159,48 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rda-line{font-size:11.5px;line-height:1.55;color:var(--muted);margin:0 0 3px}
 .rda-line b{color:#E7E7EA}
 .rda-sub{margin:8px 0 3px;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+/* ---- 추출 분석 카드 (#view-note · 추출 정보 아래) ---- */
+.ana-sec{margin-top:13px}
+.ana-sec:first-child{margin-top:0}
+.ana-sub{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--dim);margin:0 0 6px}
+.ana-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:11.5px;color:var(--muted);line-height:1.45}
+.ana-row:last-child{border-bottom:0}
+.ana-row .k{flex:none}
+.ana-row b{color:#E7E7EA;font-weight:700;text-align:right;white-space:nowrap}
+.ana-row b.good{color:var(--teal)}
+.ana-row b.warn{color:var(--amber)}
+.ana-row b.bad{color:var(--bad)}
+.ana-bar{height:6px;border-radius:3px;background:var(--surface3);overflow:hidden;margin:7px 0 6px}
+.ana-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#0E7490)}
+.ana-bar.warn i{background:linear-gradient(90deg,var(--amber),#B45309)}
+.ana-bar.bad i{background:linear-gradient(90deg,var(--bad),#B91C1C)}
+.ana-line{font-size:11.5px;line-height:1.55;color:var(--muted);margin:3px 0}
+.ana-line b{color:#E7E7EA}
+.ana-line.warn b{color:var(--amber)}
+.ana-spots{margin:6px 0 0;padding:0;list-style:none}
+.ana-spots li{position:relative;padding-left:11px;font-size:11.5px;line-height:1.55;color:var(--muted);margin:2px 0}
+.ana-spots li:before{content:'';position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:2px;background:var(--amber)}
+.ana-spots li b{color:#E7E7EA}
+.ana-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 7px}
+.ana-pt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-width:0}
+.ana-pt .k{display:block;font-size:10px;color:var(--dim);letter-spacing:.04em;margin-bottom:2px}
+.ana-pt b{display:block;font-size:16px;font-weight:800;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ana-pt b i{font-size:10px;font-style:normal;color:var(--dim);font-weight:700;margin-left:1px}
+.ana-pt.good b{color:var(--teal)}
+.ana-pt.warn b{color:var(--amber)}
+.ana-pt.bad b{color:var(--bad)}
+.ana-judge{margin:2px 0 7px;padding:6px 9px;border-radius:10px;font-size:11.5px;font-weight:700;line-height:1.5;background:var(--cyan-soft);color:var(--teal)}
+.ana-judge.warn{background:var(--amber-soft);color:var(--amber)}
+.ana-judge.bad{background:var(--red-soft);color:var(--bad)}
+.ana-note{font-size:10.5px;line-height:1.5;color:var(--dim);margin-top:6px}
+.ana-advice{margin-top:7px;font-size:11.5px;line-height:1.55;color:#E7E7EA;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.ana-advice b{color:var(--teal)}
+/* ---- 이 원두의 예상 향미 칩 ---- */
+.bean-flavors{margin:0 0 12px;padding:9px 10px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
+.bean-flavors[hidden]{display:none}
+.bf-head{font-size:11px;color:var(--muted);margin-bottom:7px;line-height:1.45}
+.bf-head b{color:var(--text)}
+.bf-src{font-size:10px;color:var(--dim);margin-top:6px;line-height:1.4}
 .rec-hint{font-size:10.5px;color:var(--dim);line-height:1.45;margin-top:7px}
 .rec-empty{font-size:12px;color:var(--dim);padding:8px 2px}
 /* data persistence notice (settings) */
@@ -1462,6 +1504,11 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           </div>
         </div>
 
+        <div class="card tight" id="noteAnalysisCard">
+          <div class="card-title">추출 분석 <span class="hint" id="noteAnalysisHint">레시피 준수도 · 시간 원인 · 예상 농도</span></div>
+          <div id="noteAnalysis"></div>
+        </div>
+
         <div class="card tight">
           <div class="card-title">파라미터</div>
           <div class="stack">
@@ -1528,6 +1575,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 
         <div class="card">
           <div class="card-title">향미 <span class="hint">고른 뒤 강도(1~5)를 조절</span></div>
+          <div id="noteBeanFlavors" class="bean-flavors" hidden></div>
           <div id="flavorGroups"></div>
           <div class="sel-flavors" id="selFlavors"></div>
         </div>
@@ -2157,7 +2205,7 @@ ESPRESSO_BEANS.forEach(function(b){ DEFAULT_BEANS.push(b); });
 
 const DEFAULT_GEAR = [
   { id:'gear_dripper1', cat:'드리퍼', name:'칼리타 웨이브 185 (스틸)', memo:'2~4잔 · 웨이브 필터' },
-  { id:'gear_imm2',    cat:'침출 장비', name:'타임모어 백터 + 델타 스위치', memo:'플랫베드 · 델타 스위치로 배출(밸브) 개폐' },
+  { id:'gear_imm2',    cat:'침출 장비', name:'타임모어 백터 + 델타 스위치', memo:'60° 원추(원뿔) · 3구역 · 빠른 배수 · 델타 스위치로 배출(밸브) 개폐' },
   { id:'gear_imm1',    cat:'침출 장비', name:'하리오 스위치 (V60 Switch)', memo:'밸브 개폐 · 침출/퍼콜레이션 겸용' },
   { id:'gear_imm3',    cat:'침출 장비', name:'클레버 드리퍼', memo:'침출형 드리퍼 · 종이 필터' },
   { id:'gear_imm4',    cat:'침출 장비', name:'고트 스토리 GINA', memo:'밸브 침출 · 2018 WBrC 우승 장비' },
@@ -6181,6 +6229,503 @@ function draftChartData(d){
     duration: (d && d.duration) || 0
   };
 }
+/* ======================================================================
+   추출 분석 — ① 레시피 준수도·유량 평가 ② 빠름/늦음 원인 진단 ③ 예상 TDS·EY·농도 점수
+   · 저장된 기록의 실측 포인트(points: {t,w,f})와 레시피 단계(plan)로만 계산한다.
+   · 포인트가 없는 수동 기록·에스프레소 기록에서도 깨지지 않게 항목별로 따로 방어한다.
+   · 농도·수율은 저울 실측 TDS 없이 도징·물량·얼음·시간·유량·분쇄·온도로 내는 추정 모델이다.
+     다만 질량 보존(TDS = EY × 도징 ÷ 최종 음료량)만은 실제 계산식 그대로 쓴다.
+   ====================================================================== */
+const ANA_POUR_MIN_GPS = 0.8;      /* 이 이상이면 '붓는 중'으로 본다 */
+const ANA_SPIKE_GPS = 10;          /* 과유속(급투입) 기준 g/s */
+const ANA_SPIKE_MERGE_SEC = 1.2;   /* 같은 급투입으로 묶는 시간 간격 */
+const ANA_BED_RETENTION = 2.0;     /* 원두 1g당 베드에 남는 물(g) */
+const ANA_GOLDEN = { tds:[1.15, 1.35], ey:[18, 22], label:'SCA 골든컵' };
+const ANA_ESP_WIN = { tds:[8, 12], ey:[18, 22], label:'에스프레소 기준' };
+
+function anaR(v, d){ const p = Math.pow(10, d == null ? 1 : d); return Math.round((Number(v) || 0) * p) / p; }
+function anaSigned(v, d){
+  const n = anaR(Math.abs(Number(v) || 0), d);
+  return n > 0 ? (v > 0 ? '+' : '-') + n : '0';
+}
+function anaSignedPct(v){
+  const n = Math.round(Number(v) || 0);
+  return (n > 0 ? '+' : '') + n + '%';
+}
+function anaPoints(d){
+  const src = (d && Array.isArray(d.points)) ? d.points : [];
+  const out = [];
+  for (let i = 0; i < src.length; i++){
+    const p = src[i];
+    if (!p) continue;
+    const t = num(p.t, NaN), w = num(p.w, NaN);
+    if (!isFinite(t) || !isFinite(w)) continue;
+    out.push({ t: t, w: w, f: Math.max(0, num(p.f, 0)) });
+  }
+  return out;
+}
+function anaWeightAt(pts, t){
+  if (!pts || !pts.length) return null;
+  if (t <= pts[0].t) return anaR(pts[0].w, 1);
+  let prev = pts[0];
+  for (let i = 1; i < pts.length; i++){
+    const p = pts[i];
+    if (p.t >= t){
+      const dt = p.t - prev.t;
+      if (dt < 0.001) return anaR(p.w, 1);
+      return anaR(prev.w + (p.w - prev.w) * ((t - prev.t) / dt), 1);
+    }
+    prev = p;
+  }
+  return anaR(pts[pts.length - 1].w, 1);
+}
+/* 붓는 중(유량 ≥ 0.8g/s) 구간을 뽑아 평균·최대 유량과 물량 증가를 정리 */
+function anaPourSegments(pts){
+  const raw = [];
+  let cur = null;
+  for (let i = 0; i < pts.length; i++){
+    const p = pts[i];
+    if (p.f >= ANA_POUR_MIN_GPS){
+      if (!cur) cur = { start:p.t, end:p.t, peak:p.f, sumF:0, n:0, w0:p.w, w1:p.w };
+      cur.end = p.t;
+      cur.peak = Math.max(cur.peak, p.f);
+      cur.sumF += p.f; cur.n++;
+      cur.w1 = p.w;
+    } else if (cur){ raw.push(cur); cur = null; }
+  }
+  if (cur) raw.push(cur);
+  const merged = [];
+  raw.forEach(function(s){
+    const last = merged[merged.length - 1];
+    if (last && s.start - last.end < 1.0){
+      last.end = s.end; last.peak = Math.max(last.peak, s.peak);
+      last.sumF += s.sumF; last.n += s.n; last.w1 = s.w1;
+    } else merged.push(s);
+  });
+  return merged.map(function(s){
+    return { start:anaR(s.start,1), end:anaR(s.end,1), dur:anaR(s.end - s.start,1),
+      peak:anaR(s.peak,1), avg:anaR(s.n ? s.sumF / s.n : 0, 2), gain:anaR(s.w1 - s.w0, 1) };
+  }).filter(function(s){ return s.dur >= 0.6; });
+}
+/* 레시피 단계별 — 목표 누적물량 대비 실제 물량 오차와 푸어 구간 유량 */
+function anaPhaseRows(d){
+  const plan = draftPlan(d);
+  const pts = anaPoints(d);
+  const lastP = plan.length ? plan[plan.length - 1] : null;
+  const finalTarget = lastP ? planField(lastP, ['targetCumulativeG','target'], num(d && d.water, 0)) : num(d && d.water, 0);
+  const rows = [];
+  plan.forEach(function(ph, i){
+    const draw = (ph.handling === '드로다운') || !!ph.isDrawdown;
+    if (draw) return;
+    const target = planField(ph, ['targetCumulativeG','target'], 0);
+    const start = planField(ph, ['startTimeSec','tStart'], 0);
+    const endPour = num(ph.tPour, start + num(ph.pourSec, 0));
+    const end = planField(ph, ['endTimeSec','tEnd'], endPour);
+    const planAdd = num(ph.add, Math.max(0, target - num(ph.startG, 0)));
+    const row = {
+      label: ph.label || ph.handling || ('단계 ' + (i + 1)),
+      start: start, endPour: endPour, end: end,
+      target: target, planAdd: planAdd, planFlow: num(ph.flow, 0),
+      fraction: finalTarget > 0 ? target / finalTarget : 0
+    };
+    if (pts.length >= 5 && planAdd > 0){
+      const wEnd = anaWeightAt(pts, end);
+      const wStart = anaWeightAt(pts, start);
+      const wPour = anaWeightAt(pts, endPour);
+      row.actualAtEnd = wEnd;
+      row.actualAdd = anaR((wPour == null ? 0 : wPour) - (wStart == null ? 0 : wStart), 1);
+      row.err = anaR((wEnd == null ? 0 : wEnd) - target, 1);
+      row.errPct = target > 0 ? anaR(row.err / target * 100, 0) : 0;
+      row.addErr = anaR(row.actualAdd - planAdd, 1);
+      row.addPct = planAdd > 0 ? anaR(row.addErr / planAdd * 100, 0) : 0;
+      let sumF = 0, nF = 0, peak = 0;
+      for (let k = 0; k < pts.length; k++){
+        const p = pts[k];
+        if (p.t < start || p.t > endPour) continue;
+        if (p.f >= ANA_POUR_MIN_GPS){ sumF += p.f; nF++; peak = Math.max(peak, p.f); }
+      }
+      row.actualFlow = nF ? anaR(sumF / nF, 2) : null;
+      row.peakFlow = nF ? anaR(peak, 2) : null;
+      row.pourSpan = Math.max(1, endPour - start);
+    }
+    rows.push(row);
+  });
+  return rows;
+}
+/* 초반/중반/마무리 오차 — 목표 곡선을 얼마나 따라갔는지 */
+function anaCompliance(d){
+  const rows = anaPhaseRows(d).filter(function(r){ return isFinite(r.err) && r.planAdd > 0; });
+  if (!rows.length) return null;
+  const buckets = [{ label:'초반', rows:[] }, { label:'중반', rows:[] }, { label:'마무리', rows:[] }];
+  rows.forEach(function(r){
+    const i = r.fraction <= 0.4 ? 0 : (r.fraction <= 0.75 ? 1 : 2);
+    buckets[i].rows.push(r);
+  });
+  const groups = [];
+  buckets.forEach(function(b){
+    if (!b.rows.length) return;
+    let errSum = 0, tgtSum = 0;
+    b.rows.forEach(function(r){ errSum += r.err; tgtSum += r.target; });
+    groups.push({ label:b.label, err:anaR(errSum / b.rows.length, 1),
+      pct: tgtSum > 0 ? anaR(errSum / tgtSum * 100, 0) : 0 });
+  });
+  let pctSum = 0;
+  rows.forEach(function(r){ if (r.target > 0) pctSum += Math.abs(r.err / r.target * 100); });
+  const meanPct = anaR(pctSum / rows.length, 0);
+  return { rows:rows, groups:groups, meanPct:meanPct, score:Math.round(clamp(100 - meanPct * 2, 0, 100)) };
+}
+/* 푸어 구간 평균 유량·최대 유량·과유속 횟수 */
+function anaFlowSummary(d){
+  const rows = anaPhaseRows(d).filter(function(r){ return r.actualFlow != null; });
+  if (!rows.length) return null;
+  let aSum = 0, pSum = 0, wSum = 0, peak = 0;
+  rows.forEach(function(r){
+    const w = r.pourSpan || 1;
+    aSum += r.actualFlow * w; pSum += r.planFlow * w; wSum += w;
+    peak = Math.max(peak, r.peakFlow || 0);
+  });
+  if (!(wSum > 0)) return null;
+  const spikes = anaSpikes(anaPoints(d));
+  return { avg:anaR(aSum / wSum, 2), planAvg:anaR(pSum / wSum, 2), peak:anaR(peak, 1),
+    spikeCount:spikes.length, spikes:spikes };
+}
+function anaFlowStability(pts){
+  const fs = [];
+  (pts || []).forEach(function(p){ if (p.f >= ANA_POUR_MIN_GPS) fs.push(p.f); });
+  if (fs.length < 8) return null;
+  const mean = fs.reduce(function(a, b){ return a + b; }, 0) / fs.length;
+  if (!(mean > 0)) return null;
+  const sd = Math.sqrt(fs.reduce(function(a, b){ return a + (b - mean) * (b - mean); }, 0) / fs.length);
+  const cv = anaR(sd / mean * 100, 0);
+  return { cv:cv, label: cv <= 12 ? '안정' : (cv <= 25 ? '보통' : '흔들림'),
+    tone: cv <= 12 ? 'good' : (cv <= 25 ? 'warn' : 'bad'), mean:anaR(mean, 2) };
+}
+function anaSpikes(pts){
+  const out = [];
+  (pts || []).forEach(function(p){
+    if (p.f < ANA_SPIKE_GPS) return;
+    const last = out[out.length - 1];
+    if (last && p.t - last.t <= ANA_SPIKE_MERGE_SEC){ last.t = p.t; last.peak = Math.max(last.peak, p.f); return; }
+    out.push({ t:p.t, peak:p.f });
+  });
+  return out.map(function(s){ return { t:anaR(s.t, 1), peak:anaR(s.peak, 1) }; });
+}
+function anaDrops(pts){
+  const out = [];
+  const arr = pts || [];
+  for (let i = 1; i < arr.length; i++){
+    const a = arr[i - 1], b = arr[i];
+    const dt = b.t - a.t, dw = b.w - a.w;
+    if (dw <= -2 && dt <= 2.5){
+      const last = out[out.length - 1];
+      if (last && b.t - last.t <= 3){ last.drop = Math.min(last.drop, dw); last.t = b.t; continue; }
+      out.push({ t:b.t, drop:dw });
+    }
+  }
+  return out.map(function(s){ return { t:anaR(s.t, 1), drop:anaR(s.drop, 1) }; });
+}
+/* 시간 분해 — 푸어 / 대기·뜸 / 배수(드로다운) */
+function anaTimeBreakdown(d){
+  const dur = num(d && d.duration, 0);
+  if (!(dur > 0)) return null;
+  if (d && d.kind === 'espresso') return { dur:dur, target:0, delta:0, isEsp:true, hasPoints:false };
+  const plan = draftPlan(d);
+  const segs = anaPourSegments(anaPoints(d));
+  let planPour = 0, planWait = 0, planDraw = 0, planTarget = 0;
+  plan.forEach(function(ph){
+    const draw = (ph.handling === '드로다운') || !!ph.isDrawdown;
+    const s = planField(ph, ['startTimeSec','tStart'], 0);
+    const e = planField(ph, ['endTimeSec','tEnd'], s);
+    planTarget = Math.max(planTarget, e);
+    if (draw){ planDraw += Math.max(0, e - s); return; }
+    planPour += num(ph.pourSec, 0);
+    planWait += num(ph.waitSec, 0);
+  });
+  const actualPour = segs.reduce(function(a, s){ return a + s.dur; }, 0);
+  const firstStart = segs.length ? segs[0].start : 0;
+  const lastEnd = segs.length ? segs[segs.length - 1].end : 0;
+  const actualWait = segs.length ? Math.max(0, lastEnd - firstStart - actualPour) + Math.max(0, firstStart) : 0;
+  const actualDraw = segs.length ? Math.max(0, dur - lastEnd) : 0;
+  return { dur:dur, target:anaR(planTarget, 0), delta: planTarget > 0 ? anaR(dur - planTarget, 0) : 0,
+    isEsp:false, hasPoints:segs.length > 0,
+    planPour:anaR(planPour, 0), planWait:anaR(planWait, 0), planDraw:anaR(planDraw, 0),
+    actualPour:anaR(actualPour, 0), actualWait:anaR(actualWait, 0), actualDraw:anaR(actualDraw, 0) };
+}
+function anaGrindUm(d){
+  if (!d) return null;
+  const direct = num(d.grindUm, NaN);
+  if (isFinite(direct) && direct > 0) return direct;
+  const txt = String(d.grind || '');
+  const umM = txt.match(/(\d{3,4})\s*(?:μm|µm|um)/i);
+  if (umM) return num(umM[1], null);
+  const clk = txt.match(/(\d+(?:\.\d+)?)\s*(?:클릭|click)/i);
+  if (!clk) return null;
+  const units = num(clk[1], NaN);
+  if (!isFinite(units)) return null;
+  const s = String(d.grinder || '').toLowerCase();
+  for (let i = 0; i < REC_GRINDER_DB.length; i++){
+    if (REC_GRINDER_DB[i].test.test(s)){
+      const spec = REC_GRINDER_DB[i];
+      return Math.round(spec.refUm + (units - spec.refUnit) * spec.umPerUnit);
+    }
+  }
+  return null;
+}
+function anaRoastKey(d){
+  const r = (d && d.recipeId) ? recipeById(d.recipeId) : null;
+  const bean = noteBeanForDraft(d);
+  const txt = (d && d.roast) || (r && r.roast) || (bean && bean.roast) || '';
+  return recRoastSpec(txt).key;
+}
+/* 예상 TDS·EY·농도 점수 — 추정 모델 */
+function anaEstimate(d){
+  const isEsp = d && d.kind === 'espresso';
+  const dose = num(d && d.dose, 0), water = num(d && d.water, 0);
+  const ice = Math.max(0, num(d && d.ice, 0));
+  if (!(dose > 0) || !(water > 0)) return null;
+  const dur = num(d && d.duration, 0);
+  const temp = num(d && d.temp, 0) || (isEsp ? 89 : 92);
+  const um = anaGrindUm(d);
+  const ratio = water / dose;
+  /* 베드 잔류수 — 원두 1g당 약 2g(온수의 55%를 넘지 않게) */
+  const retention = isEsp ? 0 : Math.min(water * 0.55, dose * ANA_BED_RETENTION);
+  const bev = Math.max(1, water + (isEsp ? 0 : ice) - retention);
+  const roastKey = anaRoastKey(d);
+  const roastAdj = { '라이트':-0.6, '시티':-0.2, '미디엄':0, '풀시티':0.2, '다크':0.4 }[roastKey] || 0;
+  let ey;
+  if (isEsp){
+    ey = 20.0;
+    ey += (ratio - 2) * 0.8;                       /* 1:2에서 멀어질수록 */
+    ey += (temp - 92) * 0.25;                      /* 물온도 */
+    ey += clamp((dur - 28) / 5, -2, 2) * 0.4;      /* 샷 시간 */
+    if (um) ey += clamp((800 - um) / 100, -2, 2) * 0.3;
+    ey += roastAdj * 0.5;
+  } else {
+    ey = 20.0;
+    ey += (clamp(ratio, 6, 24) - 16) * 0.45;       /* 물 비율 */
+    ey += (temp - 92) * 0.25;                      /* 물온도 */
+    ey += clamp((dur > 0 ? dur - 150 : 0) / 10, -4, 4) * 0.25;  /* 총 접촉 시간 */
+    if (um) ey += clamp((800 - um) / 100, -2, 2) * 0.35;        /* 분쇄(굵으면 −) */
+    ey += roastAdj;
+  }
+  ey = clamp(ey, 10, 28);
+  const tds = ey * dose / bev;          /* EY(%) × 도징 ÷ 최종 음료량 → TDS(%) */
+  const win = isEsp ? ANA_ESP_WIN : ANA_GOLDEN;
+  let ts = 10, es = 10;
+  if (tds < win.tds[0]) ts = 10 - (win.tds[0] - tds) * 12;
+  else if (tds > win.tds[1]) ts = 10 - (tds - win.tds[1]) * 12;
+  if (ey < win.ey[0]) es = 10 - (win.ey[0] - ey) * 1.6;
+  else if (ey > win.ey[1]) es = 10 - (ey - win.ey[1]) * 1.6;
+  ts = clamp(ts, 0, 10); es = clamp(es, 0, 10);
+  const score = anaR(ts * 0.55 + es * 0.45, 1);
+  const tone = score >= 8.5 ? 'good' : (score >= 6.5 ? 'warn' : 'bad');
+  let judge, judgeTone;
+  if (tds < win.tds[0]){ judge = '연함'; judgeTone = 'warn'; }
+  else if (tds > win.tds[1]){ judge = '진함'; judgeTone = 'warn'; }
+  else { judge = '균형'; judgeTone = 'good'; }
+  let judgeText = judge + ' — ' + win.label + ' TDS ' + win.tds[0] + '~' + win.tds[1] + '% ';
+  if (judge === '균형') judgeText += '안에 들어갔습니다';
+  else if (judge === '연함') judgeText += '보다 묽습니다';
+  else judgeText += '보다 진합니다';
+  if (ey < win.ey[0] - 0.4) judgeText += ' · 수율 ' + anaR(ey, 1) + '%는 ' + win.ey[0] + '~' + win.ey[1] + '%보다 낮아 덜 추출됐습니다';
+  else if (ey > win.ey[1] + 0.4) judgeText += ' · 수율 ' + anaR(ey, 1) + '%는 ' + win.ey[0] + '~' + win.ey[1] + '%보다 높아 과추출 쪽입니다';
+  else judgeText += ' · 수율 ' + anaR(ey, 1) + '%도 ' + win.ey[0] + '~' + win.ey[1] + '% 범위입니다';
+  const tips = [];
+  if (ey < win.ey[0] - 0.4){
+    tips.push('분쇄를 한 단계 곱게(−20μm 안팎)');
+    if (temp < 96) tips.push('물온도 +1℃');
+  } else if (ey > win.ey[1] + 0.4){
+    tips.push('분쇄를 한 단계 굵게(+20μm 안팎)');
+    if (temp > 80) tips.push('물온도 −1℃');
+  }
+  if (tds < win.tds[0] - 0.03 && ey >= win.ey[0]){
+    tips.push(ice > 0 ? '얼음을 줄여 덜 묽게' : '물 비율을 줄이기(총액량 −20g)');
+  } else if (tds > win.tds[1] + 0.03){
+    tips.push(ice > 0 ? '얼음을 조금 늘려 희석' : '물 비율을 늘리기(총액량 +20g)');
+  }
+  if (!tips.length) tips.push('지금 비율·분쇄·시간을 그대로 유지');
+  return { isEsp:isEsp, dose:dose, water:water, ice:ice, ratio:ratio, retention:anaR(retention, 0),
+    bev:anaR(bev, 0), ey:anaR(ey, 1), tds:anaR(tds, 2), score:score, tone:tone,
+    judge:judge, judgeTone:judgeTone, judgeText:judgeText, win:win, tips:tips };
+}
+
+/* ---- 분석 카드 HTML ---- */
+function anaComplianceHtml(d){
+  const comp = anaCompliance(d);
+  if (!comp) return '';
+  const tone = comp.score >= 90 ? 'good' : (comp.score >= 75 ? 'warn' : 'bad');
+  const out = [];
+  out.push('<div class="ana-row"><span class="k">레시피 준수도</span><b class="' + tone + '">' + comp.score + '점</b></div>');
+  out.push('<div class="ana-bar ' + (tone === 'good' ? '' : tone) + '"><i style="width:' + clamp(comp.score, 0, 100) + '%"></i></div>');
+  out.push('<div class="ana-line">' + comp.groups.map(function(g){
+    return g.label + ' <b>' + anaSigned(g.err, 1) + 'g</b> (' + anaSignedPct(g.pct) + ')';
+  }).join(' · ') + '</div>');
+  return out.join('');
+}
+function anaFlowHtml(d){
+  const pts = anaPoints(d);
+  const flow = anaFlowSummary(d);
+  const stab = anaFlowStability(pts);
+  const out = [];
+  if (flow){
+    const diff = flow.planAvg > 0 ? (flow.avg - flow.planAvg) / flow.planAvg * 100 : 0;
+    out.push('<div class="ana-row"><span class="k">푸어 평균 유량</span><b>' + flow.avg.toFixed(1) + 'g/s' +
+      '<span style="color:var(--dim);font-weight:600"> · 목표 ' + flow.planAvg.toFixed(1) + ' (' + anaSignedPct(diff) + ')</span></b></div>');
+    out.push('<div class="ana-row"><span class="k">최대 유량</span><b class="' + (flow.peak >= ANA_SPIKE_GPS ? 'warn' : '') + '">' +
+      flow.peak.toFixed(1) + 'g/s' + (flow.spikeCount ? ' · 과유속 ' + flow.spikeCount + '회' : '') + '</b></div>');
+  }
+  if (stab){
+    out.push('<div class="ana-row"><span class="k">유량 안정성</span><b class="' + stab.tone + '">' +
+      stab.label + ' · 편차 ' + stab.cv + '%</b></div>');
+  }
+  return out.join('');
+}
+function anaSpotListHtml(d){
+  const items = [];
+  const comp = anaCompliance(d);
+  if (comp){
+    comp.rows.forEach(function(r){
+      if (Math.abs(r.addPct) >= 10 && Math.abs(r.addErr) >= 5){
+        items.push('<li><b>' + escapeHtml(r.label) + '</b> ' + (r.addErr < 0 ? '물량 부족' : '물량 초과') +
+          ' — 목표 ' + fmtTargetWeight(r.planAdd) + 'g 대비 ' + fmtTargetWeight(r.actualAdd) + 'g (' +
+          anaSigned(r.addErr, 1) + 'g, ' + anaSignedPct(r.addPct) + ')</li>');
+      }
+    });
+  }
+  anaSpikes(anaPoints(d)).slice(0, 3).forEach(function(s){
+    items.push('<li><b>' + fmtClock(s.t) + '</b> 급투입 ' + s.peak + 'g/s — ' + ANA_SPIKE_GPS + 'g/s 이상 순간 유량</li>');
+  });
+  anaDrops(anaPoints(d)).slice(0, 3).forEach(function(s){
+    items.push('<li><b>' + fmtClock(s.t) + '</b> 무게 ' + anaSigned(s.drop, 1) + 'g — 컵 들림·충격 구간으로 봅니다</li>');
+  });
+  if (!items.length) return '';
+  return '<div class="ana-line" style="margin-top:7px;color:var(--dim);font-size:10px;font-weight:800;letter-spacing:.05em">눈에 띄는 지점</div>' +
+    '<ul class="ana-spots">' + items.slice(0, 5).join('') + '</ul>';
+}
+function anaTimeHtml(d){
+  const t = anaTimeBreakdown(d);
+  if (!t) return '<div class="ana-line">추출 시간이 기록되지 않았습니다.</div>';
+  const out = [];
+  if (t.isEsp){
+    out.push('<div class="ana-row"><span class="k">실제 샷 시간</span><b>' + anaR(t.dur, 1) + '초' +
+      (num(d.piSec, 0) > 0 ? '<span style="color:var(--dim);font-weight:600"> · PI ' + anaR(d.piSec, 1) + '초</span>' : '') + '</b></div>');
+    out.push('<div class="ana-line">에스프레소는 샷 시간 하나로 봅니다 — 목표 대비 진단은 푸어오버 기록에서 계산합니다.</div>');
+    return out.join('');
+  }
+  if (t.target > 0){
+    const tone = Math.abs(t.delta) <= 5 ? 'good' : 'warn';
+    out.push('<div class="ana-row"><span class="k">목표 ' + fmtClock(t.target) + ' → 실제 ' + fmtClock(t.dur) + '</span><b class="' + tone + '">' +
+      (Math.abs(t.delta) < 1 ? '거의 같음' : Math.abs(t.delta) + '초 ' + (t.delta < 0 ? '빠름' : '늦음')) + '</b></div>');
+  } else {
+    out.push('<div class="ana-row"><span class="k">실제 추출 시간</span><b>' + fmtClock(t.dur) + '</b></div>');
+  }
+  if (!t.hasPoints){
+    out.push('<div class="ana-line">그래프가 없어 푸어·대기·배수 중 어느 요인이었는지는 나눠 볼 수 없습니다.</div>');
+    return out.join('');
+  }
+  if (t.target > 0 && t.planPour + t.planWait + t.planDraw > 0){
+    out.push('<div class="ana-line">푸어 <b>' + anaSigned(t.actualPour - t.planPour, 0) + '초</b> · 대기·뜸 <b>' +
+      anaSigned(t.actualWait - t.planWait, 0) + '초</b> · 배수 <b>' + anaSigned(t.actualDraw - t.planDraw, 0) + '초</b></div>');
+  }
+  const causes = [
+    { key:'pour', label:'푸어 유량', d:t.actualPour - t.planPour },
+    { key:'wait', label:'대기·뜸', d:t.actualWait - t.planWait },
+    { key:'draw', label:'배수(드로다운)', d:t.actualDraw - t.planDraw }
+  ].map(function(c){ return Object.assign(c, { abs: Math.abs(c.d) }); })
+    .sort(function(a, b){ return b.abs - a.abs; })
+    .filter(function(c){ return c.abs >= 3; });
+  const lines = [];
+  causes.slice(0, 2).forEach(function(c){
+    const n = Math.round(c.abs);
+    if (c.key === 'pour'){
+      lines.push(c.d < 0
+        ? '푸어가 <b>' + n + '초</b> 빨랐습니다 — 붓는 유량이 목표보다 빨라 물이 일찍 들어갔습니다.'
+        : '푸어가 <b>' + n + '초</b> 느렸습니다 — 목표 유량보다 천천히 부었습니다.');
+    } else if (c.key === 'wait'){
+      lines.push(c.d < 0
+        ? '대기·뜸이 <b>' + n + '초</b> 짧았습니다 — 뜸·중간 대기를 계획보다 짧게 가져갔습니다.'
+        : '대기·뜸이 <b>' + n + '초</b> 길었습니다 — 뜸·중간 대기가 계획보다 길었습니다.');
+    } else {
+      lines.push(c.d < 0
+        ? '배수가 <b>' + n + '초</b> 빨랐습니다 — 마지막 물이 일찍 빠졌습니다. 굵은 분쇄도·빠른 배수 기구(원추·스위치 열림)·채널링을 먼저 보세요.'
+        : '배수가 <b>' + n + '초</b> 늦었습니다 — 가는 분쇄도·미분 막힘(배수 지연) 가능성을 보세요.');
+    }
+  });
+  if (lines.length){
+    out.push('<div class="ana-line ' + (t.target > 0 && Math.abs(t.delta) > 5 ? 'warn' : '') + '">' + lines.join(' ') + '</div>');
+  } else if (t.target > 0){
+    out.push('<div class="ana-line">푸어·대기·배수 모두 목표에서 3초 안쪽으로 붙었습니다 — 시간 구성이 안정적입니다.</div>');
+  }
+  return out.join('');
+}
+function anaEstimateHtml(d){
+  const est = anaEstimate(d);
+  if (!est){
+    const label = (d && d.kind === 'espresso') ? '추출량' : '총수량';
+    return '<div class="ana-line">도징(g)과 ' + label + '(g)을 입력하면 예상 TDS·EY·농도 점수를 계산합니다.</div>';
+  }
+  const out = [];
+  out.push('<div class="ana-pts">' +
+    '<div class="ana-pt"><span class="k">예상 TDS</span><b>' + est.tds.toFixed(2) + '<i>%</i></b></div>' +
+    '<div class="ana-pt"><span class="k">예상 EY(수율)</span><b>' + est.ey.toFixed(1) + '<i>%</i></b></div>' +
+    '<div class="ana-pt ' + est.tone + '"><span class="k">농도 점수</span><b>' + est.score.toFixed(1) + '<i>/10</i></b></div>' +
+    '</div>');
+  out.push('<div class="ana-judge ' + (est.judgeTone === 'good' ? '' : est.judgeTone) + '">' + escapeHtml(est.judgeText) + '</div>');
+  const bevLine = est.isEsp
+    ? '추출량 ' + fmtTargetWeight(est.water) + 'g'
+    : '최종 음료 ' + fmtTargetWeight(est.bev) + 'g = 온수 ' + fmtTargetWeight(est.water) + 'g' +
+      (est.ice > 0 ? ' + 얼음 ' + fmtTargetWeight(est.ice) + 'g' : '') + ' − 베드 잔류 ' + fmtTargetWeight(est.retention) + 'g';
+  out.push('<div class="ana-line">' + bevLine + '</div>');
+  out.push('<div class="ana-line">도징 ' + fmtTargetWeight(est.dose) + 'g · 비율 <b>1:' + anaR(est.ratio, 1) + '</b>' +
+    (est.ice > 0 ? ' (온수 기준)' : '') + '</div>');
+  out.push('<div class="ana-line" style="color:var(--dim)">기준 ' + est.win.label + ' — TDS ' + est.win.tds[0] + '~' + est.win.tds[1] + '% · EY ' + est.win.ey[0] + '~' + est.win.ey[1] + '%</div>');
+  out.push('<div class="ana-advice">다음 추출 제안: <b>' + escapeHtml(est.tips.join(' · ')) + '</b></div>');
+  out.push('<div class="ana-note">추정 모델 — 실측 TDS(굴절계) 없이 도징·물량·얼음·시간·유량·분쇄·물온도·배전도로 계산한 참고값입니다. 굴절계 TDS가 있으면 그 값이 우선입니다.</div>');
+  return out.join('');
+}
+function noteAnalysisHtml(d){
+  d = d || {};
+  const isEsp = d.kind === 'espresso';
+  const pts = anaPoints(d);
+  const plan = draftPlan(d);
+  const hasGraph = pts.length >= 5;
+  const out = [];
+
+  out.push('<div class="ana-sec"><div class="ana-sub">① 레시피 준수도 · 유량</div>');
+  if (isEsp){
+    out.push('<div class="ana-line">에스프레소 기록입니다 — 샷은 무게 그래프가 없어 레시피 준수도·유량 평가는 생략하고 시간과 농도만 봅니다.</div>');
+  } else if (!hasGraph){
+    out.push('<div class="ana-line">실측 그래프가 없는 기록입니다. 저울을 연결해 내린 기록에서 유량·준수도 평가가 계산됩니다.</div>');
+  } else if (!plan.length){
+    out.push('<div class="ana-line">레시피 단계가 없어 목표 곡선과 비교하지 못했습니다. 레시피를 골라 내리면 단계별 오차까지 짚어 줍니다.</div>');
+    out.push(anaFlowHtml(d));
+  } else {
+    out.push(anaComplianceHtml(d));
+    out.push(anaFlowHtml(d));
+    out.push(anaSpotListHtml(d));
+  }
+  out.push('</div>');
+
+  out.push('<div class="ana-sec"><div class="ana-sub">② 시간 진단 — 왜 빨랐거나 늦었나</div>');
+  out.push(anaTimeHtml(d));
+  out.push('</div>');
+
+  out.push('<div class="ana-sec"><div class="ana-sub">③ 예상 농도 · 수율 · 점수</div>');
+  out.push(anaEstimateHtml(d));
+  out.push('</div>');
+  return out.join('');
+}
+function renderNoteAnalysis(){
+  const box = $('#noteAnalysis');
+  if (!box) return;
+  if (!draft) draft = newDraft();
+  try {
+    box.innerHTML = noteAnalysisHtml(draft);
+  } catch (e){
+    box.innerHTML = '<div class="ana-line">분석을 계산하지 못했습니다 (기록 값 확인 필요)</div>';
+  }
+}
+
 function renderNote(){
   if (!draft) draft = newDraft();
   const isEsp = draft.kind === 'espresso';
@@ -6225,7 +6770,125 @@ function renderNote(){
   renderFlavorGroups();
   renderSelFlavors();
   renderScores();
+  renderBeanFlavors();
+  renderNoteAnalysis();
 }
+/* ---------------- 이 원두의 예상 향미 (원두 노트 → 향미 칩) ----------------
+   원두에 적힌 노트의 향미어를 앱의 향미 칩 목록(FLAVOR_GROUPS)으로 옮기고,
+   노트가 적거나 매칭되는 말이 없으면 가공방식·배전도 아키타입으로 채운다.
+   칩을 누르면 기존 향미 노트(DB 저장 형식 {name, group, intensity})에 그대로 들어간다. */
+const BEAN_FLAVOR_ALIASES = [
+  ['밀크초콜릿', /밀크\s*초콜|밀크초콜/],
+  ['다크초콜릿', /다크\s*초콜|진한\s*초콜|초콜릿|초콜렛|쵸콜릿|코코아/],
+  ['카라멜', /카라멜|캐러멜/],
+  ['흑설탕', /흑설탕|브라운\s*슈가|당밀/],
+  ['꿀', /꿀|허니|벌꿀/],
+  ['시럽', /시럽|설탕/],
+  ['아몬드', /아몬드/],
+  ['헤이즐넛', /헤이즐넛|개암/],
+  ['땅콩', /땅콩/],
+  ['구운 빵', /구운\s*빵|빵|브레드|베이커리|몰트|비스킷/],
+  ['고소함', /고소|견과|너트|넛티/],
+  ['버터', /버터/],
+  ['딸기', /딸기/],
+  ['블루베리', /블루베리/],
+  ['라즈베리', /라즈베리|베리/],
+  ['자두', /자두|플럼/],
+  ['복숭아', /복숭아|피치/],
+  ['살구', /살구|아프리콧/],
+  ['백도', /백도/],
+  ['오렌지', /오렌지/],
+  ['레몬사탕', /레몬\s*사탕|레몬\s*캔디|사탕|캔디/],
+  ['레몬', /레몬/],
+  ['라임', /라임/],
+  ['자몽', /자몽/],
+  ['감귤', /감귤|귤|만다린|클레멘타인/],
+  ['밀크티', /밀크티/],
+  ['홍차', /홍차|블랙티|얼그레이|차\b|티\b/],
+  ['자스민', /자스민|재스민/],
+  ['라벤더', /라벤더/],
+  ['베르가못', /베르가못|버가못/],
+  ['스모키', /스모키|훈연|연기/],
+  ['시나몬', /시나몬|계피/],
+  ['넛멕', /넛멕|육두구/],
+  ['우디', /우디|나무|시더|오크/],
+  ['로스티', /로스티|탄맛|쓴맛|번트|탄\b/]
+];
+const BEAN_FLAVOR_ARCHETYPES = {
+  '내추럴': ['블루베리', '딸기', '꿀'],
+  '허니': ['꿀', '흑설탕', '카라멜'],
+  '워시드': ['레몬', '자스민', '홍차'],
+  '디카페인': ['다크초콜릿', '아몬드', '카라멜']
+};
+const BEAN_ROAST_FILL = {
+  '라이트': ['레몬', '자스민'],
+  '시티': ['오렌지', '꿀'],
+  '미디엄': ['카라멜', '아몬드'],
+  '풀시티': ['다크초콜릿', '구운 빵'],
+  '다크': ['다크초콜릿', '스모키']
+};
+function flavorGroupOf(name){
+  for (let i = 0; i < FLAVOR_GROUPS.length; i++){
+    if (FLAVOR_GROUPS[i].items.indexOf(name) >= 0) return FLAVOR_GROUPS[i].group;
+  }
+  return '기타';
+}
+function beanExpectedFlavors(bean, roastKey){
+  if (!bean) return [];
+  const seen = {}, out = [];
+  const push = function(name){
+    if (!name || seen[name]) return;
+    seen[name] = 1;
+    out.push({ name:name, group:flavorGroupOf(name) });
+  };
+  String(bean.notes || '').split(/[,，、·/|]+/).forEach(function(tok){
+    const t = String(tok || '').trim();
+    if (!t) return;
+    for (let i = 0; i < BEAN_FLAVOR_ALIASES.length; i++){
+      if (BEAN_FLAVOR_ALIASES[i][1].test(t)){ push(BEAN_FLAVOR_ALIASES[i][0]); return; }
+    }
+  });
+  const proc = String(bean.process || '');
+  const arch = /디카페인|decaf/i.test(proc) ? '디카페인'
+    : (/허니|honey/i.test(proc) ? '허니'
+      : (/내추럴|natural/i.test(proc) ? '내추럴' : '워시드'));
+  if (out.length < 4) (BEAN_FLAVOR_ARCHETYPES[arch] || []).forEach(function(n){ if (out.length < 4) push(n); });
+  if (out.length < 3) (BEAN_ROAST_FILL[roastKey] || []).forEach(function(n){ if (out.length < 5) push(n); });
+  return out.slice(0, 6);
+}
+function noteBeanForDraft(d){
+  if (!d) return null;
+  const byId = d.beanId ? beanById(d.beanId) : null;
+  if (byId) return byId;
+  const nm = String(d.beanName || '').trim();
+  if (!nm) return null;
+  for (let i = 0; i < DB.beans.length; i++){
+    if (DB.beans[i] && String(DB.beans[i].name || '').trim() === nm) return DB.beans[i];
+  }
+  return null;
+}
+function renderBeanFlavors(){
+  const box = $('#noteBeanFlavors');
+  if (!box) return;
+  const d = draft || newDraft();
+  const bean = noteBeanForDraft(d);
+  const chips = bean ? beanExpectedFlavors(bean, anaRoastKey(d)) : [];
+  if (!bean || !chips.length){
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const chosen = {};
+  (d.flavors || []).forEach(function(f){ chosen[f.name] = true; });
+  box.hidden = false;
+  box.innerHTML = '<div class="bf-head"><b>' + escapeHtml(bean.name) + '</b>의 예상 향미 <span class="hint">눌러서 바로 추가</span></div>' +
+    '<div class="chips">' + chips.map(function(c){
+      return '<button type="button" class="chip ' + (chosen[c.name] ? 'on' : '') + '" data-bflavor="' + escapeHtml(c.name) +
+        '" data-bgroup="' + escapeHtml(c.group) + '">' + escapeHtml(c.name) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="bf-src">' + escapeHtml([bean.roast, bean.process, bean.notes].filter(Boolean).join(' · ')) + ' · 원두 노트로 추정</div>';
+}
+
 function renderFlavorGroups(){
   const box = $('#flavorGroups');
   if (!box) return;
@@ -6258,9 +6921,10 @@ function toggleFlavor(name, group){
   if (!draft) draft = newDraft();
   const idx = draft.flavors.findIndex(function(f){ return f.name === name; });
   if (idx >= 0) draft.flavors.splice(idx, 1);
-  else draft.flavors.push({ name: name, group: group, intensity: 3 });
+  else draft.flavors.push({ name: name, group: group || flavorGroupOf(name), intensity: 3 });
   renderFlavorGroups();
   renderSelFlavors();
+  renderBeanFlavors();
 }
 function renderScores(){
   const box = $('#scoreRows');
@@ -6302,6 +6966,8 @@ function syncNoteFromForm(){
   if (ratioEl && draft.kind === 'espresso') ratioEl.value = ratioStr(draft.dose, draft.water);
   const meta = $('#noteMeta');
   if (meta) meta.innerHTML = noteMetaCells(draft);
+  renderBeanFlavors();
+  renderNoteAnalysis();
 }
 function saveNote(){
   syncNoteFromForm();
@@ -6541,7 +7207,7 @@ const RECIPE_LIBRARY = [
   {
     id:'lib-std-vector', tab:'standard', name:'타임모어 백터 · 밸런스 스탠다드', source:'스탠다드',
     dripper:'타임모어 백터', dose:15, water:240, temp:91, grind:'약 680μm', grindUm:680, totalTime:150,
-    memo:'플랫 베드 + 델타 스위치 기본형 — 3cm 써클로 단맛·바디를 고르게',
+    memo:'60° 원추 + 델타 스위치 기본형 — 3cm 써클로 단맛·바디를 고르게, 스위치로 배수 조절',
     steps:[
       [0,10,45,'써클 푸어 (원두까지)'],[10,40,45,'뜸들이기'],
       [40,65,140,'써클 푸어 (3cm)'],[65,80,140,'뜸들이기'],
@@ -7250,6 +7916,33 @@ function onRecipeGearPickChange(pick){
   const modal = $('#recipeModal');
   if (modal && modal.classList.contains('espresso')) updateRecipeSummary();
 }
+/* 추천이 고른 기기 이름을 어느 칸에 넣을지 — 침출 장비(스위치·클레버·GINA·백터+델타)는
+   드리퍼 직접입력칸(#rDripper)이 아니라 침출 장비칸(#rImmersion / #rImmersionPick)으로 넣는다. */
+function recipeGearInputFor(name){
+  const s = String(name || '').trim();
+  if (!s) return '#rDripper';
+  const registeredImmersion = gearByCat('침출 장비').some(function(g){ return recSameDripperName(g.name, s); });
+  if (registeredImmersion) return '#rImmersion';
+  const type = recDripperProfile(s).type;
+  return (type === 'immersion' || type === 'switch') ? '#rImmersion' : '#rDripper';
+}
+/* 고른 기기를 해당 칸에 넣고 반대편 칸은 비운다(사용자가 직접 넣은 값은 건드리지 않는다) */
+function setRecipeGearValue(name, opts){
+  opts = opts || {};
+  const s = String(name || '').trim();
+  if (!s) return '';
+  const target = recipeGearInputFor(s);
+  const other = (target === '#rDripper') ? '#rImmersion' : '#rDripper';
+  const tEl = $(target), oEl = $(other);
+  if (tEl) tEl.value = s;
+  if (oEl){
+    const userPicked = !!(oEl.dataset && oEl.dataset.userPick === '1');
+    if (!userPicked && !opts.keepOther) oEl.value = '';
+  }
+  if (tEl && tEl.dataset) delete tEl.dataset.userPick;
+  syncRecipeGearPicks();
+  return target;
+}
 /* ---------------- 레시피 시트 음용 방식 (핫 / 아이스) ---------------- */
 /* #recipeModal 의 도징·총수량·얼음 칸 위 토글. 핫이면 얼음은 0g으로 저장되고 입력칸도 잠긴다. */
 function recipeDrinkMode(){
@@ -7721,18 +8414,18 @@ function recProcessSpec(v){
 }
 
 /* 추천 드리퍼 — 이 원두를 어느 방향으로 끌어낼지(향미/균형/바디)로 고른다.
-   약배전·향미 → 빠른 원뿔(V60·알파·오리가미) / 중배전·균형 → 플랫 베드(오리가미·UFO·벡터) /
-   중강·강배전·바디 → 느린 플랫(칼리타·벡터). */
+   약배전·향미 → 빠른 원뿔(V60·알파·오리가미) / 중배전·균형 → 플랫 베드(오리가미·UFO) +
+   60° 원추 + 델타 스위치(백터, 뜸·배수 시점 조절) / 중강·강배전·바디 → 느린 플랫(칼리타). */
 const REC_DRIPPER_PICKS = {
   clarity: { band:'향미·산미', names:['하리오 V60 네오', '하리오 알파', '오리가미 세라믹'],
     text:'하리오 V60 네오 · 하리오 알파 · 오리가미 세라믹',
     reason:'빠른 원뿔 배수로 산미와 향미를 또렷하게 살립니다' },
   balance: { band:'단맛·균형', names:['오리가미 세라믹', 'UFO 세라믹', '타임모어 백터'],
     text:'오리가미 세라믹 · UFO 세라믹 · 타임모어 백터',
-    reason:'플랫 베드의 고른 흐름으로 단맛과 균형을 안정적으로 뽑습니다' },
-  body: { band:'바디·묵직함', names:['칼리타 웨이브', '타임모어 백터'],
-    text:'칼리타 웨이브 · 타임모어 백터',
-    reason:'느린 배수·플랫 베드로 쓴맛을 눌러 묵직한 바디를 냅니다' }
+    reason:'플랫 베드의 고른 흐름과 원추(백터)·델타 스위치의 배수 조절로 단맛과 균형을 잡습니다' },
+  body: { band:'바디·묵직함', names:['칼리타 웨이브'],
+    text:'칼리타 웨이브',
+    reason:'느린 플랫 배수로 쓴맛을 눌러 묵직한 바디를 냅니다' }
 };
 function recDripperPick(roast){
   const key = (typeof roast === 'object' && roast) ? roast.key : String(roast || '');
@@ -7805,13 +8498,20 @@ const REC_PROCESS_FIT_TEXT = {
 };
 function recDripperType(name){ return recDripperProfile(name).type || 'cone'; }
 function recDripperFit(name, roastKey, processKey){
-  const type = recDripperType(name);
+  const prof = recDripperProfile(name);
+  const type = prof.type || 'cone';
   const goal = recRoastGoal(roastKey);
+  const base = REC_DRIPPER_TYPE_TEXT[type] || REC_DRIPPER_TYPE_TEXT.cone;
+  /* 델타 스위치가 붙은 원추(백터)는 '원뿔 + 스위치'로 표기 — 플랫 베드가 아니다 */
+  const info = prof.valve
+    ? { structure: base.structure + ' + 델타 스위치', drain: base.drain + ' · 스위치 개폐', trait: base.trait }
+    : base;
+  const fitText = (REC_DRIPPER_FIT_TEXT[goal.key] || REC_DRIPPER_FIT_TEXT.balance)[type] || '';
   return {
     type: type,
-    info: REC_DRIPPER_TYPE_TEXT[type] || REC_DRIPPER_TYPE_TEXT.cone,
+    info: info,
     goal: goal,
-    fit: (REC_DRIPPER_FIT_TEXT[goal.key] || REC_DRIPPER_FIT_TEXT.balance)[type] || '',
+    fit: fitText + (prof.valve ? ' · 스위치를 닫아 뜸을 길게 잡으면 바디를 보완합니다' : ''),
     processFit: REC_PROCESS_FIT_TEXT[processKey] || REC_PROCESS_FIT_TEXT['워시드']
   };
 }
@@ -7834,6 +8534,8 @@ function recDripperScore(name, roastKey, processKey){
     score += ({ switch:38, cone:30, flat:28, immersion:12 })[type] || 0;
     score -= Math.abs(prof.flowAdj || 0) * 10;           /* 유량이 튀지 않는 균형 */
   }
+  /* 델타 스위치(백터) — 배출을 여닫아 뜸·침출 시간을 잡을 수 있어 한 단계 더 쓴다 */
+  if (prof.valve) score += (goal.key === 'body' ? 8 : 4);
   if (recPickMatchesDripper(pick, name)) score += 30;
   if (processKey === '워시드' && type === 'cone') score += 6;
   if ((processKey === '내추럴' || processKey === '허니') && (type === 'switch' || type === 'flat')) score += 6;
@@ -7853,7 +8555,7 @@ function recAlternativeDrippers(roastKey, processKey, selectedName){
   const same = function(a, b){ return recSameDripperName(a, b); };
   let clarity = same(selectedName, '하리오 V60 02') ? 'OREA Z1 MK2' : '하리오 V60 02';
   let body = same(selectedName, '칼리타 웨이브 185') ? '프렌치프레스 (French Press)' : '칼리타 웨이브 185';
-  if (same(body, selectedName)) body = '타임모어 백터 + 델타 스위치';
+  if (same(body, selectedName)) body = '하리오 스위치 (V60 Switch)';
   if (same(clarity, selectedName)) clarity = '메리타 (Melitta)';
   return [
     { name:clarity, tone:'선명함 강조', toneKey:'clarity' },
@@ -7903,7 +8605,7 @@ const REC_DRIPPER_DB = [
   { name:'OREA Z1 MK2', memo:'플랫 베드 · 빠른 배수' },
   { name:'하리오 V60 02', memo:'원뿔 · 큰 원형 구멍' },
   { name:'칼리타 웨이브 185', memo:'플랫 베드 · 3구 · 느린 배수' },
-  { name:'타임모어 백터 + 델타 스위치', memo:'플랫 베드 · 스위치로 배출 조절' },
+  { name:'타임모어 백터 + 델타 스위치', memo:'60° 원추 · 빠른 배수 · 스위치로 배출 조절' },
   { name:'오리가미 드리퍼 M', memo:'원뿔 · 종이 필터' },
   { name:'메리타 (Melitta)', memo:'원뿔 · 1구' },
   { name:'고노 (KONO)', memo:'원뿔 · 원통형 추출' },
@@ -7914,14 +8616,18 @@ const REC_DRIPPER_DB = [
 const REC_DRIPPER_PROFILES = [
   { key:'orea', test:/orea|오레아|z1/, type:'flat', umAdj:-5, flowAdj:0.4, heights:['5~6cm','5~6cm','4~5cm'], bypassG:15,
     summary:'플랫 베드·빠른 배수 → 살짝 곱게(－5μm), 유량 +0.4, 물높이 높게(5~6cm), 마무리 바이패스 15g' },
+  /* 타임모어 백터(Crystal Eye Vector) — 60° 원추(원뿔) · 3구역(안정화·밀폐·가속) · 빠른 배수.
+     델타 스위치를 붙이면 배출(밸브)을 여닫아 뜸·침출 시간을 잡을 수 있다.
+     ※ '스위치'가 이름에 들어가 하리오 스위치 프로파일로 먼저 잡히지 않도록 이 항목을 switch 앞에 둔다. */
+  { key:'vector', test:/백터|벡터|vector|델타|delta/, type:'cone', valve:true, umAdj:-10, flowAdj:0.25,
+    heights:['4~5cm','4~5cm','3~4cm'], bypassG:0, steepSec:35,
+    summary:'60° 원추·빠른 배수 → 곱게(－10μm), 유량 +0.25, 물높이 4~5cm, 델타 스위치를 닫아 뜸 35초 잠갔다가 열어 배수' },
   { key:'switch', test:/스위치|switch/, type:'switch', umAdj:5, flowAdj:-0.3, heights:['3~4cm','3~4cm','3~4cm'], bypassG:0, steepSec:45,
     summary:'하리오 스위치 → 스위치를 닫고 뜸 동안 담가 둔 뒤 열어 배수, 조금 굵게(+5μm), 낮은 유량' },
   { key:'clever', test:/클레버|clever/, type:'immersion', umAdj:15, flowAdj:0, heights:['—','—','—'], bypassG:0, steepSec:90, pressSec:30,
     summary:'종이 필터 침출 → 전량 주입 후 90초 담갔다 30초에 걸쳐 내림' },
   { key:'gina', test:/gina|지나|고트/, type:'switch', umAdj:5, flowAdj:-0.2, heights:['3~4cm','3~4cm','3~4cm'], bypassG:0, steepSec:45,
     summary:'밸브 침출 → 뜸 동안 닫아 담갔다 열어 배수, 낮은 유량' },
-  { key:'vector', test:/백터|vector|델타|delta/, type:'switch', umAdj:15, flowAdj:-0.2, heights:['3~4cm','3~4cm','3~4cm'], bypassG:0, steepSec:35,
-    summary:'플랫 베드·스위치 → 굵게(+15μm), 물높이 낮게(3~4cm), 유량 낮게' },
   { key:'kalita', test:/칼리타|kalita|웨이브|wave/, type:'flat', umAdj:25, flowAdj:-0.4, heights:['3~4cm','3~4cm','2~3cm'], bypassG:0,
     summary:'평평한 바닥·느린 배수 → 굵게(+25μm), 물높이 낮게(2~3cm), 유량 낮게' },
   { key:'v60', test:/v60|브이60/, type:'cone', umAdj:-10, flowAdj:0.2, heights:['4~5cm','4~5cm','3~4cm'], bypassG:0,
@@ -8439,13 +9145,16 @@ function fillRecipeSheetFromRecommendation(){
   /* 1) 등록 장비(드리퍼·침출 장비) 중 이 배전도·가공에 가장 잘 맞는 드리퍼를 자동 선택.
      편집으로 열었거나 사용자가 직접 고른 드리퍼가 있으면 그 선택을 존중한다. */
   const dripperEl = $('#rDripper');
-  const manualDripper = !!(dripperEl && dripperEl.dataset && dripperEl.dataset.userPick === '1');
+  const immersionEl = $('#rImmersion');
+  const manualDripper = !!((dripperEl && dripperEl.dataset && dripperEl.dataset.userPick === '1') ||
+    (immersionEl && immersionEl.dataset && immersionEl.dataset.userPick === '1'));
   const bestDripper = recBestDripper(roastKey, processKey);
   if (!isEsp && bestDripper && !manualDripper){
-    setv('#rDripper', bestDripper.name);
-    syncRecipeGearPicks();
+    /* 침출 장비면 #rImmersion(침출 장비칸)으로, 원붑·플랫 드리퍼면 #rDripper 로 들어간다 */
+    setRecipeGearValue(bestDripper.name);
   }
-  const dripper = ($('#rDripper') ? String($('#rDripper').value || '').trim() : '');
+  const dripper = String((dripperEl && dripperEl.value) || '').trim() ||
+    String((immersionEl && immersionEl.value) || '').trim();
   const rec = buildRecommendation({
     bean: bean,
     roast: roastKey,
@@ -8878,6 +9587,12 @@ function bindEvents(){
   $('#flavorGroups').addEventListener('click', function(e){
     const b = e.target.closest('button[data-flavor]');
     if (b) toggleFlavor(b.getAttribute('data-flavor'), b.getAttribute('data-group'));
+  });
+  /* 이 원두의 예상 향미 칩 — 누르면 기존 향미 노트에 바로 추가/해제 */
+  const beanFlavorBox = $('#noteBeanFlavors');
+  if (beanFlavorBox) beanFlavorBox.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-bflavor]');
+    if (b) toggleFlavor(b.getAttribute('data-bflavor'), b.getAttribute('data-bgroup'));
   });
   $('#selFlavors').addEventListener('click', function(e){
     const rm = e.target.closest('[data-frm]');
