@@ -14001,7 +14001,7 @@ function renderRecommendOutput(){
       '<div class="rec-card"><span>목표 분쇄도</span><b id="recGrindUm">' + rec.um + 'μm</b><small id="recGrindRef">' + escapeHtml(rec.grinder.known ? rec.grinder.text : '눈금 참고값 없음') + '</small></div>' +
       '<div class="rec-card"><span>원두:물 비율</span><b id="recRatio">' + ratioTxt + '</b><small id="recRatioDetail">' + escapeHtml(ratioDetail) + '</small></div>' +
       '<div class="rec-card"><span>목표 시간</span><b id="recTime">' + fmtClock(rec.totalTime) + '</b></div>' +
-      '<div class="rec-card rec-water-card"><span>물</span><b id="recWaterName">' + escapeHtml(wPick ? wPick.name : '—') + '</b><small id="recWaterQuality">' + escapeHtml(wPick ? ('GH ' + wPick.ghText + ' · KH ' + wPick.khText) : '') + '</small></div>' +
+      '<div class="rec-card rec-water-card"><span>물</span><b id="recWaterName">' + escapeHtml(wPick ? wPick.name : '—') + '</b><small id="recWaterQuality">' + escapeHtml(wPick ? ('GH ' + wPick.ghText + ' · KH ' + wPick.khText + (wPick.ratioText ? ' · ' + wPick.ratioText : '')) : '') + '</small></div>' +
     '</div>' +
     recGrindChartHtml(rec) +
     '<ol class="rec-steps" id="recSteps">' + stepsHtml + '</ol>' +
@@ -14011,7 +14011,9 @@ function renderRecommendOutput(){
     '<div class="rec-note rec-water-note" id="recWaterNote">' +
       (wPick
         ? '<b>물 — ' + (wAdv.manual ? '내가 고른 물' : '추천') + '</b> ' + escapeHtml(wPick.name) +
-          ' · ' + escapeHtml(waterQualityText(wPick)) + '<br>' + escapeHtml(wPick.why)
+          ' · ' + escapeHtml(waterQualityText(wPick)) +
+          (wPick.ratioText ? '<br><b>섞는 비율</b> ' + escapeHtml(wPick.ratioText) : '') +
+          '<br>' + escapeHtml(wPick.why)
         : '<b>물</b> 후보를 계산하지 못했습니다') + '</div>' +
     '<div class="rec-note" id="recBypass"><b>바이패스</b> ' + (rec.bypassG ? ('드로다운 후 서버에 60℃ 물 ' + rec.bypassG + 'g 추가') : '없음') + '</div>' +
     '<div class="rec-hint">클릭·눈금은 참고치예요. 첫 추출이 떫으면 한 칸 굵게, 시거나 밍밍하면 한 칸 곱게 조정하세요.</div>';
