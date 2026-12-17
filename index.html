@@ -1088,6 +1088,18 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rec-fill{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px;border-color:rgba(45,212,191,.4);background:var(--cyan-soft);color:var(--teal);font-weight:800;line-height:1.25}
 .rec-fill .rec-fill-sub{font-size:10.5px;font-weight:600;color:var(--dim)}
 .ble-status{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+/* 설정 → 블루투스 저울 · 아이폰(iOS)은 사파리에 Web Bluetooth가 없어 Bluefy로 열어야 한다 */
+.ios-note{
+  margin-top:10px;padding:9px 11px;border-radius:11px;
+  background:var(--cyan-soft);border:1px solid rgba(45,212,191,.30);color:#99F6E4;
+  font-size:11.5px;line-height:1.5;
+}
+.ios-note .ios-title{font-weight:800;color:#CCFBF1;margin-bottom:3px}
+.ios-note b{color:#F0FDFA}
+.ios-note .ios-sub{font-size:10.5px;color:var(--dim);margin-top:4px}
+.ios-note .ios-device{display:none}
+.ios-note[data-ios="true"]{border-color:rgba(45,212,191,.62);background:rgba(45,212,191,.16)}
+.ios-note[data-ios="true"] .ios-device{display:inline}
 
 /* recipe step editor */
 .stepedit{
@@ -1920,6 +1932,11 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
           <button class="btn small ghost" id="btnDebug" type="button">패킷 보기</button>
         </div>
         <div class="notice hidden" id="bleNotice"></div>
+        <div class="ios-note" id="iosNote" data-ios="false">
+          <div class="ios-title">📱 아이폰(iOS) 안내</div>
+          <div>사파리에서는 저울 연결(Web Bluetooth)이 지원되지 않습니다. App Store에서 <b>Bluefy</b> 브라우저를 설치하고 <b id="iosNoteHost">이 주소</b>를 Bluefy로 열면 저울 블루투스 연결을 바로 사용하실 수 있습니다.<span class="ios-device"> 지금 접속한 기기가 아이폰입니다 — Bluefy로 열어 주세요.</span></div>
+          <div class="ios-sub">안드로이드는 Chrome, PC는 Chrome·Edge에서 그대로 연결됩니다.</div>
+        </div>
         <div class="debug hidden" id="debugPanel"></div>
       </div>
 
@@ -8268,6 +8285,16 @@ function bindEvents(){
 
   /* 설정 */
   $('#btnSettings').addEventListener('click', function(){ openModal('settingsModal'); updateSettingsUI(); updateAutoTareIndicator(); });
+  /* 아이폰(iOS) 안내 — 접속 주소를 그대로 보여 주고, 아이폰에서 열었으면 Bluefy 안내를 강조 */
+  (function(){
+    const note = $('#iosNote');
+    if (!note) return;
+    const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+    note.setAttribute('data-ios', isIOS ? 'true' : 'false');
+    const host = $('#iosNoteHost');
+    if (host && typeof location !== 'undefined' && location.host) host.textContent = location.host;
+  })();
   $('#btnSettingsClose').addEventListener('click', function(){ closeModal('settingsModal'); });
   $('#settingsModal').addEventListener('click', function(e){ if (e.target === this) closeModal('settingsModal'); });
   $('#layoutToggle').addEventListener('click', function(e){
