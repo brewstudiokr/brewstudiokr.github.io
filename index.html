@@ -6881,12 +6881,12 @@ function renderBeanFlavors(){
   const chosen = {};
   (d.flavors || []).forEach(function(f){ chosen[f.name] = true; });
   box.hidden = false;
-  box.innerHTML = '<div class="bf-head"><b>' + escapeHtml(bean.name) + '</b>의 예상 향미 <span class="hint">눌러서 바로 추가</span></div>' +
+  box.innerHTML = '<div class="bf-head"><b>이 원두의 예상 향미</b> <span class="hint">눌러서 바로 추가</span></div>' +
     '<div class="chips">' + chips.map(function(c){
       return '<button type="button" class="chip ' + (chosen[c.name] ? 'on' : '') + '" data-bflavor="' + escapeHtml(c.name) +
         '" data-bgroup="' + escapeHtml(c.group) + '">' + escapeHtml(c.name) + '</button>';
     }).join('') + '</div>' +
-    '<div class="bf-src">' + escapeHtml([bean.roast, bean.process, bean.notes].filter(Boolean).join(' · ')) + ' · 원두 노트로 추정</div>';
+    '<div class="bf-src">' + escapeHtml([bean.name, bean.roast, bean.process].filter(Boolean).join(' · ')) + ' · 원두 노트로 추정</div>';
 }
 
 function renderFlavorGroups(){
