@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "BREW STUDIO 물 카탈로그 — 시판 생수 / 조합 기준수",
+    "title": "BREW STUDIO 물 카탈로그 — 시판 생수 / 가정 정수물 / 조합 기준수",
     "version": "1.0",
     "created": "2026-12-17",
     "generated_by": "db/build_db.py",
@@ -9,7 +9,7 @@
       "water_blending_formulas.json"
     ],
     "levels": {
-      "major": "대분류 — 시판 생수 / 조합 기준수",
+      "major": "대분류 — 시판 생수 / 가정 정수물 / 조합 기준수",
       "medium": "중분류 — brand(제조사)",
       "minor": "소분류 — name(제품명)"
     },
