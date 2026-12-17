@@ -2292,6 +2292,22 @@ function clearLegacySampleRecipes(){
   DB.prefs.seedClearedV1 = true;
   return removed;
 }
+/* 예전에 '드리퍼'로 저장된 침출 장비(스위치·클레버·GINA·백터+델타·프레스)를 '침출 장비'로 옮기는 이름 판별 */
+const IMMERSION_GEAR_NAME_RE = /스위치|switch|클레버|clever|gina|지나|백터|벡터|vector|델타|delta|에어로프레스|aeropress|프렌치|french|침출/i;
+/* 2026-12-17 추천 모달의 드리퍼/침출 장비 분리 — 장비를 지우지 않고 분류만 바꾼다.
+   이미 같은 이름의 침출 장비가 있으면 그대로 둔다(중복 생성 방지). */
+function migrateImmersionGearSplit(){
+  let moved = 0;
+  DB.gear.forEach(function(g){
+    if (!g || g.cat !== '드리퍼') return;
+    if (!IMMERSION_GEAR_NAME_RE.test(String(g.name || ''))) return;
+    const dup = DB.gear.some(function(x){ return x && x !== g && x.cat === '침출 장비' && recSameDripperName(x.name, g.name); });
+    if (dup) return;
+    g.cat = '침출 장비';
+    moved++;
+  });
+  return moved;
+}
 
 let storageOK = true;
 function saveDB(){
@@ -2328,6 +2344,12 @@ function loadDB(){
         .forEach(function(g){ DB.gear.push(clone(g)); });
     }
     DB.prefs.immersionGearV1 = true;
+  }
+  /* 드리퍼 칸에 섞여 있던 침출 장비를 한 번만 침출 장비 칸으로 옮긴다 */
+  if (!DB.prefs.immersionSplitV1){
+    migrateImmersionGearSplit();
+    DB.prefs.immersionSplitV1 = true;
+    saveDB();
   }
   /* 예전 버전의 단일 recipeId → 모드별로 이관 */
   if (!DB.prefs.pourRecipeId && DB.prefs.recipeId){
