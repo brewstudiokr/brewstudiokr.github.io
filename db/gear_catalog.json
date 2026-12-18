@@ -5410,7 +5410,7 @@
       "img_top_slot": "assets/db/drippers/origami-dripper-s_top.png",
       "shape": "원뿔·플랫 겸용",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"미확인","by_base":{"timemore-delta":{"status":"조건부 호환","how":"직접 장착 — 사용자 실측","evidence":"사용자 보고(SMZDM 2026-10-28)","note":"SMZDM 실측 목록: 'Origami滤杯配泰摩delta滤杯底托也不违和'."}},"note":"오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환.","sources":["https://post.smzdm.com/p/a70p5wp9/"]},
       "images": {
         "side": "assets/db/drippers/origami-dripper-s_side.png",
@@ -5418,7 +5418,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 origami 오리가미 드리퍼 s (세라믹) 세라믹 s origami dripper s 화이트 블랙 레드 네이비 핑크 터키블루 오렌지 옐로 그린 퍼플 브라운 매트 베이지·블루·그레이·그린·핑크 등 16색 화이트, 블랙, 레드, 네이비, 핑크, 터키블루, 오렌지, 옐로, 그린, 퍼플, 브라운, 매트 베이지·블루·그레이·그린·핑크 등 16색 s (1~2컵) φ115×h70mm, 바닥구 φ25mm 도자기(미노야키) 오리가미 원뿔 s·웨이브 155, 하리오 v60 01, 칼리타 웨이브 155 보통 20개 세로 리브. 원뿔·웨이브 필터 겸용. 홀더 별매. s는 1~2컵, m은 2~4컵. 원뿔·플랫 겸용 스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님) 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
+      "search_text": "드리퍼 origami 오리가미 드리퍼 s (세라믹) 세라믹 s origami dripper s 화이트 블랙 레드 네이비 핑크 터키블루 오렌지 옐로 그린 퍼플 브라운 매트 베이지·블루·그레이·그린·핑크 등 16색 화이트, 블랙, 레드, 네이비, 핑크, 터키블루, 오렌지, 옐로, 그린, 퍼플, 브라운, 매트 베이지·블루·그레이·그린·핑크 등 16색 s (1~2컵) φ115×h70mm, 바닥구 φ25mm 도자기(미노야키) 오리가미 원뿔 s·웨이브 155, 하리오 v60 01, 칼리타 웨이브 155 보통 20개 세로 리브. 원뿔·웨이브 필터 겸용. 홀더 별매. s는 1~2컵, m은 2~4컵. 원뿔·플랫 겸용 스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
     },
     {
       "id": "origami-dripper-m",
@@ -5448,7 +5448,7 @@
       "img_top_slot": "assets/db/drippers/origami-dripper-m_top.png",
       "shape": "원뿔·플랫 겸용",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"미확인","by_base":{"timemore-delta":{"status":"조건부 호환","how":"직접 장착 — 사용자 실측","evidence":"사용자 보고(SMZDM 2026-10-28)","note":"SMZDM 실측 목록: 'Origami滤杯配泰摩delta滤杯底托也不违和'."}},"note":"오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환.","sources":["https://post.smzdm.com/p/a70p5wp9/"]},
       "images": {
         "side": "assets/db/drippers/origami-dripper-m_side.png",
@@ -5456,7 +5456,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 origami 오리가미 드리퍼 m (세라믹) 세라믹 m origami dripper m 화이트 블랙 레드 네이비 핑크 터키블루 등 10색 + 매트 6~7색 화이트, 블랙, 레드, 네이비, 핑크, 터키블루 등 10색 + 매트 6~7색 m (2~4컵) φ140×h87mm, 바닥구 φ25mm, 약 200~263g 도자기(미노야키) 오리가미 원뿔(컵2)·웨이브 필터, 하리오 v60 02, 칼리타 웨이브 185 보통 20개 세로 리브, 원뿔/웨이브 필터 겸용. 홀더 별매. 내열 120°c, 식세기 가능. 앱 기본 등록 드리퍼(오리가미 드리퍼 m). 원뿔·플랫 겸용 스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님) 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
+      "search_text": "드리퍼 origami 오리가미 드리퍼 m (세라믹) 세라믹 m origami dripper m 화이트 블랙 레드 네이비 핑크 터키블루 등 10색 + 매트 6~7색 화이트, 블랙, 레드, 네이비, 핑크, 터키블루 등 10색 + 매트 6~7색 m (2~4컵) φ140×h87mm, 바닥구 φ25mm, 약 200~263g 도자기(미노야키) 오리가미 원뿔(컵2)·웨이브 필터, 하리오 v60 02, 칼리타 웨이브 185 보통 20개 세로 리브, 원뿔/웨이브 필터 겸용. 홀더 별매. 내열 120°c, 식세기 가능. 앱 기본 등록 드리퍼(오리가미 드리퍼 m). 원뿔·플랫 겸용 스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
     },
     {
       "id": "origami-air-s",
@@ -5486,7 +5486,7 @@
       "img_top_slot": "assets/db/drippers/origami-air-s_top.png",
       "shape": "원뿔·플랫 겸용",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"미확인","by_base":{"timemore-delta":{"status":"조건부 호환","how":"직접 장착 — 사용자 실측","evidence":"사용자 보고(SMZDM 2026-10-28)","note":"SMZDM 실측 목록: 'Origami滤杯配泰摩delta滤杯底托也不违和'."}},"note":"오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환.","sources":["https://post.smzdm.com/p/a70p5wp9/"]},
       "images": {
         "side": "assets/db/drippers/origami-air-s_side.png",
@@ -5494,7 +5494,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 origami 오리가미 에어 s (as 수지) 수지(에어) s origami dripper air s 클리어 블랙 매트 베이지 매트 그레이 매트 핑크 매트 그린 클리어, 블랙, 매트 베이지, 매트 그레이, 매트 핑크, 매트 그린 s (1~2컵) φ118×h70mm, 바닥구 φ25mm, 약 62~64g as 수지(내열 100°c) 오리가미 원뿔 s·웨이브 155, 하리오 v60 01, 칼리타 웨이브 155 보통 세라믹 대비 약 50% 가벼움. as 수지는 열전도가 낮아 물 온도가 덜 떨어짐. 홀더 별매, 식세기 가능, 전자레인지 불가. 원뿔·플랫 겸용 스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님) 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
+      "search_text": "드리퍼 origami 오리가미 에어 s (as 수지) 수지(에어) s origami dripper air s 클리어 블랙 매트 베이지 매트 그레이 매트 핑크 매트 그린 클리어, 블랙, 매트 베이지, 매트 그레이, 매트 핑크, 매트 그린 s (1~2컵) φ118×h70mm, 바닥구 φ25mm, 약 62~64g as 수지(내열 100°c) 오리가미 원뿔 s·웨이브 155, 하리오 v60 01, 칼리타 웨이브 155 보통 세라믹 대비 약 50% 가벼움. as 수지는 열전도가 낮아 물 온도가 덜 떨어짐. 홀더 별매, 식세기 가능, 전자레인지 불가. 원뿔·플랫 겸용 스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
     },
     {
       "id": "origami-air-m",
@@ -5524,7 +5524,7 @@
       "img_top_slot": "assets/db/drippers/origami-air-m_top.png",
       "shape": "원뿔·플랫 겸용",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"미확인","by_base":{"timemore-delta":{"status":"조건부 호환","how":"직접 장착 — 사용자 실측","evidence":"사용자 보고(SMZDM 2026-10-28)","note":"SMZDM 실측 목록: 'Origami滤杯配泰摩delta滤杯底托也不违和'."}},"note":"오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환.","sources":["https://post.smzdm.com/p/a70p5wp9/"]},
       "images": {
         "side": "assets/db/drippers/origami-air-m_side.png",
@@ -5532,7 +5532,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 origami 오리가미 에어 m (as 수지) 수지(에어) m origami dripper air m 클리어 블랙 매트 베이지 매트 그레이 매트 핑크 매트 그린 클리어, 블랙, 매트 베이지, 매트 그레이, 매트 핑크, 매트 그린 m (2~4컵) φ142×h87mm, 바닥구 φ25mm as 수지(내열 100°c) 오리가미 원뿔(컵2)·웨이브(m 2~4컵), 하리오 v60 02, 칼리타 웨이브 185 보통 세라믹(도자기) 대비 약 50% 가볍고 열 손실이 적어 예열 부담 감소. 20리브. 홀더 별매. 원뿔·플랫 겸용 스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님) 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
+      "search_text": "드리퍼 origami 오리가미 에어 m (as 수지) 수지(에어) m origami dripper air m 클리어 블랙 매트 베이지 매트 그레이 매트 핑크 매트 그린 클리어, 블랙, 매트 베이지, 매트 그레이, 매트 핑크, 매트 그린 m (2~4컵) φ142×h87mm, 바닥구 φ25mm as 수지(내열 100°c) 오리가미 원뿔(컵2)·웨이브(m 2~4컵), 하리오 v60 02, 칼리타 웨이브 185 보통 세라믹(도자기) 대비 약 50% 가볍고 열 손실이 적어 예열 부담 감소. 20리브. 홀더 별매. 원뿔·플랫 겸용 스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
     },
     {
       "id": "origami-pinn",
@@ -5558,7 +5558,7 @@
       "img_top_slot": "assets/db/drippers/origami-pinn_top.png",
       "shape": "원뿔",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"미확인","by_base":{"timemore-delta":{"status":"조건부 호환","how":"직접 장착 — 사용자 실측","evidence":"사용자 보고(SMZDM 2026-10-28)","note":"SMZDM 실측 목록: 'Origami滤杯配泰摩delta滤杯底托也不违和'."}},"note":"오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환.","sources":["https://post.smzdm.com/p/a70p5wp9/"]},
       "images": {
         "side": "assets/db/drippers/origami-pinn_side.png",
@@ -5566,7 +5566,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 origami 오리가미 핀 드리퍼 (origami pinn) 핀(55° 자기 · leaves 콜라보) origami pinn dripper + jig (품번 화이트 78023174 / 블랙 78023181) 화이트(광택 유약) 매트 블랙(무광·거친 질감) 화이트(광택 유약), 매트 블랙(무광·거친 질감) 단일 (1~2컵) φ100×h60mm, 바닥구 내경 φ28mm(외경 φ30mm), 약 135g (+전용 지그 20g) 자기(磁器) — 일본 제작, 내열 120°c 1~2컵 원뿔형 종이 필터 전반(오리가미 콘 필터 2컵 등) — 전용 지그로 55°에 맞춰 접어 사용 빠름 origami × leaves coffee roasters 공동 개발(2026-04-10 출시, 4,950엔). 일반 오리가미보다 외경 18mm·내경 17mm 작은 φ100·높이 60mm의 55° 원뿔로 베드를 좁혀 주수 시간차를 줄였고, 부채꼴 리브 10개·터치포인트 20곳, 오리가미보다 약 5mm 큰 바닥구 내경 φ28mm로 물 고임·막힘을 줄임. 두꺼운 자기는 초반 온도 상승을 늦추고 후반 보온을 지켜 1분 30초 추출(2분 이내 권장)에 맞춤. 화이트는 매끈해 흐름이 깔끔하고 매트 블랙은 거친 질감으로 미세한 제동이 걸린다는 것이 제조사 설명. 지그는 낱개 판매 없음, 나무 홀더(아카시아·사쿠라) 별매. 식세기·전자레인지 가능. 원뿔 스위치 베이스(하리오) 적합 미확인 — 확인 자료 없음(장착 불가 확인된 것은 아님) 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
+      "search_text": "드리퍼 origami 오리가미 핀 드리퍼 (origami pinn) 핀(55° 자기 · leaves 콜라보) origami pinn dripper + jig (품번 화이트 78023174 / 블랙 78023181) 화이트(광택 유약) 매트 블랙(무광·거친 질감) 화이트(광택 유약), 매트 블랙(무광·거친 질감) 단일 (1~2컵) φ100×h60mm, 바닥구 내경 φ28mm(외경 φ30mm), 약 135g (+전용 지그 20g) 자기(磁器) — 일본 제작, 내열 120°c 1~2컵 원뿔형 종이 필터 전반(오리가미 콘 필터 2컵 등) — 전용 지그로 55°에 맞춰 접어 사용 빠름 origami × leaves coffee roasters 공동 개발(2026-04-10 출시, 4,950엔). 일반 오리가미보다 외경 18mm·내경 17mm 작은 φ100·높이 60mm의 55° 원뿔로 베드를 좁혀 주수 시간차를 줄였고, 부채꼴 리브 10개·터치포인트 20곳, 오리가미보다 약 5mm 큰 바닥구 내경 φ28mm로 물 고임·막힘을 줄임. 두꺼운 자기는 초반 온도 상승을 늦추고 후반 보온을 지켜 1분 30초 추출(2분 이내 권장)에 맞춤. 화이트는 매끈해 흐름이 깔끔하고 매트 블랙은 거친 질감으로 미세한 제동이 걸린다는 것이 제조사 설명. 지그는 낱개 판매 없음, 나무 홀더(아카시아·사쿠라) 별매. 식세기·전자레인지 가능. 원뿔 스위치·델타 베이스 호환 — 타임모어 델타 실측 장착(사용자 보고). 하리오 스위치 베이스는 미확인 미확인 조건부 호환 직접 장착 — 사용자 실측 사용자 보고(smzdm 2026-10-28) smzdm 실측 목록: 'origami滤杯配泰摩delta滤杯底托也不违和'. 오리가미 — 하리오 스위치 베이스는 미확인, 타임모어 델타는 사용자 실측 호환. https://post.smzdm.com/p/a70p5wp9/"
     },
     {
       "id": "orea-v3-small",
@@ -5791,7 +5791,7 @@
       "img_top_slot": "assets/db/drippers/timemore-crystal-eye-01-glass_top.png",
       "shape": "원뿔",
       "angle_deg": "60",
-      "compatibility": "타임모어 델타 스위치 호환 — 델타+Crystal Eye 01 유리 세트로 판매(공식); 하리오 스위치 베이스 적합 미확인(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·델타 베이스 호환 — 타임모어 델타 스위치 공식 호환(크리스탈 아이 01 유리 세트). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"호환","by_base":{"timemore-delta":{"status":"호환","how":"직접 장착 — 델타 세트 포함 드리퍼","evidence":"제조사·유통 공식","note":"Delta + Crystal Eye 01 유리 드리퍼 세트가 공식 판매."},"hario-switch-base":{"status":"미확인","how":"확인 자료 없음","evidence":"미확인"}},"note":"타임모어 크리스탈 아이 01 유리 — 델타 공식 세트.","sources":["https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper"]},
       "images": {
         "side": "assets/db/drippers/timemore-crystal-eye-01-glass_side.png",
@@ -5799,7 +5799,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 timemore 타임모어 크리스탈 아이 01 유리 유리(01) crystal eye glass 01 클리어(내열유리) + pc 홀더 01 (1~2컵, 15~20g) 붕규산 유리 + 폴리카보네이트 홀더 콘 필터 01(하리오 v60 01 등) 보통 3층 구조(밀봉·주수·분쇄층)와 요철 홈으로 종이 밀착을 높임. 유리 버전은 홀더 옵션에 따라 드립 스탠드·블랙미러 스마트와 결합. 원뿔 60 타임모어 델타 스위치 호환 — 델타+crystal eye 01 유리 세트로 판매(공식); 하리오 스위치 베이스 적합 미확인(장착 불가 확인된 것은 아님) 호환 호환 직접 장착 — 델타 세트 포함 드리퍼 제조사·유통 공식 delta + crystal eye 01 유리 드리퍼 세트가 공식 판매. 미확인 확인 자료 없음 미확인 타임모어 크리스탈 아이 01 유리 — 델타 공식 세트. https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper"
+      "search_text": "드리퍼 timemore 타임모어 크리스탈 아이 01 유리 유리(01) crystal eye glass 01 클리어(내열유리) + pc 홀더 01 (1~2컵, 15~20g) 붕규산 유리 + 폴리카보네이트 홀더 콘 필터 01(하리오 v60 01 등) 보통 3층 구조(밀봉·주수·분쇄층)와 요철 홈으로 종이 밀착을 높임. 유리 버전은 홀더 옵션에 따라 드립 스탠드·블랙미러 스마트와 결합. 원뿔 60 스위치·델타 베이스 호환 — 타임모어 델타 스위치 공식 호환(크리스탈 아이 01 유리 세트). 하리오 스위치 베이스는 미확인 호환 호환 직접 장착 — 델타 세트 포함 드리퍼 제조사·유통 공식 delta + crystal eye 01 유리 드리퍼 세트가 공식 판매. 미확인 확인 자료 없음 미확인 타임모어 크리스탈 아이 01 유리 — 델타 공식 세트. https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper"
     },
     {
       "id": "timemore-crystal-eye-02-glass",
@@ -5956,7 +5956,7 @@
       "img_top_slot": "assets/db/drippers/timemore-vector-01_top.png",
       "shape": "원뿔",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 단, 타임모어 델타 스위치 공식 호환(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·델타 베이스 호환 — 타임모어 델타 스위치 공식 호환(벡터 01 전용). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"호환","by_base":{"timemore-delta":{"status":"호환","how":"직접 장착(전용) — 기본 홀더 대신 델타 베이스","evidence":"제조사·유통 공식","note":"타임모어 Crystal Eye Vector 01(Matt Winton) — Delta+Vector 공식 세트 판매."},"hario-switch-base":{"status":"미확인","how":"확인 자료 없음","evidence":"미확인"}},"note":"타임모어 백터 01 — 타임모어 델타 스위치 공식 호환. 하리오 스위치 베이스는 미확인.","sources":["https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper","https://howitfared.com/reviews/timemore-vector-delta-two-temperature-230g-valve-owner-brew/"]},
       "images": {
         "side": "assets/db/drippers/timemore-vector-01_side.png",
@@ -5964,7 +5964,7 @@
       },
       "owned": true,
       "app_default": false,
-      "search_text": "드리퍼 timemore 타임모어 백터 01 (timemore × matt winton crystal eye vector) 백터(스틸 코어) crystal eye vector 01 블랙 01 (10~18g) 107×107×76mm, 베이스 107×107×15mm, 약 390g 304 스테인리스 브루 코어 + 식품용 abs 단열 슬리브 표준 01 콘 필터 (하리오 v60 01 등) 빠름 3구역(안정화·밀폐·가속)·5층 구조, 6개 통기구. 2021 wbrc 챔피언 matt winton 협업. 스틸 코어 단독 사용 금지(화상). ★ 마스터 보유(백터+델타 스위치). 원뿔 스위치 베이스(하리오) 적합 미확인 — 단, 타임모어 델타 스위치 공식 호환(장착 불가 확인된 것은 아님) 호환 호환 직접 장착(전용) — 기본 홀더 대신 델타 베이스 제조사·유통 공식 타임모어 crystal eye vector 01(matt winton) — delta+vector 공식 세트 판매. 미확인 확인 자료 없음 미확인 타임모어 백터 01 — 타임모어 델타 스위치 공식 호환. 하리오 스위치 베이스는 미확인. https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://howitfared.com/reviews/timemore-vector-delta-two-temperature-230g-valve-owner-brew/"
+      "search_text": "드리퍼 timemore 타임모어 백터 01 (timemore × matt winton crystal eye vector) 백터(스틸 코어) crystal eye vector 01 블랙 01 (10~18g) 107×107×76mm, 베이스 107×107×15mm, 약 390g 304 스테인리스 브루 코어 + 식품용 abs 단열 슬리브 표준 01 콘 필터 (하리오 v60 01 등) 빠름 3구역(안정화·밀폐·가속)·5층 구조, 6개 통기구. 2021 wbrc 챔피언 matt winton 협업. 스틸 코어 단독 사용 금지(화상). ★ 마스터 보유(백터+델타 스위치). 원뿔 스위치·델타 베이스 호환 — 타임모어 델타 스위치 공식 호환(벡터 01 전용). 하리오 스위치 베이스는 미확인 호환 호환 직접 장착(전용) — 기본 홀더 대신 델타 베이스 제조사·유통 공식 타임모어 crystal eye vector 01(matt winton) — delta+vector 공식 세트 판매. 미확인 확인 자료 없음 미확인 타임모어 백터 01 — 타임모어 델타 스위치 공식 호환. 하리오 스위치 베이스는 미확인. https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://howitfared.com/reviews/timemore-vector-delta-two-temperature-230g-valve-owner-brew/"
     },
     {
       "id": "fellow-stagg-x",
@@ -7024,7 +7024,7 @@
       "img_top_slot": "assets/db/drippers/dragonfly-sa62-01_top.png",
       "shape": "원뿔",
       "angle_deg": "62",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 단, 드래곤플라이 컨니컬 트랜짓 베이스 공식 호환(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·트랜짓 베이스 호환 — 드래곤플라이 컨니컬 트랜짓 베이스 공식 호환(바닥 링 일체). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"호환","by_base":{"dragonfly-conical-transit":{"status":"호환","how":"직접 장착 — 바닥 링 일체","evidence":"제조사 공식(Slow Pour·DragonFly)","note":"SA62 새들 01은 바닥 링이 있어 컨니컬 트랜짓 베이스에 바로 장착."}},"note":"드래곤플라이 SA62 — 컨니컬 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인.","sources":["https://www.slowpoursupply.co/collections/conical-brew-gear-collection","https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-conical-dripper-transit-base/"]},
       "images": {
         "side": "assets/db/drippers/dragonfly-sa62-01_side.png",
@@ -7032,7 +7032,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 dragonfly design center 드래곤플라이 sa62 드리퍼 (saddle, 산호형 홈) 01 사이즈 / 말의 해 2026 에디션 sa62 (품번 미확인) 라일락 그레이 블랙 라일락, 그레이, 블랙 01 (1~2컵) φ112×h73mm·하단 φ34mm, 216g(포장 316g), 62° 뉴 본차이나(내열 120°c) v60 01·02, hiflux folding v01, sibarist cone s, origami 2컵 빠름 2026 말의 해 모델로 외벽은 당삼채 안장 문양. 내부는 긴 홈 12개에 산호 모양으로 갈라지는 짧은 홈 8개를 더해 ct62보다 유속을 빠르게 잡았음. 바닥 링으로 transit switch base 장착 가능(푸어오버는 sa62 실리콘 링이 있는 대나무 홀더, 별매). 72.75달러(slow pour, 2026-12 입고 예정). 원뿔 62 스위치 베이스(하리오) 적합 미확인 — 단, 드래곤플라이 컨니컬 트랜짓 베이스 공식 호환(장착 불가 확인된 것은 아님) 호환 호환 직접 장착 — 바닥 링 일체 제조사 공식(slow pour·dragonfly) sa62 새들 01은 바닥 링이 있어 컨니컬 트랜짓 베이스에 바로 장착. 드래곤플라이 sa62 — 컨니컬 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인. https://www.slowpoursupply.co/collections/conical-brew-gear-collection https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-conical-dripper-transit-base/"
+      "search_text": "드리퍼 dragonfly design center 드래곤플라이 sa62 드리퍼 (saddle, 산호형 홈) 01 사이즈 / 말의 해 2026 에디션 sa62 (품번 미확인) 라일락 그레이 블랙 라일락, 그레이, 블랙 01 (1~2컵) φ112×h73mm·하단 φ34mm, 216g(포장 316g), 62° 뉴 본차이나(내열 120°c) v60 01·02, hiflux folding v01, sibarist cone s, origami 2컵 빠름 2026 말의 해 모델로 외벽은 당삼채 안장 문양. 내부는 긴 홈 12개에 산호 모양으로 갈라지는 짧은 홈 8개를 더해 ct62보다 유속을 빠르게 잡았음. 바닥 링으로 transit switch base 장착 가능(푸어오버는 sa62 실리콘 링이 있는 대나무 홀더, 별매). 72.75달러(slow pour, 2026-12 입고 예정). 원뿔 62 스위치·트랜짓 베이스 호환 — 드래곤플라이 컨니컬 트랜짓 베이스 공식 호환(바닥 링 일체). 하리오 스위치 베이스는 미확인 호환 호환 직접 장착 — 바닥 링 일체 제조사 공식(slow pour·dragonfly) sa62 새들 01은 바닥 링이 있어 컨니컬 트랜짓 베이스에 바로 장착. 드래곤플라이 sa62 — 컨니컬 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인. https://www.slowpoursupply.co/collections/conical-brew-gear-collection https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-conical-dripper-transit-base/"
     },
     {
       "id": "dragonfly-tri-spin-ct-flat-255",
@@ -7058,7 +7058,7 @@
       "img_top_slot": "assets/db/drippers/dragonfly-tri-spin-ct-flat-255_top.png",
       "shape": "플랫바텀",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 단, 드래곤플라이 플랫 트랜짓 베이스 공식 호환(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·트랜짓 베이스 호환 — 드래곤플라이 플랫 트랜짓 베이스 공식 호환(Tri-Spin CT 플랫 255). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"호환","by_base":{"dragonfly-flat-transit":{"status":"호환","how":"직접 장착 — 플랫 트랜짓 베이스","evidence":"제조사 공식(DragonFly)","note":"Tri-Spin CT 플랫 255ml. 컨니컬 트랜짓 베이스와 규격이 달라 호환 안 됨."}},"note":"드래곤플라이 Tri-Spin CT 플랫 255 — 플랫 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인.","sources":["https://ec.equalcoffee.jp/items/167184990","https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-tri-spin-flat-dripper-transit-base/"]},
       "images": {
         "side": "assets/db/drippers/dragonfly-tri-spin-ct-flat-255_side.png",
@@ -7066,7 +7066,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 dragonfly design center 드래곤플라이 트라이스핀 ct 플랫 드리퍼 255ml (tri-spin ct flat) 플랫바텀 / tri-spin ct tri-spin ct flat dripper 255ml (품번 미확인) 블랙 화이트 블랙, 화이트 255ml (1~2컵) φ110×h75mm·하단 φ60mm, 221g(포장 324g) 뉴 본차이나(내열 120°c) 185 플랫바텀 필터, 접이식 플랫 필터 보통 ct62의 62° 원뿔을 플랫바텀으로 다시 만든 대회 지향 모델. 내벽 평면에 긴 홈 12 + 짧은 홈 12를 새겨 종이가 벽에 더 넓게 붙고, 바닥은 트라이스핀 중공 3분할 배출구로 중심 막힘을 분산. 별매 flat-bottom switch base에 얹으면 손잡이로 침지·퍼콜레이션 전환, 대나무 플랫 홀더(별매)에 얹으면 일반 푸어오버. 55.75달러(slow pour, 베이스 별매). 플랫바텀 스위치 베이스(하리오) 적합 미확인 — 단, 드래곤플라이 플랫 트랜짓 베이스 공식 호환(장착 불가 확인된 것은 아님) 호환 호환 직접 장착 — 플랫 트랜짓 베이스 제조사 공식(dragonfly) tri-spin ct 플랫 255ml. 컨니컬 트랜짓 베이스와 규격이 달라 호환 안 됨. 드래곤플라이 tri-spin ct 플랫 255 — 플랫 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인. https://ec.equalcoffee.jp/items/167184990 https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-tri-spin-flat-dripper-transit-base/"
+      "search_text": "드리퍼 dragonfly design center 드래곤플라이 트라이스핀 ct 플랫 드리퍼 255ml (tri-spin ct flat) 플랫바텀 / tri-spin ct tri-spin ct flat dripper 255ml (품번 미확인) 블랙 화이트 블랙, 화이트 255ml (1~2컵) φ110×h75mm·하단 φ60mm, 221g(포장 324g) 뉴 본차이나(내열 120°c) 185 플랫바텀 필터, 접이식 플랫 필터 보통 ct62의 62° 원뿔을 플랫바텀으로 다시 만든 대회 지향 모델. 내벽 평면에 긴 홈 12 + 짧은 홈 12를 새겨 종이가 벽에 더 넓게 붙고, 바닥은 트라이스핀 중공 3분할 배출구로 중심 막힘을 분산. 별매 flat-bottom switch base에 얹으면 손잡이로 침지·퍼콜레이션 전환, 대나무 플랫 홀더(별매)에 얹으면 일반 푸어오버. 55.75달러(slow pour, 베이스 별매). 플랫바텀 스위치·트랜짓 베이스 호환 — 드래곤플라이 플랫 트랜짓 베이스 공식 호환(tri-spin ct 플랫 255). 하리오 스위치 베이스는 미확인 호환 호환 직접 장착 — 플랫 트랜짓 베이스 제조사 공식(dragonfly) tri-spin ct 플랫 255ml. 컨니컬 트랜짓 베이스와 규격이 달라 호환 안 됨. 드래곤플라이 tri-spin ct 플랫 255 — 플랫 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인. https://ec.equalcoffee.jp/items/167184990 https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-tri-spin-flat-dripper-transit-base/"
     },
     {
       "id": "dragonfly-tri-spin-fs-flat-280",
@@ -7093,7 +7093,7 @@
       "img_top_slot": "assets/db/drippers/dragonfly-tri-spin-fs-flat-280_top.png",
       "shape": "플랫바텀",
       "angle_deg": "",
-      "compatibility": "스위치 베이스(하리오) 적합 미확인 — 단, 드래곤플라이 플랫 트랜짓 베이스 공식 호환(장착 불가 확인된 것은 아님)",
+      "compatibility": "스위치·트랜짓 베이스 호환 — 드래곤플라이 플랫 트랜짓 베이스 공식 호환(Tri-Spin FS 플랫 280). 하리오 스위치 베이스는 미확인",
       "switch_compat": {"status":"호환","by_base":{"dragonfly-flat-transit":{"status":"호환","how":"직접 장착 — 플랫 트랜짓 베이스","evidence":"제조사 공식(DragonFly)","note":"Tri-Spin FS 플랫 280ml."}},"note":"드래곤플라이 Tri-Spin FS 플랫 280 — 플랫 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인.","sources":["https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-tri-spin-flat-dripper-transit-base/"]},
       "images": {
         "side": "assets/db/drippers/dragonfly-tri-spin-fs-flat-280_side.png",
@@ -7101,7 +7101,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 dragonfly design center 드래곤플라이 트라이스핀 fs 플랫 드리퍼 280ml (三旋空玄武) 플랫바텀 / tri-spin fs(玄武) tri-spin fs flat dripper 280ml (품번 미확인) 쉘핑크 블랙 화이트 쉘핑크, 블랙, 화이트 280ml (1~2컵) φ104×h77mm·하단 φ60mm, 210g(포장 340g). 유통에 따라 1~4컵 표기 있음 뉴 본차이나(내열 120°c) 185 플랫바텀 필터 보통 玄武(현무) 시리즈. 내부에 돌출 리브 20개를 세워 추출 중 종이 변형을 막고, 바닥은 트라이스핀 중공 3분할로 배출을 분산. 외벽은 오룡(우롱) 죽편직의 回자 문양. 2026 german design award(tri-spin 시리즈). flat-bottom transit base(별매)에 얹으면 침지·드립 겸용, 대나무 플랫 홀더로 일반 푸어오버. 55.75달러(slow pour). 플랫바텀 스위치 베이스(하리오) 적합 미확인 — 단, 드래곤플라이 플랫 트랜짓 베이스 공식 호환(장착 불가 확인된 것은 아님) 호환 호환 직접 장착 — 플랫 트랜짓 베이스 제조사 공식(dragonfly) tri-spin fs 플랫 280ml. 드래곤플라이 tri-spin fs 플랫 280 — 플랫 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인. https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-tri-spin-flat-dripper-transit-base/"
+      "search_text": "드리퍼 dragonfly design center 드래곤플라이 트라이스핀 fs 플랫 드리퍼 280ml (三旋空玄武) 플랫바텀 / tri-spin fs(玄武) tri-spin fs flat dripper 280ml (품번 미확인) 쉘핑크 블랙 화이트 쉘핑크, 블랙, 화이트 280ml (1~2컵) φ104×h77mm·하단 φ60mm, 210g(포장 340g). 유통에 따라 1~4컵 표기 있음 뉴 본차이나(내열 120°c) 185 플랫바텀 필터 보통 玄武(현무) 시리즈. 내부에 돌출 리브 20개를 세워 추출 중 종이 변형을 막고, 바닥은 트라이스핀 중공 3분할로 배출을 분산. 외벽은 오룡(우롱) 죽편직의 回자 문양. 2026 german design award(tri-spin 시리즈). flat-bottom transit base(별매)에 얹으면 침지·드립 겸용, 대나무 플랫 홀더로 일반 푸어오버. 55.75달러(slow pour). 플랫바텀 스위치·트랜짓 베이스 호환 — 드래곤플라이 플랫 트랜짓 베이스 공식 호환(tri-spin fs 플랫 280). 하리오 스위치 베이스는 미확인 호환 호환 직접 장착 — 플랫 트랜짓 베이스 제조사 공식(dragonfly) tri-spin fs 플랫 280ml. 드래곤플라이 tri-spin fs 플랫 280 — 플랫 트랜짓 베이스 공식 호환. 하리오 스위치 베이스는 미확인. https://thecoffeefolkssg.com/products/brew-essentials/dragonfly-tri-spin-flat-dripper-transit-base/"
     },
     {
       "id": "hario-v60-ran-02",
@@ -9602,7 +9602,7 @@
       "img_top_slot": "assets/db/drippers/timemore-delta-switch_top.png",
       "shape": "베이스(부품)",
       "angle_deg": "",
-      "compatibility": "타임모어 델타 스위치 베이스 자체 — 홀더 없는 V60형 콘에 스냅 장착(타임모어 벡터·크리스탈아이 01 유리 공식)",
+      "compatibility": "타임모어 델타 스위치 베이스 자체 — 홀더 없는 V60형 콘에 스냅으로 끼움(타임모어 벡터·크리스탈아이 01 유리 공식)",
       "switch_compat": {"status":"베이스","by_base":{"timemore-delta":{"status":"베이스","how":"스위치 베이스 부품","evidence":"제조사 공식","note":"4단 레버(닫힘·2단계·열림)."}},"note":"타임모어 델타 스위치(Delta Flow Control Base) — 타임모어 벡터·크리스탈아이 01 유리 공식.","sources":["https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper","https://coffeegearnews.com/news/timemore-delta-flow-control-base/"]},
       "images": {
         "side": "assets/db/drippers/timemore-delta-switch_side.png",
@@ -9610,7 +9610,7 @@
       },
       "owned": true,
       "app_default": false,
-      "search_text": "침출장비 timemore 타임모어 델타 스위치 (delta flow control base) 유량 조절 베이스 delta flow control base 블랙(레드 레버) 베이스 100×100×58mm, 상부 외경 약 57.5mm, 약 110g abs, 304 스테인리스 밸브, 실리콘, 알루미늄 합금 드리퍼 별도(콘 필터 01). 베이스 없는 v60형 콘 전용 보통 4단계 유량 조절(완전 닫힘·2단계·완전 열림). 타임모어 v01·백터 호환. 하리오 세라믹 v60·네오·rf는 장착 불안정(판매자·초기 사용자 보고). 드리퍼 미포함. ★ 마스터 보유(백터+델타 조합). 베이스(부품) 타임모어 델타 스위치 베이스 자체 — 홀더 없는 v60형 콘에 스냅 장착(타임모어 벡터·크리스탈아이 01 유리 공식) 베이스 베이스 스위치 베이스 부품 제조사 공식 4단 레버(닫힘·2단계·열림). 타임모어 델타 스위치(delta flow control base) — 타임모어 벡터·크리스탈아이 01 유리 공식. https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://coffeegearnews.com/news/timemore-delta-flow-control-base/"
+      "search_text": "침출장비 timemore 타임모어 델타 스위치 (delta flow control base) 유량 조절 베이스 delta flow control base 블랙(레드 레버) 베이스 100×100×58mm, 상부 외경 약 57.5mm, 약 110g abs, 304 스테인리스 밸브, 실리콘, 알루미늄 합금 드리퍼 별도(콘 필터 01). 베이스 없는 v60형 콘 전용 보통 4단계 유량 조절(완전 닫힘·2단계·완전 열림). 타임모어 v01·백터 호환. 하리오 세라믹 v60·네오·rf는 장착 불안정(판매자·초기 사용자 보고). 드리퍼 미포함. ★ 마스터 보유(백터+델타 조합). 베이스(부품) 타임모어 델타 스위치 베이스 자체 — 홀더 없는 v60형 콘에 스냅으로 끼움(타임모어 벡터·크리스탈아이 01 유리 공식) 베이스 베이스 스위치 베이스 부품 제조사 공식 4단 레버(닫힘·2단계·열림). 타임모어 델타 스위치(delta flow control base) — 타임모어 벡터·크리스탈아이 01 유리 공식. https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://coffeegearnews.com/news/timemore-delta-flow-control-base/"
     },
     {
       "id": "clever-s",
