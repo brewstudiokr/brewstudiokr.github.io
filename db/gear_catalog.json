@@ -2089,7 +2089,7 @@
               "id": "ceraplus-pcm03s"
             },
             {
-              "minor": "세라플러스 PCM03S MAX 58mm (CERA+ PCM03S-MAX)",
+              "minor": "세라플러스 PCM03S MAX 58mm + SD58 도크 + 58mm 포터필터 (CERA+ PCM03S-MAX · SD58 Portable Espresso Dock)",
               "id": "ceraplus-pcm03s-max"
             },
             {
@@ -16202,26 +16202,26 @@
       "id": "ceraplus-pcm03s-max",
       "major": "수동머신",
       "medium": "CERA+",
-      "minor": "세라플러스 PCM03S MAX 58mm (CERA+ PCM03S-MAX)",
-      "name": "세라플러스 PCM03S MAX 58mm (CERA+ PCM03S-MAX)",
+      "minor": "세라플러스 PCM03S MAX 58mm + SD58 도크 + 58mm 포터필터 (CERA+ PCM03S-MAX · SD58 Portable Espresso Dock)",
+      "name": "세라플러스 PCM03S MAX 58mm + SD58 도크 + 58mm 포터필터 (CERA+ PCM03S-MAX · SD58 Portable Espresso Dock)",
       "category": "수동머신",
       "brand": "CERA+",
-      "generation_variant": "PCM03S-MAX (φ58 바스켓 특화)",
-      "model_code": "PCM03S-MAX",
+      "generation_variant": "PCM03S-MAX + SD58 도크 + HD58 58mm 포터필터 (도크 세트) — SD58 단독 옵션도 있음",
+      "model_code": "PCM03S-MAX + SD58 (+ HD58)",
       "colors": [],
       "colors_text": "미확인",
-      "portafilter_mm": "58 (업계 표준 바스켓)",
-      "dose_range_g": "미확인 (58mm 바스켓)",
-      "material": "미확인",
-      "pressure_preheat_spec": "가열형 — 최대 20bar, 물 최대 80mL",
-      "notes": "810g, 4500mAh×3, 2~2.5시간 충전. '포터블 최초의 φ58 바스켓'을 내건 모델(제조사 2026-12 표기). 분쇄 원두·분말 전용(캡슐 미지원). 바스켓 도징·가열 온도는 미공개.",
+      "portafilter_mm": "58 (업계 표준 바스켓 · HD58 58mm 포터필터)",
+      "dose_range_g": "18~20g (PCM03S-MAX 동봉 58mm 바스켓 기준)",
+      "material": "ABS·알루미늄 합금 본체(PCM03S-MAX 810g), SD58 도크 알루미늄 합금·고강도 플라스틱",
+      "pressure_preheat_spec": "자체 가열 150W — 상온수 70mL를 3~4분에 약 92°C, 9bar 안정 추출·최대 20bar 펌프, 물 80mL. SD58 도크 = 아날로그 압력 게이지·유량 조절 밸브·높이 조절",
+      "notes": "세트는 'SD58 & HD58 Pro Setup for PCM03S-MAX' — PCM03S-MAX(810g, 3×4500mAh=13,500mAh·49.95Wh, USB-C 30W 충전 약 2~2.5시간, 앱 제어 온도·프리인퓨전·추출시간, 분쇄 원두 전용·캡슐 미지원) + SD58 Portable Espresso Dock(PCM03S-MAX 전용, 실시간 아날로그 압력 게이지, 유량 조절 밸브, 표준 58mm 포터필터 호환, 높이 조절) + HD58 58mm 바텀리스 포터필터. 제조사 판매 옵션: SD58 단독 또는 SD58 + HD58 포터필터. 출처: ceracafe.com/products/sd58 · ceracafe.com/en-eu/products/ceramax-portable-coffee-machine-with-app-control · ceracafe.com 58mm Portafilter (2026-12-18 확인).",
       "img_45_slot": "assets/db/espresso/ceraplus-pcm03s-max_45.png",
       "images": {
         "angle45": "assets/db/espresso/ceraplus-pcm03s-max_45.png"
       },
       "owned": false,
       "app_default": false,
-      "search_text": "수동머신 cera+ 세라플러스 pcm03s max 58mm (cera+ pcm03s-max) pcm03s-max (φ58 바스켓 특화) pcm03s-max 미확인 58 (업계 표준 바스켓) 미확인 (58mm 바스켓) 가열형 — 최대 20bar, 물 최대 80ml 810g, 4500mah×3, 2~2.5시간 충전. '포터블 최초의 φ58 바스켓'을 내건 모델(제조사 2026-12 표기). 분쇄 원두·분말 전용(캡슐 미지원). 바스켓 도징·가열 온도는 미공개."
+      "search_text": "수동머신 cera+ 세라플러스 pcm03s max 58mm + sd58 도크 + 58mm 포터필터 (cera+ pcm03s-max · sd58 portable espresso dock) pcm03s-max + sd58 도크 + hd58 58mm 포터필터 (도크 세트) — sd58 단독 옵션도 있음 pcm03s-max + sd58 (+ hd58) 미확인 58 (업계 표준 바스켓 · hd58 58mm 포터필터) 18~20g (pcm03s-max 동봉 58mm 바스켓 기준) abs·알루미늄 합금 본체(pcm03s-max 810g), sd58 도크 알루미늄 합금·고강도 플라스틱 자체 가열 150w — 상온수 70ml를 3~4분에 약 92°c, 9bar 안정 추출·최대 20bar 펌프, 물 80ml. sd58 도크 = 아날로그 압력 게이지·유량 조절 밸브·높이 조절 세트는 'sd58 & hd58 pro setup for pcm03s-max' — pcm03s-max(810g, 3×4500mah=13,500mah·49.95wh, usb-c 30w 충전 약 2~2.5시간, 앱 제어 온도·프리인퓨전·추출시간, 분쇄 원두 전용·캡슐 미지원) + sd58 portable espresso dock(pcm03s-max 전용, 실시간 아날로그 압력 게이지, 유량 조절 밸브, 표준 58mm 포터필터 호환, 높이 조절) + hd58 58mm 바텀리스 포터필터. 제조사 판매 옵션: sd58 단독 또는 sd58 + hd58 포터필터. 출처: ceracafe.com/products/sd58 · ceracafe.com/en-eu/products/ceramax-portable-coffee-machine-with-app-control · ceracafe.com 58mm portafilter (2026-12-18 확인)."
     },
     {
       "id": "ceraplus-pcm04a",

@@ -2715,14 +2715,6 @@ body.landscape-rotate{overflow:hidden}
 
       <div class="setting-row">
         <div>
-          <div class="setting-name">전문가용 가로 회전 계기판</div>
-          <div class="setting-sub">브루잉·에스프레소 화면에서 폰을 가로로 돌리면 시간·무게·유속만 큰 디지털 계기판으로 바뀝니다. 세로로 돌리면 원래 화면으로 돌아옵니다.</div>
-        </div>
-        <button id="toggleExpertDash" class="switch on" type="button" role="switch" aria-checked="true" aria-label="전문가용 가로 회전 계기판 켜기/끄기"><i></i></button>
-      </div>
-
-      <div class="setting-row">
-        <div>
           <div class="setting-name">띠롱 알림음 · 카운트다운</div>
           <div class="setting-sub">목표 무게에 가까워지면 띠롱, 카운트다운 비프</div>
         </div>
@@ -2950,7 +2942,7 @@ function defaultPrefs(){
     flow:4, flowPour:4, flowEsp:1.4, virtual:true, parseMode:'auto',
     beanId:null, recipeId:null, pourRecipeId:null, espRecipeId:null, mode:'pour',
     layout:'auto', sound:true, autoTare:true, espAutoStart:true, waterName:'', waterTds:'',
-    expertLandscape:true, landscapeSkin:'expert',
+    landscapeSkin:'expert',
     seedClearedV1:false, immersionGearV1:false
   };
 }
@@ -3079,7 +3071,6 @@ function loadDB(){
   if (DB.prefs.sound == null) DB.prefs.sound = true;
   if (DB.prefs.autoTare == null) DB.prefs.autoTare = true;
   if (DB.prefs.espAutoStart == null) DB.prefs.espAutoStart = true;
-  if (DB.prefs.expertLandscape == null) DB.prefs.expertLandscape = true;
   if (DB.prefs.landscapeSkin !== 'beginner' && DB.prefs.landscapeSkin !== 'expert') DB.prefs.landscapeSkin = 'expert';
 }
 
@@ -4834,9 +4825,6 @@ function updateSettingsUI(){
   const ea = DB.prefs.espAutoStart !== false;
   const te = $('#toggleEspAuto');
   if (te){ te.classList.toggle('on', ea); te.setAttribute('aria-checked', ea ? 'true' : 'false'); }
-  const ex = DB.prefs.expertLandscape !== false;
-  const tx = $('#toggleExpertDash');
-  if (tx){ tx.classList.toggle('on', ex); tx.setAttribute('aria-checked', ex ? 'true' : 'false'); }
   applyLandscapeSkin();
   applyLayout();
 }
@@ -4859,47 +4847,33 @@ function updateConnUI(){
   }
   const eb = $('#espBtnBle');
   if (eb){
+    /* 브루잉 저울 칩(#scalePill)·가로 계기판(#edScale)과 같은 문구 — scaleStatusText() 한 곳 */
     eb.classList.toggle('on', BLE.connected);
-    eb.textContent = BLE.connected ? '✓ 저울 연결됨' : (BLE.connecting ? '연결 중…' : '📡 저울 연결');
+    eb.textContent = BLE.connected ? ('✓ ' + status) : (status === '저울 연결' ? '📡 ' + status : status);
   }
   updatePourButtonState();
   updateAutoTareIndicator();
 }
 
 /* ---------------- 가로 모드 계기판 (초보자 · 전문가) ----------------
-   켜는 길 두 가지 —
-   ① 설정 `전문가용 가로 회전 계기판`(기본 ON): 브루잉/에스프레소 화면에서 기기가 가로(가로>세로,
-      높이 560px 이하 — 폰·작은 태블릿 가로)면 자동으로 켜지고, 세로로 돌리면 즉시 원래 화면으로 돌아간다.
-   ② 추출 화면의 [⛶ 가로] 버튼: `landscapeForced` 를 켜고 전체화면 + screen.orientation.lock('landscape') 를
-      시도한다. 회전 잠금을 못 쓰는 기기(iOS 사파리·일부 인앱 브라우저)에서는 계기판 상자를 90° 돌려
-      (body.landscape-rotate) 같은 가로 레이아웃을 그대로 쓴다. [‹ 세로로] 로 한 번에 돌아온다.
+   켜는 길은 하나 — 추출 화면의 [⛶ 가로] 버튼을 눌렀을 때만(landscapeForced) 켜진다.
+   · 기기를 가로로 돌리거나 화면 크기가 바뀌어도 자동으로 켜지지 않는다(회전·리사이즈 감지 리스너 없음).
+   · [⛶ 가로]: 전체화면 + screen.orientation.lock('landscape') 를 시도한다. 회전 잠금을 못 쓰는
+     기기(iOS 사파리·일부 인앱 브라우저)에서는 계기판 상자를 90° 돌려(body.landscape-rotate)
+     같은 가로 레이아웃을 그대로 쓴다. [‹ 세로로] 버튼으로만 돌아온다.
    스킨은 `DB.prefs.landscapeSkin`('expert'|'beginner') — #expertDash[data-skin] 으로 CSS 가 갈린다. */
-const EXPERT_LANDSCAPE_MAX_H = 560;   /* 이보다 높은 가로 화면(PC 모니터·노트북)은 자동 계기판을 쓰지 않는다 */
 let landscapeForced = false;          /* [⛶ 가로] 로 직접 켠 상태 — 새로고침하면 풀린다(저장하지 않음) */
-let landscapeSuppressed = false;      /* [‹ 세로로] 로 끈 뒤, 아직 가로를 유지할 때 자동 계기판을 잠시 묶어 둔다 */
 let lastDashChartAt = 0;
 let dashProfileSig = '';
 
-function expertLandscapeOn(){ return !(DB.prefs && DB.prefs.expertLandscape === false); }
 function landscapeSkin(){ return (DB.prefs && DB.prefs.landscapeSkin === 'beginner') ? 'beginner' : 'expert'; }
-function isLandscapeViewport(){
-  if (typeof window === 'undefined') return false;
-  const vw = num(window.innerWidth, 0), vh = num(window.innerHeight, 0);
-  if (!(vw > 0) || !(vh > 0)) return false;
-  if (vw <= vh) return false;                       /* 세로(portrait) */
-  if (vh > EXPERT_LANDSCAPE_MAX_H) return false;    /* PC·노트북 가로는 제외 */
-  return true;
-}
 function viewportIsPortrait(){
   if (typeof window === 'undefined') return true;
   return num(window.innerWidth, 0) <= num(window.innerHeight, 0);
 }
 function expertDashActive(){
   if (currentView !== 'brew' && currentView !== 'espresso') return false;
-  if (landscapeForced) return true;                 /* [⛶ 가로] — 화면 방향과 무관하게 계기판 */
-  if (landscapeSuppressed) return false;            /* [‹ 세로로] 로 끈 뒤에는 돌리기 전까지 자동 전환 금지 */
-  if (!expertLandscapeOn()) return false;
-  return isLandscapeViewport();
+  return !!landscapeForced;                         /* [⛶ 가로] 버튼으로 켠 상태에서만 — 자동 전환 없음 */
 }
 function expertDashVisible(){
   return !!(typeof document !== 'undefined' && document.body && document.body.classList.contains('expert-dash'));
@@ -4928,12 +4902,9 @@ function syncExpertDash(){
   if (typeof document === 'undefined' || !document.body) return false;
   /* 다른 화면으로 나가면 직접 켠 가로모드도 함께 끈다(전체화면이 남지 않게) */
   if (landscapeForced && currentView !== 'brew' && currentView !== 'espresso') releaseLandscapeMode(true);
-  /* 세로로 돌아가면 [세로로] 로 묶어 둔 자동 계기판도 풀린다 */
-  if (landscapeSuppressed && viewportIsPortrait()) landscapeSuppressed = false;
   const dash = document.getElementById('expertDash');
   const on = expertDashActive();
   const rotate = !!(on && landscapeForced && viewportIsPortrait());
-  document.documentElement.setAttribute('data-expert', expertLandscapeOn() ? 'on' : 'off');
   document.body.classList.toggle('expert-dash', on);
   document.body.classList.toggle('landscape-forced', !!(on && landscapeForced));
   document.body.classList.toggle('landscape-rotate', rotate);
@@ -4975,7 +4946,6 @@ function enterLandscapeMode(){
     else return false;
   }
   landscapeForced = true;
-  landscapeSuppressed = false;
   requestLandscapeLock();
   const on = syncExpertDash();
   /* 전체화면 전환·회전이 끝난 뒤 상자 크기를 다시 재서 글자 크기를 맞춘다 */
@@ -4986,8 +4956,6 @@ function enterLandscapeMode(){
 /* 상단 [‹ 세로로] · 다른 화면 이동 · 전체화면 해제에서 공통으로 쓰는 종료 처리 */
 function releaseLandscapeMode(silent){
   landscapeForced = false;
-  /* 사용자가 [‹ 세로로] 를 눌렀으면(silent=false) 돌리기 전까지 자동 계기판도 다시 켜지 않는다 */
-  if (!silent) landscapeSuppressed = true;
   try {
     if (document.fullscreenElement && document.exitFullscreen){
       const p = document.exitFullscreen();
@@ -11797,7 +11765,7 @@ const GEAR_TABS = ['드리퍼', '그라인더', '머신', '도구'];
 /* 등록 장비 카드 썸네일 — 장비에 사진이 있으면 보여 주고, 없으면 분류별 실루엣을 그린다.
    · g.img                     : 사용자·가져오기가 채운 이미지 경로
    · GEAR_IMAGES[catalogId]    : DB 카탈로그 id 로 카툰·사진을 붙이는 매핑 훅(예: 'assets/gear/{id}.png')
-   지금은 드리퍼 측면 카툰 79장(오리가미 핀·백터 01 포함 80슬롯 + 케멕스 3컵 분기)과 IKAPE i9 이 등록되어 있고,
+   지금은 드리퍼 측면 카툰 79장(오리가미 핀·백터 01 포함 80슬롯 + 케멕스 3컵 분기), 그라인더 측면 카툰 96장, IKAPE i9 · CERA+ 조합 도크 카툰이 등록되어 있고,
    그림이 없는 기기(측면 슬롯이 아직 없는 드리퍼·그라인더·머신·도구)는 실루엣 플레이스홀더로 뜬다. */
 const GEAR_IMAGES = {
   /* 오리가미 핀(ORIGAMI Pinn) — 마스터가 그려 보낸 카툰 컷(흰 배경 → 투명 PNG).
@@ -11809,7 +11777,10 @@ const GEAR_IMAGES = {
   'timemore-vector-01': 'assets/gear/timemore-vector-01.png',
   /* 아이카프 알카이드 i9(수동 레버 머신 · 블랙/월넛) — 홈 에스프레소 카드와 같은 측면 카툰.
      tools/build-gear-ikape-i9.py 가 assets/home/cutouts/ikape-i9.png 에서 카드용 PNG 를 만든다. */
-  'ikape-alkaid-i9': 'assets/gear/ikape-i9.png'
+  'ikape-alkaid-i9': 'assets/gear/ikape-i9.png',
+  /* 세라플러스 PCM03S MAX 58mm + SD58 도크 + HD58 58mm 포터필터 — 2026-12-18 마스터 제공 카툰(흰 배경 → 투명 400×400).
+     tools/build-gear-cera-dock-2026-12-18.py 가 만든다. */
+  'ceraplus-pcm03s-max': 'assets/gear/cera-plus-max-58mm-dock.png'
 };
 /* 측면 카툰 79장 — 마스터가 보낸 400×400 투명 PNG (2026-12-18, work/cartoon-side-check).
    tools/build-gear-side.py 가 assets/gear/<slug>.png 로 복사했다.
@@ -11913,6 +11884,29 @@ for (const sideSlug in GEAR_SIDE_GROUPS){
 }
 /* 케멕스 클래식 3컵은 6~10컵과 실루엣이 달라 슬림 3컵 전용 그림을 쓴다 */
 GEAR_IMAGES['chemex-classic-3cup'] = GEAR_SIDE_DIR + 'chemex-classic-3cup.png';
+/* 그라인더 측면 카툰 96장 — 2026-12-18 마스터가 보낸 400×400 투명 PNG (work/grinder-cartoon-check).
+   tools/build-gear-grinders-2026-12-18.py 가 assets/gear/<catalogId>.png 로 저장했다.
+   · 핸드그라인더 36종은 크랭크 손잡이가 옆으로 길어 원통 본체가 치우쳐 있던 것을 본체 중심 (200,200) 으로 재정렬
+     (캔버스 밖으로 나가는 손잡이 끝은 잘림 허용 — 마스터 지시 2026-12-18).
+   · AI 카툰화에서 로고가 지워지거나 뭉개진 15컷은 브랜드·모델명을 다시 그려 넣었다(work/grinder-cartoon-check/_logo_edits.json).
+   · zip 에 없던 7종(니체 제로 · 킹그라인더 K4/K6/P2 · 칼리타 넥스트 G2 · 브레빌 스마트 그라인더 프로 · 코만단테 레드클릭스 RX35)은 실루엣으로 남는다. */
+const GEAR_SIDE_GRINDER_IDS = [
+  'mahlkonig-x64-sd', 'mahlkonig-x54', 'mahlkonig-ek43', 'mahlkonig-ek43-s', 'timemore-whirly-01s', 'timemore-c2', 'timemore-c3',
+  'timemore-c3-esp', 'timemore-chestnut-c5', 'timemore-chestnut-c5-esp-pro', 'timemore-chestnut-s3', 'timemore-chestnut-s5', 'timemore-chestnut-s5-pro', 'timemore-millab-m01',
+  'timemore-sculptor-064s', 'timemore-sculptor-078s', 'timemore-sculptor-078', 'comandante-c40-mk3', 'comandante-c40-mk4', '1zpresso-zp6-special', '1zpresso-k-ultra',
+  '1zpresso-j-ultra', '1zpresso-q-air', '1zpresso-q2', 'bookoo-motto80', 'niche-duo', 'df64-gen2', 'df83v',
+  'fellow-ode-gen2', 'fellow-opus', 'fellow-opus-2', 'baratza-encore-esp', 'mazzer-philos-i200d', 'mazzer-philos-i189d', 'mazzer-mini',
+  'mazzer-super-jolly', 'mazzer-major', 'mazzer-kony', 'mazzer-zm', 'kinu-m47-classic', 'kinu-m47-simplicity', 'kinu-m47-phoenix',
+  'fiorenzato-pietro-b-modal', 'fiorenzato-pietro-m-modal', 'mavo-wizard-2.0', 'mavo-phantox-pro', '1zpresso-x-ultra', 'hario-skerton-pro', 'hario-mini-slim-plus',
+  'porlex-mini-ii', 'weber-eg-1', 'weber-key-mk2', 'option-o-lagom-p64', 'option-o-lagom-p100', 'option-o-lagom-mini-2', 'option-o-lagom-casa',
+  'eureka-mignon-specialita', 'eureka-oro-single-dose', 'acaia-orbit', 'femobook-a4', 'femobook-a4z', 'femobook-a68', 'zerno-z1',
+  'ceado-e37s', 'ditting-807-lab-sweet', 'ditting-807', 'ditting-807-filter', 'mahlkonig-e65s-gbw', 'mahlkonig-e65s', 'mahlkonig-e80s-gbw',
+  'mahlkonig-e80s', 'mahlkonig-tanzania', 'anfim-luna', 'anfim-sp-ii', 'victoria-arduino-mythos-one', 'victoria-arduino-my75', 'la-marzocco-pico',
+  'baratza-sette-270wi', 'baratza-sette-270', 'baratza-vario-plus', 'baratza-forte-bg', 'kalita-nice-cut-g', 'fuji-royal-r-220', 'etzinger-etzmax-lt',
+  'etzinger-etzmax-plus', 'comandante-c60-baracuda', '1zpresso-jx-pro', '1zpresso-k-max', '1zpresso-j-max', 'kingrinder-k0', 'kingrinder-k1',
+  'kingrinder-k2', 'etzinger-etz-i', 'bplus-apollo', 'hario-ceramic-slim', 'hario-ceramic-wood-n'
+];
+GEAR_SIDE_GRINDER_IDS.forEach(function(id){ GEAR_IMAGES[id] = GEAR_SIDE_DIR + id + '.png'; });
 /* 이름만으로 카툰을 찾는 규칙 — [정규식, GEAR_IMAGES 키]. catalogId 가 없는 카드용. */
 const GEAR_IMAGE_NAME_RULES = [
   [/오리가미\s*핀|origami\s*pinn/i, 'origami-pinn'],
@@ -15327,14 +15321,6 @@ function bindEvents(){
     if (brewMode === 'espresso') updateEspressoBanner();
     toast('에스프레소 자동 시작 ' + (DB.prefs.espAutoStart ? 'ON — 첫 방울에 시작' : 'OFF — 시작 버튼으로만'));
   });
-  const toggleExpert = $('#toggleExpertDash');
-  if (toggleExpert) toggleExpert.addEventListener('click', function(){
-    DB.prefs.expertLandscape = !(DB.prefs.expertLandscape !== false);
-    updateSettingsUI();
-    saveDB();
-    syncExpertDash();
-    toast('전문가용 가로 계기판 ' + (DB.prefs.expertLandscape ? 'ON — 가로로 돌리면 계기판' : 'OFF — 가로로 돌려도 기존 화면'));
-  });
   /* 전문가용 가로 계기판 버튼 */
   const edStartBtn = $('#edStart');
   if (edStartBtn) edStartBtn.addEventListener('click', onStartButton);
@@ -15372,10 +15358,6 @@ function bindEvents(){
     if (expertDashVisible()) syncExpertDash();
     toast('가로모드 스타일 · ' + (skin === 'beginner' ? '초보자' : '전문가'));
   });
-  /* 회전·화면 크기 변화에 바로 반응 — 세로로 돌리면 클래스가 바로 풀려 원래 화면으로 돌아간다 */
-  window.addEventListener('resize', syncExpertDash);
-  window.addEventListener('orientationchange', function(){ setTimeout(syncExpertDash, 60); });
-
   /* 저울 */
   function toggleBle(){
     if (BLE.connected) disconnectScale();
@@ -15391,7 +15373,7 @@ function bindEvents(){
     if (hint) hint.classList.add('hidden');
     connectScale({ allDevices: true });
   });
-  const eb = $('#espBtnBle'); if (eb) eb.addEventListener('click', toggleBle);
+  const eb = $('#espBtnBle'); if (eb) eb.addEventListener('click', onScaleChipTap);
   const pill = $('#scalePill'); if (pill) pill.addEventListener('click', onScaleChipTap);
   const grinderInputEl = $('#rGrinder');
   if (grinderInputEl) grinderInputEl.addEventListener('input', function(){ if (typeof syncGrindAdjustUI === 'function') syncGrindAdjustUI(); });
@@ -16183,7 +16165,7 @@ function init(){
   updateSettingsUI();
   updateReadouts();
   updatePourState(dispWeight());
-  syncExpertDash();   /* 앱을 가로로 열어 둔 채 브루잉으로 들어오면 바로 계기판 */
+  syncExpertDash();   /* 가로모드는 [⛶ 가로] 버튼으로만 켜진다 — 시작 시에는 꺼진 상태 */
 
   /* 시작은 홈 화면 */
   currentView = 'home';
