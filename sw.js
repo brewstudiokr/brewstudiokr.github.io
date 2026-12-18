@@ -10,7 +10,7 @@
 'use strict';
 
 var CACHE_PREFIX = 'brew-studio-';
-var CACHE_NAME = CACHE_PREFIX + 'v10-2026-12-18';
+var CACHE_NAME = CACHE_PREFIX + 'v11-2026-12-18';   /* 항공뷰 2차 정리(타임모어 백터 교체 · 리버스 케이브 제거) */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {
