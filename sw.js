@@ -10,7 +10,7 @@
 'use strict';
 
 var CACHE_PREFIX = 'brew-studio-';
-var CACHE_NAME = CACHE_PREFIX + 'v13-2026-12-18';   /* 그라인더 측면 카툰 96종 · CERA+ SD58 도크 · 자동 가로 회전 제거 · 에스프레소 저울 원터치 */
+var CACHE_NAME = CACHE_PREFIX + 'v14-2026-12-18';   /* 내 장비 상세 시트 · 내 데이터 수정/이력 · 기본값 복원 · 저울 칩 롱프레스 */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {

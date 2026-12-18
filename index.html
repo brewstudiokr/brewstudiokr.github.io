@@ -1300,6 +1300,84 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .gdb-color.on{color:#04140A;background:var(--green);border-color:var(--green)}
 .gdb-dbstate{font-size:11px;color:var(--dim);line-height:1.45;margin-top:5px}
 .gdb-dbstate.err{color:#F87171}
+/* ============ 내 장비 상세 시트 (2026-12-18) ============ */
+.gear-list .item[data-gid]{cursor:pointer}
+.gear-list .item[data-gid]:active{background:rgba(34,197,94,.05)}
+.gear-open-hint{font-size:10px;font-weight:700;color:rgba(34,197,94,.72);margin-top:3px;letter-spacing:.01em}
+.gd-hero{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.gd-art{flex:none;width:96px;height:96px;border-radius:16px;border:1px solid var(--line-soft);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));display:flex;align-items:center;justify-content:center;overflow:hidden;color:rgba(148,163,184,.42)}
+.gd-art img{width:100%;height:100%;object-fit:contain;padding:6px;box-sizing:border-box;display:block}
+.gd-art svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.gd-hero-mid{min-width:0;flex:1}
+.gd-name{font-size:16px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:var(--text)}
+.gd-sub{font-size:12px;color:var(--green);font-weight:700;margin-top:2px;line-height:1.35}
+.gd-exact{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.4}
+.gd-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px}
+.gd-chip{font-size:10px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px;line-height:1.4}
+.gd-chips .gear-main{margin-top:0}
+.gd-sec{margin-top:12px}
+.gd-sec-t{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--dim);margin-bottom:6px}
+.gd-sec-t .count{color:var(--green);font-weight:800}
+.gd-notes{font-size:11.5px;line-height:1.55;color:var(--muted);white-space:pre-line;word-break:break-word}
+.gd-mine{display:inline-block;margin-left:4px;font-size:9px;font-weight:900;letter-spacing:.02em;color:#04140A;background:var(--green);border-radius:999px;padding:1px 6px;vertical-align:middle}
+.gd-orig{display:inline-block;margin-left:4px;font-size:9.5px;font-weight:600;color:var(--dim);vertical-align:middle}
+.gd-grind{border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#0E0E10}
+.gd-grind-row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:7px 9px;border-bottom:1px solid var(--line-soft);font-size:11.5px;line-height:1.4}
+.gd-grind-row:last-child{border-bottom:0}
+.gd-grind-row.mine{background:rgba(34,197,94,.07)}
+.gd-grind-lab{font-weight:700;color:var(--dim)}
+.gd-grind-val{color:var(--text);font-weight:700;word-break:break-word}
+.gd-grind-um{color:var(--muted);font-size:10.5px;white-space:nowrap}
+.gd-compat-main{font-size:12px;line-height:1.5;color:#A7F3D0;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.3);border-radius:10px;padding:7px 9px}
+.gd-compat-bases{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.gd-compat-row{font-size:11px;line-height:1.45;color:var(--muted);border:1px solid var(--line-soft);border-radius:9px;padding:6px 8px;background:#0E0E10}
+.gd-compat-row b{color:var(--text);margin-right:5px}
+.gd-compat-st{color:var(--green);font-weight:800;margin-right:5px}
+.gd-compat-how{display:block;margin-top:2px}
+.gd-compat-ev{display:block;margin-top:1px;font-size:10px;color:var(--dim)}
+.gd-src{margin-top:4px}
+.gd-src-line{font-size:10px;line-height:1.5;color:var(--dim);word-break:break-all;white-space:pre-line}
+.gd-src-url{color:#7DD3FC}
+.gd-src-more{margin-top:5px}
+.gd-src-more summary{font-size:10.5px;color:var(--dim);cursor:pointer}
+.gd-memo-line{margin-top:10px;font-size:11.5px;line-height:1.5;color:var(--muted);border-left:2px solid var(--green);padding:2px 8px}
+.gd-memo-line b{color:var(--dim);margin-right:4px;font-size:10.5px}
+.gd-edit{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);padding:10px 11px}
+.gd-edit .gd-sec-t{margin-bottom:8px}
+.gd-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gd-f{margin-bottom:8px;min-width:0}
+.gd-f .field{margin-bottom:4px}
+.gd-f .input{width:100%;box-sizing:border-box}
+.gd-edit-sub{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:.02em;margin:6px 0 6px}
+.gd-edit-sub .hint{font-weight:500;margin-left:4px}
+.gd-edit #btnGearDetailSave{margin-top:4px}
+.gd-edit .hint{margin-top:6px;line-height:1.45}
+.gd-hist{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#0E0E10;padding:10px 11px}
+.gd-hist-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gd-hist-head .gd-sec-t{margin-bottom:0}
+.gd-hist-head .spacer{flex:1}
+.gd-hist-head .btn.small{padding:4px 9px;font-size:10.5px;min-height:26px}
+.gd-changed{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.gd-changed-t{font-size:10px;font-weight:800;color:var(--green);letter-spacing:.03em;margin-right:2px}
+.gd-changed-item{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--muted);border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08);border-radius:999px;padding:2px 4px 2px 8px;line-height:1.4}
+.gd-changed-item b{color:var(--text);font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-restore{flex:none;font-size:9.5px;font-weight:800;color:var(--green);background:transparent;border:1px solid rgba(34,197,94,.4);border-radius:999px;padding:1px 6px;line-height:1.5;cursor:pointer}
+.gd-restore:active{background:rgba(34,197,94,.2)}
+.gd-hist-empty{margin-top:8px}
+.gd-hist-list{margin-top:8px;display:flex;flex-direction:column}
+.gd-hist-row{padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:11px;line-height:1.45}
+.gd-hist-row:last-child{border-bottom:0;padding-bottom:0}
+.gh-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.gh-time{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+.gh-act{font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 6px;color:#04140A;background:var(--green)}
+.gh-act.undo{background:#93C5FD;color:#0B1220}
+.gh-act.restore{background:#FDE68A;color:#2A1F03}
+.gh-label{font-weight:800;color:var(--text)}
+.gh-vals{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px;color:var(--muted)}
+.gh-before{color:var(--dim);text-decoration:line-through;word-break:break-word}
+.gh-arrow{color:var(--dim)}
+.gh-after{color:var(--text);font-weight:700;word-break:break-word}
+.gh-vals .gd-restore{margin-left:auto}
 
 /* ============ modal / settings ============ */
 .modal{
@@ -2621,6 +2699,17 @@ body.landscape-rotate{overflow:hidden}
       <button class="btn ghost" id="btnGearCancel" type="button">취소</button>
       <button class="btn primary" id="btnGearSave" type="button">추가</button>
     </div>
+  </div>
+</div>
+
+<!-- ================= GEAR DETAIL SHEET (내 장비 상세 · 내 데이터 수정 · 수정 이력) ================= -->
+<div class="modal" id="gearDetailModal" role="dialog" aria-modal="true" aria-labelledby="gdTitle">
+  <div class="sheet gear-sheet gd-sheet">
+    <div class="sheet-head">
+      <h2 id="gdTitle">내 장비 상세</h2>
+      <button class="btn iconbtn ghost" id="btnGearDetailClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="gearDetailBody"></div>
   </div>
 </div>
 
@@ -4309,6 +4398,59 @@ function onScaleChipTap(){
   if (scaleRetry.active || BLE.connecting) return;
   if (scaleRetry.failed){ scaleRetry.failed = false; updateConnUI(); openModal('settingsModal'); updateSettingsUI(); return; }
   return reconnectRememberedScale();
+}
+/* 저울 칩 길게 누르기 (600ms · contextmenu) — 연결됨: 해제 / 미연결: 원터치 재연결 한 번 더 시도
+   (2026-12-18 마스터 지시 · 세로 #scalePill · 가로 #edScale · 에스프레소 #espBtnBle 공통) */
+const SCALE_LONGPRESS_MS = 600;
+let scaleChipLongFiredAt = 0;
+function onScaleChipLongPress(){
+  if (BLE.connected){
+    disconnectScale();
+    toast('저울 연결을 해제했습니다');
+    return true;
+  }
+  if (scaleRetry.active || BLE.connecting) return false;
+  scaleRetry.failed = false;
+  updateConnUI();
+  reconnectRememberedScale();
+  return true;
+}
+function bindScaleChipLongPress(el){
+  if (!el || el.__longPressBound) return;
+  el.__longPressBound = true;
+  if (!el.getAttribute('title')) el.setAttribute('title', '짧게: 설정·재연결 · 길게: 연결 해제·재시도');
+  let timer = null, startX = 0, startY = 0;
+  const cancel = function(){ if (timer){ clearTimeout(timer); timer = null; } };
+  const fire = function(){
+    cancel();
+    scaleChipLongFiredAt = Date.now();
+    return onScaleChipLongPress();
+  };
+  el.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    startX = num(e.clientX, 0); startY = num(e.clientY, 0);
+    cancel();
+    timer = setTimeout(fire, SCALE_LONGPRESS_MS);
+  });
+  el.addEventListener('pointermove', function(e){
+    if (!timer) return;
+    if (Math.abs(num(e.clientX, 0) - startX) > 10 || Math.abs(num(e.clientY, 0) - startY) > 10) cancel();
+  });
+  el.addEventListener('pointerup', cancel);
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('pointerleave', cancel);
+  el.addEventListener('contextmenu', function(e){
+    e.preventDefault();
+    if (Date.now() - scaleChipLongFiredAt < 500) return;
+    cancel();
+    scaleChipLongFiredAt = Date.now();
+    onScaleChipLongPress();
+  });
+}
+function onScaleChipClick(){
+  /* 방금 길게 누르기로 처리했으면 뒤따라 오는 짧은 클릭은 무시 */
+  if (Date.now() - scaleChipLongFiredAt < 700){ scaleChipLongFiredAt = 0; return; }
+  return onScaleChipTap();
 }
 
 function decodeTextValue(dv){
@@ -12046,12 +12188,13 @@ function renderGear(){
       const badge = cat
         ? '<span class="gear-cat' + (g.catalogId ? ' db' : '') + '">' + escapeHtml(cat) + '</span>'
         : '';
-      return '<div class="item" data-gid="' + escapeHtml(g.id) + '">' +
+      return '<div class="item" data-gid="' + escapeHtml(g.id) + '" title="눌러서 상세 보기 — 내 데이터 수정·수정 이력">' +
         gearThumbHtml(g) +
         '<div class="mid"><div class="nm">' + escapeHtml(g.name) + '</div>' +
           (meta ? '<div class="meta">' + escapeHtml(meta) + '</div>' : '') +
           (g.memo ? '<div class="notes">' + escapeHtml(g.memo) + '</div>' : '') +
-          (cat === '그라인더' ? gearMainBtnHtml(g) : '') + '</div>' +
+          (cat === '그라인더' ? gearMainBtnHtml(g) : '') +
+          '<div class="gear-open-hint" aria-hidden="true">눌러서 상세 보기 ›</div></div>' +
         '<div class="right">' + badge +
           '<button class="btn iconbtn ghost" type="button" data-delgear="' + escapeHtml(g.id) + '" aria-label="삭제">✕</button></div></div>';
     }).join('');
@@ -12857,6 +13000,423 @@ function openGearSheet(){
   renderGearSheetOptions();
   if (typeof loadGearCatalog === 'function') loadGearCatalog();
   openModal('gearModal');
+}
+
+/* =====================================================================
+   내 장비 상세 시트 · 내 데이터 수정 · 수정 이력 (2026-12-18 마스터 지시)
+   · 도구(장비 등록) 탭의 '내 장비' 카드([data-gid])를 누르면 카탈로그 상세와
+     같은 구도(#gearDetailModal · gdb-desc · gdb-specs 디자인)로 연다.
+   · 카탈로그 원본(GearDB.byId[g.catalogId])과 사용자가 고친 값(g.overrides)을
+     구분해 보여 주고 고친 값에는 '내 값' 배지를 붙인다.
+   · 바꿀 때마다 g.editHistory 에 {at, field, label, before, after, action} 를
+     최신순으로 쌓는다 — 되돌리기·기본값 복원도 이력에 남긴다.
+   · 저장은 기존 DB.gear 항목(localStorage)에 overrides·editHistory 필드를 더하는
+     방식이라 예전 저장본(필드 없음)은 그대로 읽힌다(마이그레이션 불필요).
+   ===================================================================== */
+const GEAR_DETAIL_ADJUST_OPTIONS = ['하단 조절식(클릭)', '상단 조절식', '외부 조절식', '외부 다이얼', '전자식', '미확인'];
+const GEAR_DETAIL_STAGES = [
+  { key:'turkish', field:'grind_turkish', label:'터키쉬' },
+  { key:'espresso', field:'grind_espresso', label:'에스프레소' },
+  { key:'moka', field:'grind_moka', label:'모카포트' },
+  { key:'aeropress', field:'grind_aeropress', label:'에어로프레스' },
+  { key:'pourover', field:'grind_pourover', label:'푸어오버' },
+  { key:'french_press', field:'grind_french_press', label:'프렌치프레스' },
+  { key:'cold_brew', field:'grind_cold_brew', label:'콜드브루' }
+];
+const GEAR_DETAIL_FIELD_LABELS = {
+  adjust_style:'조절 방식', unit:'단위', step_um:'1클릭/눈금 μm',
+  flow_profile:'드리퍼 특성', compatibility:'호환 스위치', memo:'메모'
+};
+GEAR_DETAIL_STAGES.forEach(function(s){ GEAR_DETAIL_FIELD_LABELS[s.field] = s.label + ' 분쇄도'; });
+const GEAR_SWITCH_BASE_NAMES = { 'hario-switch-base':'하리오 스위치 베이스', 'timemore-delta':'타임모어 델타 스위치' };
+let gearDetailGearId = null;
+
+function gearDetailLabel(field){ return GEAR_DETAIL_FIELD_LABELS[field] || field || ''; }
+function gearDetailCatalogItem(g){
+  return (g && g.catalogId && typeof GearDB !== 'undefined' && GearDB.byId) ? (GearDB.byId[g.catalogId] || null) : null;
+}
+function gearDetailKind(g){
+  const cat = String((g && g.cat) || '');
+  const it = gearDetailCatalogItem(g);
+  const dbCat = it ? String(it.category || it.major || '') : '';
+  if (cat === '그라인더' || dbCat === '그라인더') return 'grinder';
+  if (cat === '드리퍼' || cat === '침출 장비' || dbCat === '드리퍼' || dbCat === '침출장비') return 'dripper';
+  return 'other';
+}
+function gearStageRawFromChart(chart, key){
+  if (!chart || !chart.methods) return '';
+  const m = chart.methods[key];
+  if (!m || !m.u || m.u.length < 2) return '';
+  const a = String(m.u[0]), b = String(m.u[1]);
+  return (a === b) ? a : (a + '~' + b);
+}
+function gearStageUmFromChart(chart, key){
+  if (!chart || !chart.methods) return '';
+  const m = chart.methods[key];
+  if (!m || !m.um || m.um.length < 2) return '';
+  return m.um[0] + '~' + m.um[1] + 'μm';
+}
+/* DB 원본값 — 카탈로그(gear_catalog.json)가 기준. 메모는 사용자 몫이라 기본값이 없다. */
+function gearDetailDefault(g, field){
+  if (field === 'memo') return '';
+  const it = gearDetailCatalogItem(g);
+  if (!it) return '';
+  const chart = it.grind || null;
+  if (field === 'adjust_style') return String(it.adjust_style || '');
+  if (field === 'unit') return chart ? grindUnitFor(chart.notation, chart.unit) : '';
+  if (field === 'step_um') return String((chart && chart.step_um) || it.micron_per_step || it.grind_step_um || '');
+  if (field === 'flow_profile') return String(it.flow_profile || '');
+  if (field === 'compatibility') return String(it.compatibility || (it.switch_compat && it.switch_compat.note) || '');
+  for (let i = 0; i < GEAR_DETAIL_STAGES.length; i++){
+    if (GEAR_DETAIL_STAGES[i].field === field) return gearStageRawFromChart(chart, GEAR_DETAIL_STAGES[i].key);
+  }
+  return '';
+}
+function gearDetailHasOverride(g, field){
+  return !!(g && g.overrides && Object.prototype.hasOwnProperty.call(g.overrides, field));
+}
+function gearDetailValue(g, field){
+  if (field === 'memo') return String((g && g.memo) || '');
+  if (gearDetailHasOverride(g, field)) return String(g.overrides[field] == null ? '' : g.overrides[field]);
+  return gearDetailDefault(g, field);
+}
+function gearDetailFmtTime(at){
+  const d = new Date(num(at, 0));
+  if (isNaN(d.getTime())) return String(at || '');
+  const p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+/* 값 하나를 바꾸고(같으면 그대로) 이력에 남긴다. 바뀌었으면 true. */
+function gearDetailSetValue(g, field, value, action){
+  if (!g) return false;
+  const next = String(value == null ? '' : value).trim();
+  const before = gearDetailValue(g, field);
+  if (next === before) return false;
+  if (field === 'memo'){
+    g.memo = next;
+  } else {
+    if (!g.overrides || typeof g.overrides !== 'object') g.overrides = {};
+    const def = gearDetailDefault(g, field);
+    if (next === '' || next === def) delete g.overrides[field];
+    else g.overrides[field] = next;
+    if (!Object.keys(g.overrides).length) delete g.overrides;
+  }
+  if (!Array.isArray(g.editHistory)) g.editHistory = [];
+  g.editHistory.unshift({
+    at: Date.now(), field: field, label: gearDetailLabel(field),
+    before: before, after: next, action: action || 'edit'
+  });
+  if (g.editHistory.length > 200) g.editHistory.length = 200;
+  return true;
+}
+function gearDetailEditableFields(g){
+  const kind = gearDetailKind(g);
+  if (kind === 'grinder') return ['adjust_style', 'unit', 'step_um'].concat(GEAR_DETAIL_STAGES.map(function(s){ return s.field; })).concat(['memo']);
+  if (kind === 'dripper') return ['flow_profile', 'compatibility', 'memo'];
+  return ['memo'];
+}
+function gearDetailOverrideFields(g){
+  const out = [];
+  gearDetailEditableFields(g).forEach(function(f){ if (f !== 'memo' && gearDetailHasOverride(g, f)) out.push(f); });
+  return out;
+}
+function gearDetailGear(){ return DB.gear.filter(function(x){ return x && x.id === gearDetailGearId; })[0] || null; }
+function gearDetailMineBadge(g, field){
+  return (field !== 'memo' && gearDetailHasOverride(g, field)) ? '<span class="gd-mine">내 값</span>' : '';
+}
+function gearDetailOrigNote(g, field){
+  if (field === 'memo' || !gearDetailHasOverride(g, field)) return '';
+  const def = gearDetailDefault(g, field);
+  return '<span class="gd-orig">DB ' + escapeHtml(def || '—') + '</span>';
+}
+function gdSpecChip(label, value, extraHtml){
+  const v = (value == null || value === '') ? '—' : String(value);
+  return '<span class="gdb-spec"><b>' + escapeHtml(label) + '</b>' + escapeHtml(v) + (extraHtml || '') + '</span>';
+}
+function gearDetailHeroHtml(g){
+  const it = gearDetailCatalogItem(g);
+  const src = (typeof gearImageFor === 'function') ? gearImageFor(g) : '';
+  const art = src
+    ? '<img src="' + escapeHtml(src) + '" alt="" onerror="this.style.display=\'none\'">'
+    : (GEAR_THUMB_ICON[gearThumbGroup(g)] || GEAR_THUMB_ICON['도구']);
+  const brand = [g.brand || (it && (it.medium || it.brand)), g.series || (it && it.series)].filter(function(v){ return v && String(v).trim(); }).join(' · ');
+  const exact = it ? [it.minor, it.model_code].filter(Boolean).join(' · ') : '';
+  const kind = gearDetailKind(g);
+  const chips = ['<span class="gear-cat' + (it ? ' db' : '') + '">' + escapeHtml(g.cat || '') + '</span>'];
+  if (it && it.type) chips.push('<span class="gd-chip">' + escapeHtml(it.type) + '</span>');
+  if (it && it.generation_variant) chips.push('<span class="gd-chip">' + escapeHtml(it.generation_variant) + '</span>');
+  if (it && it.shape) chips.push('<span class="gd-chip">' + escapeHtml(it.shape) + (it.angle_deg ? ' ' + escapeHtml(String(it.angle_deg)) + '°' : '') + '</span>');
+  if (kind === 'grinder'){
+    const on = g.isMain === true;
+    chips.push('<button class="gear-main' + (on ? ' on' : '') + '" type="button" data-gdmain="' + escapeHtml(g.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '★ 현재 메인' : '☆ 메인으로 지정') + '</button>');
+  }
+  return '<div class="gd-hero">' +
+      '<span class="gd-art" aria-hidden="true">' + art + '</span>' +
+      '<div class="gd-hero-mid">' +
+        '<div class="gd-name" id="gdName">' + escapeHtml(g.name || '') + '</div>' +
+        (brand ? '<div class="gd-sub">' + escapeHtml(brand) + '</div>' : '') +
+        (exact && exact !== g.name ? '<div class="gd-exact">' + escapeHtml(exact) + '</div>' : '') +
+        '<div class="gd-chips">' + chips.join('') + '</div>' +
+      '</div>' +
+    '</div>';
+}
+function gearDetailGrinderHtml(g){
+  const it = gearDetailCatalogItem(g);
+  const chart = it && it.grind ? it.grind : null;
+  const adj = gearDetailValue(g, 'adjust_style') || '미확인';
+  const unit = gearDetailValue(g, 'unit');
+  const step = gearDetailValue(g, 'step_um');
+  const range = chart ? String(chart.range_um || '').replace(/\s*–\s*/g, '~').trim() : '';
+  let html = '<div class="gd-sec"><div class="gd-sec-t">조절 방식 · 단위</div>' +
+    '<div class="gdb-specs">' +
+      gdSpecChip('조절 방식', adj, gearDetailMineBadge(g, 'adjust_style') + gearDetailOrigNote(g, 'adjust_style')) +
+      gdSpecChip('단위', unit, gearDetailMineBadge(g, 'unit') + gearDetailOrigNote(g, 'unit')) +
+      gdSpecChip('1클릭/눈금', step ? (step + (/μm|µm/.test(step) ? '' : 'μm')) : '', gearDetailMineBadge(g, 'step_um') + gearDetailOrigNote(g, 'step_um')) +
+      (range ? gdSpecChip('입도 범위', range + (/μm|µm/.test(range) ? '' : 'μm')) : '') +
+    '</div></div>';
+  html += '<div class="gd-sec"><div class="gd-sec-t">7단계 분쇄도표</div><div class="gd-grind" id="gdGrindTable">';
+  GEAR_DETAIL_STAGES.forEach(function(st){
+    const val = gearDetailValue(g, st.field);
+    const um = chart ? gearStageUmFromChart(chart, st.key) : '';
+    const has = gearDetailHasOverride(g, st.field);
+    html += '<div class="gd-grind-row' + (has ? ' mine' : '') + '" data-gdstage="' + st.key + '">' +
+      '<span class="gd-grind-lab">' + escapeHtml(st.label) + '</span>' +
+      '<span class="gd-grind-val">' + escapeHtml(val || '미확인') + gearDetailMineBadge(g, st.field) + gearDetailOrigNote(g, st.field) + '</span>' +
+      '<span class="gd-grind-um">' + escapeHtml(um || '—') + '</span>' +
+    '</div>';
+  });
+  html += '</div></div>';
+  const basics = [];
+  if (it){
+    if (it.type) basics.push(gdSpecChip('형식', it.type));
+    if (it.burr_type_mm) basics.push(gdSpecChip('버', it.burr_type_mm));
+    if (it.ble_support) basics.push(gdSpecChip('BLE', it.ble_support));
+    if (it.colors && it.colors.length) basics.push(gdSpecChip('색상', it.colors.join(' · ')));
+  }
+  if (basics.length) html += '<div class="gd-sec"><div class="gd-sec-t">기본 정보</div><div class="gdb-specs">' + basics.join('') + '</div></div>';
+  if (it && it.notes) html += '<div class="gd-sec"><div class="gd-sec-t">설명</div><div class="gd-notes">' + escapeHtml(it.notes) + '</div></div>';
+  const srcBits = [];
+  if (chart && chart.source) srcBits.push('<div class="gd-src-line">' + escapeHtml(chart.source) + '</div>');
+  if (chart && chart.url) srcBits.push('<div class="gd-src-line gd-src-url">' + escapeHtml(String(chart.url).split(' · ').join('\n')) + '</div>');
+  if (chart && chart.note) srcBits.push('<details class="gd-src-more"><summary>분쇄도표 상세 근거</summary><div class="gd-notes">' + escapeHtml(chart.note) + '</div></details>');
+  if (srcBits.length) html += '<div class="gd-sec"><div class="gd-sec-t">출처</div><div class="gd-src">' + srcBits.join('') + '</div></div>';
+  return html;
+}
+function gearDetailDripperHtml(g){
+  const it = gearDetailCatalogItem(g);
+  let html = '';
+  const traits = [];
+  if (it){
+    if (it.shape) traits.push(gdSpecChip('형태', it.shape + (it.angle_deg ? ' · ' + it.angle_deg + '°' : '')));
+    traits.push(gdSpecChip('유속', gearDetailValue(g, 'flow_profile'), gearDetailMineBadge(g, 'flow_profile') + gearDetailOrigNote(g, 'flow_profile')));
+    if (it.material) traits.push(gdSpecChip('재질', it.material));
+    if (it.compatible_filters) traits.push(gdSpecChip('필터', it.compatible_filters));
+    if (it.spec_size) traits.push(gdSpecChip('크기', it.spec_size));
+  } else {
+    traits.push(gdSpecChip('드리퍼 특성', gearDetailValue(g, 'flow_profile'), gearDetailMineBadge(g, 'flow_profile')));
+  }
+  html += '<div class="gd-sec"><div class="gd-sec-t">드리퍼 특성</div><div class="gdb-specs">' + traits.join('') + '</div></div>';
+  const compat = gearDetailValue(g, 'compatibility');
+  const sc = it && it.switch_compat ? it.switch_compat : null;
+  html += '<div class="gd-sec"><div class="gd-sec-t">호환 스위치</div>';
+  if (compat) html += '<div class="gd-compat-main">' + escapeHtml(compat) + gearDetailMineBadge(g, 'compatibility') + gearDetailOrigNote(g, 'compatibility') + '</div>';
+  if (sc && sc.by_base){
+    html += '<div class="gd-compat-bases">';
+    Object.keys(sc.by_base).forEach(function(k){
+      const b = sc.by_base[k] || {};
+      const nm = GEAR_SWITCH_BASE_NAMES[k] || k;
+      html += '<div class="gd-compat-row"><b>' + escapeHtml(nm) + '</b><span class="gd-compat-st">' + escapeHtml(b.status || '') + '</span>' +
+        (b.how ? '<span class="gd-compat-how">' + escapeHtml(b.how) + '</span>' : '') +
+        (b.evidence ? '<span class="gd-compat-ev">' + escapeHtml(b.evidence) + '</span>' : '') + '</div>';
+    });
+    html += '</div>';
+  }
+  if (sc && sc.note) html += '<div class="gd-notes" style="margin-top:6px">' + escapeHtml(sc.note) + '</div>';
+  if (sc && Array.isArray(sc.sources) && sc.sources.length){
+    html += '<div class="gd-src">' + sc.sources.map(function(u){ return '<div class="gd-src-line gd-src-url">' + escapeHtml(u) + '</div>'; }).join('') + '</div>';
+  }
+  html += '</div>';
+  if (it && it.notes) html += '<div class="gd-sec"><div class="gd-sec-t">설명</div><div class="gd-notes">' + escapeHtml(it.notes) + '</div></div>';
+  return html;
+}
+function gearDetailOtherHtml(g){
+  const it = gearDetailCatalogItem(g);
+  if (!it) return '';
+  const rows = (typeof gearSpecRows === 'function') ? gearSpecRows(it) : [];
+  let html = '<div class="gd-sec"><div class="gd-sec-t">스펙</div><div class="gdb-specs">' +
+    rows.map(function(r){ return gdSpecChip(r[0], r[1]); }).join('') + '</div></div>';
+  if (it.notes) html += '<div class="gd-sec"><div class="gd-sec-t">설명</div><div class="gd-notes">' + escapeHtml(it.notes) + '</div></div>';
+  return html;
+}
+function gearDetailInputHtml(g, field, label, placeholder){
+  const val = gearDetailValue(g, field);
+  return '<div class="gd-f">' +
+    '<label class="field" for="gdF_' + field + '">' + escapeHtml(label) + gearDetailMineBadge(g, field) + gearDetailOrigNote(g, field) + '</label>' +
+    '<input class="input" id="gdF_' + field + '" data-gdfield="' + field + '" type="text" autocomplete="off" spellcheck="false" value="' + escapeHtml(val) + '" placeholder="' + escapeHtml(placeholder || '') + '">' +
+  '</div>';
+}
+function gearDetailEditHtml(g){
+  const kind = gearDetailKind(g);
+  let inner = '';
+  if (kind === 'grinder'){
+    const cur = gearDetailValue(g, 'adjust_style');
+    const opts = [''].concat(GEAR_DETAIL_ADJUST_OPTIONS);
+    inner += '<div class="gd-f"><label class="field" for="gdF_adjust_style">조절 방식' + gearDetailMineBadge(g, 'adjust_style') + gearDetailOrigNote(g, 'adjust_style') + '</label>' +
+      '<select class="input" id="gdF_adjust_style" data-gdfield="adjust_style">' +
+      opts.map(function(o){ return '<option value="' + escapeHtml(o) + '"' + (o === cur ? ' selected' : '') + '>' + escapeHtml(o || '— 고르세요') + '</option>'; }).join('') +
+      '</select></div>';
+    inner += '<div class="gd-edit-grid">' +
+      gearDetailInputHtml(g, 'unit', '단위', '예: 클릭 · 다이얼 · 회전') +
+      gearDetailInputHtml(g, 'step_um', '1클릭/눈금 μm', '예: 25') +
+    '</div>';
+    inner += '<div class="gd-edit-sub">7단계 분쇄도 값 <span class="hint">비우면 DB 원본</span></div>';
+    inner += '<div class="gd-edit-grid">' +
+      GEAR_DETAIL_STAGES.map(function(st){ return gearDetailInputHtml(g, st.field, st.label, '예: 20~32'); }).join('') +
+    '</div>';
+  } else if (kind === 'dripper'){
+    inner += gearDetailInputHtml(g, 'flow_profile', '드리퍼 특성 (유속·구조)', '예: 빠름 · 원뿔 60°');
+    inner += gearDetailInputHtml(g, 'compatibility', '호환 스위치', '예: 하리오 스위치 베이스 장착 가능');
+  }
+  inner += gearDetailInputHtml(g, 'memo', '메모', '사양·설정값 등');
+  return '<div class="gd-edit" id="gdEdit">' +
+    '<div class="gd-sec-t">내 데이터 수정</div>' +
+    inner +
+    '<button class="btn primary wide" id="btnGearDetailSave" type="button">내 데이터 저장</button>' +
+    '<div class="hint">저장하면 바뀐 항목마다 수정 이력이 남습니다 · 비우면 DB 원본값을 씁니다.</div>' +
+  '</div>';
+}
+function gearDetailHistoryHtml(g){
+  const hist = Array.isArray(g.editHistory) ? g.editHistory : [];
+  const over = gearDetailOverrideFields(g);
+  let html = '<div class="gd-hist" id="gdHist">' +
+    '<div class="gd-hist-head">' +
+      '<span class="gd-sec-t">수정 이력 <span class="count" id="gdHistCount">' + hist.length + '</span></span>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn small ghost" type="button" data-gdexport="1"' + (hist.length ? '' : ' disabled') + '>이력 복사</button>' +
+      '<button class="btn small ghost" type="button" data-gdundo="0"' + (hist.length ? '' : ' disabled') + '>직전값 복원</button>' +
+    '</div>';
+  if (over.length){
+    html += '<div class="gd-changed" id="gdChanged"><span class="gd-changed-t">내가 고친 항목</span>' +
+      over.map(function(f){
+        return '<span class="gd-changed-item" data-gdchanged="' + f + '">' + escapeHtml(gearDetailLabel(f)) + ' <b>' + escapeHtml(gearDetailValue(g, f) || '—') + '</b>' +
+          '<button class="gd-restore" type="button" data-gdrestore="' + f + '">기본값 복원</button></span>';
+      }).join('') + '</div>';
+  }
+  if (!hist.length){
+    html += '<div class="hint gd-hist-empty">아직 수정 이력이 없습니다 — 값을 고쳐 저장하면 여기에 최신순으로 쌓입니다.</div>';
+  } else {
+    html += '<div class="gd-hist-list" id="gdHistList">' + hist.map(function(e, i){
+      const act = e.action === 'undo' ? '되돌리기' : e.action === 'restore' ? '기본값 복원' : '수정';
+      const cls = e.action === 'undo' ? ' undo' : (e.action === 'restore' ? ' restore' : '');
+      return '<div class="gd-hist-row" data-gdhist="' + i + '">' +
+        '<div class="gh-top"><span class="gh-time">' + escapeHtml(gearDetailFmtTime(e.at)) + '</span>' +
+          '<span class="gh-act' + cls + '">' + act + '</span><span class="gh-label">' + escapeHtml(e.label || gearDetailLabel(e.field)) + '</span></div>' +
+        '<div class="gh-vals"><span class="gh-before">' + escapeHtml(e.before || '(빈 값)') + '</span><span class="gh-arrow">→</span><span class="gh-after">' + escapeHtml(e.after || '(빈 값)') + '</span>' +
+          '<button class="gd-restore" type="button" data-gdundo="' + i + '">되돌리기</button></div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+  return html + '</div>';
+}
+function gearDetailBodyHtml(g){
+  const it = gearDetailCatalogItem(g);
+  const kind = gearDetailKind(g);
+  let html = gearDetailHeroHtml(g);
+  if (it) html += '<p class="gdb-wit">“' + escapeHtml(gearWitLine(it)) + '”</p>';
+  if (kind === 'grinder') html += gearDetailGrinderHtml(g);
+  else if (kind === 'dripper') html += gearDetailDripperHtml(g);
+  else html += gearDetailOtherHtml(g);
+  if (g.memo) html += '<div class="gd-memo-line"><b>메모</b> ' + escapeHtml(g.memo) + '</div>';
+  html += gearDetailEditHtml(g);
+  html += gearDetailHistoryHtml(g);
+  return html;
+}
+function renderGearDetailBody(){
+  const g = gearDetailGear();
+  const box = $('#gearDetailBody');
+  if (!box) return;
+  if (!g){ box.innerHTML = '<div class="empty">장비를 찾을 수 없습니다</div>'; return; }
+  box.innerHTML = gearDetailBodyHtml(g);
+}
+function openGearDetail(id){
+  gearDetailGearId = id;
+  renderGearDetailBody();
+  openModal('gearDetailModal');
+  if (typeof loadGearCatalog === 'function' && (typeof GearDB === 'undefined' || GearDB.state !== 'ready')){
+    loadGearCatalog().then(function(){ if (gearDetailGearId === id) renderGearDetailBody(); });
+  }
+}
+function closeGearDetail(){
+  gearDetailGearId = null;
+  closeModal('gearDetailModal');
+}
+function gearDetailSaveForm(){
+  const g = gearDetailGear();
+  if (!g) return;
+  let changed = 0;
+  gearDetailEditableFields(g).forEach(function(f){
+    const el = $('#gdF_' + f);
+    if (!el) return;
+    if (gearDetailSetValue(g, f, el.value, 'edit')) changed++;
+  });
+  if (!changed){ toast('바뀐 값이 없습니다'); return; }
+  saveDB();
+  renderGearDetailBody();
+  renderGear();
+  toast('내 데이터를 저장했습니다 · ' + changed + '개 항목 수정');
+}
+function gearDetailUndo(idx){
+  const g = gearDetailGear();
+  if (!g || !Array.isArray(g.editHistory) || !g.editHistory.length){ toast('되돌릴 수정 이력이 없습니다'); return; }
+  const e = g.editHistory[idx];
+  if (!e){ toast('되돌릴 이력이 없습니다'); return; }
+  if (!gearDetailSetValue(g, e.field, e.before, 'undo')){ toast('이미 이전 값과 같습니다'); return; }
+  saveDB();
+  renderGearDetailBody();
+  renderGear();
+  toast(e.label + ' 되돌렸습니다 · ' + (e.before || '(빈 값)'));
+}
+function gearDetailRestoreField(field){
+  const g = gearDetailGear();
+  if (!g) return;
+  const def = gearDetailDefault(g, field);
+  if (!gearDetailSetValue(g, field, def, 'restore')){ toast('이미 DB 기본값입니다'); return; }
+  saveDB();
+  renderGearDetailBody();
+  renderGear();
+  toast(gearDetailLabel(field) + ' → DB 기본값 복원' + (def ? ' (' + def + ')' : ''));
+}
+function gearDetailHistoryText(g){
+  const hist = (g && Array.isArray(g.editHistory)) ? g.editHistory : [];
+  const lines = ['[BREW STUDIO] ' + (g.name || '장비') + ' — 내 데이터 수정 이력 (' + hist.length + '건)'];
+  hist.forEach(function(e){
+    const act = e.action === 'undo' ? '되돌리기' : e.action === 'restore' ? '기본값 복원' : '수정';
+    lines.push(gearDetailFmtTime(e.at) + ' · [' + act + '] ' + (e.label || e.field) + ': ' + (e.before || '(빈 값)') + ' → ' + (e.after || '(빈 값)'));
+  });
+  return lines.join('\n');
+}
+function gearDetailCopyFallback(text){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    let ok = false;
+    try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e){ ok = false; }
+    ta.parentNode.removeChild(ta);
+    toast(ok ? '수정 이력을 복사했습니다' : '이 환경에서는 복사가 막혀 있습니다');
+  } catch (e){ toast('이 환경에서는 복사가 막혀 있습니다'); }
+}
+function gearDetailCopyHistory(){
+  const g = gearDetailGear();
+  if (!g) return;
+  const text = gearDetailHistoryText(g);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('수정 이력을 복사했습니다'); }, function(){ gearDetailCopyFallback(text); });
+      return;
+    }
+  } catch (e){}
+  gearDetailCopyFallback(text);
 }
 
 /* ---------------- 레시피 시트 ---------------- */
@@ -14597,6 +15157,9 @@ function recImmersionStyleFor(roast, proc){
 const GRIND_ADJUST_LABELS = { '하단 조절식(클릭)':1, '상단 조절식':1, '외부 조절식':1, '외부 다이얼':1, '전자식':1, '미확인':1 };
 /* 등록 장비 이름으로 조절 방식을 찾는다 — 장비 DB 우선, 없으면 이름으로 보수적 추정 */
 function grindAdjustStyleOf(grinderName){
+  /* 내 장비 상세 시트에서 고친 '내 값'(g.overrides.adjust_style)이 있으면 그것이 우선 */
+  const regGear = (typeof DB !== 'undefined' && DB && Array.isArray(DB.gear)) ? DB.gear.filter(function(x){ return x && x.cat === '그라인더' && x.name === String(grinderName || ''); })[0] : null;
+  if (regGear && regGear.overrides && GRIND_ADJUST_LABELS[regGear.overrides.adjust_style]) return regGear.overrides.adjust_style;
   const cat = recGearCatalogItem(grinderName);
   const v = cat && cat.adjust_style;
   if (v && GRIND_ADJUST_LABELS[v]) return v;
@@ -15336,7 +15899,7 @@ function bindEvents(){
   if (edSettingsBtn) edSettingsBtn.addEventListener('click', function(){ openModal('settingsModal'); updateSettingsUI(); });
   /* 계기판 저울 칩 — 미연결이면 설정을 열기 전에 기억된 저울로 원터치 재연결 */
   const edScalePill = $('#edScale');
-  if (edScalePill) edScalePill.addEventListener('click', onScaleChipTap);
+  if (edScalePill){ edScalePill.addEventListener('click', onScaleChipClick); bindScaleChipLongPress(edScalePill); }
   /* [‹ 세로로] — 계기판에서 한 번에 세로 화면으로 */
   const edPortraitBtn = $('#edPortrait');
   if (edPortraitBtn) edPortraitBtn.addEventListener('click', exitLandscapeMode);
@@ -15373,8 +15936,8 @@ function bindEvents(){
     if (hint) hint.classList.add('hidden');
     connectScale({ allDevices: true });
   });
-  const eb = $('#espBtnBle'); if (eb) eb.addEventListener('click', onScaleChipTap);
-  const pill = $('#scalePill'); if (pill) pill.addEventListener('click', onScaleChipTap);
+  const eb = $('#espBtnBle'); if (eb){ eb.addEventListener('click', onScaleChipClick); bindScaleChipLongPress(eb); }
+  const pill = $('#scalePill'); if (pill){ pill.addEventListener('click', onScaleChipClick); bindScaleChipLongPress(pill); }
   const grinderInputEl = $('#rGrinder');
   if (grinderInputEl) grinderInputEl.addEventListener('input', function(){ if (typeof syncGrindAdjustUI === 'function') syncGrindAdjustUI(); });
   $('#btnTare').addEventListener('click', doTare);
@@ -15976,6 +16539,30 @@ function bindEvents(){
   $('#btnGearCancel').addEventListener('click', function(){ closeModal('gearModal'); });
   $('#gearModal').addEventListener('click', function(e){ if (e.target === this) closeModal('gearModal'); });
   $('#btnGearSave').addEventListener('click', addGearFromForm);
+  /* 내 장비 상세 시트 — 닫기 · 메인 지정/해제 · 저장 · 되돌리기 · 기본값 복원 · 이력 복사 */
+  const gdModal = $('#gearDetailModal');
+  if (gdModal) gdModal.addEventListener('click', function(e){
+    if (e.target === gdModal){ closeGearDetail(); return; }
+    if (e.target.closest('#btnGearDetailClose')){ closeGearDetail(); return; }
+    const gdMain = e.target.closest('[data-gdmain]');
+    if (gdMain){
+      e.preventDefault();
+      const g = gearDetailGear();
+      if (!g) return;
+      const wasMain = g.isMain === true;
+      setMainGrinder(wasMain ? null : g.id);
+      renderGearDetailBody();
+      renderGear();
+      toast(wasMain ? '메인 그라인더 해제' : '★ ' + g.name + ' — 현재 메인으로 지정 (새 레시피·스마트 추천 기본값)');
+      return;
+    }
+    if (e.target.closest('#btnGearDetailSave')){ gearDetailSaveForm(); return; }
+    const undo = e.target.closest('[data-gdundo]');
+    if (undo){ gearDetailUndo(Number(undo.getAttribute('data-gdundo')) || 0); return; }
+    const restore = e.target.closest('[data-gdrestore]');
+    if (restore){ gearDetailRestoreField(restore.getAttribute('data-gdrestore')); return; }
+    if (e.target.closest('[data-gdexport]')){ gearDetailCopyHistory(); return; }
+  });
 
   /* 장비 등록 4분류 탭(드리퍼 · 그라인더 · 머신 · 도구) */
   if ($('#gearTabs')) $('#gearTabs').addEventListener('click', function(e){
@@ -16098,15 +16685,20 @@ function bindEvents(){
       return;
     }
     const del = e.target.closest('[data-delgear]');
-    if (!del) return;
-    const id = del.getAttribute('data-delgear');
-    const g = DB.gear.filter(function(x){ return x.id === id; })[0];
-    if (!g) return;
-    if (!confirm('장비 "' + g.name + '"를 삭제할까요?')) return;
-    DB.gear = DB.gear.filter(function(x){ return x.id !== id; });
-    saveDB();
-    renderGear();
-    toast('장비를 삭제했습니다');
+    if (del){
+      const id = del.getAttribute('data-delgear');
+      const g = DB.gear.filter(function(x){ return x.id === id; })[0];
+      if (!g) return;
+      if (!confirm('장비 "' + g.name + '"를 삭제할까요?')) return;
+      DB.gear = DB.gear.filter(function(x){ return x.id !== id; });
+      saveDB();
+      renderGear();
+      toast('장비를 삭제했습니다');
+      return;
+    }
+    /* 내 장비 카드를 누르면 카탈로그와 같은 상세 시트 — 내 데이터 수정·수정 이력 (2026-12-18) */
+    const card = e.target.closest('#gearList .item[data-gid]');
+    if (card){ openGearDetail(card.getAttribute('data-gid')); return; }
   });
   $('#btnRestore').addEventListener('click', restoreDefaults);
 
