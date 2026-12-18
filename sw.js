@@ -1,4 +1,4 @@
-/* BREW STUDIO 서비스워커 — HTML·네비게이션은 Network-First, 나머지 정적 파일은 Cache-First.
+/* POUR ARCHIVE 서비스워커 — HTML·네비게이션은 Network-First, 나머지 정적 파일은 Cache-First.
  *
  * 앱(index.html)은 계속 업데이트되므로 캐시가 새 버전을 가리면 안 된다:
  *  - 문서/네비게이션 요청: 항상 네트워크를 먼저 시도하고, 성공하면 캐시를 갱신한 뒤 그 응답을 돌려준다.
@@ -9,8 +9,9 @@
  */
 'use strict';
 
-var CACHE_PREFIX = 'brew-studio-';
-var CACHE_NAME = CACHE_PREFIX + 'v17-2026-12-18';   /* 타임모어 닷 원터치 연결 — getDevices 빈 배열이면 바로 기기 선택 창 + BLACK MIRROR·Dot·DOT 이름 필터 + NotAllowedError 재시도 안내 */
+var CACHE_PREFIX = 'pour-archive-';
+var LEGACY_CACHE_PREFIXES = ['brew-studio-'];   /* 브랜드 변경 전 캐시도 activate 에서 정리한다 */
+var CACHE_NAME = CACHE_PREFIX + 'v18-2026-12-19';   /* 브랜드 변경 BREW STUDIO → POUR ARCHIVE (타이틀·로고·매니페스트·알림 문구), 저장 키·백업 스키마는 그대로 */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {
@@ -32,7 +33,7 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys.map(function (key) {
-          if (key !== CACHE_NAME && key.indexOf(CACHE_PREFIX) === 0) return caches.delete(key);
+          if (key !== CACHE_NAME && (key.indexOf(CACHE_PREFIX) === 0 || LEGACY_CACHE_PREFIXES.some(function (p) { return key.indexOf(p) === 0; }))) return caches.delete(key);
           return null;
         })
       );

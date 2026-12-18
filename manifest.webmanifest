@@ -1,6 +1,7 @@
 {
-  "name": "BREW STUDIO",
-  "short_name": "BREW STUDIO",
+  "name": "POUR ARCHIVE",
+  "short_name": "POUR ARCHIVE",
+  "description": "POUR ARCHIVE — 푸어오버 추출 저울 · 실시간 무게/유량 프로파일 · 테이스팅 노트",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

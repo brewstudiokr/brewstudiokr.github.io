@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "BREW STUDIO 장비 카탈로그 — 대분류 → 중분류 → 소분류",
+    "title": "POUR ARCHIVE 장비 카탈로그 — 대분류 → 중분류 → 소분류",
     "version": "1.0",
     "created": "2026-12-17",
     "generated_by": "db/build_db.py",
@@ -17,11 +17,11 @@
       "minor": "소분류 — 모델·세대·재질·규격 구분명(제품명)"
     },
     "counts": {
-      "total": 575,
+      "total": 576,
       "by_major": {
         "드리퍼": 176,
         "침출장비": 30,
-        "그라인더": 103,
+        "그라인더": 104,
         "수동머신": 51,
         "바스켓": 40,
         "저울": 40,
@@ -1396,7 +1396,7 @@
     },
     {
       "major": "그라인더",
-      "count": 103,
+      "count": 104,
       "mediums": [
         {
           "medium": "TIMEMORE",
@@ -1975,6 +1975,16 @@
             {
               "minor": "후지 로열 R-220 (Fuji Royal R-220, 밀록)",
               "id": "fuji-royal-r-220"
+            }
+          ]
+        },
+        {
+          "medium": "LAYBIRD",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "레이버드 넥서스 64X (LAYBIRD Nexus 64X)",
+              "id": "laybird-nexus-64x"
             }
           ]
         },
@@ -14683,6 +14693,51 @@
       "search_text": "그라인더 etzinger 에칭거 에츠맥스 플러스 (etzinger etzmax plus) etzmax plus 블랙 화이트 블랙, 화이트 전동 코니컬 32mm 버: 미확인 매크로 15단 × 0.1mm + 마이크로 10단 × 0.02mm 미확인 9.05kg, 275×176×425mm, 66db, 쿨링, gbt&w(중량·시간 도징), 220/230v 185w, 호퍼 200/1000g. 외부 다이얼"
     },
     {
+      "id": "laybird-nexus-64x",
+      "major": "그라인더",
+      "medium": "LAYBIRD",
+      "minor": "레이버드 넥서스 64X (LAYBIRD Nexus 64X)",
+      "name": "레이버드 넥서스 64X (LAYBIRD Nexus 64X)",
+      "category": "그라인더",
+      "brand": "LAYBIRD",
+      "generation_variant": "Nexus 64X (현행 · 2026-12 킥스타터 1차)",
+      "model_code": "Nexus 64X",
+      "colors": [
+        "누아르 블랙",
+        "스페이스 실버"
+      ],
+      "colors_text": "누아르 블랙, 스페이스 실버",
+      "type": "전동",
+      "burr_type_mm": "플랫 64mm (LAYBIRD × Lebrew Sweet Profile, 440C 스테인리스)",
+      "material": "다이캐스트 알루미늄 본체 · 440C 스테인리스 버",
+      "step_unit": "전자식 스테핑 모터 320단계(스텝당 2.5μm · 0~800μm 버 간격)",
+      "micron_per_step": "2.5μm/스텝",
+      "espresso_range": "72~152 (180~380μm 밴드 환산)",
+      "brew_range": "푸어오버 164~320 · 프렌치프레스 276~320 (상한 320)",
+      "notes": "500W BLDC 모터 · 600~1,500 RPM 가변(공식 사이트 일부 표기 800~2,000 RPM). 분리형 2.8인치 원형 블루투스 터치스크린 BrewPal(600mAh) · Smart Grind(추출법·배전도별 시작 분쇄도·RPM 추천, 즐겨찾기 50개). 내장 초음파 미스트 RDT MistLid(7mL) · 플라즈마 정전기 제거 · 측면 노커 · 역회전 잔분 배출. 싱글도징 호퍼 25g 또는 대용량 호퍼 250g, 58mm 도징컵 40g. 378.5×125×313mm(대용량 호퍼 338mm), 7.3kg. 정가 $799(킥스타터 $469~509, 2026-12 배송).",
+      "ble_support": "",
+      "ble_protocol": "",
+      "adjust_style": "전자식",
+      "img_side_slot": "assets/db/grinders/laybird-nexus-64x_side.png",
+      "grind_turkish": "16~88 (40~220μm)",
+      "grind_espresso": "72~152 (180~380μm)",
+      "grind_moka": "144~264 (360~660μm)",
+      "grind_aeropress": "128~320 (320~960μm)",
+      "grind_pourover": "164~320 (410~930μm)",
+      "grind_french_press": "276~320 (690~1300μm)",
+      "grind_cold_brew": "320 (800~1400μm)",
+      "grind_micron_range": "0~800μm",
+      "grind_step_um": "2.5μm/스텝 (320단계)",
+      "grind_source_note": "Laybird Nexus 64X 공식 스펙(스테핑 모터 320단계 · 1스텝 2.5μm = 전체 0~800μm 버 간격) 기준 환산 — 제조사 Smart Grind 수치표는 미공개라 Honest Coffee Guide 표준 μm 밴드를 2.5μm/스텝으로 나눠 0~320스텝에 맞춘 실사용 참고 구간 · 공식 수치 아님 — Laybird는 Smart Grind(추출법·배전도별 시작값 추천)의 숫자 구간을 공개하지 않아, HCG 표준 밴드(μm) ÷ 2.5μm/스텝으로 환산하고 320스텝(800μm) 상한에서 자른 참고값이다: 터키쉬 16~88 · 에스프레소 72~152 · 모카포트 144~264 · 에어로프레스 128~320(상한) · 푸어오버 164~320(상한) · 프렌치프레스 276~320(상한) · 콜드브루 320(상한) · V60 160~280. 상한에 걸린 구간은 HCG 밴드 윗값이 320스텝(800μm)을 넘어 320에서 고정된다. 실사용 값이 나오면 대조해 고칠 것. · 전체 입도 0~800μm · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://www.laybirdcoffee.com/pages/nexus-64x · https://www.kickstarter.com/projects/2006257617/nexus-64x-the-next-generation-of-intelligent-grind-control · https://coffeegearnews.com/news/laybird-nexus-64x-kickstarter/",
+      "images": {
+        "side": "assets/db/grinders/laybird-nexus-64x_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"clicks","unit":"스텝","range_um":"0 – 800","step_um":"2.5μm/스텝 (320단계)","source":"Laybird Nexus 64X 공식 스펙(스테핑 모터 320단계 · 1스텝 2.5μm = 전체 0~800μm 버 간격) 기준 환산 — 제조사 Smart Grind 수치표는 미공개라 Honest Coffee Guide 표준 μm 밴드를 2.5μm/스텝으로 나눠 0~320스텝에 맞춘 실사용 참고 구간","url":"https://www.laybirdcoffee.com/pages/nexus-64x · https://www.kickstarter.com/projects/2006257617/nexus-64x-the-next-generation-of-intelligent-grind-control · https://coffeegearnews.com/news/laybird-nexus-64x-kickstarter/","note":"공식 수치 아님 — Laybird는 Smart Grind(추출법·배전도별 시작값 추천)의 숫자 구간을 공개하지 않아, HCG 표준 밴드(μm) ÷ 2.5μm/스텝으로 환산하고 320스텝(800μm) 상한에서 자른 참고값이다: 터키쉬 16~88 · 에스프레소 72~152 · 모카포트 144~264 · 에어로프레스 128~320(상한) · 푸어오버 164~320(상한) · 프렌치프레스 276~320(상한) · 콜드브루 320(상한) · V60 160~280. 상한에 걸린 구간은 HCG 밴드 윗값이 320스텝(800μm)을 넘어 320에서 고정된다. 실사용 값이 나오면 대조해 고칠 것.","methods":{"turkish":{"u":["16","88"],"n":[16.0,88.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["72","152"],"n":[72.0,152.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["144","264"],"n":[144.0,264.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["128","320"],"n":[128.0,320.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["164","320"],"n":[164.0,320.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["276","320"],"n":[276.0,320.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["320","320"],"n":[320.0,320.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["160","280"],"n":[160.0,280.0],"um":[400,700],"notation":"clicks"}}},
+      "search_text": "그라인더 laybird 레이버드 넥서스 64x (laybird nexus 64x) nexus 64x (현행 · 2026-12 킥스타터 1차) nexus 64x 누아르 블랙 스페이스 실버 누아르 블랙, 스페이스 실버 전동 플랫 64mm (laybird × lebrew sweet profile, 440c 스테인리스) 다이캐스트 알루미늄 본체 · 440c 스테인리스 버 전자식 스테핑 모터 320단계(스텝당 2.5μm · 0~800μm 버 간격) 2.5μm/스텝 72~152 (180~380μm 밴드 환산) 푸어오버 164~320 · 프렌치프레스 276~320 (상한 320) 500w bldc 모터 · 600~1,500 rpm 가변(공식 사이트 일부 표기 800~2,000 rpm). 분리형 2.8인치 원형 블루투스 터치스크린 brewpal(600mah) · smart grind(추출법·배전도별 시작 분쇄도·rpm 추천, 즐겨찾기 50개). 내장 초음파 미스트 rdt mistlid(7ml) · 플라즈마 정전기 제거 · 측면 노커 · 역회전 잔분 배출. 싱글도징 호퍼 25g 또는 대용량 호퍼 250g, 58mm 도징컵 40g. 378.5×125×313mm(대용량 호퍼 338mm), 7.3kg. 정가 $799(킥스타터 $469~509, 2026-12 배송). 전자식"
+    },
+    {
       "id": "comandante-c60-baracuda",
       "major": "그라인더",
       "medium": "Comandante",
@@ -17640,7 +17695,7 @@
       "battery_charge": "1600mAh 리튬이온 · USB-C · 최대 24시간(화면 켜짐 기준) · 5분 추출 약 280회",
       "waterproof_rating": "IPX3 (Basic 3 바디 기준 — Link 매뉴얼에는 등급 표기 없음)",
       "dimensions_mm": "140×120×20",
-      "notes": "0.2~2000g, 0.1g 해상도(0.2~500g 구간), 자동 타이머 3모드(기본·푸어오버·에스프레소), 실시간 유량·비율 표시, 전자기 차폐. 300g. 타임모어 공식 오픈 프로토콜 저장소(TIMEMORE-COFFEE/open-scale-protocol)가 Dot(TES017)과 Basic 3 Link(TES016)를 지원하며 BREW STUDIO index.html의 timemore 파서와 같다. 앱 연결이 없으면 2~3분 뒤 Bluetooth가 꺼지고 타이머 버튼 5번으로 다시 켠다. 일반 Basic 3(비-Link)는 Bluetooth 없음.",
+      "notes": "0.2~2000g, 0.1g 해상도(0.2~500g 구간), 자동 타이머 3모드(기본·푸어오버·에스프레소), 실시간 유량·비율 표시, 전자기 차폐. 300g. 타임모어 공식 오픈 프로토콜 저장소(TIMEMORE-COFFEE/open-scale-protocol)가 Dot(TES017)과 Basic 3 Link(TES016)를 지원하며 POUR ARCHIVE index.html의 timemore 파서와 같다. 앱 연결이 없으면 2~3분 뒤 Bluetooth가 꺼지고 타이머 버튼 5번으로 다시 켠다. 일반 Basic 3(비-Link)는 Bluetooth 없음.",
       "img_top_slot": "assets/db/scales/timemore-black-mirror-basic-3-link_top.png",
       "img_side_slot": "assets/db/scales/timemore-black-mirror-basic-3-link_side.png",
       "images": {
@@ -17649,7 +17704,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 timemore 타임모어 블랙 미러 베이직 3 링크 (basic 3 link, ble) basic 3 link (bluetooth 버전) tes016 블랙 화이트 블랙, 화이트 ble연동 2000 0.1 지원중 timemore ble v1.0.3 (a5 5a 프레임·crc16) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 1600mah 리튬이온 · usb-c · 최대 24시간(화면 켜짐 기준) · 5분 추출 약 280회 ipx3 (basic 3 바디 기준 — link 매뉴얼에는 등급 표기 없음) 140×120×20 0.2~2000g, 0.1g 해상도(0.2~500g 구간), 자동 타이머 3모드(기본·푸어오버·에스프레소), 실시간 유량·비율 표시, 전자기 차폐. 300g. 타임모어 공식 오픈 프로토콜 저장소(timemore-coffee/open-scale-protocol)가 dot(tes017)과 basic 3 link(tes016)를 지원하며 brew studio index.html의 timemore 파서와 같다. 앱 연결이 없으면 2~3분 뒤 bluetooth가 꺼지고 타이머 버튼 5번으로 다시 켠다. 일반 basic 3(비-link)는 bluetooth 없음."
+      "search_text": "저울 timemore 타임모어 블랙 미러 베이직 3 링크 (basic 3 link, ble) basic 3 link (bluetooth 버전) tes016 블랙 화이트 블랙, 화이트 ble연동 2000 0.1 지원중 timemore ble v1.0.3 (a5 5a 프레임·crc16) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 1600mah 리튬이온 · usb-c · 최대 24시간(화면 켜짐 기준) · 5분 추출 약 280회 ipx3 (basic 3 바디 기준 — link 매뉴얼에는 등급 표기 없음) 140×120×20 0.2~2000g, 0.1g 해상도(0.2~500g 구간), 자동 타이머 3모드(기본·푸어오버·에스프레소), 실시간 유량·비율 표시, 전자기 차폐. 300g. 타임모어 공식 오픈 프로토콜 저장소(timemore-coffee/open-scale-protocol)가 dot(tes017)과 basic 3 link(tes016)를 지원하며 pour archive index.html의 timemore 파서와 같다. 앱 연결이 없으면 2~3분 뒤 bluetooth가 꺼지고 타이머 버튼 5번으로 다시 켠다. 일반 basic 3(비-link)는 bluetooth 없음."
     },
     {
       "id": "timemore-black-mirror-nano",
@@ -17712,7 +17767,7 @@
       "battery_charge": "300mAh 리튬이온 · USB-C · 약 15시간(5분 추출 약 180회) · 충전 약 2.5시간",
       "waterproof_rating": "IPX3",
       "dimensions_mm": "80×80×14",
-      "notes": "★ 마스터 보유. 앱 기본 등록(index.html DEFAULT_GEAR gear_scale1, '타임모어 블랙 미러 닷 (TES017)'). 자체 화면이 없어 TIMEMORE 앱(또는 BREW STUDIO 같은 BLE 앱)으로만 무게·시간·유량을 본다. 0.2~1200g, 최대 용량 정확도 ±2g, 본체 50g(실리콘 매트 포함 77g). Bluetooth 5.2, 케이스 동봉. 타임모어 공식 오픈 프로토콜 지원 모델.",
+      "notes": "★ 마스터 보유. 앱 기본 등록(index.html DEFAULT_GEAR gear_scale1, '타임모어 블랙 미러 닷 (TES017)'). 자체 화면이 없어 TIMEMORE 앱(또는 POUR ARCHIVE 같은 BLE 앱)으로만 무게·시간·유량을 본다. 0.2~1200g, 최대 용량 정확도 ±2g, 본체 50g(실리콘 매트 포함 77g). Bluetooth 5.2, 케이스 동봉. 타임모어 공식 오픈 프로토콜 지원 모델.",
       "img_top_slot": "assets/db/scales/timemore-black-mirror-dot_top.png",
       "img_side_slot": "assets/db/scales/timemore-black-mirror-dot_side.png",
       "images": {
@@ -17721,7 +17776,7 @@
       },
       "owned": true,
       "app_default": false,
-      "search_text": "저울 timemore 타임모어 블랙 미러 닷 (black mirror dot, ble) dot (화면 없는 ble 전용) tes017 블랙 화이트 그린 핑크 블루 옐로 블랙, 화이트, 그린, 핑크, 블루, 옐로 ble연동 1200 0.1 지원중 timemore ble v1.0.3 (a5 5a 프레임·crc16) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 300mah 리튬이온 · usb-c · 약 15시간(5분 추출 약 180회) · 충전 약 2.5시간 ipx3 80×80×14 ★ 마스터 보유. 앱 기본 등록(index.html default_gear gear_scale1, '타임모어 블랙 미러 닷 (tes017)'). 자체 화면이 없어 timemore 앱(또는 brew studio 같은 ble 앱)으로만 무게·시간·유량을 본다. 0.2~1200g, 최대 용량 정확도 ±2g, 본체 50g(실리콘 매트 포함 77g). bluetooth 5.2, 케이스 동봉. 타임모어 공식 오픈 프로토콜 지원 모델."
+      "search_text": "저울 timemore 타임모어 블랙 미러 닷 (black mirror dot, ble) dot (화면 없는 ble 전용) tes017 블랙 화이트 그린 핑크 블루 옐로 블랙, 화이트, 그린, 핑크, 블루, 옐로 ble연동 1200 0.1 지원중 timemore ble v1.0.3 (a5 5a 프레임·crc16) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 300mah 리튬이온 · usb-c · 약 15시간(5분 추출 약 180회) · 충전 약 2.5시간 ipx3 80×80×14 ★ 마스터 보유. 앱 기본 등록(index.html default_gear gear_scale1, '타임모어 블랙 미러 닷 (tes017)'). 자체 화면이 없어 timemore 앱(또는 pour archive 같은 ble 앱)으로만 무게·시간·유량을 본다. 0.2~1200g, 최대 용량 정확도 ±2g, 본체 50g(실리콘 매트 포함 77g). bluetooth 5.2, 케이스 동봉. 타임모어 공식 오픈 프로토콜 지원 모델."
     },
     {
       "id": "bookoo-themis-mini",
@@ -17745,7 +17800,7 @@
       "battery_charge": "500mAh 리튬이온 · USB-C 5V 0.5A · 약 24시간 · 충전 약 1시간",
       "waterproof_rating": "IPX4",
       "dimensions_mm": "80×80×15",
-      "notes": "140g, 최소 0.1g, 유량 0.1g/s 표시, 모드 Flow Rate/Timer/Auto 3모드. 6063 알루미늄 합금·AF 코팅 강화유리·식품용 실리콘. 오픈 프로토콜로 BOOKOO N·Beanconqueror·Odyssey Espresso·DEESPRESSO·Decent 머신 등 지원. BREW STUDIO index.html의 bookoo 파서(0xFF11/0xFF12, 20바이트 03 0B 프레임)와 대응.",
+      "notes": "140g, 최소 0.1g, 유량 0.1g/s 표시, 모드 Flow Rate/Timer/Auto 3모드. 6063 알루미늄 합금·AF 코팅 강화유리·식품용 실리콘. 오픈 프로토콜로 BOOKOO N·Beanconqueror·Odyssey Espresso·DEESPRESSO·Decent 머신 등 지원. POUR ARCHIVE index.html의 bookoo 파서(0xFF11/0xFF12, 20바이트 03 0B 프레임)와 대응.",
       "img_top_slot": "assets/db/scales/bookoo-themis-mini_top.png",
       "img_side_slot": "assets/db/scales/bookoo-themis-mini_side.png",
       "images": {
@@ -17754,7 +17809,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 bookoo 부쿠 테미스 미니 (bookoo themis mini) themis mini (컴팩트·에스프레소) sc-mini 블랙 ble연동 1000 0.1 지원중 bookoo 오픈 ble (20b, 03 0b, xor) · 서비스 0x0ffe · notify 0xff11 · write 0xff12 500mah 리튬이온 · usb-c 5v 0.5a · 약 24시간 · 충전 약 1시간 ipx4 80×80×15 140g, 최소 0.1g, 유량 0.1g/s 표시, 모드 flow rate/timer/auto 3모드. 6063 알루미늄 합금·af 코팅 강화유리·식품용 실리콘. 오픈 프로토콜로 bookoo n·beanconqueror·odyssey espresso·deespresso·decent 머신 등 지원. brew studio index.html의 bookoo 파서(0xff11/0xff12, 20바이트 03 0b 프레임)와 대응."
+      "search_text": "저울 bookoo 부쿠 테미스 미니 (bookoo themis mini) themis mini (컴팩트·에스프레소) sc-mini 블랙 ble연동 1000 0.1 지원중 bookoo 오픈 ble (20b, 03 0b, xor) · 서비스 0x0ffe · notify 0xff11 · write 0xff12 500mah 리튬이온 · usb-c 5v 0.5a · 약 24시간 · 충전 약 1시간 ipx4 80×80×15 140g, 최소 0.1g, 유량 0.1g/s 표시, 모드 flow rate/timer/auto 3모드. 6063 알루미늄 합금·af 코팅 강화유리·식품용 실리콘. 오픈 프로토콜로 bookoo n·beanconqueror·odyssey espresso·deespresso·decent 머신 등 지원. pour archive index.html의 bookoo 파서(0xff11/0xff12, 20바이트 03 0b 프레임)와 대응."
     },
     {
       "id": "bookoo-themis-ultra",
@@ -17816,7 +17871,7 @@
       "battery_charge": "1100mAh 리튬이온 · USB-C(PD) · 30~40시간",
       "waterproof_rating": "생활 방수(아노다이징 알루미늄, IP 등급 미확인)",
       "dimensions_mm": "105×105×15",
-      "notes": "265g, 최소 0.1g, 내장 Flow-Rate Indicator·Tare Save. BREW STUDIO index.html은 0x8841/0x1E4D를 아카이아 신형(Lunar 2021·Pyxis)으로 판별해 EF DD 프레임을 파싱한다. 2021년 이전 Lunar(AL001/AL006/AL007)는 구형 서비스(0x1820/0x2A80)를 쓴다. 한국어 매뉴얼(AL008/AL009)은 최대 1000g으로 표기해 글로벌 표기(2000g)와 차이가 있으니 국내 유통 모델 확인 필요.",
+      "notes": "265g, 최소 0.1g, 내장 Flow-Rate Indicator·Tare Save. POUR ARCHIVE index.html은 0x8841/0x1E4D를 아카이아 신형(Lunar 2021·Pyxis)으로 판별해 EF DD 프레임을 파싱한다. 2021년 이전 Lunar(AL001/AL006/AL007)는 구형 서비스(0x1820/0x2A80)를 쓴다. 한국어 매뉴얼(AL008/AL009)은 최대 1000g으로 표기해 글로벌 표기(2000g)와 차이가 있으니 국내 유통 모델 확인 필요.",
       "img_top_slot": "assets/db/scales/acaia-lunar-2021_top.png",
       "img_side_slot": "assets/db/scales/acaia-lunar-2021_side.png",
       "images": {
@@ -17825,7 +17880,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 acaia 아카이아 루나 2021 (acaia lunar 2021) lunar 2021 (재설계·usb-c) al008 / al009 / al010 / al012 / al013 블랙 실버 쿨 화이트 베이지 화이트 스페이스 그레이 블랙, 실버, 쿨 화이트, 베이지 화이트, 스페이스 그레이 ble연동 2000 0.1 (고해상도 모드 0.01) 지원중 acaia 신형 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · notify 0x1e4d · write 0x8841 1100mah 리튬이온 · usb-c(pd) · 30~40시간 생활 방수(아노다이징 알루미늄, ip 등급 미확인) 105×105×15 265g, 최소 0.1g, 내장 flow-rate indicator·tare save. brew studio index.html은 0x8841/0x1e4d를 아카이아 신형(lunar 2021·pyxis)으로 판별해 ef dd 프레임을 파싱한다. 2021년 이전 lunar(al001/al006/al007)는 구형 서비스(0x1820/0x2a80)를 쓴다. 한국어 매뉴얼(al008/al009)은 최대 1000g으로 표기해 글로벌 표기(2000g)와 차이가 있으니 국내 유통 모델 확인 필요."
+      "search_text": "저울 acaia 아카이아 루나 2021 (acaia lunar 2021) lunar 2021 (재설계·usb-c) al008 / al009 / al010 / al012 / al013 블랙 실버 쿨 화이트 베이지 화이트 스페이스 그레이 블랙, 실버, 쿨 화이트, 베이지 화이트, 스페이스 그레이 ble연동 2000 0.1 (고해상도 모드 0.01) 지원중 acaia 신형 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · notify 0x1e4d · write 0x8841 1100mah 리튬이온 · usb-c(pd) · 30~40시간 생활 방수(아노다이징 알루미늄, ip 등급 미확인) 105×105×15 265g, 최소 0.1g, 내장 flow-rate indicator·tare save. pour archive index.html은 0x8841/0x1e4d를 아카이아 신형(lunar 2021·pyxis)으로 판별해 ef dd 프레임을 파싱한다. 2021년 이전 lunar(al001/al006/al007)는 구형 서비스(0x1820/0x2a80)를 쓴다. 한국어 매뉴얼(al008/al009)은 최대 1000g으로 표기해 글로벌 표기(2000g)와 차이가 있으니 국내 유통 모델 확인 필요."
     },
     {
       "id": "acaia-pearl",
@@ -17850,7 +17905,7 @@
       "battery_charge": "1100mAh 리튬이온 · Micro-USB · 최대 25시간",
       "waterproof_rating": "방수 아님(제조사)",
       "dimensions_mm": "160×160×32",
-      "notes": "500g, PC 소재, 푸어오버용 대형 플랫폼, LED. BREW STUDIO index.html은 0x2A80을 '아카이아 구형(Pearl <2.0·Lunar pre-2021)'으로 판별한다. 2021년 이후 펄(Pearl 2021, AP007~009)은 Bluetooth 5.0·모던 서비스 계열이라 별도 행.",
+      "notes": "500g, PC 소재, 푸어오버용 대형 플랫폼, LED. POUR ARCHIVE index.html은 0x2A80을 '아카이아 구형(Pearl <2.0·Lunar pre-2021)'으로 판별한다. 2021년 이후 펄(Pearl 2021, AP007~009)은 Bluetooth 5.0·모던 서비스 계열이라 별도 행.",
       "img_top_slot": "assets/db/scales/acaia-pearl_top.png",
       "img_side_slot": "assets/db/scales/acaia-pearl_side.png",
       "images": {
@@ -17859,7 +17914,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 acaia 아카이아 펄 오리지널 (acaia pearl original) pearl original (bluetooth 4.0) ap001at / ap004at 블랙 화이트 블랙, 화이트 ble연동 2000 0.1 지원중 acaia 구형 ef dd 프레임 · 서비스 0x1820 · 0x2a80(읽기·쓰기 공용) 1100mah 리튬이온 · micro-usb · 최대 25시간 방수 아님(제조사) 160×160×32 500g, pc 소재, 푸어오버용 대형 플랫폼, led. brew studio index.html은 0x2a80을 '아카이아 구형(pearl <2.0·lunar pre-2021)'으로 판별한다. 2021년 이후 펄(pearl 2021, ap007~009)은 bluetooth 5.0·모던 서비스 계열이라 별도 행."
+      "search_text": "저울 acaia 아카이아 펄 오리지널 (acaia pearl original) pearl original (bluetooth 4.0) ap001at / ap004at 블랙 화이트 블랙, 화이트 ble연동 2000 0.1 지원중 acaia 구형 ef dd 프레임 · 서비스 0x1820 · 0x2a80(읽기·쓰기 공용) 1100mah 리튬이온 · micro-usb · 최대 25시간 방수 아님(제조사) 160×160×32 500g, pc 소재, 푸어오버용 대형 플랫폼, led. pour archive index.html은 0x2a80을 '아카이아 구형(pearl <2.0·lunar pre-2021)'으로 판별한다. 2021년 이후 펄(pearl 2021, ap007~009)은 bluetooth 5.0·모던 서비스 계열이라 별도 행."
     },
     {
       "id": "acaia-pearl-2021",
@@ -17885,7 +17940,7 @@
       "battery_charge": "1100mAh 리튬이온 · USB-C · 최대 40시간",
       "waterproof_rating": "방수 아님(제조사)",
       "dimensions_mm": "160×160×32",
-      "notes": "500g, PC 소재, 8자리 LED. 아카이아 모던 계열(Artisan·Acaia SDK 분류)이라 BREW STUDIO index.html의 아카이아 신형 판별·파서(0x8841/0x1E4D)와 같은 서비스지만, 앱 주석은 Lunar 2021·Pyxis만 명시 — Pearl 2021 실기 미검증.",
+      "notes": "500g, PC 소재, 8자리 LED. 아카이아 모던 계열(Artisan·Acaia SDK 분류)이라 POUR ARCHIVE index.html의 아카이아 신형 판별·파서(0x8841/0x1E4D)와 같은 서비스지만, 앱 주석은 Lunar 2021·Pyxis만 명시 — Pearl 2021 실기 미검증.",
       "img_top_slot": "assets/db/scales/acaia-pearl-2021_top.png",
       "img_side_slot": "assets/db/scales/acaia-pearl-2021_side.png",
       "images": {
@@ -17894,7 +17949,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 acaia 아카이아 펄 2021 (acaia pearl 2021) pearl 2021 (bluetooth 5.0·usb-c) ap007 / ap008 / ap009 블랙 화이트 피치 블랙 블랙, 화이트, 피치 블랙 ble연동 2000 0.1 프로토콜공개 acaia 모던 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · 0x1e4d/0x8841 (acaia open protocol·sdk) 1100mah 리튬이온 · usb-c · 최대 40시간 방수 아님(제조사) 160×160×32 500g, pc 소재, 8자리 led. 아카이아 모던 계열(artisan·acaia sdk 분류)이라 brew studio index.html의 아카이아 신형 판별·파서(0x8841/0x1e4d)와 같은 서비스지만, 앱 주석은 lunar 2021·pyxis만 명시 — pearl 2021 실기 미검증."
+      "search_text": "저울 acaia 아카이아 펄 2021 (acaia pearl 2021) pearl 2021 (bluetooth 5.0·usb-c) ap007 / ap008 / ap009 블랙 화이트 피치 블랙 블랙, 화이트, 피치 블랙 ble연동 2000 0.1 프로토콜공개 acaia 모던 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · 0x1e4d/0x8841 (acaia open protocol·sdk) 1100mah 리튬이온 · usb-c · 최대 40시간 방수 아님(제조사) 160×160×32 500g, pc 소재, 8자리 led. 아카이아 모던 계열(artisan·acaia sdk 분류)이라 pour archive index.html의 아카이아 신형 판별·파서(0x8841/0x1e4d)와 같은 서비스지만, 앱 주석은 lunar 2021·pyxis만 명시 — pearl 2021 실기 미검증."
     },
     {
       "id": "acaia-pearl-s-2022",
@@ -17920,7 +17975,7 @@
       "battery_charge": "2200mAh 리튬이온 · USB-C · 16~40시간",
       "waterproof_rating": "방수 아님(제조사)",
       "dimensions_mm": "160×160×32",
-      "notes": "620g, LED 도트 매트릭스, 실시간 유량 표시, 인터랙티브 브루가이드, 소리·음성 알림. Acaia SDK 지원 모델(Pearl 계열). BREW STUDIO 앱은 아카이아 신형 서비스로 감지되나 주석은 Lunar 2021·Pyxis만 명시 — 실기 미검증.",
+      "notes": "620g, LED 도트 매트릭스, 실시간 유량 표시, 인터랙티브 브루가이드, 소리·음성 알림. Acaia SDK 지원 모델(Pearl 계열). POUR ARCHIVE 앱은 아카이아 신형 서비스로 감지되나 주석은 Lunar 2021·Pyxis만 명시 — 실기 미검증.",
       "img_top_slot": "assets/db/scales/acaia-pearl-s-2022_top.png",
       "img_side_slot": "assets/db/scales/acaia-pearl-s-2022_side.png",
       "images": {
@@ -17929,7 +17984,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 acaia 아카이아 펄 s 2022 (acaia pearl model s 2022) pearl model s 2022 (ps003·ps004) ps003 / ps004 클래식 화이트 클래식 블랙 피치 블랙 클래식 화이트, 클래식 블랙, 피치 블랙 ble연동 3000 0.1 (1500g 초과 기본 0.5g / high 모드 전 구간 0.1g) 프로토콜공개 acaia 모던 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · 0x1e4d/0x8841 (acaia open protocol·sdk) 2200mah 리튬이온 · usb-c · 16~40시간 방수 아님(제조사) 160×160×32 620g, led 도트 매트릭스, 실시간 유량 표시, 인터랙티브 브루가이드, 소리·음성 알림. acaia sdk 지원 모델(pearl 계열). brew studio 앱은 아카이아 신형 서비스로 감지되나 주석은 lunar 2021·pyxis만 명시 — 실기 미검증."
+      "search_text": "저울 acaia 아카이아 펄 s 2022 (acaia pearl model s 2022) pearl model s 2022 (ps003·ps004) ps003 / ps004 클래식 화이트 클래식 블랙 피치 블랙 클래식 화이트, 클래식 블랙, 피치 블랙 ble연동 3000 0.1 (1500g 초과 기본 0.5g / high 모드 전 구간 0.1g) 프로토콜공개 acaia 모던 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · 0x1e4d/0x8841 (acaia open protocol·sdk) 2200mah 리튬이온 · usb-c · 16~40시간 방수 아님(제조사) 160×160×32 620g, led 도트 매트릭스, 실시간 유량 표시, 인터랙티브 브루가이드, 소리·음성 알림. acaia sdk 지원 모델(pearl 계열). pour archive 앱은 아카이아 신형 서비스로 감지되나 주석은 lunar 2021·pyxis만 명시 — 실기 미검증."
     },
     {
       "id": "acaia-pyxis",
@@ -17953,7 +18008,7 @@
       "battery_charge": "310mAh 리튬이온 · Micro-USB · 최대 7시간",
       "waterproof_rating": "생활 방수(스플래시 대응, 방수 아님)",
       "dimensions_mm": "65×65×13",
-      "notes": "70g, 최소 0.01g, LED 표시, Bluetooth 4.0. BREW STUDIO index.html은 0x8841/0x1E4D를 '아카이아 신형(Lunar 2021·Pyxis)'으로 판별한다. 2025년 Pyxis Black(APS001, 0.001g·BLE 5.4·USB-C)은 별도 행.",
+      "notes": "70g, 최소 0.01g, LED 표시, Bluetooth 4.0. POUR ARCHIVE index.html은 0x8841/0x1E4D를 '아카이아 신형(Lunar 2021·Pyxis)'으로 판별한다. 2025년 Pyxis Black(APS001, 0.001g·BLE 5.4·USB-C)은 별도 행.",
       "img_top_slot": "assets/db/scales/acaia-pyxis_top.png",
       "img_side_slot": "assets/db/scales/acaia-pyxis_side.png",
       "images": {
@@ -17962,7 +18017,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 acaia 아카이아 픽시스 (acaia pyxis) pyxis (0.01g·초소형) ac002 블랙 (리미티드 cinco 실버) ble연동 500 0.01 (0.01 / 0.05) 지원중 acaia 신형 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · notify 0x1e4d · write 0x8841 310mah 리튬이온 · micro-usb · 최대 7시간 생활 방수(스플래시 대응, 방수 아님) 65×65×13 70g, 최소 0.01g, led 표시, bluetooth 4.0. brew studio index.html은 0x8841/0x1e4d를 '아카이아 신형(lunar 2021·pyxis)'으로 판별한다. 2025년 pyxis black(aps001, 0.001g·ble 5.4·usb-c)은 별도 행."
+      "search_text": "저울 acaia 아카이아 픽시스 (acaia pyxis) pyxis (0.01g·초소형) ac002 블랙 (리미티드 cinco 실버) ble연동 500 0.01 (0.01 / 0.05) 지원중 acaia 신형 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · notify 0x1e4d · write 0x8841 310mah 리튬이온 · micro-usb · 최대 7시간 생활 방수(스플래시 대응, 방수 아님) 65×65×13 70g, 최소 0.01g, led 표시, bluetooth 4.0. pour archive index.html은 0x8841/0x1e4d를 '아카이아 신형(lunar 2021·pyxis)'으로 판별한다. 2025년 pyxis black(aps001, 0.001g·ble 5.4·usb-c)은 별도 행."
     },
     {
       "id": "acaia-pyxis-black",
@@ -17986,7 +18041,7 @@
       "battery_charge": "350mAh 리튬이온 · USB-C · 7~8시간",
       "waterproof_rating": "생활 방수(스플래시 대응, 방수 아님)",
       "dimensions_mm": "65×65×13",
-      "notes": "75g, OLED, 최소 0.01g, 0.001g 해상도(±0.002g), Magic Relay(Umbra 연동), Brew History. Acaia Open Protocol·SDK가 Pearl·Lunar·Onyx·Pyxis Black을 공식 지원한다. BREW STUDIO 앱은 신형 서비스로 잡히지만 Pyxis Black 실기 검증 미확인.",
+      "notes": "75g, OLED, 최소 0.01g, 0.001g 해상도(±0.002g), Magic Relay(Umbra 연동), Brew History. Acaia Open Protocol·SDK가 Pearl·Lunar·Onyx·Pyxis Black을 공식 지원한다. POUR ARCHIVE 앱은 신형 서비스로 잡히지만 Pyxis Black 실기 검증 미확인.",
       "img_top_slot": "assets/db/scales/acaia-pyxis-black_top.png",
       "img_side_slot": "assets/db/scales/acaia-pyxis-black_side.png",
       "images": {
@@ -17995,7 +18050,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 acaia 아카이아 픽시스 블랙 (acaia pyxis black) pyxis black (0.001g·2025) aps001 블랙 ble연동 500 0.001 (0.01 / 0.05 / 0.001) 프로토콜공개 acaia 모던 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · 0x1e4d/0x8841 · ble 5.4 (acaia open protocol·sdk 공식 지원) 350mah 리튬이온 · usb-c · 7~8시간 생활 방수(스플래시 대응, 방수 아님) 65×65×13 75g, oled, 최소 0.01g, 0.001g 해상도(±0.002g), magic relay(umbra 연동), brew history. acaia open protocol·sdk가 pearl·lunar·onyx·pyxis black을 공식 지원한다. brew studio 앱은 신형 서비스로 잡히지만 pyxis black 실기 검증 미확인."
+      "search_text": "저울 acaia 아카이아 픽시스 블랙 (acaia pyxis black) pyxis black (0.001g·2025) aps001 블랙 ble연동 500 0.001 (0.01 / 0.05 / 0.001) 프로토콜공개 acaia 모던 ef dd 프레임 · 서비스 49535343-fe7d-4ae5-8fa9-9fafd205e455 · 0x1e4d/0x8841 · ble 5.4 (acaia open protocol·sdk 공식 지원) 350mah 리튬이온 · usb-c · 7~8시간 생활 방수(스플래시 대응, 방수 아님) 65×65×13 75g, oled, 최소 0.01g, 0.001g 해상도(±0.002g), magic relay(umbra 연동), brew history. acaia open protocol·sdk가 pearl·lunar·onyx·pyxis black을 공식 지원한다. pour archive 앱은 신형 서비스로 잡히지만 pyxis black 실기 검증 미확인."
     },
     {
       "id": "acaia-orion",
@@ -18016,7 +18071,7 @@
       "max_weight_g": "3000",
       "resolution_g": "0.1",
       "ble_support": "미지원",
-      "ble_protocol": "Acaia BLE 5.0 (Acaia 앱·도징 전용 — BREW STUDIO 미구현)",
+      "ble_protocol": "Acaia BLE 5.0 (Acaia 앱·도징 전용 — POUR ARCHIVE 미구현)",
       "battery_charge": "2600mAh(7.4V·48시간 표기 모델) / 2200mAh(3.7V·12시간 표기 모델) — 모델·매뉴얼 판본별 상이 · 전용 어댑터·USB-C",
       "waterproof_rating": "미확인",
       "dimensions_mm": "202×332×377",
@@ -18029,7 +18084,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 acaia 아카이아 오리온 빈 도저 (acaia orion bean doser) orion (도징기·빈 그라인더) ao103 / ao104 (2026 매뉴얼) · aon103 / aon104 / aon105 (2025 매뉴얼·제품 페이지) 스페이스 그레이 매트 화이트 (브로슈어 cool white 표기) 스페이스 그레이, 매트 화이트 (브로슈어 cool white 표기) ble연동 3000 0.1 미지원 acaia ble 5.0 (acaia 앱·도징 전용 — brew studio 미구현) 2600mah(7.4v·48시간 표기 모델) / 2200mah(3.7v·12시간 표기 모델) — 모델·매뉴얼 판본별 상이 · 전용 어댑터·usb-c 미확인 202×332×377 도징(빈 계량) 전용 기기로 푸어오버·에스프레소용 저울이 아니다. 3070g, 도징 5~3000g(오차 1~2알·약 ±0.5g), 225g 12초, 저울 모드(3000g) 겸용. bluetooth 5.0은 아카이아 앱용이며 acaia open protocol·sdk 지원 목록(pearl·lunar·onyx·pyxis black)에 없다."
+      "search_text": "저울 acaia 아카이아 오리온 빈 도저 (acaia orion bean doser) orion (도징기·빈 그라인더) ao103 / ao104 (2026 매뉴얼) · aon103 / aon104 / aon105 (2025 매뉴얼·제품 페이지) 스페이스 그레이 매트 화이트 (브로슈어 cool white 표기) 스페이스 그레이, 매트 화이트 (브로슈어 cool white 표기) ble연동 3000 0.1 미지원 acaia ble 5.0 (acaia 앱·도징 전용 — pour archive 미구현) 2600mah(7.4v·48시간 표기 모델) / 2200mah(3.7v·12시간 표기 모델) — 모델·매뉴얼 판본별 상이 · 전용 어댑터·usb-c 미확인 202×332×377 도징(빈 계량) 전용 기기로 푸어오버·에스프레소용 저울이 아니다. 3070g, 도징 5~3000g(오차 1~2알·약 ±0.5g), 225g 12초, 저울 모드(3000g) 겸용. bluetooth 5.0은 아카이아 앱용이며 acaia open protocol·sdk 지원 목록(pearl·lunar·onyx·pyxis black)에 없다."
     },
     {
       "id": "difluid-microbalance",
@@ -18053,7 +18108,7 @@
       "battery_charge": "1000mAh · USB-C 5V 0.5A",
       "waterproof_rating": "미확인 (열차단 실리콘 매트 동봉)",
       "dimensions_mm": "135×135×26.5",
-      "notes": "440g, 최소 0.2g, 무게·타이머·실시간 유량 LED 표시, 자동 타이머. Bluetooth로 CoffeeOS(구 DiFluid Café) 앱 연동, DiFluid R2 Extract 굴절계와 추출 수율 연동. BREW STUDIO index.html의 difluid 파서(0xAA01, DF DF 프레임)와 대응.",
+      "notes": "440g, 최소 0.2g, 무게·타이머·실시간 유량 LED 표시, 자동 타이머. Bluetooth로 CoffeeOS(구 DiFluid Café) 앱 연동, DiFluid R2 Extract 굴절계와 추출 수율 연동. POUR ARCHIVE index.html의 difluid 파서(0xAA01, DF DF 프레임)와 대응.",
       "img_top_slot": "assets/db/scales/difluid-microbalance_top.png",
       "img_side_slot": "assets/db/scales/difluid-microbalance_side.png",
       "images": {
@@ -18062,7 +18117,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 difluid 디플루이드 마이크로밸런스 (difluid microbalance) microbalance (화이트·표준) dft-s101 화이트 ble연동 2000 0.1 (0~1000g) / 1 (1000~2000g) 지원중 difluid ble (df df 프레임·체크섬) · 서비스 0x00ee · 0xaa01 1000mah · usb-c 5v 0.5a 미확인 (열차단 실리콘 매트 동봉) 135×135×26.5 440g, 최소 0.2g, 무게·타이머·실시간 유량 led 표시, 자동 타이머. bluetooth로 coffeeos(구 difluid café) 앱 연동, difluid r2 extract 굴절계와 추출 수율 연동. brew studio index.html의 difluid 파서(0xaa01, df df 프레임)와 대응."
+      "search_text": "저울 difluid 디플루이드 마이크로밸런스 (difluid microbalance) microbalance (화이트·표준) dft-s101 화이트 ble연동 2000 0.1 (0~1000g) / 1 (1000~2000g) 지원중 difluid ble (df df 프레임·체크섬) · 서비스 0x00ee · 0xaa01 1000mah · usb-c 5v 0.5a 미확인 (열차단 실리콘 매트 동봉) 135×135×26.5 440g, 최소 0.2g, 무게·타이머·실시간 유량 led 표시, 자동 타이머. bluetooth로 coffeeos(구 difluid café) 앱 연동, difluid r2 extract 굴절계와 추출 수율 연동. pour archive index.html의 difluid 파서(0xaa01, df df 프레임)와 대응."
     },
     {
       "id": "difluid-microbalance-ti",
@@ -18086,7 +18141,7 @@
       "battery_charge": "2500mAh · USB-C 5V 1.2A · 약 25시간",
       "waterproof_rating": "미확인 (열차단 실리콘 매트 동봉)",
       "dimensions_mm": "135×135×26.5",
-      "notes": "440g, 최소 0.2g, 진동 필터링(Ti 알고리즘)으로 에스프레소 머신·그라인더 진동 환경에서 안정 표시. Bluetooth 5.0으로 CoffeeOS 앱 연동·OTA 업데이트. BREW STUDIO difluid 파서 대응.",
+      "notes": "440g, 최소 0.2g, 진동 필터링(Ti 알고리즘)으로 에스프레소 머신·그라인더 진동 환경에서 안정 표시. Bluetooth 5.0으로 CoffeeOS 앱 연동·OTA 업데이트. POUR ARCHIVE difluid 파서 대응.",
       "img_top_slot": "assets/db/scales/difluid-microbalance-ti_top.png",
       "img_side_slot": "assets/db/scales/difluid-microbalance-ti_side.png",
       "images": {
@@ -18095,7 +18150,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 difluid 디플루이드 마이크로밸런스 ti (difluid microbalance ti) microbalance ti (블랙·티타늄 마감·대용량) dft-s102 블랙(티타늄 마감) ble연동 3000 0.1 (0~1000g) / 1 (1000~3000g) 지원중 difluid ble (df df 프레임·체크섬) · 서비스 0x00ee · 0xaa01 2500mah · usb-c 5v 1.2a · 약 25시간 미확인 (열차단 실리콘 매트 동봉) 135×135×26.5 440g, 최소 0.2g, 진동 필터링(ti 알고리즘)으로 에스프레소 머신·그라인더 진동 환경에서 안정 표시. bluetooth 5.0으로 coffeeos 앱 연동·ota 업데이트. brew studio difluid 파서 대응."
+      "search_text": "저울 difluid 디플루이드 마이크로밸런스 ti (difluid microbalance ti) microbalance ti (블랙·티타늄 마감·대용량) dft-s102 블랙(티타늄 마감) ble연동 3000 0.1 (0~1000g) / 1 (1000~3000g) 지원중 difluid ble (df df 프레임·체크섬) · 서비스 0x00ee · 0xaa01 2500mah · usb-c 5v 1.2a · 약 25시간 미확인 (열차단 실리콘 매트 동봉) 135×135×26.5 440g, 최소 0.2g, 진동 필터링(ti 알고리즘)으로 에스프레소 머신·그라인더 진동 환경에서 안정 표시. bluetooth 5.0으로 coffeeos 앱 연동·ota 업데이트. pour archive difluid 파서 대응."
     },
     {
       "id": "felicita-arc",
@@ -18119,7 +18174,7 @@
       "battery_charge": "리튬이온 내장 · USB-C(초기 Micro-USB) · 최대 20시간",
       "waterproof_rating": "IPX5",
       "dimensions_mm": "105×135×15.5",
-      "notes": "알루미늄 바디, 자동 영점·자동 타이머, 5가지 모드, 스마트 자동 꺼짐, Felicita Coffee 앱(iOS/Android). BREW STUDIO index.html의 felicita 파서(0xFFE0/0xFFE1, 01 02 ASCII 18바이트)와 대응. 무게 표기는 유통별 상이(255g·270g·650g).",
+      "notes": "알루미늄 바디, 자동 영점·자동 타이머, 5가지 모드, 스마트 자동 꺼짐, Felicita Coffee 앱(iOS/Android). POUR ARCHIVE index.html의 felicita 파서(0xFFE0/0xFFE1, 01 02 ASCII 18바이트)와 대응. 무게 표기는 유통별 상이(255g·270g·650g).",
       "img_top_slot": "assets/db/scales/felicita-arc_top.png",
       "img_side_slot": "assets/db/scales/felicita-arc_side.png",
       "images": {
@@ -18128,7 +18183,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 felicita 펠리시타 아크 (felicita arc) arc (에스프레소용 알루미늄 바디) arc (품번 미확인) 블랙 ble연동 2000 0.1 지원중 felicita ble (ascii 18b, 01 02 프레임) · 서비스 0xffe0 · 0xffe1(읽기·쓰기) 리튬이온 내장 · usb-c(초기 micro-usb) · 최대 20시간 ipx5 105×135×15.5 알루미늄 바디, 자동 영점·자동 타이머, 5가지 모드, 스마트 자동 꺼짐, felicita coffee 앱(ios/android). brew studio index.html의 felicita 파서(0xffe0/0xffe1, 01 02 ascii 18바이트)와 대응. 무게 표기는 유통별 상이(255g·270g·650g)."
+      "search_text": "저울 felicita 펠리시타 아크 (felicita arc) arc (에스프레소용 알루미늄 바디) arc (품번 미확인) 블랙 ble연동 2000 0.1 지원중 felicita ble (ascii 18b, 01 02 프레임) · 서비스 0xffe0 · 0xffe1(읽기·쓰기) 리튬이온 내장 · usb-c(초기 micro-usb) · 최대 20시간 ipx5 105×135×15.5 알루미늄 바디, 자동 영점·자동 타이머, 5가지 모드, 스마트 자동 꺼짐, felicita coffee 앱(ios/android). pour archive index.html의 felicita 파서(0xffe0/0xffe1, 01 02 ascii 18바이트)와 대응. 무게 표기는 유통별 상이(255g·270g·650g)."
     },
     {
       "id": "felicita-parallel",
@@ -18153,7 +18208,7 @@
       "battery_charge": "리튬이온 내장 · USB(Micro-USB) · 최대 20시간",
       "waterproof_rating": "생활 방수(등급 미확인)",
       "dimensions_mm": "160×212×35",
-      "notes": "약 560g, ABS·강화유리, 대형 LED에 무게·시간 동시 표시, 자동 영점·자동 시작/정지 타이머, 유량 표시(Felicita 앱). 오픈소스 펠리시타 드라이버가 Arc·Parallel·Incline을 함께 지원하지만 BREW STUDIO index.html 주석은 '펠리시타 아크'만 명시 — 실기 미검증.",
+      "notes": "약 560g, ABS·강화유리, 대형 LED에 무게·시간 동시 표시, 자동 영점·자동 시작/정지 타이머, 유량 표시(Felicita 앱). 오픈소스 펠리시타 드라이버가 Arc·Parallel·Incline을 함께 지원하지만 POUR ARCHIVE index.html 주석은 '펠리시타 아크'만 명시 — 실기 미검증.",
       "img_top_slot": "assets/db/scales/felicita-parallel_top.png",
       "img_side_slot": "assets/db/scales/felicita-parallel_side.png",
       "images": {
@@ -18162,7 +18217,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 felicita 펠리시타 패러럴 (felicita parallel) parallel (푸어오버·에스프레소 겸용 대형) parallel (품번 미확인) 블랙 화이트 블랙, 화이트 ble연동 2000 0.1 프로토콜공개 felicita ble (ascii 18b, 01 02 프레임) · 서비스 0xffe0 · 0xffe1 — arc와 같은 펠리시타 계열 리튬이온 내장 · usb(micro-usb) · 최대 20시간 생활 방수(등급 미확인) 160×212×35 약 560g, abs·강화유리, 대형 led에 무게·시간 동시 표시, 자동 영점·자동 시작/정지 타이머, 유량 표시(felicita 앱). 오픈소스 펠리시타 드라이버가 arc·parallel·incline을 함께 지원하지만 brew studio index.html 주석은 '펠리시타 아크'만 명시 — 실기 미검증."
+      "search_text": "저울 felicita 펠리시타 패러럴 (felicita parallel) parallel (푸어오버·에스프레소 겸용 대형) parallel (품번 미확인) 블랙 화이트 블랙, 화이트 ble연동 2000 0.1 프로토콜공개 felicita ble (ascii 18b, 01 02 프레임) · 서비스 0xffe0 · 0xffe1 — arc와 같은 펠리시타 계열 리튬이온 내장 · usb(micro-usb) · 최대 20시간 생활 방수(등급 미확인) 160×212×35 약 560g, abs·강화유리, 대형 led에 무게·시간 동시 표시, 자동 영점·자동 시작/정지 타이머, 유량 표시(felicita 앱). 오픈소스 펠리시타 드라이버가 arc·parallel·incline을 함께 지원하지만 pour archive index.html 주석은 '펠리시타 아크'만 명시 — 실기 미검증."
     },
     {
       "id": "felicita-incline",
@@ -18186,7 +18241,7 @@
       "battery_charge": "리튬이온 내장 · USB(Micro-USB)",
       "waterproof_rating": "생활 방수(등급 미확인)",
       "dimensions_mm": "130×160×26",
-      "notes": "약 295g, LCD 무게·시간 동시 표시, 자동 영점·자동 타이머, 유량 표시 앱. 오픈소스 펠리시타 드라이버가 Arc·Parallel·Incline을 지원하지만 BREW STUDIO index.html 주석은 아크만 명시 — 실기 미검증.",
+      "notes": "약 295g, LCD 무게·시간 동시 표시, 자동 영점·자동 타이머, 유량 표시 앱. 오픈소스 펠리시타 드라이버가 Arc·Parallel·Incline을 지원하지만 POUR ARCHIVE index.html 주석은 아크만 명시 — 실기 미검증.",
       "img_top_slot": "assets/db/scales/felicita-incline_top.png",
       "img_side_slot": "assets/db/scales/felicita-incline_side.png",
       "images": {
@@ -18195,7 +18250,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 felicita 펠리시타 인클라인 (felicita incline) incline (컴팩트 겸용) s30(유통 표기) / incline (제조사 품번 미확인) 블랙 ble연동 2000 0.1 프로토콜공개 felicita ble (ascii 18b, 01 02 프레임) · 서비스 0xffe0 · 0xffe1 — arc와 같은 펠리시타 계열 리튬이온 내장 · usb(micro-usb) 생활 방수(등급 미확인) 130×160×26 약 295g, lcd 무게·시간 동시 표시, 자동 영점·자동 타이머, 유량 표시 앱. 오픈소스 펠리시타 드라이버가 arc·parallel·incline을 지원하지만 brew studio index.html 주석은 아크만 명시 — 실기 미검증."
+      "search_text": "저울 felicita 펠리시타 인클라인 (felicita incline) incline (컴팩트 겸용) s30(유통 표기) / incline (제조사 품번 미확인) 블랙 ble연동 2000 0.1 프로토콜공개 felicita ble (ascii 18b, 01 02 프레임) · 서비스 0xffe0 · 0xffe1 — arc와 같은 펠리시타 계열 리튬이온 내장 · usb(micro-usb) 생활 방수(등급 미확인) 130×160×26 약 295g, lcd 무게·시간 동시 표시, 자동 영점·자동 타이머, 유량 표시 앱. 오픈소스 펠리시타 드라이버가 arc·parallel·incline을 지원하지만 pour archive index.html 주석은 아크만 명시 — 실기 미검증."
     },
     {
       "id": "decent-half-decent-scale",
@@ -18219,7 +18274,7 @@
       "battery_charge": "내장 리튬이온(용량 미확인) · USB-C·자석 충전 케이블 · 수면 시 최대 1주 · USB 전원 상시 사용 가능",
       "waterproof_rating": "IP 등급 없음(생활 스플래시 대응·방수 아님)",
       "dimensions_mm": "158×103×14",
-      "notes": "오픈소스 하드웨어·펌웨어(ESP32, decentespresso/openscale), BLE·USB·Wi-Fi, 0.1g, 50g 캘리브레이션 웨이트 동봉, 최대 2000g. v1.1은 외장·마그네틱 충전·보드 개선·주변 온도 센서 추가. BREW STUDIO index.html의 decent 파서(0xFFF4/0x36F5, 03 CE 프레임)와 대응 — '디센트·하프 디센트'로 표기.",
+      "notes": "오픈소스 하드웨어·펌웨어(ESP32, decentespresso/openscale), BLE·USB·Wi-Fi, 0.1g, 50g 캘리브레이션 웨이트 동봉, 최대 2000g. v1.1은 외장·마그네틱 충전·보드 개선·주변 온도 센서 추가. POUR ARCHIVE index.html의 decent 파서(0xFFF4/0x36F5, 03 CE 프레임)와 대응 — '디센트·하프 디센트'로 표기.",
       "img_top_slot": "assets/db/scales/decent-half-decent-scale_top.png",
       "img_side_slot": "assets/db/scales/decent-half-decent-scale_side.png",
       "images": {
@@ -18228,7 +18283,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 decent 디센트 하프 디센트 스케일 (half decent scale, hds) hds v1.1 (현행) / v1.0 half decent scale (hds) v1.1 블랙(브러시드) ble연동 2000 0.1 지원중 decent ble (03 ce 7/10b 프레임·xor) · 서비스 0xfff0 · notify 0xfff4 · write 0x36f5 내장 리튬이온(용량 미확인) · usb-c·자석 충전 케이블 · 수면 시 최대 1주 · usb 전원 상시 사용 가능 ip 등급 없음(생활 스플래시 대응·방수 아님) 158×103×14 오픈소스 하드웨어·펌웨어(esp32, decentespresso/openscale), ble·usb·wi-fi, 0.1g, 50g 캘리브레이션 웨이트 동봉, 최대 2000g. v1.1은 외장·마그네틱 충전·보드 개선·주변 온도 센서 추가. brew studio index.html의 decent 파서(0xfff4/0x36f5, 03 ce 프레임)와 대응 — '디센트·하프 디센트'로 표기."
+      "search_text": "저울 decent 디센트 하프 디센트 스케일 (half decent scale, hds) hds v1.1 (현행) / v1.0 half decent scale (hds) v1.1 블랙(브러시드) ble연동 2000 0.1 지원중 decent ble (03 ce 7/10b 프레임·xor) · 서비스 0xfff0 · notify 0xfff4 · write 0x36f5 내장 리튬이온(용량 미확인) · usb-c·자석 충전 케이블 · 수면 시 최대 1주 · usb 전원 상시 사용 가능 ip 등급 없음(생활 스플래시 대응·방수 아님) 158×103×14 오픈소스 하드웨어·펌웨어(esp32, decentespresso/openscale), ble·usb·wi-fi, 0.1g, 50g 캘리브레이션 웨이트 동봉, 최대 2000g. v1.1은 외장·마그네틱 충전·보드 개선·주변 온도 센서 추가. pour archive index.html의 decent 파서(0xfff4/0x36f5, 03 ce 프레임)와 대응 — '디센트·하프 디센트'로 표기."
     },
     {
       "id": "varia-aku",
@@ -18251,7 +18306,7 @@
       "max_weight_g": "3100",
       "resolution_g": "0.1",
       "ble_support": "프로토콜공개",
-      "ble_protocol": "Varia BLE (FA cmd 01 01 XOR) · 서비스 0xFFF0 · notify 0xFFF1 · write 0xFFF2 — 타임모어와 UUID가 같아 BREW STUDIO 앱은 timemore로 오인(프레임 불일치로 미지원)",
+      "ble_protocol": "Varia BLE (FA cmd 01 01 XOR) · 서비스 0xFFF0 · notify 0xFFF1 · write 0xFFF2 — 타임모어와 UUID가 같아 POUR ARCHIVE 앱은 timemore로 오인(프레임 불일치로 미지원)",
       "battery_charge": "1200mAh 리튬폴리머 · USB-C · 2시간 완충 · 300회 이상 추출",
       "waterproof_rating": "IPX5",
       "dimensions_mm": "120×110×19",
@@ -18264,7 +18319,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 varia 바리아 아쿠 (varia aku) aku (기본·3.1kg) aku (품번 미확인) 블랙 화이트 실버 크림슨 블랙, 화이트, 실버, 크림슨 ble연동 3100 0.1 프로토콜공개 varia ble (fa cmd 01 01 xor) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 — 타임모어와 uuid가 같아 brew studio 앱은 timemore로 오인(프레임 불일치로 미지원) 1200mah 리튬폴리머 · usb-c · 2시간 완충 · 300회 이상 추출 ipx5 120×110×19 0.3~3100g, 0.1g, 9자리 숨김 led, 알루미늄합금(pfa)·실리콘 패드, 자동 영점·자동 타이머 4모드, 자동 꺼짐 5~60분 조절. bluetooth는 펌웨어 업데이트·beanconqueror·pressensor 연동용. varia ble 프로토콜은 커뮤니티 역공학 문서와 beanconqueror 지원(varia aku pro·micro·mini)이 있으나 제조사 공식 문서 아님."
+      "search_text": "저울 varia 바리아 아쿠 (varia aku) aku (기본·3.1kg) aku (품번 미확인) 블랙 화이트 실버 크림슨 블랙, 화이트, 실버, 크림슨 ble연동 3100 0.1 프로토콜공개 varia ble (fa cmd 01 01 xor) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 — 타임모어와 uuid가 같아 pour archive 앱은 timemore로 오인(프레임 불일치로 미지원) 1200mah 리튬폴리머 · usb-c · 2시간 완충 · 300회 이상 추출 ipx5 120×110×19 0.3~3100g, 0.1g, 9자리 숨김 led, 알루미늄합금(pfa)·실리콘 패드, 자동 영점·자동 타이머 4모드, 자동 꺼짐 5~60분 조절. bluetooth는 펌웨어 업데이트·beanconqueror·pressensor 연동용. varia ble 프로토콜은 커뮤니티 역공학 문서와 beanconqueror 지원(varia aku pro·micro·mini)이 있으나 제조사 공식 문서 아님."
     },
     {
       "id": "varia-aku-mini",
@@ -18290,7 +18345,7 @@
       "battery_charge": "480mAh 리튬폴리머 · USB-C · 약 10시간 · 충전 약 2시간",
       "waterproof_rating": "IPX6",
       "dimensions_mm": "100×80×13",
-      "notes": "165g, 0.01~500g, 32비트 OLED, 실시간 유량·수동/자동 모드, AKU Spro 에스프레소 모드(도징 0.05g 단위), CNC 가공, 케이스·100g 추 동봉. Bluetooth로 펌웨어 업데이트·Beanconqueror·Pressensor 연동. BREW STUDIO 앱은 미지원.",
+      "notes": "165g, 0.01~500g, 32비트 OLED, 실시간 유량·수동/자동 모드, AKU Spro 에스프레소 모드(도징 0.05g 단위), CNC 가공, 케이스·100g 추 동봉. Bluetooth로 펌웨어 업데이트·Beanconqueror·Pressensor 연동. POUR ARCHIVE 앱은 미지원.",
       "img_top_slot": "assets/db/scales/varia-aku-mini_top.png",
       "img_side_slot": "assets/db/scales/varia-aku-mini_side.png",
       "images": {
@@ -18299,7 +18354,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 varia 바리아 아쿠 미니 (varia aku mini) aku mini (0.01g·초소형) aku mini (품번 미확인) 블랙 화이트 실버 블랙, 화이트, 실버 ble연동 500 0.01 프로토콜공개 varia ble (fa cmd 01 01 xor) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 — 타임모어와 uuid 충돌 480mah 리튬폴리머 · usb-c · 약 10시간 · 충전 약 2시간 ipx6 100×80×13 165g, 0.01~500g, 32비트 oled, 실시간 유량·수동/자동 모드, aku spro 에스프레소 모드(도징 0.05g 단위), cnc 가공, 케이스·100g 추 동봉. bluetooth로 펌웨어 업데이트·beanconqueror·pressensor 연동. brew studio 앱은 미지원."
+      "search_text": "저울 varia 바리아 아쿠 미니 (varia aku mini) aku mini (0.01g·초소형) aku mini (품번 미확인) 블랙 화이트 실버 블랙, 화이트, 실버 ble연동 500 0.01 프로토콜공개 varia ble (fa cmd 01 01 xor) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 — 타임모어와 uuid 충돌 480mah 리튬폴리머 · usb-c · 약 10시간 · 충전 약 2시간 ipx6 100×80×13 165g, 0.01~500g, 32비트 oled, 실시간 유량·수동/자동 모드, aku spro 에스프레소 모드(도징 0.05g 단위), cnc 가공, 케이스·100g 추 동봉. bluetooth로 펌웨어 업데이트·beanconqueror·pressensor 연동. pour archive 앱은 미지원."
     },
     {
       "id": "varia-aku-pro",
@@ -18326,7 +18381,7 @@
       "battery_charge": "2000mAh 리튬폴리머 · USB-C · 약 10시간 · 충전 약 2시간",
       "waterproof_rating": "IPX6",
       "dimensions_mm": "130×110×18",
-      "notes": "323.5g, 컬러 TFT, AKU Flow(필터·실시간 비율)·AKU Spro(에스프레소) 모드, 유량 측정(펌웨어 V35.44). Bluetooth는 펌웨어 업데이트·Beanconqueror·Pressensor 앱 지원. BREW STUDIO 앱은 미지원.",
+      "notes": "323.5g, 컬러 TFT, AKU Flow(필터·실시간 비율)·AKU Spro(에스프레소) 모드, 유량 측정(펌웨어 V35.44). Bluetooth는 펌웨어 업데이트·Beanconqueror·Pressensor 앱 지원. POUR ARCHIVE 앱은 미지원.",
       "img_top_slot": "assets/db/scales/varia-aku-pro_top.png",
       "img_side_slot": "assets/db/scales/varia-aku-pro_side.png",
       "images": {
@@ -18335,7 +18390,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "저울 varia 바리아 아쿠 프로 (varia aku pro) aku pro (컬러 tft·2kg) aku pro (품번 미확인) 블랙 화이트 실버 크림슨 블랙, 화이트, 실버, 크림슨 ble연동 2000 0.01 (1kg 이하) / 0.05 (1~2kg) 프로토콜공개 varia ble (fa cmd 01 01 xor) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 — 타임모어와 uuid 충돌 2000mah 리튬폴리머 · usb-c · 약 10시간 · 충전 약 2시간 ipx6 130×110×18 323.5g, 컬러 tft, aku flow(필터·실시간 비율)·aku spro(에스프레소) 모드, 유량 측정(펌웨어 v35.44). bluetooth는 펌웨어 업데이트·beanconqueror·pressensor 앱 지원. brew studio 앱은 미지원."
+      "search_text": "저울 varia 바리아 아쿠 프로 (varia aku pro) aku pro (컬러 tft·2kg) aku pro (품번 미확인) 블랙 화이트 실버 크림슨 블랙, 화이트, 실버, 크림슨 ble연동 2000 0.01 (1kg 이하) / 0.05 (1~2kg) 프로토콜공개 varia ble (fa cmd 01 01 xor) · 서비스 0xfff0 · notify 0xfff1 · write 0xfff2 — 타임모어와 uuid 충돌 2000mah 리튬폴리머 · usb-c · 약 10시간 · 충전 약 2시간 ipx6 130×110×18 323.5g, 컬러 tft, aku flow(필터·실시간 비율)·aku spro(에스프레소) 모드, 유량 측정(펌웨어 v35.44). bluetooth는 펌웨어 업데이트·beanconqueror·pressensor 앱 지원. pour archive 앱은 미지원."
     },
     {
       "id": "mavo-lumicurve",
