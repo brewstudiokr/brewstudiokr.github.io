@@ -198,6 +198,16 @@ html[data-layout="mobile"] .home-wrap{max-width:560px}
 
 /* inputs */
 label.field{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
+/* 분쇄도 조절 방식 배지 — 그라인더를 바꾸면 바로 갱신 (2026-12-18 마스터 요청: 글자 옆에 다이얼/클릭, 초록으로 반짝) */
+.grind-adjust{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.02em;color:#04140A;background:var(--green);box-shadow:0 0 9px rgba(34,197,94,.55);animation:grindAdjustGlow 1.8s ease-in-out infinite;vertical-align:middle}
+.grind-adjust[hidden]{display:none}
+.grind-adjust.unknown{background:transparent;color:var(--dim);border:1px solid var(--line);box-shadow:none;animation:none}
+@keyframes grindAdjustGlow{0%,100%{opacity:1;box-shadow:0 0 7px rgba(34,197,94,.45)}50%{opacity:.62;box-shadow:0 0 16px rgba(57,255,20,.85)}}
+@media (prefers-reduced-motion: reduce){.grind-adjust{animation:none}}
+.grind-hint{font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.grind-hint:empty{display:none}
+.grind-hint b{color:var(--green);font-weight:800}
+.grind-hint .gu{color:var(--text);font-weight:700}
 .input,select.input,textarea.input{
   width:100%;min-height:42px;padding:9px 11px;
   background:var(--surface2);border:1px solid var(--line);border-radius:11px;
@@ -1039,6 +1049,10 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rb-lib .rb-kind.lib{color:var(--amber);background:var(--amber-soft);border-color:rgba(245,158,11,.32)}
 .rb-lib .rb-kind.std{color:var(--teal);background:var(--cyan-soft);border-color:rgba(45,212,191,.25)}
 .rb-lib .rb-badge.src{color:var(--muted);border-color:var(--line);background:var(--surface3)}
+/* 침출·하이브리드 배지 — 검증 DB(db/immersion_recipes.json)의 밸브 구조를 카드에서 한눈에 */
+.rb-lib .rb-badge.imstyle{color:#86EFAC;border-color:rgba(34,197,94,.42);background:rgba(34,197,94,.13)}
+.rb-lib .rb-badge.imstyle.hybrid{color:#FCD34D;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.15)}
+.rb-lib .rb-badge.imstyle.steep{color:var(--teal);border-color:rgba(45,212,191,.35);background:var(--cyan-soft)}
 .rb-memo{font-size:11px;color:var(--dim);line-height:1.45;margin-top:6px;padding-left:7px;border-left:2px solid var(--line)}
 .rb-lib .rb-actions .btn{min-height:32px}
 .rsummary-err{color:#F87171;font-weight:700}
@@ -2198,8 +2212,9 @@ body.expert-dash #expertDash{display:flex}
       </div>
       <div class="grid3 r-grind-grid">
         <div>
-          <label class="field">분쇄도</label>
+          <label class="field">분쇄도<span class="grind-adjust" id="rGrindAdjust" hidden></span></label>
           <input class="input" id="rGrind" placeholder="1.8 (54클릭)">
+          <div class="grind-hint" id="rGrindHint"></div>
         </div>
         <div>
           <label class="field">분쇄도 μm (선택)</label>
@@ -2651,6 +2666,10 @@ body.expert-dash #expertDash{display:flex}
           <button class="btn ble small" id="btnBle" type="button">📡 저울 연결</button>
           <button class="btn small" id="btnTare" type="button">0점 (Tare)</button>
           <button class="btn small ghost" id="btnDebug" type="button">패킷 보기</button>
+        </div>
+        <div class="setting-sub" style="margin-top:6px">저울 연결은 <b>커피 저울 이름만</b> 골라 보여 줍니다(이어폰·TV·밴드 제외). 목록에 내 저울이 없으면 <b>전체 기기에서 찾기</b>를 누르세요.</div>
+        <div class="row wrap" style="gap:6px;margin-top:4px">
+          <button class="btn small ghost" id="btnBleAll" type="button">전체 기기에서 찾기</button>
         </div>
         <div class="notice hidden" id="bleNotice"></div>
         <div class="ios-note" id="iosNote" data-ios="false">
@@ -3137,6 +3156,8 @@ const HANDLING_OPTIONS = [
 function normHandling(h){
   const s = String(h == null ? '' : h).replace(/\s+/g, ' ').trim();
   if (!s) return '';
+  /* 붓지 않고 기다리는 단계 — '대기'가 아래의 '대'(원두까지) 규칙에 먼저 걸리지 않게 맨 앞에서 잡는다 */
+  if (/^(대기|침지|스월)$/.test(s) || /밸브\s*(닫|열)/.test(s) || /주전자\s*냉각/.test(s)) return '대기';
   if (/드로|draw/i.test(s)) return '드로다운';
   if (/뜸|블룸|bloom/i.test(s)) return '뜸들이기';
   if (/센터|center|centre/i.test(s)) return '센터 푸어';
@@ -3629,6 +3650,33 @@ const BLE_SERVICES = [
   '00005533-0000-1000-8000-00805f9b34fb'  // 기타 커스텀 저울
 ];
 
+/* 지원 저울 '이름 앞부분' — 기기 선택창에 커피 저울만 뜨게 하는 filters(#12315 · #12326).
+   Web Bluetooth 의 namePrefix 는 이름의 앞부분 일치라, 제품군 이름(영문)을 넣는다.
+   이어폰·TV·밴드가 이름에 이 문자열로 시작할 일은 없어 목록에서 걸러진다. */
+const BLE_NAME_PREFIXES = [
+  'Timemore', 'TIMEMORE', 'Black Mirror', 'Bookoo', 'BOOKOO', 'Decent', 'Felicita', 'FELICITA',
+  'ACAIA', 'Acaia', 'LUNAR', 'PEARL', 'PYXIS', 'CINCO', 'DiFluid', 'Microbalance', 'Varia', 'AKU',
+  'Skale', 'Eclair', 'Hiroia', 'Jimmy', 'Mischief', 'SearchPean', 'Tiny', 'MHW', 'Bomber', 'CERA', 'IKAPE'
+];
+/* filters 에 넣는 '커피 저울 전용' BLE 서비스 — BLE_SERVICES 에서 범용 서비스
+   (0x181D 체중계 · 0x180F 배터리 · 0x180A 기기정보)는 뺀다. 그 셋은 이어폰·TV·체중계도 광고한다. */
+const BLE_FILTER_SERVICES = [
+  '0000fff0-0000-1000-8000-00805f9b34fb', // 타임모어 0xFFF1/0xFFF2 · 디센트 0xFFF4/0x36F5
+  '00000ffe-0000-1000-8000-00805f9b34fb', // 부쿠 테미스 Mini·Ultra
+  '0000ffe0-0000-1000-8000-00805f9b34fb', // 펠리시타 아크
+  '00001820-0000-1000-8000-00805f9b34fb', // 아카이아 구형 (Pearl <2.0 · Lunar pre-2021)
+  '49535343-fe7d-4ae5-8fa9-9fafd205e455', // 아카이아 신형 (Lunar 2021 · Pyxis)
+  '000000ee-0000-1000-8000-00805f9b34fb', // 디플루이드 마이크로밸런스 · Ti
+  '00005533-0000-1000-8000-00805f9b34fb'  // 기타 커스텀 저울
+];
+/* 기기 선택창 filters — 이름 접두어 + (이름 없이 서비스만 광고하는 저울용) 서비스 항목.
+   항목 하나에 namePrefix 와 services 를 같이 쓰면 둘 다 맞아야 하므로 따로 둔다. */
+function bleScaleFilters(){
+  const out = BLE_NAME_PREFIXES.map(function(p){ return { namePrefix: p }; });
+  BLE_FILTER_SERVICES.forEach(function(s){ out.push({ services: [s] }); });
+  return out;
+}
+
 const BLE_IGNORE_CHARS = { '2a19':1, '2a24':1, '2a25':1, '2a26':1, '2a27':1, '2a28':1, '2a29':1, '2a9e':1 };
 
 const BLE = {
@@ -4019,7 +4067,10 @@ function gattConnectWithRetry(device){
   });
 }
 
-async function connectScale(){
+/* opts.allDevices = true 면 이름 필터 없이 주변 기기를 모두 보여 준다(목록에 없는 저울용 폴백).
+   기본은 커피 저울 이름·서비스만 골라 보여 주어 이어폰·TV 같은 다른 블루투스가 섞이지 않는다. */
+async function connectScale(opts){
+  opts = opts || {};
   if (BLE.connected || BLE.connecting) return;
   const sup = bleSupport();
   if (!sup.ok){
@@ -4030,10 +4081,10 @@ async function connectScale(){
   BLE.lastError = '';
   updateConnUI();
   try {
-    const device = await navigator.bluetooth.requestDevice({
-      acceptAllDevices: true,
-      optionalServices: BLE_SERVICES
-    });
+    const requestOptions = opts.allDevices
+      ? { acceptAllDevices: true, optionalServices: BLE_SERVICES }
+      : { filters: bleScaleFilters(), optionalServices: BLE_SERVICES };
+    const device = await navigator.bluetooth.requestDevice(requestOptions);
     BLE.device = device;
     BLE.name = device.name || '(이름 없음)';
     device.addEventListener('gattserverdisconnected', onScaleDisconnected);
@@ -4124,10 +4175,12 @@ async function connectScale(){
     BLE.connecting = false;
     BLE.connected = false;
     BLE.lastError = (e && e.name) ? e.name : 'error';
-    const msg = (e && e.name === 'NotFoundError') ? '저울 선택이 취소되었습니다'
+    const msg = (e && e.name === 'NotFoundError')
+      ? (opts.allDevices ? '저울 선택이 취소되었습니다' : '목록에 내 저울이 없거나 선택이 취소되었습니다 — [전체 기기에서 찾기]로 다시 시도해 보세요')
       : (e && e.name === 'SecurityError') ? '블루투스 권한이 거부되었습니다'
       : '연결 실패: ' + ((e && e.message) || e);
     toast(msg);
+    if (e && e.name === 'NotFoundError' && !opts.allDevices) showBleFilterHelp();
     updateConnUI();
   }
 }
@@ -4249,8 +4302,21 @@ function showBleHelp(reason){
     (reason ? '<div style="color:#7B756D;font-size:11px;margin-top:6px">진단: ' + reason + '</div>' : '');
   box.classList.remove('hidden');
 }
+/* 이름 필터로 저울을 못 찾았을 때 — 설정의 '전체 기기에서 찾기' 폴백을 안내한다 */
+function showBleFilterHelp(){
+  const box = $('#bleNotice');
+  if (!box) return;
+  box.innerHTML =
+    '<b>커피 저울 목록에서 내 저울을 찾지 못했습니다.</b><br>' +
+    '지원 이름(타임모어 · 부쿠 · 디센트 · 펠리시타 · 아카이아 · 디플루이드 등)에 없는 모델이면, 설정의 <b>전체 기기에서 찾기</b>로 주변 기기를 모두 띄워 고르세요.' +
+    '<ol>' +
+      '<li>저울을 켜고 <b>페어링 모드</b>(버튼 길게누름)로 둡니다.</li>' +
+      '<li>저울이 다른 기기(휴대폰 설정·다른 앱)에 이미 붙어 있으면 꺼 두세요.</li>' +
+      '<li>계속 안 보이면 <b>전체 기기에서 찾기</b>를 누릅니다.</li>' +
+    '</ol>';
+  box.classList.remove('hidden');
+}
 </script>
-
 <script>
 /* =====================================================================
    BREW STUDIO — 4. 앱 상태 · 화면 전환 · 브루잉 엔진 · 노트/기록/장비
@@ -8270,17 +8336,6 @@ const RECIPE_LIBRARY = [
     ]
   },
   {
-    id:'lib-emi-2018', tab:'special', name:'에미 후카호리 (Emi Fukahori) 하이브리드 침출', source:'2018 WBrC 챔피언',
-    dripper:'고트 스토리 GINA', immersionGear:'하리오 스위치 (V60 Switch)', dose:17, water:220, temp:80, grind:'', grindUm:null, totalTime:175,
-    memo:'2018 WBrC — GINA/스위치 침출. 80℃ 50g 침출 → 밸브 열고 95℃ 150g → 80℃ 220g 침출 → 밸브 열고 드로다운(2:55). 17g/220g.',
-    steps:[
-      [0,45,50,'뜸들이기','밸브 닫고 침출 50g',true,80],
-      [45,105,150,'센터 푸어','밸브 열고 센터 푸어 150g',false,95],
-      [105,150,220,'센터 푸어','밸브 닫고 침출 220g',true,80],
-      [150,175,220,'드로다운','밸브 열고 드로다운',false,80]
-    ]
-  },
-  {
     id:'lib-dujianing-2019', tab:'special', name:'두지아닝 (Du Jianing) 오리가미 3단 펄스', source:'2019 WBrC 챔피언',
     dripper:'오리가미 드리퍼 M', dose:16, water:240, temp:94, grind:'', grindUm:null, totalTime:100,
     memo:'2019 WBrC — 오리가미 · 16g/240g · 94℃ · 1:40. 3단 펄스(50 → 150 → 240g).',
@@ -8437,14 +8492,16 @@ function libraryToRecipe(entry){
   (entry.steps || []).forEach(function(s, i){
     const handling = normHandling(s[3]);
     const isDraw = handling === '드로다운';
+    /* '대기' 는 붓지 않고 기다리는 단계(밸브 닫기·침지·스월) — pour 0 · wait 로 두어야 g/s 가 0으로 보인다 */
+    const isWait = handling === '대기' || handling === '주전자 냉각';
     const start = num(s[0], 0), end = num(s[1], start);
     const target = num(s[2], prevTarget);
-    const add = isDraw ? 0 : Math.max(0, round(target - prevTarget, 1));
-    const pourSec = isDraw ? 0 : round(Math.max(0, end - start), 1);
-    const waitSec = isDraw ? round(Math.max(0, end - start), 1) : 0;
+    const add = (isDraw || isWait) ? 0 : Math.max(0, round(target - prevTarget, 1));
+    const pourSec = (isDraw || isWait) ? 0 : round(Math.max(0, end - start), 1);
+    const waitSec = (isDraw || isWait) ? round(Math.max(0, end - start), 1) : 0;
     const flow = (pourSec > 0 && add > 0) ? round(add / pourSec, 1) : 0;
     steps.push({
-      label: s[4] || (isDraw ? '드로다운' : (handling === '뜸들이기' ? '뜸들이기' : handlingShort(handling))),
+      label: s[4] || (isDraw ? '드로다운' : (isWait ? '대기' : (handling === '뜸들이기' ? '뜸들이기' : handlingShort(handling)))),
       handling: handling,
       kettleHeight: defaultKettleHeight(handling, i),
       immersion: !isDraw && !!s[5],
@@ -8468,8 +8525,118 @@ function libraryRecipe(id){
   return LIB_RECIPE_CACHE[id];
 }
 function libraryMeta(entry){
-  return [entry.dripper, entry.dose + 'g → ' + entry.water + 'g', entry.temp + '℃', entry.grind, fmtClock(entry.totalTime)]
-    .filter(Boolean).join(' · ');
+  const parts = [entry.dripper, entry.dose + 'g → ' + entry.water + 'g'];
+  if (entry.temp != null && entry.temp !== '') parts.push(entry.temp + '℃');
+  const grindTxt = entry.grindShort || entry.grind || (entry.grindUm != null ? entry.grindUm + 'μm' : '');
+  if (grindTxt) parts.push(grindTxt);
+  if (entry.totalTime) parts.push(fmtClock(entry.totalTime));
+  return parts.filter(Boolean).join(' · ');
+}
+
+/* =====================================================================
+   침출 · 하이브리드 레시피 DB — db/immersion_recipes.json (검증 20종)
+   · 스페셜 14(작가·챔피언 공개) / 스탠다드 6(제조사 공식) — tier 값을 그대로 탭으로 쓴다.
+   · DB의 단계({startSec,endSec,targetG,handlingKind,label,immersion,tempC})를
+     레시피북 단계 배열([시작, 종료, 누적g, 핸들링, 라벨, 침출, ℃])로 옮겨 기존 카드·바로 추출·복사를 그대로 재사용한다.
+   · 원문 수치를 고치지 않는다 — dose/water/temp/step time 은 DB에 있는 값만 쓴다.
+   ===================================================================== */
+const IMMERSION_DB_PATH = 'db/immersion_recipes.json';
+const ImmersionDB = { state:'idle', count:0, error:'', promise:null };
+/* DB gear_type → 앱 드리퍼/침출 장비 이름 (REC_DRIPPER_PROFILES 의 이름 규칙과 맞춘다) */
+function immersionDripperFor(item){
+  const gt = String(item.gear_type || '');
+  const nm = String(item.name_ko || '') + ' ' + String(item.compatible_drippers || '');
+  if (/클레버/.test(gt)) return '클레버 (Clever)';
+  if (/에어로|침출/.test(gt)) return '에어로프레스 (AeroPress)';
+  if (/노바이패스/.test(gt)) return /트라이콜레이트|tricolate/i.test(nm) ? '트라이콜레이트' : '넥스트레벨 펄서';
+  if (/밸브/.test(gt)) return /GINA|지나/i.test(nm) ? '고트 스토리 GINA' : '타임모어 델타 베이스';
+  return '하리오 스위치 (Hario Switch)';
+}
+function immersionGearFor(item){
+  const gt = String(item.gear_type || '');
+  const nm = String(item.name_ko || '') + ' ' + String(item.compatible_drippers || '');
+  if (/스위치/.test(gt)) return '하리오 스위치 (V60 Switch)';
+  if (/밸브/.test(gt)) return /GINA|지나/i.test(nm) ? '고트 스토리 GINA' : '타임모어 델타 스위치';
+  return '';   /* 클레버·에어로프레스·노바이패스는 드리퍼 자체가 침출 구조 */
+}
+/* valve_mode(투과/침지 순서)를 카드 배지로 — 스페셜/스탠다드 목록에서 침출·하이브리드를 바로 구분 */
+function immersionStyleForItem(item){
+  const vm = String(item.valve_mode || '');
+  const hasP = /투과/.test(vm), hasS = /침지/.test(vm);
+  if (hasP && hasS) return { key:'hybrid', label:'하이브리드', cls:'hybrid' };
+  if (hasS) return { key:'immersion', label:'침출', cls:'steep' };
+  return { key:'percolation', label:'퍼콜레이션', cls:'' };
+}
+function immersionGrindShort(text){
+  const s = String(text || '');
+  if (!s) return '';
+  if (/중세|미디엄\s*파인|medium[- ]?fine/i.test(s)) return '중세분쇄';
+  if (/가늘|파인|fine/i.test(s)) return '가는 분쇄';
+  if (/굵|코어스|coarse/i.test(s)) return '굵은 분쇄';
+  if (/미디엄|medium/i.test(s)) return '중간 분쇄';
+  return '';
+}
+function immersionEntryFromItem(item){
+  const style = immersionStyleForItem(item);
+  const why = String(item.why || '');
+  const notes = String(item.notes || '');
+  const steps = (item.steps || []).map(function(s){
+    return [
+      num(s.startSec, 0), num(s.endSec, 0),
+      (s.targetG != null ? num(s.targetG, 0) : null),
+      String(s.handlingKind || ''), String(s.label || ''),
+      !!s.immersion,
+      (s.tempC != null ? num(s.tempC, null) : null)
+    ];
+  });
+  return {
+    id: item.id, tab: item.tier === 'standard' ? 'standard' : 'special',
+    name: item.name_ko,
+    source: item.tier === 'standard' ? '제조사 공식' : (item.author_role || item.author || ''),
+    dripper: immersionDripperFor(item), immersionGear: immersionGearFor(item),
+    dose: num(item.dose_g, 15), water: num(item.water_g, 250),
+    temp: (item.temp_start_c != null ? num(item.temp_start_c, null) : null),
+    tempRange: String(item.temp_c || ''),
+    grind: String(item.grind_text || ''), grindShort: immersionGrindShort(item.grind_text),
+    grindUm: (typeof item.grind_um === 'number' ? item.grind_um : null),
+    totalTime: num(item.total_sec, 0),
+    style: style, valveMode: String(item.valve_mode || ''),
+    memo: why + (notes ? ' — ' + notes : ''),
+    fromDb: true, ref: String(item.source || ''), refUrl: String(item.source_url || ''),
+    steps: steps
+  };
+}
+function loadImmersionCatalog(){
+  if (ImmersionDB.promise) return ImmersionDB.promise;
+  if (typeof fetch !== 'function'){
+    ImmersionDB.state = 'error'; ImmersionDB.error = 'fetch 없음';
+    renderRecipeBook();
+    return Promise.resolve(null);
+  }
+  ImmersionDB.state = 'loading';
+  ImmersionDB.promise = fetch(IMMERSION_DB_PATH).then(function(res){
+    if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+    return res.json();
+  }).then(function(data){
+    const items = (data && Array.isArray(data.items)) ? data.items : [];
+    const entries = items.filter(function(it){ return it && it.id && it.tier; }).map(immersionEntryFromItem);
+    entries.forEach(function(e){
+      const i = RECIPE_LIBRARY.findIndex(function(x){ return x && x.id === e.id; });
+      if (i >= 0) RECIPE_LIBRARY[i] = e; else RECIPE_LIBRARY.push(e);
+    });
+    ImmersionDB.count = entries.length;
+    ImmersionDB.state = entries.length ? 'ready' : 'error';
+    if (!entries.length) ImmersionDB.error = '항목 없음';
+    if (recipeBookTab === 'special' || recipeBookTab === 'standard') renderRecipeBook();
+    return entries;
+  }).catch(function(e){
+    ImmersionDB.state = 'error';
+    ImmersionDB.error = (e && e.message) ? e.message : '불러오기 실패';
+    ImmersionDB.promise = null;
+    if (recipeBookTab === 'special' || recipeBookTab === 'standard') renderRecipeBook();
+    return null;
+  });
+  return ImmersionDB.promise;
 }
 
 /* ---------------- 내 레시피 (레시피북 · 브루잉/에스프레소 분리) ---------------- */
@@ -8556,13 +8723,18 @@ function renderRecipeBookTabs(){
   const note = $('#recipeBookTabsNote');
   if (note){
     if (recipeBookTab === 'special'){
-      note.innerHTML = '* 표시는 <b>참조</b>입니다 — 월드 브루어스 챔피언과 유명 유튜버의 공개 레시피를 그대로 옮겼습니다. `내 브루잉에 복사`로 내 장비·취향에 맞게 고쳐 쓰세요.';
+      note.innerHTML = '* 표시는 <b>참조</b>입니다 — 월드 브루어스 챔피언과 유명 유튜버의 공개 레시피를 그대로 옮겼습니다. 침출·하이브리드 검증 DB(스페셜 14종)를 함께 실었고, `내 브루잉에 복사`로 내 장비·취향에 맞게 고쳐 쓰세요.';
     } else if (recipeBookTab === 'standard'){
-      note.innerHTML = '드리퍼별 공식·스탠다드 기준입니다. 원문이 붓기 방식을 적지 않은 단계는 앱 기본 <b>써클 푸어(원두까지)</b>로 두었습니다.';
+      note.innerHTML = '드리퍼·제조사 <b>공식</b>·스탠다드 기준입니다(침출·하이브리드 검증 DB 6종 포함). 원문이 붓기 방식을 적지 않은 단계는 앱 기본 <b>써클 푸어(원두까지)</b>로 두었습니다.';
     } else {
       note.innerHTML = '';
     }
   }
+}
+/* 침출·하이브리드 배지 — DB 레시피의 밸브 구조(투과/침지 순서)를 카드 머리에 */
+function libraryStyleBadge(entry){
+  if (!entry || !entry.style || entry.style.key === 'percolation') return '';
+  return '<span class="rb-badge imstyle' + (entry.style.cls ? ' ' + entry.style.cls : '') + '">' + escapeHtml(entry.style.label) + '</span>';
 }
 function libraryCardHtml(entry){
   const r = libraryRecipe(entry.id);
@@ -8571,6 +8743,7 @@ function libraryCardHtml(entry){
     '<div class="rb-head">' +
       '<span class="rb-kind ' + (entry.tab === 'standard' ? 'std' : 'lib') + '">' + libraryTabLabel(entry.tab) + '</span>' +
       '<span class="rb-name">' + escapeHtml(entry.name) + '</span>' +
+      libraryStyleBadge(entry) +
       '<span class="rb-badge src">' + escapeHtml(entry.source) + '</span>' +
       (isCur ? '<span class="rb-badge">사용 중</span>' : '') +
     '</div>' +
@@ -8586,10 +8759,22 @@ function libraryCardHtml(entry){
 function renderLibraryList(tab){
   const box = $('#recipeBookLibList');
   if (!box) return;
-  const list = RECIPE_LIBRARY.filter(function(e){ return e.tab === tab; });
-  if (!list.length){ box.innerHTML = '<div class="empty rb-empty">레시피가 없습니다.</div>'; return; }
-  box.innerHTML = list.map(libraryCardHtml).join('');
+  /* DB(db/immersion_recipes.json)는 탭을 열 때 한 번만 불러온다. 소스가 바뀌어도 카드가 옛 목록을
+     보여 주지 않도록 서비스워커는 db/*.json 을 Network-First 로 처리한다. */
+  if (ImmersionDB.state === 'idle') loadImmersionCatalog();
+  const list = RECIPE_LIBRARY.filter(function(e){ return e.tab === tab; })
+    .sort(function(a, b){ return (b.fromDb ? 1 : 0) - (a.fromDb ? 1 : 0); });   /* 검증 DB 를 먼저 */
+  let loading = '';
+  if (ImmersionDB.state === 'idle' || ImmersionDB.state === 'loading'){
+    loading = '<div class="rb-tab-note" style="margin:0 0 8px">침출·하이브리드 레시피 DB 불러오는 중…</div>';
+  } else if (ImmersionDB.state === 'error'){
+    loading = '<div class="rb-tab-note" style="margin:0 0 8px">침출·하이브리드 DB를 불러오지 못했습니다'
+      + (immersionDbError() ? ' (' + escapeHtml(immersionDbError()) + ')' : '') + ' — 기본 레시피만 보입니다.</div>';
+  }
+  if (!list.length){ box.innerHTML = loading + '<div class="empty rb-empty">레시피가 없습니다.</div>'; return; }
+  box.innerHTML = loading + list.map(libraryCardHtml).join('');
 }
+function immersionDbError(){ return ImmersionDB.error || ''; }
 function setRecipeBookTab(tab){
   recipeBookTab = (tab === 'special' || tab === 'standard') ? tab : 'user';
   renderRecipeBook();
@@ -8641,7 +8826,8 @@ function copyLibraryToUserRecipe(id){
     memo: (entry.source ? entry.source + ' · ' : '') + (entry.memo || ''),
     steps: src.steps.map(function(s){
       return { label:s.label, handling:s.handling, kettleHeight:s.kettleHeight, add:s.add, pour:s.pour,
-        wait:s.wait, flow:s.flow, targetCumulativeG:s.targetCumulativeG, startTimeSec:s.startTimeSec, endTimeSec:s.endTimeSec };
+        wait:s.wait, flow:s.flow, immersion: !!s.immersion, tempC: (s.tempC != null ? s.tempC : null),
+        targetCumulativeG:s.targetCumulativeG, startTimeSec:s.startTimeSec, endTimeSec:s.endTimeSec };
     })
   };
   DB.recipes.push(copy);
@@ -12321,17 +12507,19 @@ function collectStepRows(){
     const rowNo = i + 1;
     const handling = normHandling(getv('.s-handling')) || '써클 푸어 (원두까지)';
     const isDraw = handling === '드로다운';
+    /* '대기' 는 물을 붓지 않는 단계(밸브 닫기·침지·스월) — 목표 물량은 그대로 둔다 */
+    const isWait = handling === '대기';
     const end = parseClockInput(getv('.s-end'));
     if (!isFinite(end)){ errors.push(rowNo + '번째 단계: 종료 시각을 "0:30"이나 "30"처럼 적어 주세요'); return; }
     if (end <= prevEnd){ errors.push(rowNo + '번째 단계: 종료 시각이 시작 시각(' + fmtClock(prevEnd) + ')보다 늦어야 합니다'); return; }
     let target;
-    if (isDraw) target = prevTarget;
+    if (isDraw || isWait) target = prevTarget;
     else {
       target = parseNumStrict(getv('.s-target'));
       if (!isFinite(target)){ errors.push(rowNo + '번째 단계: 목표 물량(g)을 적어 주세요'); return; }
       if (target <= prevTarget){ errors.push(rowNo + '번째 단계: 목표 물량(g)은 이전 단계(' + fmtTargetWeight(prevTarget) + 'g)보다 커야 합니다'); return; }
     }
-    const add = isDraw ? 0 : round(target - prevTarget, 1);
+    const add = (isDraw || isWait) ? 0 : round(target - prevTarget, 1);
     const tm = stepTimingFromEnd(prevEnd, end, add, handling);
     const label = (getv('.s-name') || '').trim() || (isDraw ? '드로다운' : '푸어');
     const height = (getv('.s-height') || '').trim();
@@ -12415,6 +12603,7 @@ function syncRecipeGearPick(def){
 }
 function syncRecipeGearPicks(){
   RECIPE_GEAR_PICKS.forEach(syncRecipeGearPick);
+  if (typeof syncGrindAdjustUI === 'function') syncGrindAdjustUI();
 }
 function resetRecipeGearPicks(){
   RECIPE_GEAR_PICKS.forEach(function(def){
@@ -13087,18 +13276,107 @@ function recSameDripperName(a, b){
   if (!na || !nb) return false;
   return na === nb || na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0;
 }
+/* 등록 장비 이름 → 장비 DB(gear_catalog.json) 항목. 이름이 정확히 같으면 그 항목,
+   없으면 부분 일치 항목을 쓴다 — DB 의 구조 정보(shape·angle_deg·compatibility)와 설명(notes)을
+   스위치 베이스 호환 판정에 그대로 이용하기 위해서다. */
+function recGearCatalogItem(name){
+  const items = (typeof GearDB !== 'undefined' && Array.isArray(GearDB.items)) ? GearDB.items : [];
+  const norm = function(v){ return String(v || '').toLowerCase().replace(/\s+/g, ''); };
+  const n = norm(name);
+  if (!n) return null;
+  let exact = null, partial = null;
+  items.forEach(function(it){
+    const nm = norm(it && (it.name || it.minor));
+    if (!nm) return;
+    if (nm === n) exact = it;
+    else if (!partial && (nm.indexOf(n) >= 0 || n.indexOf(nm) >= 0)) partial = it;
+  });
+  return exact || partial;
+}
+/* 스위치·델타 같은 '탈착 베이스'를 붙일 수 있는 드리퍼인지 — 장비 DB 의 구조 정보로 판정한다.
+   1) DB 에 shape / angle_deg / compatibility 필드가 있으면 그것을 먼저 쓴다.
+   2) 없으면 카탈로그 설명문(notes·flow_profile)의 명시 문장('장착 가능' / '호환 안 됨')을 읽는다.
+   3) 그것도 없으면 이름·구조(원뿔 60° / 플랫 / 사다리꼴 / 침출)로 판정한다.
+   (마스터 지침 2026-12-18: 호환 안 되는 모델도 있으니 구조를 확인해 붙인다) */
+function recSwitchBaseCompat(dripperName){
+  const name = String(dripperName || '').trim();
+  if (!name) return { ok:false, reason:'드리퍼 이름 없음' };
+  const cat = recGearCatalogItem(name) || {};
+  const shape = String(cat.shape || '').toLowerCase();
+  const angle = Number(cat.angle_deg);
+  const compatField = String(cat.compatibility || '');
+  const text = [cat.name, cat.notes, cat.flow_profile, cat.spec_size, compatField].filter(Boolean).join(' ');
+  const ls = name.toLowerCase();
+  /* 1) DB 구조 필드 */
+  if (shape){
+    if (/cone|switch|vector|mugen|origami|kono|flower/.test(shape)) return { ok:true, shape:shape, reason:'DB 구조: ' + shape };
+    if (/flat|wave|trapezoid|immersion/.test(shape)) return { ok:false, shape:shape, reason:'DB 구조: ' + shape + ' — 탈착 스위치 베이스가 붙지 않습니다' };
+  }
+  if (/호환|장착/.test(compatField)) return { ok:!/불가|안\s*됨|미호환|불안정/.test(compatField), reason:'DB 호환 정보: ' + compatField };
+  if (isFinite(angle) && angle > 0 && angle < 62) return { ok:true, angle:angle, reason:'DB 원뿔 각 ' + angle + '°' };
+  if (isFinite(angle) && angle >= 62) return { ok:false, angle:angle, reason:'DB 원뿔 각 ' + angle + '° — 스위치 베이스(60°) 규격과 다릅니다' };
+  /* 2) 카탈로그 설명문의 명시 문장 — '하리오 알파: SWITCH 베이스 호환 안 됨' 같은 문장을 먼저 본다 */
+  if (/switch|스위치/i.test(text)){
+    if (/호환\s*안\s*됨|장착\s*불가|장착\s*불안정|미호환/.test(text)) return { ok:false, reason:'카탈로그: 스위치 베이스 장착 불가·불안정' };
+    if (/장착\s*가능|장착할\s*수|얹을\s*수|결합|분리돼|탈착/.test(text)) return { ok:true, reason:'카탈로그: 스위치 베이스 장착 가능' };
+  }
+  /* 3) 구조 판정 */
+  const prof = recDripperProfile(name);
+  if (prof.type === 'immersion') return { ok:false, reason:'전량 침출 유닛 — 스위치 베이스를 붙이지 않고 그 자체로 내립니다' };
+  if (prof.type === 'flat' || /칼리타|kalita|웨이브|wave|오레아|orea|\bb75\b|케멕스|chemex/.test(ls))
+    return { ok:false, reason:'플랫 베드(바닥이 평평) — 탈착 스위치 베이스가 붙지 않습니다' };
+  if (/멜리타|melitta|사다리꼴/.test(ls)) return { ok:false, reason:'사다리꼴 드리퍼 — 스위치 베이스 규격과 다릅니다' };
+  if (/v60|백터|vector|무겐|mugen|오리가미|origami|고노|kono|카페|flower|원뿔|콘/.test(ls) || prof.type === 'cone' || prof.type === 'switch')
+    return { ok:true, reason:'60° 원뿔 — 탈착 스위치·델타 베이스 장착 가능' };
+  return { ok:false, reason:'스위치 베이스 호환 여부 미확인' };
+}
+/* 탈착형 스위치·밸브 부품인가 (클레버·GINA·펄서 같은 독립 침출 유닛은 '부품'이 아니다) */
+function recIsSwitchAttachment(name){
+  const s = String(name || '').toLowerCase();
+  if (!s) return false;
+  if (/클레버|clever|gina|지나|고트|펄서|pulsar|트라이콜레이트|tricolate|에어로|aeropress|프렌치|french/.test(s)) return false;
+  if (/스위치|switch|밸브|valve|델타|delta/.test(s)) return true;
+  const prof = recDripperProfile(name);
+  return prof.valve === true || prof.type === 'switch';
+}
+/* 이 스위치 부품이 그 드리퍼에 실제로 맞는가 — DB 설명의 제조사 안내까지 본다.
+   타임모어 델타 스위치: V01·백터 호환, 하리오 세라믹 V60·네오·RF는 장착 불안정(카탈로그). */
+function recSwitchGearFitsDripper(gearName, dripperName){
+  const g = String(gearName || '').toLowerCase();
+  const dN = String(dripperName || '').toLowerCase();
+  const compat = recSwitchBaseCompat(dripperName);
+  if (!compat.ok) return false;
+  if (/델타|delta/.test(g)){
+    if (/백터|vector|타임모어|timemore|v01/.test(dN)) return true;
+    if (/하리오|hario|v60|네오|neo|\brf\b/.test(dN)) return false;
+    return true;
+  }
+  if (/무겐|mugen/.test(g)) return /무겐|mugen|v60|스위치|switch|원뿔|콘/.test(dN);
+  return true;
+}
+/* 이 침출 장비를 그 드리퍼와 함께 쓸 수 있는가 — 독립 침출 유닛(클레버·GINA 등)은 붙이지 않고,
+   탈착 스위치·밸브는 드리퍼 구조가 맞아야 한다. */
+function recImmersionChoiceFits(gearName, dripperName){
+  const g = String(gearName || '').trim();
+  if (!g) return true;
+  const prof = recDripperProfile(dripperName);
+  if (prof.type === 'immersion' || prof.type === 'switch') return true;   /* 드리퍼 자체가 침출·스위치 유닛 */
+  if (recIsSwitchAttachment(g)) return recSwitchGearFitsDripper(g, dripperName);
+  return false;
+}
 /* 고른 드리퍼에 실제로 붙일 수 있는 침출 장비(밸브·스위치 부품)를 등록 장비에서 찾는다.
-   예: 드리퍼 '타임모어 백터 01' → 침출 장비 '타임모어 백터 + 델타 스위치' (같은 기기 계열만).
-   다른 회사 드리퍼에 끼우는 부품은 후보로 삼지 않는다 — 엉뚱한 장비를 채우면 안 되기 때문이다. */
+   마스터 지침(2026-12-18): 같은 브랜드만 고르지 않는다 — 등록된 스위치·밸브 부품이면
+   드리퍼 구조(원뿔 60°)가 맞을 때 브랜드가 달라도 함께 쓴다(백터 + 하리오 스위치).
+   다만 플랫 베드(칼리타·오레아)·사다리꼴·독립 침출 유닛에는 베이스를 붙이지 않는다. */
 function recImmersionForDripper(dripperName){
   const s = String(dripperName || '').trim();
   if (!s) return '';
   const base = recDripperProfile(s);
-  /* 밸브가 달린 원추·플랫(백터)만 부품을 붙일 수 있다. 스위치형(하리오 스위치)·침출형은 그 자체가 침출 장비다. */
-  if (base.valve !== true) return '';
+  /* 드리퍼 자체가 스위치 유닛·전량 침출 유닛이면 부품을 더 붙이지 않는다 */
+  if (base.type === 'immersion' || base.type === 'switch') return '';
   const norm = function(v){ return String(v || '').toLowerCase().replace(/\s+/g, ''); };
-  /* 1) 침출 장비 분류에 등록한 같은 기기 계열(예: 타임모어 백터 01 → 타임모어 백터 + 델타 스위치) */
   const list = recRegisteredImmersion();
+  /* 1) 같은 기기 계열의 침출 장비 (예: 백터 01 → 타임모어 백터용 델타 스위치) */
   const sameKey = list.filter(function(g){ return recDripperProfile(g.name).key === base.key; })[0];
   if (sameKey) return sameKey.name;
   const sameName = list.filter(function(g){
@@ -13106,25 +13384,20 @@ function recImmersionForDripper(dripperName){
     return n && (n.indexOf(norm(s)) >= 0 || norm(s).indexOf(n) >= 0);
   })[0];
   if (sameName) return sameName.name;
-  /* 2) '도구' 탭에 따로 등록한 밸브·스위치 부품(예: 델타 스위치) — 같은 기기 계열만 고른다.
-     다른 회사 드리퍼용 스위치(하리오 스위치 등)는 profile.key 가 달라 걸리지 않는다. */
+  /* 2) 등록된 다른 스위치·밸브 부품 — 드리퍼 구조가 맞으면 브랜드가 달라도 쓴다 */
+  const switchGear = list.filter(function(g){ return recIsSwitchAttachment(g.name); })
+    .filter(function(g){ return recSwitchGearFitsDripper(g.name, s); })[0];
+  if (switchGear) return switchGear.name;
+  /* 2-b) '도구' 탭에 따로 등록한 스위치·밸브 부품 */
   const tools = (DB.gear || []).filter(function(g){
     if (!g || !g.name) return false;
-    const name = String(g.name).trim();
     const cat = String(g.cat || '').trim();
-    if (!name || cat === '침출 장비') return false;
-    if (!(cat === '도구' || gearTabForCat(cat) === '도구')) return false;
-    return /스위치|switch|밸브|valve|델타|delta/i.test(name);
-  });
-  const toolSame = tools.filter(function(g){ return recDripperProfile(g.name).key === base.key; })[0]
-    || (base.key === 'vector' ? tools.filter(function(g){
-      /* 이름에 '스위치'만 쓴 범용 표기 — 다른 브랜드 명칭(하리오·V60·GINA… )이 없을 때만 백터의 델타 스위치로 본다 */
-      const n = String(g.name || '').toLowerCase();
-      return recDripperProfile(g.name).key === 'switch' && !/하리오|hario|v60|gina|지나|고트|클레버|clever|에어로|프렌치/.test(n);
-    })[0] : null);
-  if (toolSame) return String(toolSame.name).trim();
-  /* 3) 등록된 부품이 없어도 이 드리퍼가 기본으로 쓰는 밸브 부품 이름으로 채운다
-     (2026-12-18 마스터 제보: 침출 장비를 따로 등록하지 않아 칸이 '선택 안 함'으로 남았다). */
+    if (cat === '침출 장비') return false;
+    if (!(cat === '도구' || cat === '기타도구' || gearTabForCat(cat) === '도구')) return false;
+    return recIsSwitchAttachment(g.name);
+  }).filter(function(g){ return recSwitchGearFitsDripper(g.name, s); })[0];
+  if (tools) return String(tools.name).trim();
+  /* 3) 등록된 부품이 하나도 없을 때만 이 드리퍼의 기본 밸브 부품 이름으로 채운다 */
   if (base.pairedSwitch) return base.pairedSwitch;
   return '';
 }
@@ -13665,6 +13938,126 @@ function recGrindTableRows(chart){
   return rows;
 }
 
+/* 검증 침출 DB(db/immersion_recipes.json)의 밸브 구조를 그대로 따르는 추천 패턴.
+   · half-half  : 투과→침지→투과 50:50 — 단맛·균형(커피 크로니클러 50/50 · 하리오 공식 하이브리드)
+   · steep-first: 침지→투과 — 깔끔한 데일리 바디(호프만 스위치 데일리 · 하리오 공식 침출)
+   · temp-drop  : 투과→침지(온도 드롭) — 강배전·단 향이 강한 가공(카스야 악마의 스위치)
+   단계 온도(tempC)도 DB처럼 단계마다 넣어, 온도 드롭이 실제 푸어 가이드에 보이게 한다. */
+const REC_IMM_STYLES = {
+  'half-half': {
+    key:'half-half', label:'투과→침지→투과 (50:50 하이브리드)', badge:'하이브리드',
+    why:'앞 절반을 열린 밸브로 내려 산미·향의 윤곽을 세우고, 뒤 절반을 닫아 침지해 단맛과 바디를 채웁니다',
+    refId:'switch-coffee-chronicler-5050', refName:'커피 크로니클러 50/50 하이브리드'
+  },
+  'steep-first': {
+    key:'steep-first', label:'침지→투과 (완전 침지 데일리)', badge:'침출',
+    why:'물을 전량 밸브 닫힌 채로 부어 모든 가루를 같은 농도 구배에 두고, 마지막에 열어 종이로 걸러 채널링·푸어 편차를 없앱니다',
+    refId:'switch-hario-official-immersion', refName:'하리오 스위치 공식 표준 (완전 침지)'
+  },
+  'temp-drop': {
+    key:'temp-drop', label:'투과→침지 + 온도 드롭 하이브리드', badge:'하이브리드',
+    why:'앞부분은 높은 온도로 향·산미를 뽑고, 후반 침지는 물 온도를 낮춰 쓴맛·탄 향을 눌러 단맛을 남깁니다',
+    refId:'switch-kasuya-devil', refName:'카스야 악마의 스위치'
+  }
+};
+function recImmersionStyleFor(roast, proc){
+  const rk = String((roast && roast.key) || '');
+  const pk = String((proc && proc.key) || '');
+  const darkish = /다크|풀시티/.test(rk);
+  const fruity = /나추럴|내추럴|무산소|허니|혼니/.test(pk);
+  if (darkish) return REC_IMM_STYLES['temp-drop'];
+  if (fruity && !/라이트/.test(rk)) return REC_IMM_STYLES['temp-drop'];
+  if (/라이트/.test(rk)) return REC_IMM_STYLES['steep-first'];
+  return REC_IMM_STYLES['half-half'];
+}
+
+/* =====================================================================
+   그라인더 '분쇄도 조절 방식' 배지 — 레시피 시트 '분쇄도' 글자 옆 (2026-12-18 마스터 요청)
+   · gear_catalog.json 의 adjust_style(내부 클릭 / 외부 다이얼 / 외부 링 / 스텝리스 / 미확인)
+   · 그라인더를 바꾸면 배지·플레이스홀더·참고 숫자가 그 기종 표기법(클릭/다이얼)으로 함께 바뀐다.
+   · 숫자는 DB 7단계 분쇄도표 해당 단계(푸어오버/V60/에스프레소)의 u 범위에서 나온다.
+   ===================================================================== */
+const GRIND_ADJUST_LABELS = { '내부 클릭':1, '외부 다이얼':1, '외부 링':1, '스텝리스':1, '미확인':1 };
+/* 등록 장비 이름으로 조절 방식을 찾는다 — 장비 DB 우선, 없으면 이름으로 보수적 추정 */
+function grindAdjustStyleOf(grinderName){
+  const cat = recGearCatalogItem(grinderName);
+  const v = cat && cat.adjust_style;
+  if (v && GRIND_ADJUST_LABELS[v]) return v;
+  const s = String(grinderName || '').toLowerCase();
+  if (/코만단테|comandante|c40|c2\b|c3\b|킹그라인더|kingrinder|jx-?pro|j-?max/.test(s)) return '내부 클릭';
+  if (/k-?ultra|k-?plus|k-?max|zp6|1zpresso/.test(s)) return '외부 링';
+  if (/휘리|whirly|타임모어|timemore|ek43/.test(s)) return '외부 다이얼';
+  if (/스텝리스|mahlk|말코/.test(s)) return '스텝리스';
+  return '미확인';
+}
+/* 레시피 시트의 추출 단계 — 에스프레소면 espresso, 푸어는 드리퍼 구조에 맞는 7단계 키 */
+function grindStageKeyForSheet(){
+  const m = $('#recipeModal');
+  if (m && m.classList.contains('espresso')) return 'espresso';
+  const d = $('#rDripper') ? String($('#rDripper').value || '') : '';
+  const imm = $('#rImmersion') ? String($('#rImmersion').value || '') : '';
+  return recGrindMethodKey(recDripperProfile(d), { dripper: d, immersion: imm });
+}
+/* 그라인더 표기법·해당 단계 범위·중간값 예시 — DB 분쇄도표가 없으면 null */
+function grindStageNotation(grinderName, stageKey){
+  const chart = recGrindChart(grinderName);
+  if (!chart || !chart.methods) return null;
+  /* 7단계 키: 추천의 'v60'은 표에서 'pourover' — 표의 키로 맞춘다 */
+  let key = stageKey;
+  if (!chart.methods[key]) key = chart.methods.pourover ? 'pourover' : Object.keys(chart.methods)[0];
+  const m = chart.methods[key];
+  const rows = recGrindTableRows(chart);
+  const row = rows.filter(function(r){ return r.key === key && r.known; })[0]
+    || rows.filter(function(r){ return r.key === 'pourover' && r.known; })[0]
+    || rows.filter(function(r){ return r.known; })[0];
+  if (!m || !row) return null;
+  const midUm = Math.round((m.um[0] + m.um[1]) / 2);
+  const conv = recGrindFromChart(chart, key, midUm);
+  const unit = row.unit || grindUnitFor(chart.notation, chart.unit);
+  return {
+    unit: unit,
+    stageLabel: row.label || recGrindStageLabel(key),
+    rangeText: row.setting,
+    example: (conv && conv.known) ? conv.recipeText : '',
+    notation: chart.notation || ''
+  };
+}
+function syncGrindAdjustUI(){
+  const badge = $('#rGrindAdjust'), hint = $('#rGrindHint'), input = $('#rGrind');
+  const grinderEl = $('#rGrinder');
+  if (!badge || !input) return;
+  const grinder = String((grinderEl && grinderEl.value) || '').trim();
+  if (!grinder){
+    badge.hidden = true; badge.textContent = '';
+    badge.classList.remove('unknown');
+    if (hint) hint.innerHTML = '';
+    return;
+  }
+  const style = grindAdjustStyleOf(grinder);
+  badge.hidden = false;
+  badge.textContent = style;
+  badge.classList.toggle('unknown', style === '미확인');
+  /* 분쇄도표는 장비 DB(gear_catalog.json)에 있다 — 아직이면 불러온 뒤 한 번 더 그린다 */
+  if (typeof GearDB !== 'undefined' && GearDB.state !== 'ready' && typeof loadGearCatalog === 'function'){
+    loadGearCatalog().then(function(){ if (typeof syncGrindAdjustUI === 'function') syncGrindAdjustUI(); });
+  }
+  const stageKey = grindStageKeyForSheet();
+  const note = grindStageNotation(grinder, stageKey);
+  input.setAttribute('aria-label', '분쇄도 (' + style + (note ? ' · ' + note.unit : '') + ')');
+  if (note){
+    input.setAttribute('placeholder', note.example || (note.unit + ' 값'));
+    if (hint){
+      hint.innerHTML = '이 그라인더 표기 <b>' + escapeHtml(note.unit) + '</b> · ' + escapeHtml(note.stageLabel)
+        + ' <span class="gu">' + escapeHtml(note.rangeText) + '</span>'
+        + (note.example ? ' — 예: <b>' + escapeHtml(note.example) + '</b>' : '')
+        + ' <span style="color:var(--dim)">(DB 7단계 분쇄도표)</span>';
+    }
+  } else {
+    input.setAttribute('placeholder', '1.8 (54클릭)');
+    if (hint) hint.innerHTML = '이 그라인더는 분쇄도표가 없어 <b>' + escapeHtml(style) + '</b> 방식만 표시합니다 — 목표 μm에 맞춰 조절하세요';
+  }
+}
+
 /* 추천 계산 ------------------------------------------------------------ */
 function fmtSignedC(v){ return (v > 0 ? '＋' : '－') + Math.abs(v) + '℃'; }
 function buildRecommendation(input){
@@ -13692,6 +14085,8 @@ function buildRecommendation(input){
   const grindMethod = recGrindMethodKey(dripper, input);
   const grindRef = recGrindRef(input.grinder, um, grindMethod);
   let steps, drawdownSec, totalTime;
+  let immersionStyle = null;      /* 검증 DB 패턴을 따랐을 때만 채운다 */
+  let tempDrop = null;            /* 온도 드롭 하이브리드: {from, to} */
   if (dripper.type === 'immersion'){
     const pourSec = Math.max(8, Math.round(water / flow));
     const steep = dripper.steepSec || 60;
@@ -13701,10 +14096,62 @@ function buildRecommendation(input){
     drawdownSec = press;
     steps = [
       { label:'뜸들이기 (전량 주입)', handling:'뜸들이기', kettleHeight:'—', add:water, pour:pourSec, wait:steep, flow:flow,
-        targetCumulativeG:water, startTimeSec:0, endTimeSec:t1 },
+        immersion: true, tempC: temp, targetCumulativeG:water, startTimeSec:0, endTimeSec:t1 },
       { label:'드로다운', handling:'드로다운', kettleHeight:'—', add:0, pour:0, wait:press, flow:0,
-        targetCumulativeG:water, startTimeSec:t1, endTimeSec:totalTime }
+        tempC: temp, targetCumulativeG:water, startTimeSec:t1, endTimeSec:totalTime }
     ];
+    immersionStyle = { key:'full-immersion', label:'전량 침지 (침출형)', badge:'침출',
+      why:'물을 전량 담갔다가 천천히 내리는 침출형 — 가루가 모두 같은 시간 동안 추출돼 푸어 실수에 강합니다',
+      refId:'clever-standard-immersion', refName:'클레버 표준 침지' };
+  } else if (dripper.soak){
+    /* 밸브 드리퍼 — 뜸만 닫는 예전 방식 대신, 검증 DB의 침지·하이브리드 구조로 단계를 만든다. */
+    const heights = dripper.heights || ['4~5cm','4~5cm','3~4cm'];
+    steps = [];
+    const dd = roast.drawdown;
+    const steep = Math.max(20, Math.round(dripper.steepSec || 45));
+    const style = recImmersionStyleFor(roast, proc);
+    immersionStyle = style;
+    const lowTemp = (style.key === 'temp-drop') ? Math.round(clamp(temp - 20, 70, 88)) : null;
+    if (lowTemp != null) tempDrop = { from: temp, to: lowTemp };
+    const bloomFlow = Math.max(3.0, Math.round((flow - 0.5) * 10) / 10);
+    let bloom = Math.round(dose * roast.bloomRatio / 5) * 5;
+    bloom = Math.max(10, Math.min(bloom, Math.round(water * 0.4 / 5) * 5));
+    const halfMark = Math.round((bloom + (water - bloom) * 0.5) / 5) * 5;   /* 50:50 경계 */
+    const earlyMark = Math.round((bloom + (water - bloom) * 0.35) / 5) * 5; /* 온도 드롭은 앞 45%만 고온 */
+    let t = 0;
+    const push = function(o){
+      const start = t;
+      t = round(t + Math.max(0, o.dur || 0), 1);
+      steps.push({
+        label:o.label, handling:o.handling, kettleHeight:(o.height || '—'),
+        add:round(o.add || 0, 1), pour:round(o.pour || 0, 1), wait:round(o.waitSec || 0, 1), flow:round(o.flow || 0, 1),
+        immersion:!!o.immersion, tempC:(o.tempC != null ? o.tempC : null),
+        targetCumulativeG:round(o.target, 1), startTimeSec:round(start, 1), endTimeSec:t
+      });
+    };
+    const pourOf = function(g){ return Math.max(4, Math.round(g / flow)); };
+    if (style.key === 'steep-first'){
+      /* 침지→투과: 물 전량을 닫힌 채로 붓고 담갔다가 한 번에 열어 내린다 */
+      const fullSteep = Math.max(75, Math.round(steep * 2));
+      push({ label:'뜸·전량 주입 (밸브 닫고)', handling:'뜸들이기', add:water, pour:pourOf(water), waitSec:fullSteep, flow:flow,
+        immersion:true, tempC:temp, target:water, dur:pourOf(water) + fullSteep });
+      push({ label:'밸브 열기·드로다운', handling:'드로다운', add:0, waitSec:dd, target:water, tempC:temp, dur:dd });
+    } else {
+      /* half-half · temp-drop — 앞부분은 열린 밸브(투과), 뒷부분은 닫아 침지 후 다시 연다 */
+      const mark = (style.key === 'temp-drop') ? earlyMark : halfMark;
+      const lateTemp = (lowTemp != null ? lowTemp : temp);
+      push({ label:'뜸들이기', handling:'뜸들이기', height:heights[0], add:bloom, pour:Math.max(5, Math.round(bloom / bloomFlow)),
+        waitSec:roast.bloomWait, flow:bloomFlow, tempC:temp, target:bloom, dur:Math.max(5, Math.round(bloom / bloomFlow)) + roast.bloomWait });
+      push({ label:'1차 푸어 (투과)', handling:'써클 푸어 (원두까지)', height:heights[1], add:mark - bloom, pour:pourOf(mark - bloom),
+        waitSec:5, flow:flow, tempC:temp, target:mark, dur:pourOf(mark - bloom) + 5 });
+      push({ label:'밸브 닫기', handling:'대기', add:0, waitSec:2, immersion:true, tempC:temp, target:mark, dur:2 });
+      push({ label:'2차 푸어 (침지)', handling:'센터 푸어', height:'—', add:water - mark, pour:pourOf(water - mark),
+        flow:flow, immersion:true, tempC:lateTemp, target:water, dur:pourOf(water - mark) });
+      push({ label:'침지', handling:'대기', add:0, waitSec:steep, immersion:true, tempC:lateTemp, target:water, dur:steep });
+      push({ label:'밸브 열기·드로다운', handling:'드로다운', add:0, waitSec:dd, tempC:lateTemp, target:water, dur:dd });
+    }
+    totalTime = t;
+    drawdownSec = dd;
   } else {
     const soak = !!dripper.soak;                                  /* 침출 장비로 밸브를 닫고 담그는 뜸 */
     const bloomWait = soak ? Math.max(20, Math.round(dripper.steepSec || 45)) : roast.bloomWait;
@@ -13742,6 +14189,7 @@ function buildRecommendation(input){
     tempModeAdj:tempModeAdj, temp:temp, um:um, flow:flow,
     ratio:ratio, totalLiquid:totalLiquid, water:water, ice:ice,
     bypassG: dripper.bypassG || 0, drawdownSec:drawdownSec, totalTime:totalTime, steps:steps,
+    immersionStyle: immersionStyle || null, tempDrop: tempDrop || null,
     dripperName: input.dripper || '', immersionName: immersionName, immersionSameFamily: !!dripper.immersionSameFamily, grinderName: input.grinder || ''
   };
 }
@@ -13803,8 +14251,10 @@ function recUpdateAutoImmersion(){
   const vals = Array.prototype.map.call(isel.options, function(o){ return o.value; });
   let next;
   if (!recState.immersionManual){
+    /* 앞서 자동으로 채운 값이 새 드리퍼 구조에 맞지 않으면(예: 원추→플랫 베드) 비운다 */
+    const curFits = !cur || cur === auto || recImmersionChoiceFits(cur, dsel ? dsel.value : '');
     if (auto) next = auto;
-    else if (!cur || cur === prevAuto) next = '';
+    else if (!cur || cur === prevAuto || !curFits) next = '';
     else next = (vals.indexOf(cur) >= 0) ? cur : '';
   } else {
     next = (cur && vals.indexOf(cur) >= 0) ? cur : '';
@@ -13902,11 +14352,14 @@ function recUpdateImmersionNote(){
   if (sel){
     const prof = recDripperProfile(sel);
     const steep = prof.steepSec || 45;
+    const st = recImmersionStyleFor(recRoastSpec(roastKey), recProcessSpec(processKey));
     note.classList.remove('hidden');
     note.classList.remove('manual');
     note.innerHTML = '🔒 <b>' + escapeHtml(sel) + '</b> — ' + (prof.type === 'immersion'
       ? '물을 전량 담갔다 ' + steep + '초 뒤 내림 (침출형)'
-      : '밸브를 닫아 뜸 ' + steep + '초 담갔다 열어 배수') + ' · 분쇄·유량·바이패스를 침출에 맞춰 계산합니다';
+      : '밸브를 닫아 뜸 ' + steep + '초 담갔다 열어 배수')
+      + ' · 이 배전도·가공 추천 패턴 <b>' + escapeHtml(st.label) + '</b> · 분쇄·유량·바이패스를 침출에 맞춰 계산합니다'
+      + (recImmersionChoiceFits(sel, $('#recDripper') ? $('#recDripper').value : '') ? '' : ' · ⚠ ' + escapeHtml(recSwitchBaseCompat($('#recDripper') ? $('#recDripper').value : '').reason));
     return;
   }
   const best = recBestImmersion(roastKey, processKey);
@@ -14189,10 +14642,14 @@ function renderRecommendOutput(){
       meta = '전량 ' + s.add + 'g 주입 · ' + s.pour + '초 붓기 → ' + s.wait + '초 침출 · ' + s.flow + 'g/s';
     } else if (s.handling === '뜸들이기' && s.immersion){
       meta = '＋' + s.add + 'g (누적 ' + s.targetCumulativeG + 'g) · ' + s.pour + '초 붓기 → 밸브 닫고 ' + s.wait + '초 침출 · ' + s.flow + 'g/s';
+    } else if (s.handling === '대기'){
+      meta = (s.immersion ? '밸브 닫고 ' : '') + s.wait + '초 ' + (s.immersion ? '침출' : '대기') + ' · 누적 ' + s.targetCumulativeG + 'g';
     } else {
       meta = '＋' + s.add + 'g (누적 ' + s.targetCumulativeG + 'g) · ' + s.pour + '초 붓기'
-        + (s.wait ? ' → ' + s.wait + '초 대기' : '') + ' · ' + s.flow + 'g/s · 물높이 ' + s.kettleHeight;
+        + (s.wait ? ' → ' + s.wait + '초 대기' : '') + ' · ' + s.flow + 'g/s · 물높이 ' + s.kettleHeight
+        + (s.immersion ? ' · 🔒 밸브 닫고 침출' : '');
     }
+    if (s.tempC != null) meta += ' · 🌡️' + s.tempC + '℃';
     return '<li class="rec-step" data-handling="' + escapeHtml(s.handling) + '">' +
       '<div class="rs-top"><b>' + escapeHtml(title) + '</b><span class="rs-g">누적 ' + s.targetCumulativeG + 'g</span></div>' +
       '<div class="rs-meta">' + escapeHtml(meta) + '</div></li>';
@@ -14209,6 +14666,14 @@ function renderRecommendOutput(){
   why.push('<b>추천 드리퍼</b> ' + escapeHtml(pick.text) + ' → ' + escapeHtml(pick.reason) + ' (' + pick.band + ')'
     + (pickMine ? ' · 지금 등록한 ' + escapeHtml(rec.dripperName) + '도 이 조건에 잘 맞습니다' : ''));
   why.push('<b>내 드리퍼</b> ' + escapeHtml(rec.dripperName) + ' → ' + escapeHtml(rec.dripper.summary));
+  if (rec.immersionStyle){
+    why.push('<b>침지·하이브리드</b> ' + escapeHtml(rec.immersionStyle.badge + ' · ' + rec.immersionStyle.label)
+      + ' → ' + escapeHtml(rec.immersionStyle.why)
+      + ' · 검증 레시피 <b>' + escapeHtml(rec.immersionStyle.refName) + '</b>');
+  }
+  if (rec.tempDrop){
+    why.push('<b>온도 드롭</b> ' + rec.tempDrop.from + '℃ → ' + rec.tempDrop.to + '℃ — 앞부분은 높은 온도로 향·산미, 후반 침지는 낮은 온도로 단맛');
+  }
   if (rec.immersionName){
     why.push('<b>침출 장비</b> ' + escapeHtml(rec.immersionName) + ' → '
       + (rec.dripper.type === 'immersion' ? '물을 전량 담갔다 내림 (침출형)' : '밸브를 닫아 뜸 동안 담갔다 열어 배수')
@@ -14255,6 +14720,8 @@ function recMemo(rec){
   parts.push(rec.roast.label + ' · ' + rec.process.key + ' → ' + rec.temp + '℃ · ' + rec.um + 'μm · 1:' + (Math.round((rec.totalLiquid / rec.dose) * 10) / 10));
   if (rec.dripperPick) parts.push('추천 드리퍼 ' + rec.dripperPick.text + ' (' + rec.dripperPick.band + ') → ' + rec.dripperPick.reason);
   parts.push('드리퍼 ' + rec.dripperName + ' → ' + rec.dripper.summary);
+  if (rec.immersionStyle) parts.push('침지·하이브리드 ' + rec.immersionStyle.label + ' (' + rec.immersionStyle.refName + ')');
+  if (rec.tempDrop) parts.push('온도 드롭 ' + rec.tempDrop.from + '℃ → ' + rec.tempDrop.to + '℃');
   if (rec.immersionName) parts.push(rec.immersionSameFamily
     ? '침출 장비 ' + rec.immersionName + ' (밸브 닫아 ' + (rec.dripper.steepSec || 45) + '초 뜸)'
     : '침출 장비 ' + rec.immersionName + ' → '
@@ -14446,7 +14913,7 @@ function applyRecommendedRecipe(){
     memo: recMemo(rec),
     steps: rec.steps.map(function(s){
       return { label:s.label, handling:s.handling, kettleHeight:s.kettleHeight, add:s.add, pour:s.pour, wait:s.wait, flow:s.flow,
-        immersion: !!s.immersion, targetCumulativeG:s.targetCumulativeG, startTimeSec:s.startTimeSec, endTimeSec:s.endTimeSec };
+        immersion: !!s.immersion, tempC: (s.tempC != null ? s.tempC : null), targetCumulativeG:s.targetCumulativeG, startTimeSec:s.startTimeSec, endTimeSec:s.endTimeSec };
     })
   };
   DB.recipes.push(recipe);
@@ -14566,8 +15033,16 @@ function bindEvents(){
     }
   }
   $('#btnBle').addEventListener('click', toggleBle);
+  const bleAllBtn = $('#btnBleAll');
+  if (bleAllBtn) bleAllBtn.addEventListener('click', function(){
+    const hint = $('#bleNotice');
+    if (hint) hint.classList.add('hidden');
+    connectScale({ allDevices: true });
+  });
   const eb = $('#espBtnBle'); if (eb) eb.addEventListener('click', toggleBle);
   const pill = $('#scalePill'); if (pill) pill.addEventListener('click', function(){ openModal('settingsModal'); updateSettingsUI(); });
+  const grinderInputEl = $('#rGrinder');
+  if (grinderInputEl) grinderInputEl.addEventListener('input', function(){ if (typeof syncGrindAdjustUI === 'function') syncGrindAdjustUI(); });
   $('#btnTare').addEventListener('click', doTare);
   const espT = $('#espBtnTare'); if (espT) espT.addEventListener('click', doTare);
   $('#btnReset').addEventListener('click', resetBrew);

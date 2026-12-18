@@ -10111,6 +10111,7 @@
       "notes": "싱글도징, 1950rpm, 2.5~6g/s, 200W, 4.8kg, 143×249×253mm, 호퍼 30g(벨로우 80g·확장 100g), 버 수명 약 500kg. ★ 마스터 보유.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mahlkonig-x64-sd_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~2 (180~380μm)",
@@ -10128,7 +10129,7 @@
       "owned": true,
       "app_default": false,
       "grind": {"notation":"dial","unit":"눈금","range_um":"","step_um":"미확인(스텝리스·마이크론 단위 조절 표기)","source":"Mahlkönig X64 SD 제조사 눈금 가이드 · Pourist 집계 대조","url":"","note":"","methods":{"espresso":{"u":["0","2"],"n":[0.0,2.0],"um":[180,380],"notation":"dial"},"aeropress":{"u":["2","7"],"n":[2.0,7.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["2","7"],"n":[2.0,7.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["7","12"],"n":[7.0,12.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["7","12"],"n":[7.0,12.0],"um":[800,1400],"notation":"dial"}}},
-      "search_text": "그라인더 mahlkönig 말코닉 x64 sd (mahlkönig x64 sd) 현행 x64 sd 매트 블랙 매트 화이트 매트 블랙, 매트 화이트 전동 플랫 64mm 특수강 버: 특수강(본체 재질 미확인) 스텝리스 (0~12 가이드 눈금) 미확인(스텝리스·마이크론 단위 조절 표기) 0~2 (제조사 눈금 가이드) 2~7 필터 / 7~12 거친 분쇄 (제조사 눈금 가이드) 싱글도징, 1950rpm, 2.5~6g/s, 200w, 4.8kg, 143×249×253mm, 호퍼 30g(벨로우 80g·확장 100g), 버 수명 약 500kg. ★ 마스터 보유."
+      "search_text": "그라인더 mahlkönig 말코닉 x64 sd (mahlkönig x64 sd) 현행 x64 sd 매트 블랙 매트 화이트 매트 블랙, 매트 화이트 전동 플랫 64mm 특수강 버: 특수강(본체 재질 미확인) 스텝리스 (0~12 가이드 눈금) 미확인(스텝리스·마이크론 단위 조절 표기) 0~2 (제조사 눈금 가이드) 2~7 필터 / 7~12 거친 분쇄 (제조사 눈금 가이드) 싱글도징, 1950rpm, 2.5~6g/s, 200w, 4.8kg, 143×249×253mm, 호퍼 30g(벨로우 80g·확장 100g), 버 수명 약 500kg. ★ 마스터 보유. 스텝리스"
     },
     {
       "id": "mahlkonig-x54",
@@ -10156,6 +10157,7 @@
       "notes": "1050rpm, 1.3~3.2g/s, 120W, 19×42.5×28cm, 5.1kg, 호퍼 250g(블랙)·500g(화이트·크롬), 버 수명 약 500kg. 디지털 디스플레이 4개 타이머 프리셋+매뉴얼, Mahlkönig Home 앱(Wi-Fi).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mahlkonig-x54_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1~8 (180~380μm)",
@@ -10173,7 +10175,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"243 – 905","step_um":"미확인(스텝리스)","source":"Honest Coffee Guide 'mahlkonig-x54' 분쇄도표","url":"https://honestcoffeeguide.com/mahlkonig-x54-grind-settings/","note":"","methods":{"espresso":{"u":["1","8"],"n":[1.0,8.0],"um":[180,380],"notation":"dial"},"moka":{"u":["7.5","22"],"n":[7.5,22.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["5","35"],"n":[5.0,35.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["10","35"],"n":[10.0,35.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["24","35"],"n":[24.0,35.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["30","35"],"n":[30.0,35.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["9.5","24"],"n":[9.5,24.0],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 mahlkönig 말코닉 x54 (mahlkönig x54 allround) 현행 x54 매트 블랙 매트 화이트 크롬 매트 블랙, 매트 화이트, 크롬 전동 플랫 54mm 특수강(함부르크 제조) 본체 재질 미확인, 도징컵 스테인리스 스텝리스 (1~35 다이얼) 미확인(스텝리스) 다이얼 1~35 전 구간 대응(에스프레소~콜드브루) 1050rpm, 1.3~3.2g/s, 120w, 19×42.5×28cm, 5.1kg, 호퍼 250g(블랙)·500g(화이트·크롬), 버 수명 약 500kg. 디지털 디스플레이 4개 타이머 프리셋+매뉴얼, mahlkönig home 앱(wi-fi)."
+      "search_text": "그라인더 mahlkönig 말코닉 x54 (mahlkönig x54 allround) 현행 x54 매트 블랙 매트 화이트 크롬 매트 블랙, 매트 화이트, 크롬 전동 플랫 54mm 특수강(함부르크 제조) 본체 재질 미확인, 도징컵 스테인리스 스텝리스 (1~35 다이얼) 미확인(스텝리스) 다이얼 1~35 전 구간 대응(에스프레소~콜드브루) 1050rpm, 1.3~3.2g/s, 120w, 19×42.5×28cm, 5.1kg, 호퍼 250g(블랙)·500g(화이트·크롬), 버 수명 약 500kg. 디지털 디스플레이 4개 타이머 프리셋+매뉴얼, mahlkönig home 앱(wi-fi). 스텝리스"
     },
     {
       "id": "mahlkonig-ek43",
@@ -10199,6 +10201,7 @@
       "notes": "1450rpm(50Hz)·1760rpm(60Hz), 19~21g/s, 1300W, 호퍼 약 1500g, 26kg, 23×82.8×41cm, 버 수명 약 6000kg. 입도 분포가 좁아 고수율 추출에 쓰임.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/mahlkonig-ek43_side.png",
       "grind_turkish": "0~1 (40~220μm)",
       "grind_espresso": "0~5.1 (180~380μm)",
@@ -10216,7 +10219,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"180 – 803","step_um":"미확인","source":"Honest Coffee Guide 'mahlkonig-ek43' 분쇄도표","url":"https://honestcoffeeguide.com/mahlkonig-ek43-0-16-grind-settings/","note":"","methods":{"turkish":{"u":["0","1"],"n":[0.0,1.0],"um":[40,220],"notation":"dial"},"espresso":{"u":["0","5.1"],"n":[0.0,5.1],"um":[180,380],"notation":"dial"},"moka":{"u":["4.7","12.3"],"n":[4.7,12.3],"um":[360,660],"notation":"dial"},"aeropress":{"u":["3.6","16"],"n":[3.6,16.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["6","16"],"n":[6.0,16.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["13.1","16"],"n":[13.1,16.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["16","16"],"n":[16.0,16.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["5.7","13.3"],"n":[5.7,13.3],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 mahlkönig 말코닉 ek43 (mahlkönig ek43) 현행(업소용) ek43 매트 블랙 등 전동 플랫 98mm 주강(cast steel) 버: 주강, 본체 미확인 숫자 다이얼 (0~16) 미확인 다이얼 0~16 전 구간(에스프레소~터키식) 다이얼 0~16 전 구간(필터·컵핑·대용량) 1450rpm(50hz)·1760rpm(60hz), 19~21g/s, 1300w, 호퍼 약 1500g, 26kg, 23×82.8×41cm, 버 수명 약 6000kg. 입도 분포가 좁아 고수율 추출에 쓰임."
+      "search_text": "그라인더 mahlkönig 말코닉 ek43 (mahlkönig ek43) 현행(업소용) ek43 매트 블랙 등 전동 플랫 98mm 주강(cast steel) 버: 주강, 본체 미확인 숫자 다이얼 (0~16) 미확인 다이얼 0~16 전 구간(에스프레소~터키식) 다이얼 0~16 전 구간(필터·컵핑·대용량) 1450rpm(50hz)·1760rpm(60hz), 19~21g/s, 1300w, 호퍼 약 1500g, 26kg, 23×82.8×41cm, 버 수명 약 6000kg. 입도 분포가 좁아 고수율 추출에 쓰임. 외부 다이얼"
     },
     {
       "id": "mahlkonig-ek43-s",
@@ -10242,6 +10245,7 @@
       "notes": "EK43의 낮은 키 버전. 호퍼 약 800g, 24.5kg, 23×68×41cm, 19~21g/s, 1300W. 카운터 높은 매장에서 조작이 편함.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/mahlkonig-ek43-s_side.png",
       "grind_turkish": "0~1 (40~220μm)",
       "grind_espresso": "0~5.1 (180~380μm)",
@@ -10259,7 +10263,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"180 – 803","step_um":"미확인","source":"Honest Coffee Guide 'mahlkonig-ek43-s' 분쇄도표","url":"https://honestcoffeeguide.com/mahlkonig-ek43-s-grind-settings/","note":"","methods":{"turkish":{"u":["0","1"],"n":[0.0,1.0],"um":[40,220],"notation":"dial"},"espresso":{"u":["0","5.1"],"n":[0.0,5.1],"um":[180,380],"notation":"dial"},"moka":{"u":["4.7","12.3"],"n":[4.7,12.3],"um":[360,660],"notation":"dial"},"aeropress":{"u":["3.6","16"],"n":[3.6,16.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["6","16"],"n":[6.0,16.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["13.1","16"],"n":[13.1,16.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["16","16"],"n":[16.0,16.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["5.7","13.3"],"n":[5.7,13.3],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 mahlkönig 말코닉 ek43 s (mahlkönig ek43 s) 숏 버전 ek43 s 매트 블랙 등 전동 플랫 98mm 주강 버: 주강 숫자 다이얼 (0~16) 미확인 다이얼 0~16 전 구간 ek43의 낮은 키 버전. 호퍼 약 800g, 24.5kg, 23×68×41cm, 19~21g/s, 1300w. 카운터 높은 매장에서 조작이 편함."
+      "search_text": "그라인더 mahlkönig 말코닉 ek43 s (mahlkönig ek43 s) 숏 버전 ek43 s 매트 블랙 등 전동 플랫 98mm 주강 버: 주강 숫자 다이얼 (0~16) 미확인 다이얼 0~16 전 구간 ek43의 낮은 키 버전. 호퍼 약 800g, 24.5kg, 23×68×41cm, 19~21g/s, 1300w. 카운터 높은 매장에서 조작이 편함. 외부 다이얼"
     },
     {
       "id": "timemore-whirly-01s",
@@ -10286,6 +10290,7 @@
       "notes": "휴대용 배터리 전동(7.4Wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60W 모터, 760g, Ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/timemore-whirly-01s_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0.1~0.7 (180~380μm)",
@@ -10303,7 +10308,7 @@
       "owned": true,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"25","source":"TIMEMORE Whirly 01S 제조사 권장(에스프레소 0.1~0.7·모카 0.6~0.8·푸어 1.7~2.1·프렌치 2.3~2.7), 에어로프레스 0.9~1.6은 유통(Brave Hardy) 표기","url":"","note":"클릭식 다이얼 — 다이얼 0~9(사이 눈금 2개) · 1회전 30클릭(0.1=3클릭) · 1클릭 25μm → 클릭 수 = 다이얼 × 30 (0.1~0.7 = 3~21클릭 · 0.6~0.8 = 18~24클릭 · 1.7~2.1 = 51~63클릭 · 2.3~2.7 = 69~81클릭). 출처: TIMEMORE Whirly 01S 매뉴얼·pullandpour 리뷰·こまめ家 리뷰(2026-12-18 확인)","methods":{"espresso":{"u":["0.1","0.7"],"n":[0.1,0.7],"um":[180,380],"notation":"dial"},"moka":{"u":["0.6","0.8"],"n":[0.6,0.8],"um":[360,660],"notation":"dial"},"aeropress":{"u":["0.9","1.6"],"n":[0.9,1.6],"um":[320,960],"notation":"dial"},"pourover":{"u":["1.7","2.1"],"n":[1.7,2.1],"um":[410,930],"notation":"dial"},"french_press":{"u":["2.3","2.7"],"n":[2.3,2.7],"um":[690,1300],"notation":"dial"}},"clicks_per_dial":30},
-      "search_text": "그라인더 timemore 타임모어 휘리 01s (timemore whirly 01s) 현행(휴대용 배터리) whirly 01s 블랙 화이트 블랙, 화이트 전동 코니컬 42mm s2c-042-ei (sus420 경화강, 58hrc) 알루미늄 합금, abs 클릭(다이얼 0.1~2.7 스케일, 1회전 30클릭) 25 0.1~0.7 푸어오버 1.7~2.1 / 프렌치프레스 2.3~2.7 (모카 0.6~0.8) 휴대용 배터리 전동(7.4wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60w 모터, 760g, ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유."
+      "search_text": "그라인더 timemore 타임모어 휘리 01s (timemore whirly 01s) 현행(휴대용 배터리) whirly 01s 블랙 화이트 블랙, 화이트 전동 코니컬 42mm s2c-042-ei (sus420 경화강, 58hrc) 알루미늄 합금, abs 클릭(다이얼 0.1~2.7 스케일, 1회전 30클릭) 25 0.1~0.7 푸어오버 1.7~2.1 / 프렌치프레스 2.3~2.7 (모카 0.6~0.8) 휴대용 배터리 전동(7.4wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60w 모터, 760g, ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유. 외부 다이얼"
     },
     {
       "id": "timemore-c2",
@@ -10329,6 +10334,7 @@
       "notes": "용량 20g(25g Max). 38mm 버·83μm/클릭은 C3와 같지만 버 형상이 다름(스파이크-투-컷 없음). 필터 전용으로 분류.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/timemore-c2_side.png",
       "grind_turkish": "2~6 (40~220μm)",
       "grind_espresso": "6~12 (180~380μm)",
@@ -10346,7 +10352,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 950","step_um":"83","source":"Honest Coffee Guide 'timemore-c2' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-c2-grind-settings/","note":"","methods":{"turkish":{"u":["2","6"],"n":[2.0,6.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["6","12"],"n":[6.0,12.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["12","20"],"n":[12.0,20.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["11","30"],"n":[11.0,30.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["13","29"],"n":[13.0,29.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["22","30"],"n":[22.0,30.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["26","30"],"n":[26.0,30.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["13","22"],"n":[13.0,22.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c2 1세대(엔트리) chestnut c2 / c2 max 블랙 등(모델별 상이) 핸드 코니컬 38mm 스테인리스(일반 버) 알루미늄 합금 + 일부 플라스틱 부품 클릭(내부 다이얼) 83 미확인 (제조사 필터 중심; 에스프레소 대응 미표기) 필터·푸어오버 중심 (약 20단계 이상) 용량 20g(25g max). 38mm 버·83μm/클릭은 c3와 같지만 버 형상이 다름(스파이크-투-컷 없음). 필터 전용으로 분류."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c2 1세대(엔트리) chestnut c2 / c2 max 블랙 등(모델별 상이) 핸드 코니컬 38mm 스테인리스(일반 버) 알루미늄 합금 + 일부 플라스틱 부품 클릭(내부 다이얼) 83 미확인 (제조사 필터 중심; 에스프레소 대응 미표기) 필터·푸어오버 중심 (약 20단계 이상) 용량 20g(25g max). 38mm 버·83μm/클릭은 c3와 같지만 버 형상이 다름(스파이크-투-컷 없음). 필터 전용으로 분류. 내부 클릭"
     },
     {
       "id": "timemore-c3",
@@ -10372,6 +10378,7 @@
       "notes": "S2C660 버는 상단에 홈을 새겨 분쇄 전 파쇄(스파이크-투-컷). 용량 20g(25g Max). C3S는 전 알루미늄·실리콘 베이스.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/timemore-c3_side.png",
       "grind_turkish": "2~5 (40~220μm)",
       "grind_espresso": "5~10 (180~380μm)",
@@ -10389,7 +10396,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 950","step_um":"83","source":"Honest Coffee Guide 'timemore-c3' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-c3-grind-settings/","note":"","methods":{"turkish":{"u":["2","5"],"n":[2.0,5.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["5","10"],"n":[5.0,10.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["10","17"],"n":[10.0,17.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["9","25"],"n":[9.0,25.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["11","24"],"n":[11.0,24.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["19","25"],"n":[19.0,25.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["22","25"],"n":[22.0,25.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["11","18"],"n":[11.0,18.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 2세대(s2c 버) chestnut c3 / c3 max / c3 pro 블랙 등 핸드 코니컬 38mm s2c660 (스테인리스) 알루미늄 합금(일부 플라스틱), 스테인리스 버 클릭(12클릭/회전) 83 미확인 (83μm/클릭으로 에스프레소 미세 조정 어려움) 필터·푸어오버 중심(약 20단계 이상) s2c660 버는 상단에 홈을 새겨 분쇄 전 파쇄(스파이크-투-컷). 용량 20g(25g max). c3s는 전 알루미늄·실리콘 베이스."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 2세대(s2c 버) chestnut c3 / c3 max / c3 pro 블랙 등 핸드 코니컬 38mm s2c660 (스테인리스) 알루미늄 합금(일부 플라스틱), 스테인리스 버 클릭(12클릭/회전) 83 미확인 (83μm/클릭으로 에스프레소 미세 조정 어려움) 필터·푸어오버 중심(약 20단계 이상) s2c660 버는 상단에 홈을 새겨 분쇄 전 파쇄(스파이크-투-컷). 용량 20g(25g max). c3s는 전 알루미늄·실리콘 베이스. 내부 클릭"
     },
     {
       "id": "timemore-c3-esp",
@@ -10415,6 +10422,7 @@
       "notes": "C3S(83μm) 대비 3.5배 미세한 23μm/클릭. 용량 25g, 약 530g(제조사; 유통 표기 423~430g으로 차이). 에스프레소 대응 모델.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/timemore-c3-esp_side.png",
       "grind_turkish": "0.1.1~0.6.1 (40~220μm)",
       "grind_espresso": "0.5.2~1.1.0 (180~380μm)",
@@ -10432,7 +10440,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1009","step_um":"23.3","source":"Honest Coffee Guide 'timemore-c3-esp' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-c3-esp-grind-settings/","note":"","methods":{"turkish":{"u":["0.1.1","0.6.1"],"n":[11.0,61.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.5.2","1.1.0"],"n":[52.0,110.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.1.0","1.9.1"],"n":[110.0,191.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.9.2","2.8.1"],"n":[92.0,281.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.2.1","2.7.1"],"n":[121.0,271.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.0.2","3.0.0"],"n":[202.0,300.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["2.4.0","3.0.0"],"n":[240.0,300.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.2.0","2.0.2"],"n":[120.0,202.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 esp esp(에스프레소 세분 조정) chestnut c3 esp / c3 esp pro 블랙 등 핸드 코니컬 38mm s2c660 알루미늄 합금, 스테인리스, 실리콘 베이스 클릭(cnc 다이얼, 30클릭/회전, 2회전 범위) 23.3 약 0.6~1.0회전 (리뷰 권장) 푸어오버 1.4~2.0회전 / 프렌치프레스 2.0~2.3회전 c3s(83μm) 대비 3.5배 미세한 23μm/클릭. 용량 25g, 약 530g(제조사; 유통 표기 423~430g으로 차이). 에스프레소 대응 모델."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 esp esp(에스프레소 세분 조정) chestnut c3 esp / c3 esp pro 블랙 등 핸드 코니컬 38mm s2c660 알루미늄 합금, 스테인리스, 실리콘 베이스 클릭(cnc 다이얼, 30클릭/회전, 2회전 범위) 23.3 약 0.6~1.0회전 (리뷰 권장) 푸어오버 1.4~2.0회전 / 프렌치프레스 2.0~2.3회전 c3s(83μm) 대비 3.5배 미세한 23μm/클릭. 용량 25g, 약 530g(제조사; 유통 표기 423~430g으로 차이). 에스프레소 대응 모델. 외부 다이얼"
     },
     {
       "id": "timemore-chestnut-c5",
@@ -10459,6 +10467,7 @@
       "notes": "TIMEMORE는 이 모델을 'C5 Pro'로 팔고 일부 유통이 'Chestnut C5'로 적는다(2026-12 기준 비-Pro 별도 모델 없음). 42mm S2C-042-III 7날 다용도 버는 C3의 38mm 대비 지름 19%·분쇄 경로 16.23% 길고 균일도 5% 높음(제조사). 1회전 48클릭·31μm/클릭, 최세팅 3클릭 — 3클릭 버퍼가 실질 0점이며 여기서 버가 보호된다. 분쇄실 30g·캐치컵 25g, 약 640g, Ø53×172mm(핸들 펼침 167mm), 접이식(pull-to-fold) 핸들, 플레어 투입구. 에스프레소 등급은 제조사가 별도로 표기하지 않음(31μm/클릭이라 미세 조정 폭은 좁음). 정가 $110.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/timemore-chestnut-c5_side.png",
       "grind_turkish": "1~3.2 (40~220μm)",
       "grind_espresso": "3.1~6.1 (180~380μm)",
@@ -10476,7 +10485,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"0 – 950","step_um":"31","source":"Honest Coffee Guide 'timemore-chestnut-c5' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-c5-pro-grind-settings/","note":"TIMEMORE가 C5 Pro로 판매하는 모델의 도표","methods":{"turkish":{"u":["1","3.2"],"n":[1.0,3.2],"um":[40,220],"notation":"dial"},"espresso":{"u":["3.1","6.1"],"n":[3.1,6.1],"um":[180,380],"notation":"dial"},"moka":{"u":["6.1","11"],"n":[6.1,11.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["5.2","16"],"n":[5.2,16.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["7","15.1"],"n":[7.0,15.1],"um":[410,930],"notation":"dial"},"french_press":{"u":["11.2","16"],"n":[11.2,16.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["13.2","16"],"n":[13.2,16.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["7","11.2"],"n":[7.0,11.2],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c5 / c5 pro (timemore chestnut c5) c5 시리즈 표준 다이얼(푸어오버 지향) chestnut c5 (c5 pro) 에칭 블랙 매트 화이트 에칭 블랙, 매트 화이트 핸드 코니컬 42mm s2c-042-iii (7날·다용도, 스테인리스 sus420) 스테인리스, 알루미늄 합금(실리콘 베이스) 클릭(외부 숫자 다이얼, 1회전 16매크로스텝=48클릭) 31 5~8클릭(제조사 권장, 모카 동일) 푸어오버 10~14클릭 / 프렌치프레스 14~17클릭 (콜드브루 25~35클릭은 유통 권장) timemore는 이 모델을 'c5 pro'로 팔고 일부 유통이 'chestnut c5'로 적는다(2026-12 기준 비-pro 별도 모델 없음). 42mm s2c-042-iii 7날 다용도 버는 c3의 38mm 대비 지름 19%·분쇄 경로 16.23% 길고 균일도 5% 높음(제조사). 1회전 48클릭·31μm/클릭, 최세팅 3클릭 — 3클릭 버퍼가 실질 0점이며 여기서 버가 보호된다. 분쇄실 30g·캐치컵 25g, 약 640g, ø53×172mm(핸들 펼침 167mm), 접이식(pull-to-fold) 핸들, 플레어 투입구. 에스프레소 등급은 제조사가 별도로 표기하지 않음(31μm/클릭이라 미세 조정 폭은 좁음). 정가 $110."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c5 / c5 pro (timemore chestnut c5) c5 시리즈 표준 다이얼(푸어오버 지향) chestnut c5 (c5 pro) 에칭 블랙 매트 화이트 에칭 블랙, 매트 화이트 핸드 코니컬 42mm s2c-042-iii (7날·다용도, 스테인리스 sus420) 스테인리스, 알루미늄 합금(실리콘 베이스) 클릭(외부 숫자 다이얼, 1회전 16매크로스텝=48클릭) 31 5~8클릭(제조사 권장, 모카 동일) 푸어오버 10~14클릭 / 프렌치프레스 14~17클릭 (콜드브루 25~35클릭은 유통 권장) timemore는 이 모델을 'c5 pro'로 팔고 일부 유통이 'chestnut c5'로 적는다(2026-12 기준 비-pro 별도 모델 없음). 42mm s2c-042-iii 7날 다용도 버는 c3의 38mm 대비 지름 19%·분쇄 경로 16.23% 길고 균일도 5% 높음(제조사). 1회전 48클릭·31μm/클릭, 최세팅 3클릭 — 3클릭 버퍼가 실질 0점이며 여기서 버가 보호된다. 분쇄실 30g·캐치컵 25g, 약 640g, ø53×172mm(핸들 펼침 167mm), 접이식(pull-to-fold) 핸들, 플레어 투입구. 에스프레소 등급은 제조사가 별도로 표기하지 않음(31μm/클릭이라 미세 조정 폭은 좁음). 정가 $110. 외부 다이얼"
     },
     {
       "id": "timemore-chestnut-c5-esp-pro",
@@ -10502,6 +10511,7 @@
       "notes": "C5 Pro와 같은 버·본체에 에스프레소용 다이얼만 바꾼 모델 — 15μm/클릭·1회전 50클릭, 3회전에 전 구간, 최세팅 4클릭(3클릭 버퍼가 실질 0점). 분쇄실 30g·캐치컵 25g, 약 640g, Ø53×172mm, 접이식 핸들. 다이얼이 '회전.눈금.클릭' 3단 표기(예: 1.2.0)라 같은 회전 안에서 눈금을 세지 않아도 된다. C3 ESP 대비 조정 단계가 2.6배(제조사). 에칭 블랙 단일 컬러.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/timemore-chestnut-c5-esp-pro_side.png",
       "grind_turkish": "0.1.0~0.5.1 (40~220μm)",
       "grind_espresso": "0.4.2~0.9.0 (180~380μm)",
@@ -10519,7 +10529,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1250","step_um":"15","source":"Honest Coffee Guide 'timemore-chestnut-c5-esp-pro' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-c5-esp-pro-grind-settings/","note":"","methods":{"turkish":{"u":["0.1.0","0.5.1"],"n":[10.0,51.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.4.2","0.9.0"],"n":[42.0,90.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["0.8.4","1.5.4"],"n":[84.0,154.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.7.4","2.3.0"],"n":[74.0,230.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.0.0","2.2.1"],"n":[100.0,221.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["1.6.3","3.0.0"],"n":[163.0,300.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["1.9.1","3.0.0"],"n":[191.0,300.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["0.9.3","1.6.4"],"n":[93.0,164.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c5 esp pro (timemore chestnut c5 esp pro) c5 시리즈 에스프레소 다이얼(3회전 범위) chestnut c5 esp pro 에칭 블랙(전용) 핸드 코니컬 42mm s2c-042-iii (7날·다용도, 스테인리스 sus420) 스테인리스, 알루미늄 합금(실리콘 베이스) 클릭(외부 숫자 다이얼, 1회전 10매크로스텝=50클릭, 3회전으로 전 구간) 15 0.5.0~1.2.0 (3회전 표기: 회전.눈금.클릭, 유통 권장) 푸어오버 1.5.0~2.0.0 (3회전 표기), 모카 0.7.0~1.2.0 c5 pro와 같은 버·본체에 에스프레소용 다이얼만 바꾼 모델 — 15μm/클릭·1회전 50클릭, 3회전에 전 구간, 최세팅 4클릭(3클릭 버퍼가 실질 0점). 분쇄실 30g·캐치컵 25g, 약 640g, ø53×172mm, 접이식 핸들. 다이얼이 '회전.눈금.클릭' 3단 표기(예: 1.2.0)라 같은 회전 안에서 눈금을 세지 않아도 된다. c3 esp 대비 조정 단계가 2.6배(제조사). 에칭 블랙 단일 컬러."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c5 esp pro (timemore chestnut c5 esp pro) c5 시리즈 에스프레소 다이얼(3회전 범위) chestnut c5 esp pro 에칭 블랙(전용) 핸드 코니컬 42mm s2c-042-iii (7날·다용도, 스테인리스 sus420) 스테인리스, 알루미늄 합금(실리콘 베이스) 클릭(외부 숫자 다이얼, 1회전 10매크로스텝=50클릭, 3회전으로 전 구간) 15 0.5.0~1.2.0 (3회전 표기: 회전.눈금.클릭, 유통 권장) 푸어오버 1.5.0~2.0.0 (3회전 표기), 모카 0.7.0~1.2.0 c5 pro와 같은 버·본체에 에스프레소용 다이얼만 바꾼 모델 — 15μm/클릭·1회전 50클릭, 3회전에 전 구간, 최세팅 4클릭(3클릭 버퍼가 실질 0점). 분쇄실 30g·캐치컵 25g, 약 640g, ø53×172mm, 접이식 핸들. 다이얼이 '회전.눈금.클릭' 3단 표기(예: 1.2.0)라 같은 회전 안에서 눈금을 세지 않아도 된다. c3 esp 대비 조정 단계가 2.6배(제조사). 에칭 블랙 단일 컬러. 외부 다이얼"
     },
     {
       "id": "timemore-chestnut-s3",
@@ -10546,6 +10556,7 @@
       "notes": "TIMEMORE 첫 외부 조정 링 모델. S2C890 버는 200~250μm 미분을 줄이고 250~400μm(피크 약 375μm) 비중을 늘려 바디·단맛을 올린 버(제조사). 0점(0클릭) 버 간극 0.075mm, 커스텀 베어링 5μm 공차(공차 20%↓·치수 안정성 2배, S3가 처음). 스프링 보조 풀투폴드 접이식 핸들·드롭아웃 버 시스템·풀 메탈 유니바디. 원두 30g(유통 30~35g 표기), 무게는 표기가 갈림 — 약 700g(다수 유통)·790g·798g(호주 유통). 본체 Ø55×182mm·핸들 163mm. Red Dot Award 2024.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 링",
       "img_side_slot": "assets/db/grinders/timemore-chestnut-s3_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~0.5 (180~380μm)",
@@ -10563,7 +10574,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"330 – 1110","step_um":"15","source":"Honest Coffee Guide 'timemore-chestnut-s3' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-s3-grind-settings/","note":"","methods":{"espresso":{"u":["0","0.5"],"n":[0.0,0.5],"um":[180,380],"notation":"clicks"},"moka":{"u":["0.4","3.8"],"n":[0.4,3.8],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["0","7.2"],"n":[0.0,7.2],"um":[320,960],"notation":"clicks"},"pourover":{"u":["1.0","6.9"],"n":[1.0,6.9],"um":[410,930],"notation":"clicks"},"french_press":{"u":["4.2","9.0"],"n":[4.2,9.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["5.5","9.0"],"n":[5.5,9.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["0.9","4.2"],"n":[0.9,4.2],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 s3 (timemore chestnut s3) s3 (첫 외부 조정 링·s2c890) chestnut s3 블랙 그린 블랙, 그린 핸드 코니컬 42mm s2c890 (sus420 경화 스테인리스, 6축 cnc, 58hrc) 알루미늄 합금 유니바디, 스테인리스, 실리콘 베이스 클릭(외부 조정 링, 9눈금×10클릭=1회전 90클릭) 15 1~15클릭 푸어오버 50~80클릭 / 프렌치프레스 80~90클릭 (모카 5~20클릭) timemore 첫 외부 조정 링 모델. s2c890 버는 200~250μm 미분을 줄이고 250~400μm(피크 약 375μm) 비중을 늘려 바디·단맛을 올린 버(제조사). 0점(0클릭) 버 간극 0.075mm, 커스텀 베어링 5μm 공차(공차 20%↓·치수 안정성 2배, s3가 처음). 스프링 보조 풀투폴드 접이식 핸들·드롭아웃 버 시스템·풀 메탈 유니바디. 원두 30g(유통 30~35g 표기), 무게는 표기가 갈림 — 약 700g(다수 유통)·790g·798g(호주 유통). 본체 ø55×182mm·핸들 163mm. red dot award 2024."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 s3 (timemore chestnut s3) s3 (첫 외부 조정 링·s2c890) chestnut s3 블랙 그린 블랙, 그린 핸드 코니컬 42mm s2c890 (sus420 경화 스테인리스, 6축 cnc, 58hrc) 알루미늄 합금 유니바디, 스테인리스, 실리콘 베이스 클릭(외부 조정 링, 9눈금×10클릭=1회전 90클릭) 15 1~15클릭 푸어오버 50~80클릭 / 프렌치프레스 80~90클릭 (모카 5~20클릭) timemore 첫 외부 조정 링 모델. s2c890 버는 200~250μm 미분을 줄이고 250~400μm(피크 약 375μm) 비중을 늘려 바디·단맛을 올린 버(제조사). 0점(0클릭) 버 간극 0.075mm, 커스텀 베어링 5μm 공차(공차 20%↓·치수 안정성 2배, s3가 처음). 스프링 보조 풀투폴드 접이식 핸들·드롭아웃 버 시스템·풀 메탈 유니바디. 원두 30g(유통 30~35g 표기), 무게는 표기가 갈림 — 약 700g(다수 유통)·790g·798g(호주 유통). 본체 ø55×182mm·핸들 163mm. red dot award 2024. 외부 링"
     },
     {
       "id": "timemore-chestnut-s5",
@@ -10590,6 +10601,7 @@
       "notes": "S5 Pro의 직전 표준형 — 버·다이얼은 S5 Pro와 같고(48mm TriB-048-I, 90클릭·15μm) 핸들이 고정식(185mm)이다. 0점 버 간극 약 0.075mm, 원두 30g, 본체 Ø56×180mm. 무게는 유통 표기가 갈림 — 약 798g(호주 유통·상세 스펙) vs 680g(스위스 유통). 2026-09 S5 Pro 출시 뒤 TIMEMORE 공식 스토어 라인업에서는 빠지고 유통 재고로만 판매되며, 컬러도 S5는 옵시디언 블랙·헌터 그린, S5 Pro는 매트 블랙·올리브 그린으로 다르다.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/timemore-chestnut-s5_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~2.0 (180~380μm)",
@@ -10607,7 +10619,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"15","source":"TIMEMORE S5 제조사 권장(에스프레소 0~2.0·모카 1.0~3.0·푸어 5.0~8.0·프렌치 8.0~9.0), 에어로프레스 5.5는 Coffee Chronicler 집계","url":"","note":"","methods":{"espresso":{"u":["0","2.0"],"n":[0.0,2.0],"um":[180,380],"notation":"dial"},"moka":{"u":["1.0","3.0"],"n":[1.0,3.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["5.5","5.5"],"n":[5.5,5.5],"um":[320,960],"notation":"dial"},"pourover":{"u":["5.0","8.0"],"n":[5.0,8.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["8.0","9.0"],"n":[8.0,9.0],"um":[690,1300],"notation":"dial"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 s5 (timemore chestnut s5) s5 표준형(고정 크랭크 핸들) — s5 pro로 대체, 유통 재고 판매 chestnut s5 옵시디언 블랙 헌터 그린 (s5 pro는 매트 블랙·올리브 그린) 옵시디언 블랙, 헌터 그린 (s5 pro는 매트 블랙·올리브 그린) 핸드 코니컬 48mm trib-048-i (12포인트 프리브레이커, sus420·5축 cnc·58hrc) 알루미늄 합금, 304 스테인리스, 실리콘 클릭(외부 조리개형 다이얼, 1회전 90클릭) 15 0~2.0 푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0) s5 pro의 직전 표준형 — 버·다이얼은 s5 pro와 같고(48mm trib-048-i, 90클릭·15μm) 핸들이 고정식(185mm)이다. 0점 버 간극 약 0.075mm, 원두 30g, 본체 ø56×180mm. 무게는 유통 표기가 갈림 — 약 798g(호주 유통·상세 스펙) vs 680g(스위스 유통). 2026-09 s5 pro 출시 뒤 timemore 공식 스토어 라인업에서는 빠지고 유통 재고로만 판매되며, 컬러도 s5는 옵시디언 블랙·헌터 그린, s5 pro는 매트 블랙·올리브 그린으로 다르다."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 s5 (timemore chestnut s5) s5 표준형(고정 크랭크 핸들) — s5 pro로 대체, 유통 재고 판매 chestnut s5 옵시디언 블랙 헌터 그린 (s5 pro는 매트 블랙·올리브 그린) 옵시디언 블랙, 헌터 그린 (s5 pro는 매트 블랙·올리브 그린) 핸드 코니컬 48mm trib-048-i (12포인트 프리브레이커, sus420·5축 cnc·58hrc) 알루미늄 합금, 304 스테인리스, 실리콘 클릭(외부 조리개형 다이얼, 1회전 90클릭) 15 0~2.0 푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0) s5 pro의 직전 표준형 — 버·다이얼은 s5 pro와 같고(48mm trib-048-i, 90클릭·15μm) 핸들이 고정식(185mm)이다. 0점 버 간극 약 0.075mm, 원두 30g, 본체 ø56×180mm. 무게는 유통 표기가 갈림 — 약 798g(호주 유통·상세 스펙) vs 680g(스위스 유통). 2026-09 s5 pro 출시 뒤 timemore 공식 스토어 라인업에서는 빠지고 유통 재고로만 판매되며, 컬러도 s5는 옵시디언 블랙·헌터 그린, s5 pro는 매트 블랙·올리브 그린으로 다르다. 외부 다이얼"
     },
     {
       "id": "timemore-chestnut-s5-pro",
@@ -10634,6 +10646,7 @@
       "notes": "2026-09 출시한 S시리즈 최상위 핸드그라인더. TriB-048-I은 TIMEMORE 핸드그라인더 최대 버로 S2C890 대비 분쇄 면적 52%·경쟁 상위 모델 대비 26% 넓고 1,300μm 초과 굵은 입자를 줄인다(제조사). 압축·전단·천공 3작용의 12포인트 프리브레이커로 크랭크 저항이 가볍다. 전용 베어링 5μm 공차(S3 대비 정밀도 20%↑), 0점 버 간극 약 0.075mm — 0점에서도 버가 닿지 않지만 편심 압력에서 '치직' 소리는 정상이라고 제조사가 명시. 크랭크 노브는 S3 대비 폭 63.3%·부피 82.4% 크고, 플레어 투입구·대각 리지 본체·확대된 캐치컵. 원두 30g, 약 910g(핸들 포함), 본체 Ø56×180mm·핸들 185mm 접이식. 미국 정가 $179(2026-12 예약 판매, 2027-01 말 발송 예정).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/timemore-chestnut-s5-pro_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~2.0 (180~380μm)",
@@ -10651,7 +10664,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"15","source":"TIMEMORE S5 Pro — S5와 같은 48mm TriB·90클릭/15μm 다이얼이라 S5 제조사 권장값 적용(제조사 S5 Pro 확정 도표 미공개)","url":"","note":"S5와 같은 48mm TriB·90클릭·15μm 다이얼 — S5 Pro 전용 확정 도표는 미공개","methods":{"espresso":{"u":["0","2.0"],"n":[0.0,2.0],"um":[180,380],"notation":"dial"},"moka":{"u":["1.0","3.0"],"n":[1.0,3.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["5.5","5.5"],"n":[5.5,5.5],"um":[320,960],"notation":"dial"},"pourover":{"u":["5.0","8.0"],"n":[5.0,8.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["8.0","9.0"],"n":[8.0,9.0],"um":[690,1300],"notation":"dial"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 s5 pro (timemore chestnut s5 pro) s5 pro (2026-09, 48mm·접이식 핸들) chestnut s5 pro 매트 블랙 올리브 그린 매트 블랙, 올리브 그린 핸드 코니컬 48mm trib-048-i (12포인트 프리브레이커, sus420·5축 cnc·58hrc) 알루미늄 합금, 304 스테인리스, 실리콘 클릭(외부 조리개형 다이얼, 1회전 90클릭) 15 0~2.0 푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0) 2026-09 출시한 s시리즈 최상위 핸드그라인더. trib-048-i은 timemore 핸드그라인더 최대 버로 s2c890 대비 분쇄 면적 52%·경쟁 상위 모델 대비 26% 넓고 1,300μm 초과 굵은 입자를 줄인다(제조사). 압축·전단·천공 3작용의 12포인트 프리브레이커로 크랭크 저항이 가볍다. 전용 베어링 5μm 공차(s3 대비 정밀도 20%↑), 0점 버 간극 약 0.075mm — 0점에서도 버가 닿지 않지만 편심 압력에서 '치직' 소리는 정상이라고 제조사가 명시. 크랭크 노브는 s3 대비 폭 63.3%·부피 82.4% 크고, 플레어 투입구·대각 리지 본체·확대된 캐치컵. 원두 30g, 약 910g(핸들 포함), 본체 ø56×180mm·핸들 185mm 접이식. 미국 정가 $179(2026-12 예약 판매, 2027-01 말 발송 예정)."
+      "search_text": "그라인더 timemore 타임모어 체스트넛 s5 pro (timemore chestnut s5 pro) s5 pro (2026-09, 48mm·접이식 핸들) chestnut s5 pro 매트 블랙 올리브 그린 매트 블랙, 올리브 그린 핸드 코니컬 48mm trib-048-i (12포인트 프리브레이커, sus420·5축 cnc·58hrc) 알루미늄 합금, 304 스테인리스, 실리콘 클릭(외부 조리개형 다이얼, 1회전 90클릭) 15 0~2.0 푸어오버 5.0~8.0 / 프렌치프레스 8.0~9.0 (모카 1.0~3.0) 2026-09 출시한 s시리즈 최상위 핸드그라인더. trib-048-i은 timemore 핸드그라인더 최대 버로 s2c890 대비 분쇄 면적 52%·경쟁 상위 모델 대비 26% 넓고 1,300μm 초과 굵은 입자를 줄인다(제조사). 압축·전단·천공 3작용의 12포인트 프리브레이커로 크랭크 저항이 가볍다. 전용 베어링 5μm 공차(s3 대비 정밀도 20%↑), 0점 버 간극 약 0.075mm — 0점에서도 버가 닿지 않지만 편심 압력에서 '치직' 소리는 정상이라고 제조사가 명시. 크랭크 노브는 s3 대비 폭 63.3%·부피 82.4% 크고, 플레어 투입구·대각 리지 본체·확대된 캐치컵. 원두 30g, 약 910g(핸들 포함), 본체 ø56×180mm·핸들 185mm 접이식. 미국 정가 $179(2026-12 예약 판매, 2027-01 말 발송 예정). 외부 다이얼"
     },
     {
       "id": "timemore-millab-m01",
@@ -10678,6 +10691,7 @@
       "notes": "TIMEMORE의 프리미엄 라인 MILLAB 첫 모델. 파인애플 버는 세로로 늘린 형상으로 S2C-042-III 대비 커팅면 50% 높고 분쇄 균일도 10% 높으며(제조사), 실효 커팅면 60mm로 64mm 플랫 버에 견주는 분쇄 경로를 낸다. 버는 SUS420·58HRC, 5축 CNC 0.005mm 가공, 51개 부품 수작업 조립. 외부 다이얼은 금속 5부품 구성, 1회전 100클릭(0~10 눈금)·12.5μm/클릭 — 제조사 제품 페이지의 부품 설명에는 '90스텝·1스텝 0.0125mm'로도 병기돼 있다. 최세팅 버 간극 0.0725mm(TIMEMORE 최정밀), P7 전용 베어링(가공 공차 5μm·런아웃 최소 3μm). 스레드리스 스위블(베이어닛) 캐치컵 최대 50g·원두 35g. Ø66×197mm(핸들 196mm), 1,100g(핸들 포함). 추출법당 최대 40개 세팅. Good Design Award 2024.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/timemore-millab-m01_side.png",
       "grind_turkish": "0~0.7 (40~220μm)",
       "grind_espresso": "0.4~1.9 (180~380μm)",
@@ -10695,7 +10709,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"130 – 1400","step_um":"12.5","source":"Honest Coffee Guide 'timemore-millab-m01' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-x-millab-m01-grind-settings/","note":"","methods":{"turkish":{"u":["0","0.7"],"n":[0.0,0.7],"um":[40,220],"notation":"dial"},"espresso":{"u":["0.4","1.9"],"n":[0.4,1.9],"um":[180,380],"notation":"dial"},"moka":{"u":["1.9","4.1"],"n":[1.9,4.1],"um":[360,660],"notation":"dial"},"aeropress":{"u":["1.5","6.5"],"n":[1.5,6.5],"um":[320,960],"notation":"dial"},"pourover":{"u":["2.3","6.2"],"n":[2.3,6.2],"um":[410,930],"notation":"dial"},"french_press":{"u":["4.5","9.2"],"n":[4.5,9.2],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["5.3","10.0"],"n":[5.3,10.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["2.2","4.4"],"n":[2.2,4.4],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 timemore 타임모어 × 밀랩 m01 (timemore × millab m01) millab 프리미엄 라인(m01) m01 (timemore × millab) 매트 블랙(월넛 그립·노브) 퀵실버(카본 그립·알루미늄 노브) 매트 블랙(월넛 그립·노브), 퀵실버(카본 그립·알루미늄 노브) 핸드 코니컬 44mm 파인애플(pineapple) 버 — timemore × grinding labs, 5단 분쇄·실효 커팅면 60mm (sus420 경화 스테인리스, 58hrc) 알루미늄 합금, 스테인리스, 아크릴 (그립·노브 월넛 또는 카본) 클릭(외부 렌즈형 다이얼, 0~10 눈금, 1회전 100클릭) 12.5 0~1.5 푸어오버 5.0~9.0 / 프렌치프레스 8.0~10.0 (모카 1.0~3.0) timemore의 프리미엄 라인 millab 첫 모델. 파인애플 버는 세로로 늘린 형상으로 s2c-042-iii 대비 커팅면 50% 높고 분쇄 균일도 10% 높으며(제조사), 실효 커팅면 60mm로 64mm 플랫 버에 견주는 분쇄 경로를 낸다. 버는 sus420·58hrc, 5축 cnc 0.005mm 가공, 51개 부품 수작업 조립. 외부 다이얼은 금속 5부품 구성, 1회전 100클릭(0~10 눈금)·12.5μm/클릭 — 제조사 제품 페이지의 부품 설명에는 '90스텝·1스텝 0.0125mm'로도 병기돼 있다. 최세팅 버 간극 0.0725mm(timemore 최정밀), p7 전용 베어링(가공 공차 5μm·런아웃 최소 3μm). 스레드리스 스위블(베이어닛) 캐치컵 최대 50g·원두 35g. ø66×197mm(핸들 196mm), 1,100g(핸들 포함). 추출법당 최대 40개 세팅. good design award 2024."
+      "search_text": "그라인더 timemore 타임모어 × 밀랩 m01 (timemore × millab m01) millab 프리미엄 라인(m01) m01 (timemore × millab) 매트 블랙(월넛 그립·노브) 퀵실버(카본 그립·알루미늄 노브) 매트 블랙(월넛 그립·노브), 퀵실버(카본 그립·알루미늄 노브) 핸드 코니컬 44mm 파인애플(pineapple) 버 — timemore × grinding labs, 5단 분쇄·실효 커팅면 60mm (sus420 경화 스테인리스, 58hrc) 알루미늄 합금, 스테인리스, 아크릴 (그립·노브 월넛 또는 카본) 클릭(외부 렌즈형 다이얼, 0~10 눈금, 1회전 100클릭) 12.5 0~1.5 푸어오버 5.0~9.0 / 프렌치프레스 8.0~10.0 (모카 1.0~3.0) timemore의 프리미엄 라인 millab 첫 모델. 파인애플 버는 세로로 늘린 형상으로 s2c-042-iii 대비 커팅면 50% 높고 분쇄 균일도 10% 높으며(제조사), 실효 커팅면 60mm로 64mm 플랫 버에 견주는 분쇄 경로를 낸다. 버는 sus420·58hrc, 5축 cnc 0.005mm 가공, 51개 부품 수작업 조립. 외부 다이얼은 금속 5부품 구성, 1회전 100클릭(0~10 눈금)·12.5μm/클릭 — 제조사 제품 페이지의 부품 설명에는 '90스텝·1스텝 0.0125mm'로도 병기돼 있다. 최세팅 버 간극 0.0725mm(timemore 최정밀), p7 전용 베어링(가공 공차 5μm·런아웃 최소 3μm). 스레드리스 스위블(베이어닛) 캐치컵 최대 50g·원두 35g. ø66×197mm(핸들 196mm), 1,100g(핸들 포함). 추출법당 최대 40개 세팅. good design award 2024. 외부 다이얼"
     },
     {
       "id": "timemore-sculptor-064s",
@@ -10722,6 +10736,7 @@
       "notes": "150W 브러시리스(PID·홀센서), 800~1200rpm, 4.1kg, 22.5×10×25.6cm. 로터리 노커·자기 도징컵(Φ57)·자기 빈 리드. 호퍼 공식 약 30g(유통 45~50g 표기).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/timemore-sculptor-064s_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~2.9 (180~380μm)",
@@ -10766,6 +10781,7 @@
       "notes": "400W, 800~1400rpm, 6.5kg, 26.1×11.8×29.4cm. 78mm 버는 64mm보다 분쇄 면적 48.5% 큼(제조사). 21.6g/10초 수준의 분쇄 속도(독립 테스트). SSP 멀티퍼포즈 버 버전(078S SSP)도 있음.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/timemore-sculptor-078s_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~2.6 (180~380μm)",
@@ -10810,6 +10826,7 @@
       "notes": "078S와 같은 하우징·모터(400W)에 터보 버와 스텝 다이얼을 조합. 에스프레소용이 아님.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/timemore-sculptor-078_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0 (180~380μm)",
@@ -10853,6 +10870,7 @@
       "notes": "MK4와 버·분쇄 성능은 동일. 유리 빈자 2개 구성이라 무겁고, 상부 베어링 주변에 원두가 끼는 구조적 불편이 있었음. 현재는 구형.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/comandante-c40-mk3_side.png",
       "grind_turkish": "2~8 (40~220μm)",
       "grind_espresso": "7~13 (180~380μm)",
@@ -10870,7 +10888,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1090","step_um":"30 (Red Clix 장착 시 15)","source":"Honest Coffee Guide 'comandante-c40-mk3' 분쇄도표","url":"https://honestcoffeeguide.com/comandante-c40-mk4-grind-settings/","note":"HCG C40 MK4 도표를 적용 — MK3와 버·클릭 기구가 같고 클릭 표기만 0~40 기준","methods":{"turkish":{"u":["2","8"],"n":[2.0,8.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["7","13"],"n":[7.0,13.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["14","24"],"n":[14.0,24.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["12","35"],"n":[12.0,35.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["16","34"],"n":[16.0,34.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["26","40"],"n":[26.0,40.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["30","40"],"n":[30.0,40.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["15","25"],"n":[15.0,25.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 comandante 코만단테 c40 mk3 (구형) mk3 (구형) c40 mk3 nitro blade 우드 종류별(체리·월넛 등) 핸드 코니컬 39mm nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트, 유리 빈자 2개 클릭(3단 별형 다이얼, 35단계) 30 (red clix 장착 시 15) 7~12클릭 (red clix 14~24클릭) 푸어오버 약 18~35클릭 mk4와 버·분쇄 성능은 동일. 유리 빈자 2개 구성이라 무겁고, 상부 베어링 주변에 원두가 끼는 구조적 불편이 있었음. 현재는 구형."
+      "search_text": "그라인더 comandante 코만단테 c40 mk3 (구형) mk3 (구형) c40 mk3 nitro blade 우드 종류별(체리·월넛 등) 핸드 코니컬 39mm nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트, 유리 빈자 2개 클릭(3단 별형 다이얼, 35단계) 30 (red clix 장착 시 15) 7~12클릭 (red clix 14~24클릭) 푸어오버 약 18~35클릭 mk4와 버·분쇄 성능은 동일. 유리 빈자 2개 구성이라 무겁고, 상부 베어링 주변에 원두가 끼는 구조적 불편이 있었음. 현재는 구형. 내부 클릭"
     },
     {
       "id": "comandante-c40-mk4",
@@ -10905,6 +10923,7 @@
       "notes": "용량 40~45g, 약 726g, Ø61×160mm. 공장 출고 24클릭. MK4는 상부 베어링 마운트를 재설계해 원두 끼임을 줄이고 빈자 1개를 폴리머로 교체(정전기 증가, 1~2클릭 미세 조정 필요할 수 있음). 공식 FAQ·매뉴얼 기준 클릭 범위.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/comandante-c40-mk4_side.png",
       "grind_turkish": "2~8 (40~220μm)",
       "grind_espresso": "7~13 (180~380μm)",
@@ -10922,7 +10941,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1090","step_um":"30 (제조사 공식 30μm; Red Clix 옵션 15μm)","source":"Honest Coffee Guide 'comandante-c40-mk4' 분쇄도표","url":"https://honestcoffeeguide.com/comandante-c40-mk4-grind-settings/","note":"","methods":{"turkish":{"u":["2","8"],"n":[2.0,8.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["7","13"],"n":[7.0,13.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["14","24"],"n":[14.0,24.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["12","35"],"n":[12.0,35.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["16","34"],"n":[16.0,34.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["26","40"],"n":[26.0,40.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["30","40"],"n":[30.0,40.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["15","25"],"n":[15.0,25.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 comandante 코만단테 c40 mk4 (nitro blade) mk4 (현행) c40 mk4 nitro blade american cherry liquid amber virginia walnut black alpine lagoon sunset copper mountain snow white racing green deep purple american cherry, liquid amber, virginia walnut, black, alpine lagoon, sunset, copper mountain, snow white, racing green, deep purple 핸드 코니컬 39mm (내경 30mm) nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트·크랭크, 천연 오크 노브, tritan 내부 프레임, 유리 1 + 폴리머 빈자 1 클릭(3단 별형 다이얼, 0에서 세어 열기) 30 (제조사 공식 30μm; red clix 옵션 15μm) 7~13클릭 (공식 faq) 푸어오버 18~35 / 모카 14~20 / 프렌치프레스·컵핑 25~35 / 터키 3~8 용량 40~45g, 약 726g, ø61×160mm. 공장 출고 24클릭. mk4는 상부 베어링 마운트를 재설계해 원두 끼임을 줄이고 빈자 1개를 폴리머로 교체(정전기 증가, 1~2클릭 미세 조정 필요할 수 있음). 공식 faq·매뉴얼 기준 클릭 범위."
+      "search_text": "그라인더 comandante 코만단테 c40 mk4 (nitro blade) mk4 (현행) c40 mk4 nitro blade american cherry liquid amber virginia walnut black alpine lagoon sunset copper mountain snow white racing green deep purple american cherry, liquid amber, virginia walnut, black, alpine lagoon, sunset, copper mountain, snow white, racing green, deep purple 핸드 코니컬 39mm (내경 30mm) nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트·크랭크, 천연 오크 노브, tritan 내부 프레임, 유리 1 + 폴리머 빈자 1 클릭(3단 별형 다이얼, 0에서 세어 열기) 30 (제조사 공식 30μm; red clix 옵션 15μm) 7~13클릭 (공식 faq) 푸어오버 18~35 / 모카 14~20 / 프렌치프레스·컵핑 25~35 / 터키 3~8 용량 40~45g, 약 726g, ø61×160mm. 공장 출고 24클릭. mk4는 상부 베어링 마운트를 재설계해 원두 끼임을 줄이고 빈자 1개를 폴리머로 교체(정전기 증가, 1~2클릭 미세 조정 필요할 수 있음). 공식 faq·매뉴얼 기준 클릭 범위. 내부 클릭"
     },
     {
       "id": "comandante-red-clix",
@@ -10948,6 +10967,7 @@
       "notes": "C40 MK3·MK4 모두 장착 가능. 에스프레소 다이얼인과 대회용 정밀 조정에 쓰임. 독일 제조.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/comandante-red-clix_side.png",
       "grind_turkish": "3~16 (40~220μm)",
       "grind_espresso": "14~27 (180~380μm)",
@@ -10965,7 +10985,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1090","step_um":"15 (표준 30의 절반)","source":"Honest Coffee Guide 'comandante-red-clix' 분쇄도표","url":"https://honestcoffeeguide.com/comandante-c40-mk4-with-red-clix-grind-settings/","note":"","methods":{"turkish":{"u":["3","16"],"n":[3.0,16.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["14","27"],"n":[14.0,27.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["27","48"],"n":[27.0,48.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["24","70"],"n":[24.0,70.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["31","68"],"n":[31.0,68.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["51","80"],"n":[51.0,80.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["59","80"],"n":[59.0,80.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["30","51"],"n":[30.0,51.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 comandante 코만단테 레드클릭스 rx35 (액세서리) 옵션 액세서리 red clix rx35 레드 액세서리 해당 없음(축·다이얼 교체) 스테인리스 축, 다이얼·스프링·베어링 와셔 클릭(표준의 2배 조정 해상도) 15 (표준 30의 절반) 14~24클릭 (표준 7~12클릭에 대응) 표준 클릭값 ×2로 환산(예: 푸어오버 25클릭 → 50클릭) c40 mk3·mk4 모두 장착 가능. 에스프레소 다이얼인과 대회용 정밀 조정에 쓰임. 독일 제조."
+      "search_text": "그라인더 comandante 코만단테 레드클릭스 rx35 (액세서리) 옵션 액세서리 red clix rx35 레드 액세서리 해당 없음(축·다이얼 교체) 스테인리스 축, 다이얼·스프링·베어링 와셔 클릭(표준의 2배 조정 해상도) 15 (표준 30의 절반) 14~24클릭 (표준 7~12클릭에 대응) 표준 클릭값 ×2로 환산(예: 푸어오버 25클릭 → 50클릭) c40 mk3·mk4 모두 장착 가능. 에스프레소 다이얼인과 대회용 정밀 조정에 쓰임. 독일 제조. 내부 클릭"
     },
     {
       "id": "1zpresso-zp6-special",
@@ -10992,6 +11012,7 @@
       "notes": "2023 WBrC 챔피언 Carlos Medina 사용. 700g, 19.5×19.5×6cm, 용량 25~35g. 접이식 핸들, 클리너·케이스 포함. 필터 클래리티 특화.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/1zpresso-zp6-special_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0.0~1.5 (180~380μm)",
@@ -11009,7 +11030,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"240 – 1050","step_um":"22","source":"Honest Coffee Guide '1zpresso-zp6-special' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-zp6-special-grind-settings/","note":"","methods":{"espresso":{"u":["0.0","1.5"],"n":[0.0,1.5],"um":[180,380],"notation":"dial"},"moka":{"u":["1.4","4.6"],"n":[1.4,4.6],"um":[360,660],"notation":"dial"},"aeropress":{"u":["0.9","8.0"],"n":[0.9,8.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["1.9","7.6"],"n":[1.9,7.6],"um":[410,930],"notation":"dial"},"french_press":{"u":["5.0","9.0"],"n":[5.0,9.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["6.3","9.0"],"n":[6.3,9.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["1.8","5.1"],"n":[1.8,5.1],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 1zpresso 1zpresso zp6 special special(필터 특화) zp6 special obsidian(블랙) platinum(실버) obsidian(블랙), platinum(실버) 핸드 코니컬 48mm 육각(헥사고날) 스테인리스(304) 알루미늄 합금, 폴리카보네이트, 스테인리스, 실리콘, 우드 클릭(외부 다이얼, 1회전 90클릭 / 9눈금×10) 22 미확인 (제조사 필터 특화 설계; 에스프레소는 범위가 좁음) 필터·푸어오버 특화 (1회전 90클릭, 22μm/클릭) 2023 wbrc 챔피언 carlos medina 사용. 700g, 19.5×19.5×6cm, 용량 25~35g. 접이식 핸들, 클리너·케이스 포함. 필터 클래리티 특화."
+      "search_text": "그라인더 1zpresso 1zpresso zp6 special special(필터 특화) zp6 special obsidian(블랙) platinum(실버) obsidian(블랙), platinum(실버) 핸드 코니컬 48mm 육각(헥사고날) 스테인리스(304) 알루미늄 합금, 폴리카보네이트, 스테인리스, 실리콘, 우드 클릭(외부 다이얼, 1회전 90클릭 / 9눈금×10) 22 미확인 (제조사 필터 특화 설계; 에스프레소는 범위가 좁음) 필터·푸어오버 특화 (1회전 90클릭, 22μm/클릭) 2023 wbrc 챔피언 carlos medina 사용. 700g, 19.5×19.5×6cm, 용량 25~35g. 접이식 핸들, 클리너·케이스 포함. 필터 클래리티 특화. 외부 다이얼"
     },
     {
       "id": "1zpresso-k-ultra",
@@ -11036,6 +11057,7 @@
       "notes": "700g, 19.5×18.5×6cm, 용량 35~40g, 24자석 캐치컵, 접이식 핸들. 20g 푸어오버 1분 이내(제조사). 필터 쪽에 기울어진 하이브리드.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 링",
       "img_side_slot": "assets/db/grinders/1zpresso-k-ultra_side.png",
       "grind_turkish": "0.0.6~0.2.8 (40~220μm)",
       "grind_espresso": "0.2.4~0.5 (180~380μm)",
@@ -11053,7 +11075,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 760","step_um":"20","source":"Honest Coffee Guide '1zpresso-k-ultra' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-k-ultra-grind-settings/","note":"","methods":{"turkish":{"u":["0.0.6","0.2.8"],"n":[6.0,28.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.2.4","0.5"],"n":[24.0,50.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["0.4.8","0.8.6"],"n":[48.0,86.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.4.3","1"],"n":[43.0,100.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["0.5.4","1"],"n":[54.0,100.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["0.9.1","1"],"n":[91.0,100.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["1","1"],"n":[100.0,100.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["0.5.3","0.9.2"],"n":[53.0,92.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso k-ultra k 시리즈 최상위 k-ultra obsidian(아이언 그레이) platinum(실버) obsidian(아이언 그레이), platinum(실버) 핸드 코니컬 48mm 칠각형 “k burr” 스테인리스 우드, 폴리카보네이트, 실리콘, 스테인리스, 알루미늄 합금 클릭(외부 링, 1회전 100클릭 / 10눈금) 20 미확인 (제조사는 터키~에스프레소~프렌치프레스 대응 표기, 클릭 범위 미공개) 미확인 (제조사 클릭 범위 미공개) 700g, 19.5×18.5×6cm, 용량 35~40g, 24자석 캐치컵, 접이식 핸들. 20g 푸어오버 1분 이내(제조사). 필터 쪽에 기울어진 하이브리드."
+      "search_text": "그라인더 1zpresso 1zpresso k-ultra k 시리즈 최상위 k-ultra obsidian(아이언 그레이) platinum(실버) obsidian(아이언 그레이), platinum(실버) 핸드 코니컬 48mm 칠각형 “k burr” 스테인리스 우드, 폴리카보네이트, 실리콘, 스테인리스, 알루미늄 합금 클릭(외부 링, 1회전 100클릭 / 10눈금) 20 미확인 (제조사는 터키~에스프레소~프렌치프레스 대응 표기, 클릭 범위 미공개) 미확인 (제조사 클릭 범위 미공개) 700g, 19.5×18.5×6cm, 용량 35~40g, 24자석 캐치컵, 접이식 핸들. 20g 푸어오버 1분 이내(제조사). 필터 쪽에 기울어진 하이브리드. 외부 링"
     },
     {
       "id": "1zpresso-j-ultra",
@@ -11079,6 +11101,7 @@
       "notes": "조정 단계 약 500개로 1Zpresso 최다. 자기 캐치컵. 에스프레소 다이얼인 특화이며 필터용으로는 불리.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/1zpresso-j-ultra_side.png",
       "grind_turkish": "0.1.7~0.8.9 (40~220μm)",
       "grind_espresso": "0.7.4~1.5.4 (180~380μm)",
@@ -11096,7 +11119,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1230","step_um":"8","source":"Honest Coffee Guide '1zpresso-j-ultra' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-j-ultra-grind-settings/","note":"","methods":{"turkish":{"u":["0.1.7","0.8.9"],"n":[17.0,89.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.7.4","1.5.4"],"n":[74.0,154.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.4.7","2.6.8"],"n":[147.0,268.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["1.3.1","3.9.0"],"n":[131.0,390.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.6.7","3.7.8"],"n":[167.0,378.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.8.1","5.0.0"],"n":[281.0,500.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["3.2.6","5.0.0"],"n":[326.0,500.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.6.3","2.8.4"],"n":[163.0,284.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso j-ultra j 시리즈 최상위(에스프레소) j-ultra 블랙 등 핸드 코니컬 48mm ti 코팅 (italmill 계열 육각) 알루미늄 합금, 스테인리스 클릭(외부 다이얼, 100클릭/회전, 10눈금) 8 0.7.4~1.5.4 (회전.눈금.클릭) 미확인 (에스프레소 중심; 거친 분쇄는 파인스 과다 우려) 조정 단계 약 500개로 1zpresso 최다. 자기 캐치컵. 에스프레소 다이얼인 특화이며 필터용으로는 불리."
+      "search_text": "그라인더 1zpresso 1zpresso j-ultra j 시리즈 최상위(에스프레소) j-ultra 블랙 등 핸드 코니컬 48mm ti 코팅 (italmill 계열 육각) 알루미늄 합금, 스테인리스 클릭(외부 다이얼, 100클릭/회전, 10눈금) 8 0.7.4~1.5.4 (회전.눈금.클릭) 미확인 (에스프레소 중심; 거친 분쇄는 파인스 과다 우려) 조정 단계 약 500개로 1zpresso 최다. 자기 캐치컵. 에스프레소 다이얼인 특화이며 필터용으로는 불리. 외부 다이얼"
     },
     {
       "id": "1zpresso-q-air",
@@ -11122,6 +11145,7 @@
       "notes": "500g 이하, 에어로프레스 플런저 안에 들어가는 크기. Q와 버·조정은 같고 보디 재질만 다름(경량 플라스틱).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/1zpresso-q-air_side.png",
       "grind_turkish": "0.1.1~0.6.1 (40~220μm)",
       "grind_espresso": "0.5.1~1.1.0 (180~380μm)",
@@ -11139,7 +11163,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rnn","unit":"회전","range_um":"0 – 1360","step_um":"25","source":"Honest Coffee Guide '1zpresso-q-air' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-q-air-grind-settings/","note":"","methods":{"turkish":{"u":["0.1.1","0.6.1"],"n":[11.0,61.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.5.1","1.1.0"],"n":[51.0,110.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.0.2","1.9.1"],"n":[102.0,191.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.9.2","2.8.0"],"n":[92.0,280.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.2.1","2.7.1"],"n":[121.0,271.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.0.1","3.8.0"],"n":[201.0,380.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["2.3.2","4.0.0"],"n":[232.0,400.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.2.0","2.0.1"],"n":[120.0,201.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso q air q 시리즈(휴대·경량) q air 블랙 등 핸드 코니컬 38mm 칠각형(헵타고날) 스테인리스 내구성 플라스틱 보디(알루미늄 q와 구분), 스테인리스 버 클릭(내부, 30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭, 가능하나 느림) 필터·푸어오버 중심 500g 이하, 에어로프레스 플런저 안에 들어가는 크기. q와 버·조정은 같고 보디 재질만 다름(경량 플라스틱)."
+      "search_text": "그라인더 1zpresso 1zpresso q air q 시리즈(휴대·경량) q air 블랙 등 핸드 코니컬 38mm 칠각형(헵타고날) 스테인리스 내구성 플라스틱 보디(알루미늄 q와 구분), 스테인리스 버 클릭(내부, 30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭, 가능하나 느림) 필터·푸어오버 중심 500g 이하, 에어로프레스 플런저 안에 들어가는 크기. q와 버·조정은 같고 보디 재질만 다름(경량 플라스틱). 내부 클릭"
     },
     {
       "id": "1zpresso-q2",
@@ -11165,6 +11189,7 @@
       "notes": "Q Air의 알루미늄 보디 버전. 버 형상(펜타/헵타)에 따라 컵 성향이 달라 같은 모델명 안에서도 버 옵션이 갈림.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/1zpresso-q2_side.png",
       "grind_turkish": "0.1.1~0.6.1 (40~220μm)",
       "grind_espresso": "0.5.1~1.1.0 (180~380μm)",
@@ -11182,7 +11207,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1360","step_um":"25","source":"Honest Coffee Guide '1zpresso-q2' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-q2-pentagonal-burrs-grind-settings/","note":"펜타고널 버 기준. 헵타고널(E버) 버전은 같은 클릭에서 조금 더 굵게 나옴","methods":{"turkish":{"u":["0.1.1","0.6.1"],"n":[11.0,61.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.5.1","1.1.0"],"n":[51.0,110.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.0.2","1.9.1"],"n":[102.0,191.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.9.2","2.8.0"],"n":[92.0,280.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.2.1","2.7.1"],"n":[121.0,271.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.0.1","3.8.0"],"n":[201.0,380.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["2.3.2","4.0.0"],"n":[232.0,400.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.2.0","2.0.1"],"n":[120.0,201.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso q2 q 시리즈(알루미늄) q2 / q2 s 블랙 등 핸드 코니컬 38mm (펜타고날 또는 헵타고날 버) 알루미늄 합금 보디, 스테인리스 버 클릭(30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭) 필터·푸어오버 중심 q air의 알루미늄 보디 버전. 버 형상(펜타/헵타)에 따라 컵 성향이 달라 같은 모델명 안에서도 버 옵션이 갈림."
+      "search_text": "그라인더 1zpresso 1zpresso q2 q 시리즈(알루미늄) q2 / q2 s 블랙 등 핸드 코니컬 38mm (펜타고날 또는 헵타고날 버) 알루미늄 합금 보디, 스테인리스 버 클릭(30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭) 필터·푸어오버 중심 q air의 알루미늄 보디 버전. 버 형상(펜타/헵타)에 따라 컵 성향이 달라 같은 모델명 안에서도 버 옵션이 갈림. 내부 클릭"
     },
     {
       "id": "bookoo-motto80",
@@ -11209,6 +11234,7 @@
       "ble_support": "프로토콜공개",
       "ble_protocol": "BOOKOO MT80 BLE Custom GATT (제조사 공식 오픈 — BooKooCode/OpenSource) · 서비스 4d543830-0001-4b80-8f00-424f4f4b4f4f / RX ...-0002(write) / TX ...-0003(notify) · 광고명 'BOOKOO MT80 xxxxxxxx'(광고에 서비스 UUID 없음) · A5 01 8바이트 헤더 프래그먼트 + UTF-8 JSON · appHello 핸드셰이크 후 periodInfo 5Hz · bladeGap(분쇄도) 0~999μm·grindRpm 500~1500(10단위)·feedingRpm 10~65 읽기/원격 설정 · 분쇄 시작·정지는 안전 검토로 미공개",
       "notes": "500W FOC 모터, 물리 300~1500 RPM 가변(BLE·앱 설정 범위는 500~1500, 10 rpm 단위), 8.5kg, 120×310×320mm, 빈 투 빈 피딩 속도 조절, 버 정렬 공차 25μm. BLE는 제조사 공식 오픈 프로토콜(BooKooCode/OpenSource → bookoo_motto80, 최소 펌웨어 v1.2.19.0820) — 5Hz로 분쇄도·RPM·피더·습도·상태(IDLE/GRINDING/HIGHSPEEDCLEAN/ADJUSTMENTPURGE 등)·Wi-Fi 연결 상태를 보내고 분쇄도·RPM은 원격 설정만 되며 분쇄 시작·정지는 안전상 공개하지 않는다. 2026-12 OTA 펌웨어가 안드로이드 MTU 협상(20바이트 기기명) 문제로 인한 연결 실패·재시작을 수정.",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/bookoo-motto80_side.png",
       "grind_turkish": "40~220μm",
       "grind_espresso": "180~380μm",
@@ -11226,7 +11252,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"micron","unit":"μm","range_um":"0 – 999","step_um":"스텝리스(미크론 갭 표시)","source":"BOOKOO Motto80은 분쇄도를 μm(bladeGap 0~999)로 표시·설정하는 디지털 다이얼 — 값은 HCG 표준 μm 밴드를 그대로 쓴다(별도 클릭 도표 없음)","url":"","note":"","methods":{"turkish":{"u":["40","220"],"n":[40.0,220.0],"um":[40,220],"notation":"micron"},"espresso":{"u":["180","380"],"n":[180.0,380.0],"um":[180,380],"notation":"micron"},"moka":{"u":["360","660"],"n":[360.0,660.0],"um":[360,660],"notation":"micron"},"aeropress":{"u":["320","960"],"n":[320.0,960.0],"um":[320,960],"notation":"micron"},"pourover":{"u":["410","930"],"n":[410.0,930.0],"um":[410,930],"notation":"micron"},"french_press":{"u":["690","1300"],"n":[690.0,1300.0],"um":[690,1300],"notation":"micron"},"cold_brew":{"u":["800","1400"],"n":[800.0,1400.0],"um":[800,1400],"notation":"micron"}}},
-      "search_text": "그라인더 bookoo 부쿠 모토80 (bookoo motto80) 현행 motto80 블랙 화이트 블랙, 화이트 전동 플랫 80mm (omni80 또는 sweetcore80, 스틸) 알루미늄 합금 외부, 스테인리스 분쇄실·15mm 스핀들, pc 호퍼 스텝리스 + 디지털 미크론 표시 스텝리스(미크론 갭 표시) 미확인 (sweetcore 버 조합이 에스프레소 지향 권장) 미확인 (omni80 버 조합이 라이트·미디엄 올라운드 권장) 프로토콜공개 bookoo mt80 ble custom gatt (제조사 공식 오픈 — bookoocode/opensource) · 서비스 4d543830-0001-4b80-8f00-424f4f4b4f4f / rx ...-0002(write) / tx ...-0003(notify) · 광고명 'bookoo mt80 xxxxxxxx'(광고에 서비스 uuid 없음) · a5 01 8바이트 헤더 프래그먼트 + utf-8 json · apphello 핸드셰이크 후 periodinfo 5hz · bladegap(분쇄도) 0~999μm·grindrpm 500~1500(10단위)·feedingrpm 10~65 읽기/원격 설정 · 분쇄 시작·정지는 안전 검토로 미공개 500w foc 모터, 물리 300~1500 rpm 가변(ble·앱 설정 범위는 500~1500, 10 rpm 단위), 8.5kg, 120×310×320mm, 빈 투 빈 피딩 속도 조절, 버 정렬 공차 25μm. ble는 제조사 공식 오픈 프로토콜(bookoocode/opensource → bookoo_motto80, 최소 펌웨어 v1.2.19.0820) — 5hz로 분쇄도·rpm·피더·습도·상태(idle/grinding/highspeedclean/adjustmentpurge 등)·wi-fi 연결 상태를 보내고 분쇄도·rpm은 원격 설정만 되며 분쇄 시작·정지는 안전상 공개하지 않는다. 2026-12 ota 펌웨어가 안드로이드 mtu 협상(20바이트 기기명) 문제로 인한 연결 실패·재시작을 수정."
+      "search_text": "그라인더 bookoo 부쿠 모토80 (bookoo motto80) 현행 motto80 블랙 화이트 블랙, 화이트 전동 플랫 80mm (omni80 또는 sweetcore80, 스틸) 알루미늄 합금 외부, 스테인리스 분쇄실·15mm 스핀들, pc 호퍼 스텝리스 + 디지털 미크론 표시 스텝리스(미크론 갭 표시) 미확인 (sweetcore 버 조합이 에스프레소 지향 권장) 미확인 (omni80 버 조합이 라이트·미디엄 올라운드 권장) 프로토콜공개 bookoo mt80 ble custom gatt (제조사 공식 오픈 — bookoocode/opensource) · 서비스 4d543830-0001-4b80-8f00-424f4f4b4f4f / rx ...-0002(write) / tx ...-0003(notify) · 광고명 'bookoo mt80 xxxxxxxx'(광고에 서비스 uuid 없음) · a5 01 8바이트 헤더 프래그먼트 + utf-8 json · apphello 핸드셰이크 후 periodinfo 5hz · bladegap(분쇄도) 0~999μm·grindrpm 500~1500(10단위)·feedingrpm 10~65 읽기/원격 설정 · 분쇄 시작·정지는 안전 검토로 미공개 500w foc 모터, 물리 300~1500 rpm 가변(ble·앱 설정 범위는 500~1500, 10 rpm 단위), 8.5kg, 120×310×320mm, 빈 투 빈 피딩 속도 조절, 버 정렬 공차 25μm. ble는 제조사 공식 오픈 프로토콜(bookoocode/opensource → bookoo_motto80, 최소 펌웨어 v1.2.19.0820) — 5hz로 분쇄도·rpm·피더·습도·상태(idle/grinding/highspeedclean/adjustmentpurge 등)·wi-fi 연결 상태를 보내고 분쇄도·rpm은 원격 설정만 되며 분쇄 시작·정지는 안전상 공개하지 않는다. 2026-12 ota 펌웨어가 안드로이드 mtu 협상(20바이트 기기명) 문제로 인한 연결 실패·재시작을 수정. 스텝리스"
     },
     {
       "id": "niche-zero",
@@ -11253,6 +11279,7 @@
       "notes": "싱글도징 50g, 1~2g/s, 4.1kg, 122×211×311mm, 58mm 도징컵, 도징 편차 ±0.2g. 330rpm(독립 측정), 170~180W, 72dB. 출고 20 눈금.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/niche-zero_side.png",
       "grind_turkish": "0.04~0.17 (40~220μm)",
       "grind_espresso": "0.15~0.30 (180~380μm)",
@@ -11270,7 +11297,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1400","step_um":"스텝리스(μm/눈금 미공개)","source":"Honest Coffee Guide 'niche-zero' 분쇄도표","url":"https://honestcoffeeguide.com/niche-zero-grind-settings/","note":"","methods":{"turkish":{"u":["0.04","0.17"],"n":[0.04,0.17],"um":[40,220],"notation":"rot"},"espresso":{"u":["0.15","0.30"],"n":[0.15,0.3],"um":[180,380],"notation":"rot"},"moka":{"u":["0.30","0.53"],"n":[0.3,0.53],"um":[360,660],"notation":"rot"},"aeropress":{"u":["0.26","0.77"],"n":[0.26,0.77],"um":[320,960],"notation":"rot"},"pourover":{"u":["0.34","0.75"],"n":[0.34,0.75],"um":[410,930],"notation":"rot"},"french_press":{"u":["0.56","1.14"],"n":[0.56,1.14],"um":[690,1300],"notation":"rot"},"cold_brew":{"u":["0.65","1.23"],"n":[0.65,1.23],"um":[800,1400],"notation":"rot"},"v60":{"u":["0.33","0.56"],"n":[0.33,0.56],"um":[400,700],"notation":"rot"}}},
-      "search_text": "그라인더 niche coffee 니체 제로 (niche zero) 현행(코니컬) niche zero 블랙 화이트 블랙, 화이트 전동 코니컬 63mm (mazzer kony 경화강) 알루미늄, 오크(우드 트림) 스텝리스 다이얼(0~50 눈금) 스텝리스(μm/눈금 미공개) 5~20 (제조사 차트) v60 35~45 / 모카 20~30 / 에어로프레스 30~35 / 프렌치프레스 45+ 싱글도징 50g, 1~2g/s, 4.1kg, 122×211×311mm, 58mm 도징컵, 도징 편차 ±0.2g. 330rpm(독립 측정), 170~180w, 72db. 출고 20 눈금."
+      "search_text": "그라인더 niche coffee 니체 제로 (niche zero) 현행(코니컬) niche zero 블랙 화이트 블랙, 화이트 전동 코니컬 63mm (mazzer kony 경화강) 알루미늄, 오크(우드 트림) 스텝리스 다이얼(0~50 눈금) 스텝리스(μm/눈금 미공개) 5~20 (제조사 차트) v60 35~45 / 모카 20~30 / 에어로프레스 30~35 / 프렌치프레스 45+ 싱글도징 50g, 1~2g/s, 4.1kg, 122×211×311mm, 58mm 도징컵, 도징 편차 ±0.2g. 330rpm(독립 측정), 170~180w, 72db. 출고 20 눈금. 스텝리스"
     },
     {
       "id": "niche-duo",
@@ -11297,6 +11324,7 @@
       "notes": "니체 제로(코니컬 63mm)와 별개 라인. 83mm 플랫 버로 싱글도징 대형 버 그룹에 속함. 미국 판매가 $779(2026 확인).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/niche-duo_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~10 (180~380μm)",
@@ -11341,6 +11369,7 @@
       "notes": "250W AC 모터, 1400rpm, 6.8~7.7kg(출처별), 13×22.5×30cm, 호퍼 50g(벨로우 포함 70g), 58mm 도징컵, 이오나이저(플라즈마) 정전기 제거, 안티팝콘, 저잔량(<0.1g 주장). 최신 V2.7.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/df64-gen2_side.png",
       "grind_turkish": "0~4 (40~220μm)",
       "grind_espresso": "0~20 (180~380μm)",
@@ -11385,6 +11414,7 @@
       "notes": "83mm 플랫 버 싱글도징. V형은 버 회전수(RPM) 조절이 가능한 것이 DF83 Gen 2와의 차이. 미국 판매가 $599대.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/df83v_side.png",
       "grind_turkish": "0~7 (40~220μm)",
       "grind_espresso": "5~22 (180~380μm)",
@@ -11429,6 +11459,7 @@
       "notes": "1400rpm, 싱글도징 100g, 250~300μm 이상 분쇄. SSP MP Red Speed 버 버전은 300μm 이상·극대 클래리티(미국 $599).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/fellow-ode-gen2_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1~2 (180~380μm)",
@@ -11473,6 +11504,7 @@
       "notes": "싱글도징 grinder 중 최소 버(40mm)로 분류. 2세대 Opus 2는 48mm 버·스텝리스로 변경.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/fellow-opus_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1~2.5 (180~380μm)",
@@ -11523,6 +11555,7 @@
       "notes": "버 40→48mm, 스텝 41단→스텝리스로 변경. 싱글도징 100g, 표준+에스프레소 도징컵. 미국 $199.95(우드 리드·메탈 다이얼 버전 $249.95). 조정 단계는 제조사가 48단계로 표기한 자료도 있어 확인 필요.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/fellow-opus-2_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0.5 (180~380μm)",
@@ -11540,7 +11573,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"미확인(스텝리스)","source":"Coffee Chronicler 그라인더 분쇄도 DB(사용자 제보 집계) — 제조사 확정 도표 미확인","url":"","note":"","methods":{"espresso":{"u":["0.5","0.5"],"n":[0.5,0.5],"um":[180,380],"notation":"dial"},"moka":{"u":["2","2"],"n":[2.0,2.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["4","4"],"n":[4.0,4.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["5","7.5"],"n":[5.0,7.5],"um":[410,930],"notation":"dial"},"french_press":{"u":["7.5","8.5"],"n":[7.5,8.5],"um":[690,1300],"notation":"dial"}}},
-      "search_text": "그라인더 fellow 펠로우 오푸스 2 (opus 2) opus 2 (48mm·스텝리스) opus 2 conical burr grinder 블랙+월넛 몰티드 초콜릿+메이플 세서미+메이플 체리 레드+월넛 우드랜드+월넛 화이트 블랙 마린 블루+월넛 블랙+월넛, 몰티드 초콜릿+메이플, 세서미+메이플, 체리 레드+월넛, 우드랜드+월넛, 화이트, 블랙, 마린 블루+월넛 전동 코니컬 48mm 스테인리스 알루미늄 다이얼·우드 리드(상위 구성), 하우징 소재 미확인 스텝리스(측면 다이얼) 미확인(스텝리스) 대응(제조사 표기) 에스프레소·푸어오버·드립·프렌치프레스·콜드브루 버 40→48mm, 스텝 41단→스텝리스로 변경. 싱글도징 100g, 표준+에스프레소 도징컵. 미국 $199.95(우드 리드·메탈 다이얼 버전 $249.95). 조정 단계는 제조사가 48단계로 표기한 자료도 있어 확인 필요."
+      "search_text": "그라인더 fellow 펠로우 오푸스 2 (opus 2) opus 2 (48mm·스텝리스) opus 2 conical burr grinder 블랙+월넛 몰티드 초콜릿+메이플 세서미+메이플 체리 레드+월넛 우드랜드+월넛 화이트 블랙 마린 블루+월넛 블랙+월넛, 몰티드 초콜릿+메이플, 세서미+메이플, 체리 레드+월넛, 우드랜드+월넛, 화이트, 블랙, 마린 블루+월넛 전동 코니컬 48mm 스테인리스 알루미늄 다이얼·우드 리드(상위 구성), 하우징 소재 미확인 스텝리스(측면 다이얼) 미확인(스텝리스) 대응(제조사 표기) 에스프레소·푸어오버·드립·프렌치프레스·콜드브루 버 40→48mm, 스텝 41단→스텝리스로 변경. 싱글도징 100g, 표준+에스프레소 도징컵. 미국 $199.95(우드 리드·메탈 다이얼 버전 $249.95). 조정 단계는 제조사가 48단계로 표기한 자료도 있어 확인 필요. 스텝리스"
     },
     {
       "id": "baratza-encore-esp",
@@ -11567,6 +11600,7 @@
       "notes": "550rpm, 70W, 호퍼 300g, 약 3.2kg(7lb), 13×15×35cm. 표준 앙코르와 달리 에스프레소 영역 스텝을 세분화한 모델.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/baratza-encore-esp_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~13 (180~380μm)",
@@ -11611,6 +11645,7 @@
       "notes": "싱글도징. 400W 비동기 모터, 1400rpm(50Hz)/1600rpm(60Hz), 호퍼 60g(호퍼 없이 24g까지), 도징컵 60g(58mm 대응·53mm 옵션), 12.5kg, 153×351×361mm. I200D는 입도 균일도·클래리티 중심(라이트~미디엄). 버 교체·청소 시 그라인드 세팅이 유지되는 구조. US$ 기준 프리미엄 싱글도징.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mazzer-philos-i200d_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "25~40 (180~380μm)",
@@ -11628,7 +11663,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"눈금","range_um":"","step_um":"6 (스텝 모드)","source":"Pourist Mazzer Philos 집계(제조사 제품 정보·푸어오버 레퍼런스) · 6μm/클릭 스텝 다이얼","url":"","note":"","methods":{"espresso":{"u":["25","40"],"n":[25.0,40.0],"um":[180,380],"notation":"dial"},"moka":{"u":["45","60"],"n":[45.0,60.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["55","70"],"n":[55.0,70.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["80","120"],"n":[80.0,120.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["105","130"],"n":[105.0,130.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["130","160"],"n":[130.0,160.0],"um":[800,1400],"notation":"dial"}}},
-      "search_text": "그라인더 mazzer 메저 필로스 i200d (mazzer philos i200d) philos · i200d 버(기본 장착) philos i200d 블랙 실버(아노다이즈) 블랙, 실버(아노다이즈) 전동 플랫 64mm 스테인리스(수직 배치), i200d 아노다이즈 알루미늄·스테인리스·황동 본체 스텝(6µm/클릭) 또는 스텝리스 전환 6 (스텝 모드) 전 구간(에스프레소~배치브루, 조정 링 0~전체) 전 구간(에스프레소~배치브루) 싱글도징. 400w 비동기 모터, 1400rpm(50hz)/1600rpm(60hz), 호퍼 60g(호퍼 없이 24g까지), 도징컵 60g(58mm 대응·53mm 옵션), 12.5kg, 153×351×361mm. i200d는 입도 균일도·클래리티 중심(라이트~미디엄). 버 교체·청소 시 그라인드 세팅이 유지되는 구조. us$ 기준 프리미엄 싱글도징."
+      "search_text": "그라인더 mazzer 메저 필로스 i200d (mazzer philos i200d) philos · i200d 버(기본 장착) philos i200d 블랙 실버(아노다이즈) 블랙, 실버(아노다이즈) 전동 플랫 64mm 스테인리스(수직 배치), i200d 아노다이즈 알루미늄·스테인리스·황동 본체 스텝(6µm/클릭) 또는 스텝리스 전환 6 (스텝 모드) 전 구간(에스프레소~배치브루, 조정 링 0~전체) 전 구간(에스프레소~배치브루) 싱글도징. 400w 비동기 모터, 1400rpm(50hz)/1600rpm(60hz), 호퍼 60g(호퍼 없이 24g까지), 도징컵 60g(58mm 대응·53mm 옵션), 12.5kg, 153×351×361mm. i200d는 입도 균일도·클래리티 중심(라이트~미디엄). 버 교체·청소 시 그라인드 세팅이 유지되는 구조. us$ 기준 프리미엄 싱글도징. 스텝리스"
     },
     {
       "id": "mazzer-philos-i189d",
@@ -11655,6 +11690,7 @@
       "notes": "본체·모터·치수는 I200D와 동일하고 버만 다름. I189D는 메저 미니 버의 진화형으로 넓은 입도 분포·풀바디·초콜릿/건과 중심. 필터보다 중강배전 에스프레소에 맞춘 세트.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mazzer-philos-i189d_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "25~40 (180~380μm)",
@@ -11672,7 +11708,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"눈금","range_um":"","step_um":"6 (스텝 모드)","source":"Pourist Mazzer Philos 집계(제조사 제품 정보·푸어오버 레퍼런스) — I189D 버 세트 공통 다이얼","url":"","note":"","methods":{"espresso":{"u":["25","40"],"n":[25.0,40.0],"um":[180,380],"notation":"dial"},"moka":{"u":["45","60"],"n":[45.0,60.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["55","70"],"n":[55.0,70.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["80","120"],"n":[80.0,120.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["105","130"],"n":[105.0,130.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["130","160"],"n":[130.0,160.0],"um":[800,1400],"notation":"dial"}}},
-      "search_text": "그라인더 mazzer 메저 필로스 i189d (mazzer philos i189d) philos · i189d 버(주문 선택) philos i189d 블랙 실버(아노다이즈) 블랙, 실버(아노다이즈) 전동 플랫 64mm 스테인리스(수직 배치), i189d 아노다이즈 알루미늄·스테인리스·황동 본체 스텝(6µm/클릭) 또는 스텝리스 전환 6 (스텝 모드) 전 구간(중강배전 이탈리안 에스프레소에 최적) 전 구간(에스프레소~배치브루) 본체·모터·치수는 i200d와 동일하고 버만 다름. i189d는 메저 미니 버의 진화형으로 넓은 입도 분포·풀바디·초콜릿/건과 중심. 필터보다 중강배전 에스프레소에 맞춘 세트."
+      "search_text": "그라인더 mazzer 메저 필로스 i189d (mazzer philos i189d) philos · i189d 버(주문 선택) philos i189d 블랙 실버(아노다이즈) 블랙, 실버(아노다이즈) 전동 플랫 64mm 스테인리스(수직 배치), i189d 아노다이즈 알루미늄·스테인리스·황동 본체 스텝(6µm/클릭) 또는 스텝리스 전환 6 (스텝 모드) 전 구간(중강배전 이탈리안 에스프레소에 최적) 전 구간(에스프레소~배치브루) 본체·모터·치수는 i200d와 동일하고 버만 다름. i189d는 메저 미니 버의 진화형으로 넓은 입도 분포·풀바디·초콜릿/건과 중심. 필터보다 중강배전 에스프레소에 맞춘 세트. 스텝리스"
     },
     {
       "id": "mazzer-mini",
@@ -11696,6 +11732,7 @@
       "notes": "전동 250W(라마르조코 표기)~350W(유통 표기) — 출처가 갈림. 1400rpm(50Hz)/1600rpm(60Hz), 호퍼 600g(상업)·280g(가정), 10.2kg(22.5lb), 17g 분쇄 약 9.7초. 메저 라인 최소형·저용량 보조 그라인더.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mazzer-mini_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -11712,7 +11749,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "그라인더 mazzer 메저 미니 (mazzer mini) mini (현행·도저/전자식) mini (mini a·mini b 등 전자식/도저식) 미확인 전동 플랫 64mm 베어링강 233m(k202d 옵션) 본체 재질 미확인 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 중심(전 구간 조정 가능) 거친 쪽 조정 가능(필터는 부차적) 전동 250w(라마르조코 표기)~350w(유통 표기) — 출처가 갈림. 1400rpm(50hz)/1600rpm(60hz), 호퍼 600g(상업)·280g(가정), 10.2kg(22.5lb), 17g 분쇄 약 9.7초. 메저 라인 최소형·저용량 보조 그라인더."
+      "search_text": "그라인더 mazzer 메저 미니 (mazzer mini) mini (현행·도저/전자식) mini (mini a·mini b 등 전자식/도저식) 미확인 전동 플랫 64mm 베어링강 233m(k202d 옵션) 본체 재질 미확인 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 중심(전 구간 조정 가능) 거친 쪽 조정 가능(필터는 부차적) 전동 250w(라마르조코 표기)~350w(유통 표기) — 출처가 갈림. 1400rpm(50hz)/1600rpm(60hz), 호퍼 600g(상업)·280g(가정), 10.2kg(22.5lb), 17g 분쇄 약 9.7초. 메저 라인 최소형·저용량 보조 그라인더. 스텝리스"
     },
     {
       "id": "mazzer-super-jolly",
@@ -11736,6 +11773,7 @@
       "notes": "350W(V Up)·550W(G), 1400rpm(50Hz)/1600rpm(60Hz), 17g 분쇄 6.1~8.9초, 무게 약 14kg(31lb)·G 17.5kg, 호퍼 1.1kg 또는 280g. G는 0.01g 중량 도징·IoT 통계. 매장에서 가장 흔한 64mm 플랫 모델.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mazzer-super-jolly_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1.5~3.5 (180~380μm)",
@@ -11753,7 +11791,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"눈금","range_um":"","step_um":"미확인(스텝리스)","source":"Pourist Mazzer Super Jolly V Pro 집계(제조사 제품 정보) — V Pro 다이얼 기준","url":"","note":"","methods":{"espresso":{"u":["1.5","3.5"],"n":[1.5,3.5],"um":[180,380],"notation":"dial"},"moka":{"u":["3.0","5.0"],"n":[3.0,5.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["3.5","6.5"],"n":[3.5,6.5],"um":[320,960],"notation":"dial"},"pourover":{"u":["5.5","7.5"],"n":[5.5,7.5],"um":[410,930],"notation":"dial"},"french_press":{"u":["7.5","9.5"],"n":[7.5,9.5],"um":[690,1300],"notation":"dial"}}},
-      "search_text": "그라인더 mazzer 메저 슈퍼졸리 (mazzer super jolly) super jolly (v up·g·도저/전자식) super jolly v up / super jolly g 미확인 전동 플랫 64mm (v pro 233m·g 205d 또는 zz k206p) 본체 재질 미확인 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 중심 거친 쪽 조정 가능 350w(v up)·550w(g), 1400rpm(50hz)/1600rpm(60hz), 17g 분쇄 6.1~8.9초, 무게 약 14kg(31lb)·g 17.5kg, 호퍼 1.1kg 또는 280g. g는 0.01g 중량 도징·iot 통계. 매장에서 가장 흔한 64mm 플랫 모델."
+      "search_text": "그라인더 mazzer 메저 슈퍼졸리 (mazzer super jolly) super jolly (v up·g·도저/전자식) super jolly v up / super jolly g 미확인 전동 플랫 64mm (v pro 233m·g 205d 또는 zz k206p) 본체 재질 미확인 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 중심 거친 쪽 조정 가능 350w(v up)·550w(g), 1400rpm(50hz)/1600rpm(60hz), 17g 분쇄 6.1~8.9초, 무게 약 14kg(31lb)·g 17.5kg, 호퍼 1.1kg 또는 280g. g는 0.01g 중량 도징·iot 통계. 매장에서 가장 흔한 64mm 플랫 모델. 스텝리스"
     },
     {
       "id": "mazzer-major",
@@ -11777,6 +11815,7 @@
       "notes": "650W, 1600rpm(V)·900rpm(VP, 60Hz 1080rpm), 20.5kg, 252×475×681mm, 호퍼 1.6kg, 17g 3.8~4.7초. VP는 저회전·k151H 버(수명 1,200kg, 표준 151A는 600kg).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mazzer-major_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -11793,7 +11832,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "그라인더 mazzer 메저 메이저 (mazzer major v / vp) major v(1600rpm)·major vp(900rpm) major v electronic / major vp 미확인 전동 플랫 83mm (v 151a·vp k151h 고탄소강) 본체 재질 미확인 스텝리스 마이크로메트릭(vp memory track) 미확인(스텝리스) 에스프레소 중심(다량 매장) 거친 쪽 조정 가능 650w, 1600rpm(v)·900rpm(vp, 60hz 1080rpm), 20.5kg, 252×475×681mm, 호퍼 1.6kg, 17g 3.8~4.7초. vp는 저회전·k151h 버(수명 1,200kg, 표준 151a는 600kg)."
+      "search_text": "그라인더 mazzer 메저 메이저 (mazzer major v / vp) major v(1600rpm)·major vp(900rpm) major v electronic / major vp 미확인 전동 플랫 83mm (v 151a·vp k151h 고탄소강) 본체 재질 미확인 스텝리스 마이크로메트릭(vp memory track) 미확인(스텝리스) 에스프레소 중심(다량 매장) 거친 쪽 조정 가능 650w, 1600rpm(v)·900rpm(vp, 60hz 1080rpm), 20.5kg, 252×475×681mm, 호퍼 1.6kg, 17g 3.8~4.7초. vp는 저회전·k151h 버(수명 1,200kg, 표준 151a는 600kg). 스텝리스"
     },
     {
       "id": "mazzer-kony",
@@ -11817,6 +11856,7 @@
       "notes": "350W(구형)·450W(Kony S), 420~500rpm 저회전 코니컬, 20kg(44lb), 210×267×641mm급(25.25in 높이), 호퍼 1.3kg, 17g 4.6초. 저속이라 분쇄 열이 적음.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mazzer-kony_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -11833,7 +11873,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "그라인더 mazzer 메저 코니 (mazzer kony s) kony s(현행) kony s 미확인 전동 코니컬 63mm 본체 재질 미확인 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 중심 거친 쪽 조정 가능 350w(구형)·450w(kony s), 420~500rpm 저회전 코니컬, 20kg(44lb), 210×267×641mm급(25.25in 높이), 호퍼 1.3kg, 17g 4.6초. 저속이라 분쇄 열이 적음."
+      "search_text": "그라인더 mazzer 메저 코니 (mazzer kony s) kony s(현행) kony s 미확인 전동 코니컬 63mm 본체 재질 미확인 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 중심 거친 쪽 조정 가능 350w(구형)·450w(kony s), 420~500rpm 저회전 코니컬, 20kg(44lb), 210×267×641mm급(25.25in 높이), 호퍼 1.3kg, 17g 4.6초. 저속이라 분쇄 열이 적음. 스텝리스"
     },
     {
       "id": "mazzer-zm",
@@ -11857,6 +11897,7 @@
       "notes": "800W, 900rpm(50Hz)/1050~1080rpm(60Hz), 35kg, 245×430×645mm, 호퍼 0.32kg(1.3kg 옵션), 버 수명 1,200kg. ZM Plus는 20개 레시피 메모리·리텐션 <0.5g·싱글도징 대응. 배치브루용 대형 플랫.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/mazzer-zm_side.png",
       "grind_turkish": "40~220μm",
       "grind_espresso": "180~380μm",
@@ -11898,6 +11939,7 @@
       "notes": "K6와 같은 보디·60클릭·16µm에 버만 티타늄 코팅(에스프레소·중강배전 단맛 지향). 630g, 용량 30~35g, 듀얼 베어링, 전동 드릴 결합 가능. 제조사·유통 모두 단종으로 표기(K6로 대체).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/kingrinder-k4_side.png",
       "grind_turkish": "0.05~0.26 (40~220μm)",
       "grind_espresso": "0.22~0.45 (180~380μm)",
@@ -11915,7 +11957,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1350","step_um":"16","source":"Honest Coffee Guide 'kingrinder-k4' 분쇄도표","url":"https://honestcoffeeguide.com/kingrinder-k4-grind-settings/","note":"","methods":{"turkish":{"u":["0.05","0.26"],"n":[0.05,0.26],"um":[40,220],"notation":"rot"},"espresso":{"u":["0.22","0.45"],"n":[0.22,0.45],"um":[180,380],"notation":"rot"},"moka":{"u":["0.43","1.18"],"n":[0.43,1.18],"um":[360,660],"notation":"rot"},"aeropress":{"u":["0.38","1.53"],"n":[0.38,1.53],"um":[320,960],"notation":"rot"},"pourover":{"u":["0.49","1.50"],"n":[0.49,1.5],"um":[410,930],"notation":"rot"},"french_press":{"u":["1.22","2.34"],"n":[1.22,2.34],"um":[690,1300],"notation":"rot"},"cold_brew":{"u":["1.35","2.40"],"n":[1.35,2.4],"um":[800,1400],"notation":"rot"},"v60":{"u":["0.48","1.22"],"n":[0.48,1.22],"um":[400,700],"notation":"rot"}}},
-      "search_text": "그라인더 kingrinder 킹그라인더 k4 (kingrinder k4) k4 (티타늄 코팅 버·단종) k4 미확인 핸드 코니컬 48mm 티타늄 코팅 스테인리스 알루미늄 합금 일체형 보디, pc 뚜껑 클릭(외부 다이얼, 1회전 60클릭) 16 0~약 40클릭(에스프레소 지향 버) 푸어오버 약 60~100클릭 / 프렌치프레스 약 120클릭 k6와 같은 보디·60클릭·16µm에 버만 티타늄 코팅(에스프레소·중강배전 단맛 지향). 630g, 용량 30~35g, 듀얼 베어링, 전동 드릴 결합 가능. 제조사·유통 모두 단종으로 표기(k6로 대체)."
+      "search_text": "그라인더 kingrinder 킹그라인더 k4 (kingrinder k4) k4 (티타늄 코팅 버·단종) k4 미확인 핸드 코니컬 48mm 티타늄 코팅 스테인리스 알루미늄 합금 일체형 보디, pc 뚜껑 클릭(외부 다이얼, 1회전 60클릭) 16 0~약 40클릭(에스프레소 지향 버) 푸어오버 약 60~100클릭 / 프렌치프레스 약 120클릭 k6와 같은 보디·60클릭·16µm에 버만 티타늄 코팅(에스프레소·중강배전 단맛 지향). 630g, 용량 30~35g, 듀얼 베어링, 전동 드릴 결합 가능. 제조사·유통 모두 단종으로 표기(k6로 대체). 외부 다이얼"
     },
     {
       "id": "kingrinder-k6",
@@ -11939,6 +11981,7 @@
       "notes": "630g, 용량 30~35g, 듀얼 베어링, 전동 드릴 결합 가능. K4와 외형이 같고 버 형상만 다름(칠각 버는 라이트 배전 산미 표현에 유리). 가격 대비 만능형으로 평가됨.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/kingrinder-k6_side.png",
       "grind_turkish": "0.05~0.26 (40~220μm)",
       "grind_espresso": "0.22~0.45 (180~380μm)",
@@ -11956,7 +11999,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1350","step_um":"16","source":"Honest Coffee Guide 'kingrinder-k6' 분쇄도표","url":"https://honestcoffeeguide.com/kingrinder-k6-grind-settings/","note":"","methods":{"turkish":{"u":["0.05","0.26"],"n":[0.05,0.26],"um":[40,220],"notation":"rot"},"espresso":{"u":["0.22","0.45"],"n":[0.22,0.45],"um":[180,380],"notation":"rot"},"moka":{"u":["0.43","1.18"],"n":[0.43,1.18],"um":[360,660],"notation":"rot"},"aeropress":{"u":["0.38","1.53"],"n":[0.38,1.53],"um":[320,960],"notation":"rot"},"pourover":{"u":["0.49","1.50"],"n":[0.49,1.5],"um":[410,930],"notation":"rot"},"french_press":{"u":["1.22","2.34"],"n":[1.22,2.34],"um":[690,1300],"notation":"rot"},"cold_brew":{"u":["1.35","2.40"],"n":[1.35,2.4],"um":[800,1400],"notation":"rot"},"v60":{"u":["0.48","1.22"],"n":[0.48,1.22],"um":[400,700],"notation":"rot"}}},
-      "search_text": "그라인더 kingrinder 킹그라인더 k6 (kingrinder k6) k6 (칠각 스테인리스 버·현행) k6 미확인 핸드 코니컬 48mm 칠각(헵타고날) sus420 스테인리스 알루미늄 합금 일체형 보디, pc 뚜껑 클릭(외부 다이얼, 1회전 60클릭) 16 약 40클릭(제조사 안내) 푸어오버 약 100클릭 / 프렌치프레스 약 120클릭 (총 조정폭 0~1,350µm) 630g, 용량 30~35g, 듀얼 베어링, 전동 드릴 결합 가능. k4와 외형이 같고 버 형상만 다름(칠각 버는 라이트 배전 산미 표현에 유리). 가격 대비 만능형으로 평가됨."
+      "search_text": "그라인더 kingrinder 킹그라인더 k6 (kingrinder k6) k6 (칠각 스테인리스 버·현행) k6 미확인 핸드 코니컬 48mm 칠각(헵타고날) sus420 스테인리스 알루미늄 합금 일체형 보디, pc 뚜껑 클릭(외부 다이얼, 1회전 60클릭) 16 약 40클릭(제조사 안내) 푸어오버 약 100클릭 / 프렌치프레스 약 120클릭 (총 조정폭 0~1,350µm) 630g, 용량 30~35g, 듀얼 베어링, 전동 드릴 결합 가능. k4와 외형이 같고 버 형상만 다름(칠각 버는 라이트 배전 산미 표현에 유리). 가격 대비 만능형으로 평가됨. 외부 다이얼"
     },
     {
       "id": "kingrinder-p2",
@@ -11980,6 +12023,7 @@
       "notes": "330g, 용량 20~25g. K시리즈보다 가볍고 저렴한 입문·여행용. 내부 조정이라 분해 없이 미세 조정이 어려움.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/kingrinder-p2_side.png",
       "grind_turkish": "4~20 (40~220μm)",
       "grind_espresso": "17~35 (180~380μm)",
@@ -11997,7 +12041,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1400","step_um":"33.3","source":"Honest Coffee Guide 'kingrinder-p2' 분쇄도표","url":"https://honestcoffeeguide.com/kingrinder-p2-grind-settings/","note":"","methods":{"turkish":{"u":["4","20"],"n":[4.0,20.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["17","35"],"n":[17.0,35.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["34","61"],"n":[34.0,61.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["30","89"],"n":[30.0,89.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["39","86"],"n":[39.0,86.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["65","120"],"n":[65.0,120.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["75","130"],"n":[75.0,130.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["38","65"],"n":[38.0,65.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 kingrinder 킹그라인더 p2 (kingrinder p2) p2 (경량·내부 조정) p2 미확인 핸드 코니컬 38mm 7날 sus420 스테인리스 abs 보디 클릭(내부 다이얼, 1회전 30클릭) 33.3 미지원(33µm/클릭으로 에스프레소 조정 불가) 푸어오버·에어로프레스·모카·프렌치프레스 330g, 용량 20~25g. k시리즈보다 가볍고 저렴한 입문·여행용. 내부 조정이라 분해 없이 미세 조정이 어려움."
+      "search_text": "그라인더 kingrinder 킹그라인더 p2 (kingrinder p2) p2 (경량·내부 조정) p2 미확인 핸드 코니컬 38mm 7날 sus420 스테인리스 abs 보디 클릭(내부 다이얼, 1회전 30클릭) 33.3 미지원(33µm/클릭으로 에스프레소 조정 불가) 푸어오버·에어로프레스·모카·프렌치프레스 330g, 용량 20~25g. k시리즈보다 가볍고 저렴한 입문·여행용. 내부 조정이라 분해 없이 미세 조정이 어려움. 내부 클릭"
     },
     {
       "id": "kinu-m47-classic",
@@ -12024,6 +12068,7 @@
       "notes": "용량 40g, 1175g, 볼베어링 4개(축 2·손잡이 2), 캐치컵 자석 11개, 클릭 감이 있는 스텝리스. 5년 보증. 독일 키누 제조.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/kinu-m47-classic_side.png",
       "grind_turkish": "0.3~1.3 (40~220μm)",
       "grind_espresso": "1.1~2.3 (180~380μm)",
@@ -12041,7 +12086,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1400","step_um":"10 (0.01mm/눈금; 제조사 표기 최소 5µm급 미세 조정 가능)","source":"Honest Coffee Guide 'kinu-m47-classic' 분쇄도표","url":"https://honestcoffeeguide.com/kinu-m47-classic-grind-settings/","note":"","methods":{"turkish":{"u":["0.3","1.3"],"n":[0.3,1.3],"um":[40,220],"notation":"rot"},"espresso":{"u":["1.1","2.3"],"n":[1.1,2.3],"um":[180,380],"notation":"rot"},"moka":{"u":["2.2","4"],"n":[2.2,4.0],"um":[360,660],"notation":"rot"},"aeropress":{"u":["2","5.8"],"n":[2.0,5.8],"um":[320,960],"notation":"rot"},"pourover":{"u":["2.5","5.6"],"n":[2.5,5.6],"um":[410,930],"notation":"rot"},"french_press":{"u":["4.2","7.8"],"n":[4.2,7.8],"um":[690,1300],"notation":"rot"},"cold_brew":{"u":["4.9","8.5"],"n":[4.9,8.5],"um":[800,1400],"notation":"rot"},"v60":{"u":["2.5","4.2"],"n":[2.5,4.2],"um":[400,700],"notation":"rot"}}},
-      "search_text": "그라인더 kinu 키누 m47 클래식 (kinu m47 classic) m47 classic (풀 메탈 상위) m47 classic 스테인리스 무도장 블랙 구성 일부 스테인리스 무도장, 블랙 구성 일부 핸드 코니컬 47mm black fusion 처리 경화 스테인리스(모스 테이퍼 자기중심) 보디·내부 전부 금속, 깔때기·캐치컵 스테인리스 스텝리스(상단 다이얼, 1회전 50눈금·0.01mm) 10 (0.01mm/눈금; 제조사 표기 최소 5µm급 미세 조정 가능) 에스프레소 대응(18g 30~40초) 필터~프렌치프레스 전 구간 용량 40g, 1175g, 볼베어링 4개(축 2·손잡이 2), 캐치컵 자석 11개, 클릭 감이 있는 스텝리스. 5년 보증. 독일 키누 제조."
+      "search_text": "그라인더 kinu 키누 m47 클래식 (kinu m47 classic) m47 classic (풀 메탈 상위) m47 classic 스테인리스 무도장 블랙 구성 일부 스테인리스 무도장, 블랙 구성 일부 핸드 코니컬 47mm black fusion 처리 경화 스테인리스(모스 테이퍼 자기중심) 보디·내부 전부 금속, 깔때기·캐치컵 스테인리스 스텝리스(상단 다이얼, 1회전 50눈금·0.01mm) 10 (0.01mm/눈금; 제조사 표기 최소 5µm급 미세 조정 가능) 에스프레소 대응(18g 30~40초) 필터~프렌치프레스 전 구간 용량 40g, 1175g, 볼베어링 4개(축 2·손잡이 2), 캐치컵 자석 11개, 클릭 감이 있는 스텝리스. 5년 보증. 독일 키누 제조. 스텝리스"
     },
     {
       "id": "kinu-m47-simplicity",
@@ -12065,6 +12110,7 @@
       "notes": "버·조정 기구는 Classic과 동일, 깔때기·캐치컵을 ABS로 바꾸고 O링 고정. 965g, 용량 40g, 5년 보증.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/kinu-m47-simplicity_side.png",
       "grind_turkish": "0.3~1.3 (40~220μm)",
       "grind_espresso": "1.1~2.3 (180~380μm)",
@@ -12082,7 +12128,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1400","step_um":"10","source":"Honest Coffee Guide 'kinu-m47-simplicity' 분쇄도표","url":"https://honestcoffeeguide.com/kinu-m47-simplicity-grind-settings/","note":"","methods":{"turkish":{"u":["0.3","1.3"],"n":[0.3,1.3],"um":[40,220],"notation":"rot"},"espresso":{"u":["1.1","2.3"],"n":[1.1,2.3],"um":[180,380],"notation":"rot"},"moka":{"u":["2.2","4"],"n":[2.2,4.0],"um":[360,660],"notation":"rot"},"aeropress":{"u":["2","5.8"],"n":[2.0,5.8],"um":[320,960],"notation":"rot"},"pourover":{"u":["2.5","5.6"],"n":[2.5,5.6],"um":[410,930],"notation":"rot"},"french_press":{"u":["4.2","7.8"],"n":[4.2,7.8],"um":[690,1300],"notation":"rot"},"cold_brew":{"u":["4.9","8.5"],"n":[4.9,8.5],"um":[800,1400],"notation":"rot"},"v60":{"u":["2.5","4.2"],"n":[2.5,4.2],"um":[400,700],"notation":"rot"}}},
-      "search_text": "그라인더 kinu 키누 m47 심플리시티 (kinu m47 simplicity) m47 simplicity (중간 구성) m47 simplicity 미확인 핸드 코니컬 47mm black fusion 처리 경화 스테인리스 보디·내부 브래킷 금속, 깔때기·캐치컵 abs 스텝리스(상단 다이얼, 1회전 50눈금·0.01mm) 10 에스프레소 대응(18g 30~40초) 필터~프렌치프레스 전 구간 버·조정 기구는 classic과 동일, 깔때기·캐치컵을 abs로 바꾸고 o링 고정. 965g, 용량 40g, 5년 보증."
+      "search_text": "그라인더 kinu 키누 m47 심플리시티 (kinu m47 simplicity) m47 simplicity (중간 구성) m47 simplicity 미확인 핸드 코니컬 47mm black fusion 처리 경화 스테인리스 보디·내부 브래킷 금속, 깔때기·캐치컵 abs 스텝리스(상단 다이얼, 1회전 50눈금·0.01mm) 10 에스프레소 대응(18g 30~40초) 필터~프렌치프레스 전 구간 버·조정 기구는 classic과 동일, 깔때기·캐치컵을 abs로 바꾸고 o링 고정. 965g, 용량 40g, 5년 보증. 스텝리스"
     },
     {
       "id": "kinu-m47-phoenix",
@@ -12106,6 +12152,7 @@
       "notes": "715g으로 M47 중 가장 가벼움. 썸 스토퍼 대신 실리콘 그립. 같은 버·조정이지만 버 지지부가 플라스틱이라 휴대용으로 분류.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/kinu-m47-phoenix_side.png",
       "grind_turkish": "0.3~1.3 (40~220μm)",
       "grind_espresso": "1.1~2.3 (180~380μm)",
@@ -12123,7 +12170,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1400","step_um":"10","source":"Honest Coffee Guide 'kinu-m47-phoenix' 분쇄도표","url":"https://honestcoffeeguide.com/kinu-m47-phoenix-grind-settings/","note":"","methods":{"turkish":{"u":["0.3","1.3"],"n":[0.3,1.3],"um":[40,220],"notation":"rot"},"espresso":{"u":["1.1","2.3"],"n":[1.1,2.3],"um":[180,380],"notation":"rot"},"moka":{"u":["2.2","4"],"n":[2.2,4.0],"um":[360,660],"notation":"rot"},"aeropress":{"u":["2","5.8"],"n":[2.0,5.8],"um":[320,960],"notation":"rot"},"pourover":{"u":["2.5","5.6"],"n":[2.5,5.6],"um":[410,930],"notation":"rot"},"french_press":{"u":["4.2","7.8"],"n":[4.2,7.8],"um":[690,1300],"notation":"rot"},"cold_brew":{"u":["4.9","8.5"],"n":[4.9,8.5],"um":[800,1400],"notation":"rot"},"v60":{"u":["2.5","4.2"],"n":[2.5,4.2],"um":[400,700],"notation":"rot"}}},
-      "search_text": "그라인더 kinu 키누 m47 피닉스 (kinu m47 phoenix) m47 phoenix (경량·보급) m47 phoenix 미확인 핸드 코니컬 47mm black fusion 처리 경화 스테인리스 스테인리스 + abs 깔때기·캐치컵, 버 지지부 플라스틱 브래킷 스텝리스(상단 다이얼, 1회전 50눈금·0.01mm) 10 에스프레소 대응(18g 30~40초) 필터~프렌치프레스 전 구간 715g으로 m47 중 가장 가벼움. 썸 스토퍼 대신 실리콘 그립. 같은 버·조정이지만 버 지지부가 플라스틱이라 휴대용으로 분류."
+      "search_text": "그라인더 kinu 키누 m47 피닉스 (kinu m47 phoenix) m47 phoenix (경량·보급) m47 phoenix 미확인 핸드 코니컬 47mm black fusion 처리 경화 스테인리스 스테인리스 + abs 깔때기·캐치컵, 버 지지부 플라스틱 브래킷 스텝리스(상단 다이얼, 1회전 50눈금·0.01mm) 10 에스프레소 대응(18g 30~40초) 필터~프렌치프레스 전 구간 715g으로 m47 중 가장 가벼움. 썸 스토퍼 대신 실리콘 그립. 같은 버·조정이지만 버 지지부가 플라스틱이라 휴대용으로 분류. 스텝리스"
     },
     {
       "id": "fiorenzato-pietro-b-modal",
@@ -12147,6 +12194,7 @@
       "notes": "수직 플랫 버로 리텐션 <0.1g. 용량 60g, 1.5kg, 210×115×80mm. B-Modal은 미분+굵은 입자의 복합 분포로 에스프레소·전통 드립에 적합. 15µm 단계는 에스프레소 다이얼인에는 다소 거칠다는 평가. 버 수명 약 4.5톤.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/fiorenzato-pietro-b-modal_side.png",
       "grind_turkish": "0~0.6 (40~220μm)",
       "grind_espresso": "0.2~2.8 (180~380μm)",
@@ -12164,7 +12212,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"170 – 920","step_um":"15","source":"Honest Coffee Guide 'fiorenzato-pietro-b-modal' 분쇄도표","url":"https://honestcoffeeguide.com/fiorenzato-pietro-b-modal-burrs-grind-settings/","note":"","methods":{"turkish":{"u":["0","0.6"],"n":[0.0,0.6],"um":[40,220],"notation":"dial"},"espresso":{"u":["0.2","2.8"],"n":[0.2,2.8],"um":[180,380],"notation":"dial"},"moka":{"u":["2.6","6.5"],"n":[2.6,6.5],"um":[360,660],"notation":"dial"},"aeropress":{"u":["2.0","10.0"],"n":[2.0,10.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["3.2","10.0"],"n":[3.2,10.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["7.0","10.0"],"n":[7.0,10.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["8.4","10.0"],"n":[8.4,10.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["3.1","7.0"],"n":[3.1,7.0],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 fiorenzato 피오렌자토 피에트로 b-modal (fiorenzato pietro) pietro · b-modal(복합 입도) pietro b-modal 미확인(그린 등 일부 색상 유통) 핸드 플랫 58mm 수직, böhler m340 + dark-t 코팅 식품용 플라스틱·알루미늄 보디, 네오디뮴 자석, 실리콘 그립 클릭(숫자 다이얼, 15µm/클릭) 15 에스프레소·모카 대응(복합 입도 설계) 필터·푸어오버도 가능 수직 플랫 버로 리텐션 <0.1g. 용량 60g, 1.5kg, 210×115×80mm. b-modal은 미분+굵은 입자의 복합 분포로 에스프레소·전통 드립에 적합. 15µm 단계는 에스프레소 다이얼인에는 다소 거칠다는 평가. 버 수명 약 4.5톤."
+      "search_text": "그라인더 fiorenzato 피오렌자토 피에트로 b-modal (fiorenzato pietro) pietro · b-modal(복합 입도) pietro b-modal 미확인(그린 등 일부 색상 유통) 핸드 플랫 58mm 수직, böhler m340 + dark-t 코팅 식품용 플라스틱·알루미늄 보디, 네오디뮴 자석, 실리콘 그립 클릭(숫자 다이얼, 15µm/클릭) 15 에스프레소·모카 대응(복합 입도 설계) 필터·푸어오버도 가능 수직 플랫 버로 리텐션 <0.1g. 용량 60g, 1.5kg, 210×115×80mm. b-modal은 미분+굵은 입자의 복합 분포로 에스프레소·전통 드립에 적합. 15µm 단계는 에스프레소 다이얼인에는 다소 거칠다는 평가. 버 수명 약 4.5톤. 외부 다이얼"
     },
     {
       "id": "fiorenzato-pietro-m-modal",
@@ -12188,6 +12236,7 @@
       "notes": "B-Modal과 하드웨어는 같고 버 형상만 단일 입도(미분 최소). 60g, 1.5kg, 210×115×80mm. '수동 EK43' 성향으로 클래리티·향 분리 중심. 버는 상호 교체 가능.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/fiorenzato-pietro-m-modal_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~2.0 (180~380μm)",
@@ -12205,7 +12254,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"230 – 980","step_um":"15","source":"Honest Coffee Guide 'fiorenzato-pietro-m-modal' 분쇄도표","url":"https://honestcoffeeguide.com/fiorenzato-pietro-m-modal-burrs-grind-settings/","note":"","methods":{"espresso":{"u":["0","2.0"],"n":[0.0,2.0],"um":[180,380],"notation":"dial"},"moka":{"u":["1.8","5.7"],"n":[1.8,5.7],"um":[360,660],"notation":"dial"},"aeropress":{"u":["1.2","9.7"],"n":[1.2,9.7],"um":[320,960],"notation":"dial"},"pourover":{"u":["2.4","9.3"],"n":[2.4,9.3],"um":[410,930],"notation":"dial"},"french_press":{"u":["6.2","10.0"],"n":[6.2,10.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["7.6","10.0"],"n":[7.6,10.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["2.3","6.2"],"n":[2.3,6.2],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 fiorenzato 피오렌자토 피에트로 m-modal (fiorenzato pietro pro brewing) pietro · m-modal(단일 입도·필터 특화) pietro m-modal / pietro pro brewing 미확인(그린 등 일부 색상 유통) 핸드 플랫 58mm 수직, böhler m340 + dark-t 코팅 식품용 플라스틱·알루미늄 보디, 네오디뮴 자석, 실리콘 그립 클릭(숫자 다이얼, 15µm/클릭) 15 미권장(미분을 줄인 단일 입도라 퍽 저항 형성이 어려움) 필터·푸어오버·케멕스·에어로프레스 특화 b-modal과 하드웨어는 같고 버 형상만 단일 입도(미분 최소). 60g, 1.5kg, 210×115×80mm. '수동 ek43' 성향으로 클래리티·향 분리 중심. 버는 상호 교체 가능."
+      "search_text": "그라인더 fiorenzato 피오렌자토 피에트로 m-modal (fiorenzato pietro pro brewing) pietro · m-modal(단일 입도·필터 특화) pietro m-modal / pietro pro brewing 미확인(그린 등 일부 색상 유통) 핸드 플랫 58mm 수직, böhler m340 + dark-t 코팅 식품용 플라스틱·알루미늄 보디, 네오디뮴 자석, 실리콘 그립 클릭(숫자 다이얼, 15µm/클릭) 15 미권장(미분을 줄인 단일 입도라 퍽 저항 형성이 어려움) 필터·푸어오버·케멕스·에어로프레스 특화 b-modal과 하드웨어는 같고 버 형상만 단일 입도(미분 최소). 60g, 1.5kg, 210×115×80mm. '수동 ek43' 성향으로 클래리티·향 분리 중심. 버는 상호 교체 가능. 외부 다이얼"
     },
     {
       "id": "mavo-wizard-2.0",
@@ -12229,6 +12278,7 @@
       "notes": "용량 20g, 440g, 높이 약 15.5cm·지름 5cm(손잡이 포함 17cm), P5 듀얼 베어링. 버가 분리돼 펜타곤(Versatile)·헥사고날(Espresso) 버로 교체 가능. 입문용.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/mavo-wizard-2.0_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "10~20 (180~380μm)",
@@ -12246,7 +12296,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"40 (0.04mm/클릭)","source":"MAVO Wizard 2.0 제조사 권장(버전별 버: Versatile·Espresso) · 1회전 24클릭·40μm/클릭","url":"","note":"","methods":{"espresso":{"u":["10","20"],"n":[10.0,20.0],"um":[180,380],"notation":"clicks"},"pourover":{"u":["38","42"],"n":[38.0,42.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["42","46"],"n":[42.0,46.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["44","46"],"n":[44.0,46.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 mavo 마보 위자드 2.0 (mavo wizard 2.0) wizard 2.0 (versatile·espresso 버 선택) wizard 2.0 미확인 핸드 코니컬 38mm 420 스테인리스(6축 cnc, 55~58hrc) 알루미늄 보디, 원목 노브 클릭(내부 숫자 다이얼, 1회전 24클릭) 40 (0.04mm/클릭) versatile 버 14~18클릭 / espresso 버 10~20클릭 푸어오버 38~42클릭 / 프렌치프레스 42~46 / 콜드브루 44~46 용량 20g, 440g, 높이 약 15.5cm·지름 5cm(손잡이 포함 17cm), p5 듀얼 베어링. 버가 분리돼 펜타곤(versatile)·헥사고날(espresso) 버로 교체 가능. 입문용."
+      "search_text": "그라인더 mavo 마보 위자드 2.0 (mavo wizard 2.0) wizard 2.0 (versatile·espresso 버 선택) wizard 2.0 미확인 핸드 코니컬 38mm 420 스테인리스(6축 cnc, 55~58hrc) 알루미늄 보디, 원목 노브 클릭(내부 숫자 다이얼, 1회전 24클릭) 40 (0.04mm/클릭) versatile 버 14~18클릭 / espresso 버 10~20클릭 푸어오버 38~42클릭 / 프렌치프레스 42~46 / 콜드브루 44~46 용량 20g, 440g, 높이 약 15.5cm·지름 5cm(손잡이 포함 17cm), p5 듀얼 베어링. 버가 분리돼 펜타곤(versatile)·헥사고날(espresso) 버로 교체 가능. 입문용. 내부 클릭"
     },
     {
       "id": "mavo-phantox-pro",
@@ -12270,6 +12320,7 @@
       "notes": "용량 25g, 포장 포함 약 1kg, 3베어링·3µm 공차 축. 고스트 버 성향으로 미분이 적고 클래리티·단맛 중심, 분쇄 속도 약 0.5g/s(푸어오버 세팅). 미국 US$126.99.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 링",
       "img_side_slot": "assets/db/grinders/mavo-phantox-pro_side.png",
       "grind_turkish": "0.4~2.2 (40~220μm)",
       "grind_espresso": "1.8~3.8 (180~380μm)",
@@ -12287,7 +12338,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"0 – 1200","step_um":"16.7 (0.0167mm/클릭)","source":"Honest Coffee Guide 'mavo-phantox-pro' 분쇄도표","url":"https://honestcoffeeguide.com/mavo-phantox-pro-grind-settings/","note":"","methods":{"turkish":{"u":["0.4","2.2"],"n":[0.4,2.2],"um":[40,220],"notation":"dial"},"espresso":{"u":["1.8","3.8"],"n":[1.8,3.8],"um":[180,380],"notation":"dial"},"moka":{"u":["3.6","6.6"],"n":[3.6,6.6],"um":[360,660],"notation":"dial"},"aeropress":{"u":["3.2","9.6"],"n":[3.2,9.6],"um":[320,960],"notation":"dial"},"pourover":{"u":["4.1","9.3"],"n":[4.1,9.3],"um":[410,930],"notation":"dial"},"french_press":{"u":["6.9","12"],"n":[6.9,12.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["8","12"],"n":[8.0,12.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["4","7"],"n":[4.0,7.0],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 mavo 마보 팬톡스 프로 (mavo phantox pro) phantox pro (필터 지향 상위) phantox pro 미확인 핸드 코니컬 45mm 스타투스 버(160 스파이크, 내경 37.5mm) 알루미늄 보디, 3베어링 축 클릭(외부 링, 1회전 120클릭) 16.7 (0.0167mm/클릭) 미권장(미분을 줄인 버라 9bar 퍽 저항 형성이 어려움) 푸어오버·프렌치프레스·콜드브루·사이폰 용량 25g, 포장 포함 약 1kg, 3베어링·3µm 공차 축. 고스트 버 성향으로 미분이 적고 클래리티·단맛 중심, 분쇄 속도 약 0.5g/s(푸어오버 세팅). 미국 us$126.99."
+      "search_text": "그라인더 mavo 마보 팬톡스 프로 (mavo phantox pro) phantox pro (필터 지향 상위) phantox pro 미확인 핸드 코니컬 45mm 스타투스 버(160 스파이크, 내경 37.5mm) 알루미늄 보디, 3베어링 축 클릭(외부 링, 1회전 120클릭) 16.7 (0.0167mm/클릭) 미권장(미분을 줄인 버라 9bar 퍽 저항 형성이 어려움) 푸어오버·프렌치프레스·콜드브루·사이폰 용량 25g, 포장 포함 약 1kg, 3베어링·3µm 공차 축. 고스트 버 성향으로 미분이 적고 클래리티·단맛 중심, 분쇄 속도 약 0.5g/s(푸어오버 세팅). 미국 us$126.99. 외부 링"
     },
     {
       "id": "1zpresso-x-ultra",
@@ -12315,6 +12366,7 @@
       "notes": "590g, Ø5.2×H17.5cm, 용량 25~30g, 자석 캐치컵·접이식 핸들. Q와 K 사이의 휴대·만능형. K-Ultra(100클릭·20µm)보다 미세한 12.5µm.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 링",
       "img_side_slot": "assets/db/grinders/1zpresso-x-ultra_side.png",
       "grind_turkish": "0.0.8~0.4.3 (40~220μm)",
       "grind_espresso": "0.3.6~1.1.5 (180~380μm)",
@@ -12332,7 +12384,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1210","step_um":"12.5","source":"Honest Coffee Guide '1zpresso-x-ultra' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-x-ultra-grind-settings/","note":"","methods":{"turkish":{"u":["0.0.8","0.4.3"],"n":[8.0,43.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.3.6","1.1.5"],"n":[36.0,115.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.1.2","2.1.0"],"n":[112.0,210.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["1.0.4","3.1.0"],"n":[104.0,310.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.2.2","3.0.4"],"n":[122.0,304.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.1.7","4.0.0"],"n":[217.0,400.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["2.3.9","4.0.0"],"n":[239.0,400.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.2.0","2.1.8"],"n":[120.0,218.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso x-ultra x 시리즈 최상위(현행) x-ultra 미드나이트 퍼시픽 블루 스페이스 그레이 미드나이트, 퍼시픽 블루, 스페이스 그레이 핸드 코니컬 40mm 칠각(헵타고날) 스테인리스 알루미늄 합금, pc 뚜껑, 스테인리스, 원목 노브, 실리콘 그립 클릭(외부 링, 1회전 60클릭·총 4.5회전) 12.5 미확인(제조사 클릭 범위 미공개; 에스프레소 대응 표기) 미확인(제조사 클릭 범위 미공개) 590g, ø5.2×h17.5cm, 용량 25~30g, 자석 캐치컵·접이식 핸들. q와 k 사이의 휴대·만능형. k-ultra(100클릭·20µm)보다 미세한 12.5µm."
+      "search_text": "그라인더 1zpresso 1zpresso x-ultra x 시리즈 최상위(현행) x-ultra 미드나이트 퍼시픽 블루 스페이스 그레이 미드나이트, 퍼시픽 블루, 스페이스 그레이 핸드 코니컬 40mm 칠각(헵타고날) 스테인리스 알루미늄 합금, pc 뚜껑, 스테인리스, 원목 노브, 실리콘 그립 클릭(외부 링, 1회전 60클릭·총 4.5회전) 12.5 미확인(제조사 클릭 범위 미공개; 에스프레소 대응 표기) 미확인(제조사 클릭 범위 미공개) 590g, ø5.2×h17.5cm, 용량 25~30g, 자석 캐치컵·접이식 핸들. q와 k 사이의 휴대·만능형. k-ultra(100클릭·20µm)보다 미세한 12.5µm. 외부 링"
     },
     {
       "id": "hario-skerton-pro",
@@ -12358,6 +12410,7 @@
       "notes": "용량 100g(분쇄 기준), 167×95×195mm, 유리 볼은 일본·분쇄부·손잡이는 중국 제. 무게는 제조사 미공개. 세라믹 버라 열 전달이 적고 물·냄새 흡수·녹 없음. US$58.50.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/hario-skerton-pro_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1 (180~380μm)",
@@ -12375,7 +12428,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"notch","unit":"노치","range_um":"350 – 1400","step_um":"미확인","source":"Honest Coffee Guide 'hario-skerton-pro' 분쇄도표","url":"https://honestcoffeeguide.com/hario-skerton-pro-grind-settings/","note":"","methods":{"espresso":{"u":["1","1"],"n":[1.0,1.0],"um":[180,380],"notation":"notch"},"moka":{"u":["2","3"],"n":[2.0,3.0],"um":[360,660],"notation":"notch"},"aeropress":{"u":["1","5"],"n":[1.0,5.0],"um":[320,960],"notation":"notch"},"pourover":{"u":["2","5"],"n":[2.0,5.0],"um":[410,930],"notation":"notch"},"french_press":{"u":["4","8"],"n":[4.0,8.0],"um":[690,1300],"notation":"notch"},"cold_brew":{"u":["5","9"],"n":[5.0,9.0],"um":[800,1400],"notation":"notch"},"v60":{"u":["2","3"],"n":[2.0,3.0],"um":[400,700],"notation":"notch"}}},
-      "search_text": "그라인더 hario 하리오 스커튼 프로 (hario skerton pro) skerton pro (현행) mmcs-2b 클리어 보디 + 블랙·스테인리스 부품 핸드 코니컬 세라믹 알루미늄 손잡이, 붕규산 유리 볼(일본 제), 실리콘 미끄럼 방지 커버 노치(스텝, 클릭 수·µm 미공개) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 콜드브루·프렌치프레스(중간~굵게) 용량 100g(분쇄 기준), 167×95×195mm, 유리 볼은 일본·분쇄부·손잡이는 중국 제. 무게는 제조사 미공개. 세라믹 버라 열 전달이 적고 물·냄새 흡수·녹 없음. us$58.50."
+      "search_text": "그라인더 hario 하리오 스커튼 프로 (hario skerton pro) skerton pro (현행) mmcs-2b 클리어 보디 + 블랙·스테인리스 부품 핸드 코니컬 세라믹 알루미늄 손잡이, 붕규산 유리 볼(일본 제), 실리콘 미끄럼 방지 커버 노치(스텝, 클릭 수·µm 미공개) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 콜드브루·프렌치프레스(중간~굵게) 용량 100g(분쇄 기준), 167×95×195mm, 유리 볼은 일본·분쇄부·손잡이는 중국 제. 무게는 제조사 미공개. 세라믹 버라 열 전달이 적고 물·냄새 흡수·녹 없음. us$58.50. 내부 클릭"
     },
     {
       "id": "hario-mini-slim-plus",
@@ -12401,6 +12454,7 @@
       "notes": "용량 24g(분쇄 기준·약 2잔), 150×72×220mm, 중국 제. 원형 Mini-Slim보다 손잡이·축 결합을 개선해 그립이 좋아짐. US$40. 무게 미공개.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/hario-mini-slim-plus_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -12418,7 +12472,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"미확인","source":"Coffee Chronicler 집계(푸어 12·에어로프레스 7~11·모카 6·프렌치 15클릭) + Pourist(푸어 5~12) 대조 — 제조사 클릭 도표 미공개","url":"","note":"","methods":{"moka":{"u":["6","6"],"n":[6.0,6.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["7","11"],"n":[7.0,11.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["9","12"],"n":[9.0,12.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["15","15"],"n":[15.0,15.0],"um":[690,1300],"notation":"clicks"}}},
-      "search_text": "그라인더 hario 하리오 미니슬림 플러스 (hario mini-slim+) mini-slim+ (mss-1 계열 개선) mss-1dtb 트랜스패런트 블랙 핸드 코니컬 세라믹 스테인리스 손잡이·축, 메타크릴 수지 병, 폴리프로필렌 호퍼 조정 너트(눈금·클릭 없음) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 프렌치프레스(중간~굵게) 용량 24g(분쇄 기준·약 2잔), 150×72×220mm, 중국 제. 원형 mini-slim보다 손잡이·축 결합을 개선해 그립이 좋아짐. us$40. 무게 미공개."
+      "search_text": "그라인더 hario 하리오 미니슬림 플러스 (hario mini-slim+) mini-slim+ (mss-1 계열 개선) mss-1dtb 트랜스패런트 블랙 핸드 코니컬 세라믹 스테인리스 손잡이·축, 메타크릴 수지 병, 폴리프로필렌 호퍼 조정 너트(눈금·클릭 없음) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 프렌치프레스(중간~굵게) 용량 24g(분쇄 기준·약 2잔), 150×72×220mm, 중국 제. 원형 mini-slim보다 손잡이·축 결합을 개선해 그립이 좋아짐. us$40. 무게 미공개. 내부 클릭"
     },
     {
       "id": "porlex-mini-ii",
@@ -12444,6 +12498,7 @@
       "notes": "용량 20~22g, Ø47×130mm, 250~280g, 에어로프레스 안에 들어가는 크기. 1세대보다 같은 회전수에 분쇄량 1.3배·미분/굵은 입자 감소. 일본 가고시마 제조.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/porlex-mini-ii_side.png",
       "grind_turkish": "1~3 (40~220μm)",
       "grind_espresso": "4~6 (180~380μm)",
@@ -12461,7 +12516,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1400","step_um":"37","source":"Honest Coffee Guide 'porlex-mini-ii' 분쇄도표","url":"https://honestcoffeeguide.com/porlex-mini-ii-grind-settings/","note":"","methods":{"turkish":{"u":["1","3"],"n":[1.0,3.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["4","6"],"n":[4.0,6.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["7","11"],"n":[7.0,11.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["6","16"],"n":[6.0,16.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["8","15"],"n":[8.0,15.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["12","22"],"n":[12.0,22.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["14","24"],"n":[14.0,24.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["7","12"],"n":[7.0,12.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 porlex 포렉스 미니 ii (porlex mini ii) mini ii (2018, 버 재설계) mini ii 스테인리스 무도장 핸드 코니컬 세라믹(가고시마 자사 제조) 스테인리스 보디·캐치컵·손잡이, bpa-free 플라스틱 내부 클릭(눈금 없음, 1회전 16클릭) 37 미권장(에스프레소 정밀도 부족; 가압 바스켓은 가능) 에어로프레스 8클릭 / 푸어오버 9~11클릭 / 프렌치프레스 11~12클릭 용량 20~22g, ø47×130mm, 250~280g, 에어로프레스 안에 들어가는 크기. 1세대보다 같은 회전수에 분쇄량 1.3배·미분/굵은 입자 감소. 일본 가고시마 제조."
+      "search_text": "그라인더 porlex 포렉스 미니 ii (porlex mini ii) mini ii (2018, 버 재설계) mini ii 스테인리스 무도장 핸드 코니컬 세라믹(가고시마 자사 제조) 스테인리스 보디·캐치컵·손잡이, bpa-free 플라스틱 내부 클릭(눈금 없음, 1회전 16클릭) 37 미권장(에스프레소 정밀도 부족; 가압 바스켓은 가능) 에어로프레스 8클릭 / 푸어오버 9~11클릭 / 프렌치프레스 11~12클릭 용량 20~22g, ø47×130mm, 250~280g, 에어로프레스 안에 들어가는 크기. 1세대보다 같은 회전수에 분쇄량 1.3배·미분/굵은 입자 감소. 일본 가고시마 제조. 내부 클릭"
     },
     {
       "id": "weber-eg-1",
@@ -12485,6 +12540,7 @@
       "notes": "315~385W 가변속, 13.5kg, 235×245×459mm, 90~240V. 버 교체·청소 후에도 세팅 유지(자석 챔버), 이오나이저·바이브톤·통합 빈 피더. ULTRA는 미분을 극단적으로 줄인 필터 전용(SSP 제작). 미국 US$4,450.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/weber-eg-1_side.png",
       "grind_turkish": "+0.8~+4.4 (40~220μm)",
       "grind_espresso": "+3.6~+7.6 (180~380μm)",
@@ -12529,6 +12585,7 @@
       "notes": "350W·가변 회전(최저 30rpm), 로딩 챔버 약 40g, 9kg, 10.9×24.8×35cm, 리텐션 <0.1g(Magic Tumbler). Mk.1 대비 토크 50% 증가·빈 피더 내장. 버 수명 5,000kg.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/weber-key-mk2_side.png",
       "grind_turkish": "0.2.0~0.10.4 (40~220μm)",
       "grind_espresso": "0.8.8~1.3.0 (180~380μm)",
@@ -12546,7 +12603,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rnn","unit":"회전","range_um":"0 – 940","step_um":"5","source":"Honest Coffee Guide 'weber-key-mk2' 분쇄도표","url":"https://honestcoffeeguide.com/weber-workshops-key-mk1-grind-settings/","note":"Key MK1 도표 — MK2도 같은 조정 링·눈금 체계","methods":{"turkish":{"u":["0.2.0","0.10.4"],"n":[20.0,104.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.8.8","1.3.0"],"n":[88.0,130.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.2.4","2.1.4"],"n":[124.0,214.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["1.0.4","3.0.0"],"n":[104.0,300.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.4.8","2.14.4"],"n":[148.0,344.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.3.2","3.0.0"],"n":[232.0,300.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["2.8.4","3.0.0"],"n":[284.0,300.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.4.2","2.3.4"],"n":[142.0,234.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 weber workshops 웨버 키 mk.2 (weber workshops key mk.2) key mk.2 (83mm 코니컬 싱글도징) key mk.2 오닉스(블랙) 스노우(화이트) 오닉스(블랙), 스노우(화이트) 전동 코니컬 83mm 메저 robur 버(tin 코팅·공장 정렬) 알루미늄 보디, 오크 우드 포인트(월넛·티크 액세서리) 스텝(5µm/스텝) 5 터키식 미세~에스프레소 v60 세팅까지(스텝 조정 전 구간) 350w·가변 회전(최저 30rpm), 로딩 챔버 약 40g, 9kg, 10.9×24.8×35cm, 리텐션 <0.1g(magic tumbler). mk.1 대비 토크 50% 증가·빈 피더 내장. 버 수명 5,000kg."
+      "search_text": "그라인더 weber workshops 웨버 키 mk.2 (weber workshops key mk.2) key mk.2 (83mm 코니컬 싱글도징) key mk.2 오닉스(블랙) 스노우(화이트) 오닉스(블랙), 스노우(화이트) 전동 코니컬 83mm 메저 robur 버(tin 코팅·공장 정렬) 알루미늄 보디, 오크 우드 포인트(월넛·티크 액세서리) 스텝(5µm/스텝) 5 터키식 미세~에스프레소 v60 세팅까지(스텝 조정 전 구간) 350w·가변 회전(최저 30rpm), 로딩 챔버 약 40g, 9kg, 10.9×24.8×35cm, 리텐션 <0.1g(magic tumbler). mk.1 대비 토크 50% 증가·빈 피더 내장. 버 수명 5,000kg. 미확인"
     },
     {
       "id": "option-o-lagom-p64",
@@ -12570,6 +12627,7 @@
       "notes": "300W BLDC, 300~1400rpm, 7.8kg, 21×13×35cm, 용량 40g, 리텐션 RDT 시 <0.1g·미사용 <0.2g, 1.6g/s(에스프레소). IT6급 공차·영구 정렬.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/option-o-lagom-p64_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0~1.3 (180~380μm)",
@@ -12587,7 +12645,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"245 – 1245","step_um":"10 (0.1눈금 기준)","source":"Honest Coffee Guide 'option-o-lagom-p64' 분쇄도표","url":"https://honestcoffeeguide.com/option-o-lagom-p64-grind-settings/","note":"","methods":{"espresso":{"u":["0","1.3"],"n":[0.0,1.3],"um":[180,380],"notation":"dial"},"moka":{"u":["1.2","4.1"],"n":[1.2,4.1],"um":[360,660],"notation":"dial"},"aeropress":{"u":["0.8","7.1"],"n":[0.8,7.1],"um":[320,960],"notation":"dial"},"pourover":{"u":["1.7","6.8"],"n":[1.7,6.8],"um":[410,930],"notation":"dial"},"french_press":{"u":["4.5","10"],"n":[4.5,10.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["5.6","10"],"n":[5.6,10.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["1.6","4.5"],"n":[1.6,4.5],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 option-o 옵션오 라곰 p64 (option-o lagom p64) lagom p64 (64mm 플랫 싱글도징) lagom p64 미확인 전동 플랫 64mm (ssp red speed·스탠다드 등 선택) 6061-t6 cnc 알루미늄(아노다이즈) 스텝리스(0.1눈금 = 0.01mm) 10 (0.1눈금 기준) 에스프레소~프렌치프레스 전 구간(가변 rpm) 전 구간 300w bldc, 300~1400rpm, 7.8kg, 21×13×35cm, 용량 40g, 리텐션 rdt 시 <0.1g·미사용 <0.2g, 1.6g/s(에스프레소). it6급 공차·영구 정렬."
+      "search_text": "그라인더 option-o 옵션오 라곰 p64 (option-o lagom p64) lagom p64 (64mm 플랫 싱글도징) lagom p64 미확인 전동 플랫 64mm (ssp red speed·스탠다드 등 선택) 6061-t6 cnc 알루미늄(아노다이즈) 스텝리스(0.1눈금 = 0.01mm) 10 (0.1눈금 기준) 에스프레소~프렌치프레스 전 구간(가변 rpm) 전 구간 300w bldc, 300~1400rpm, 7.8kg, 21×13×35cm, 용량 40g, 리텐션 rdt 시 <0.1g·미사용 <0.2g, 1.6g/s(에스프레소). it6급 공차·영구 정렬. 스텝리스"
     },
     {
       "id": "option-o-lagom-p100",
@@ -12611,6 +12669,7 @@
       "notes": "BLDC 피크 1300W, 200~1700rpm, 14.8kg, 15×23×39.5cm, 용량 100g, 리텐션 <0.1g, 5g/s(에스프레소). 오프셋 설계로 대형 버를 좁은 폭에 배치, 자동 정지·퍼지.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/option-o-lagom-p100_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "+1.2~+1.7 (180~380μm)",
@@ -12628,7 +12687,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"plus","unit":"눈금","range_um":"","step_um":"7.5","source":"Pourist Option-O LAGOM P100 집계(제조사 제품 정보) — 버록 기준 회전 표기","url":"","note":"","methods":{"espresso":{"u":["+1.2","+1.7"],"n":[1.2,1.7],"um":[180,380],"notation":"plus"},"pourover":{"u":["+6.5","+7.0"],"n":[6.5,7.0],"um":[410,930],"notation":"plus"},"french_press":{"u":["+9","+9"],"n":[9.0,9.0],"um":[690,1300],"notation":"plus"}}},
-      "search_text": "그라인더 option-o 옵션오 라곰 p100 (option-o lagom p100) lagom p100 (98mm 플랫) lagom p100 미확인 전동 플랫 98mm ssp high uniformity 6061-t6 cnc 알루미늄(아노다이즈) 스텝리스(0.1눈금 = 0.0075mm) 7.5 터키식~프렌치프레스 전 구간 전 구간(배치브루 대응) bldc 피크 1300w, 200~1700rpm, 14.8kg, 15×23×39.5cm, 용량 100g, 리텐션 <0.1g, 5g/s(에스프레소). 오프셋 설계로 대형 버를 좁은 폭에 배치, 자동 정지·퍼지."
+      "search_text": "그라인더 option-o 옵션오 라곰 p100 (option-o lagom p100) lagom p100 (98mm 플랫) lagom p100 미확인 전동 플랫 98mm ssp high uniformity 6061-t6 cnc 알루미늄(아노다이즈) 스텝리스(0.1눈금 = 0.0075mm) 7.5 터키식~프렌치프레스 전 구간 전 구간(배치브루 대응) bldc 피크 1300w, 200~1700rpm, 14.8kg, 15×23×39.5cm, 용량 100g, 리텐션 <0.1g, 5g/s(에스프레소). 오프셋 설계로 대형 버를 좁은 폭에 배치, 자동 정지·퍼지. 스텝리스"
     },
     {
       "id": "option-o-lagom-mini-2",
@@ -12652,6 +12711,7 @@
       "notes": "9.5×6.5×24cm, 1.5kg, 리텐션 <0.2g, USB-C PD3.0(100W) 전원, 자동 정지. 1세대 Mini는 48mm Moonshine 버·약 140rpm·외장 어댑터·전용 거치대형.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/option-o-lagom-mini-2_side.png",
       "grind_turkish": "6~31 (40~220μm)",
       "grind_espresso": "26~53 (180~380μm)",
@@ -12693,6 +12753,7 @@
       "notes": "AC 모터 + 유성 감속으로 저속, 3.5kg, 9×21.5×27.5cm, 용량 30~40g, 리텐션 <0.1g. 클리커·자동 정지·자석 컵 직결 도징.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/option-o-lagom-casa_side.png",
       "grind_turkish": "0.0.9~0.4.6 (40~220μm)",
       "grind_espresso": "0.3.8~0.8.0 (180~380μm)",
@@ -12710,7 +12771,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rnn","unit":"회전","range_um":"0 – 1400","step_um":"미확인(스텝리스)","source":"Honest Coffee Guide 'option-o-lagom-casa' 분쇄도표","url":"https://honestcoffeeguide.com/option-o-lagom-casa-grind-settings/","note":"","methods":{"turkish":{"u":["0.0.9","0.4.6"],"n":[9.0,46.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.3.8","0.8.0"],"n":[38.0,80.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["0.7.6","1.3.9"],"n":[76.0,139.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.6.8","2.0.2"],"n":[68.0,202.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["0.8.7","1.9.5"],"n":[87.0,195.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["1.4.6","2.7.3"],"n":[146.0,273.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["1.6.9","2.9.5"],"n":[169.0,295.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["0.8.5","1.4.7"],"n":[85.0,147.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 option-o 옵션오 라곰 카사 (option-o lagom casa) lagom casa (mizen 65cl 코니컬) lagom casa 미확인 전동 코니컬 65mm mizen 65cl(연삭면은 63mm급) 6061-t6 cnc 알루미늄 스텝리스(눈금 있음) 미확인(스텝리스) 에스프레소 대응(18g 25~35초) 푸어오버(18g 20~30초)~프렌치프레스 ac 모터 + 유성 감속으로 저속, 3.5kg, 9×21.5×27.5cm, 용량 30~40g, 리텐션 <0.1g. 클리커·자동 정지·자석 컵 직결 도징."
+      "search_text": "그라인더 option-o 옵션오 라곰 카사 (option-o lagom casa) lagom casa (mizen 65cl 코니컬) lagom casa 미확인 전동 코니컬 65mm mizen 65cl(연삭면은 63mm급) 6061-t6 cnc 알루미늄 스텝리스(눈금 있음) 미확인(스텝리스) 에스프레소 대응(18g 25~35초) 푸어오버(18g 20~30초)~프렌치프레스 ac 모터 + 유성 감속으로 저속, 3.5kg, 9×21.5×27.5cm, 용량 30~40g, 리텐션 <0.1g. 클리커·자동 정지·자석 컵 직결 도징. 스텝리스"
     },
     {
       "id": "eureka-mignon-specialita",
@@ -12738,6 +12799,7 @@
       "notes": "1350rpm, 310W, 300g 호퍼, 5.6~6.5kg, 348×120×191mm, 터치 디스플레이 2도즈+연속. ACE 정전기 방지·사일런트 테크놀로지. 홈 카페 표준형.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/eureka-mignon-specialita_side.png",
       "grind_turkish": "0 (40~220μm)",
       "grind_espresso": "0~3.5 (180~380μm)",
@@ -12755,7 +12817,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"195 – 1400","step_um":"미확인(스텝리스)","source":"Honest Coffee Guide 'eureka-mignon-specialita' 분쇄도표","url":"https://honestcoffeeguide.com/eureka-mignon-specialita-grind-settings/","note":"","methods":{"turkish":{"u":["0","0"],"n":[0.0,0.0],"um":[40,220],"notation":"rot"},"espresso":{"u":["0","3.5"],"n":[0.0,3.5],"um":[180,380],"notation":"rot"},"moka":{"u":["3.5","1+3"],"n":[3.5,13.0],"um":[360,660],"notation":"plus"},"aeropress":{"u":["2.5","2+3"],"n":[2.5,23.0],"um":[320,960],"notation":"plus"},"pourover":{"u":["4.5","2+2.5"],"n":[4.5,22.5],"um":[410,930],"notation":"plus"},"french_press":{"u":["1+4","3+4"],"n":[14.0,34.0],"um":[690,1300],"notation":"plus"},"cold_brew":{"u":["2+0.5","4+0"],"n":[20.5,40.0],"um":[800,1400],"notation":"plus"},"v60":{"u":["4.5","1+4"],"n":[4.5,14.0],"um":[400,700],"notation":"plus"}}},
-      "search_text": "그라인더 eureka 유레카 미뇽 스페치알리타 (eureka mignon specialita) mignon specialità (55mm·전자식 도징) mignon specialità 16cr 매트 블랙 화이트 크롬(18wd 컬러 변형) 매트 블랙, 화이트, 크롬(18wd 컬러 변형) 전동 플랫 55mm 경화강 본체 재질 미확인(금속 도징 포크) 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 1.8~2.5g/s 브루 2.5~3.5g/s(터키·모카·드립·프렌치프레스 표기) 1350rpm, 310w, 300g 호퍼, 5.6~6.5kg, 348×120×191mm, 터치 디스플레이 2도즈+연속. ace 정전기 방지·사일런트 테크놀로지. 홈 카페 표준형."
+      "search_text": "그라인더 eureka 유레카 미뇽 스페치알리타 (eureka mignon specialita) mignon specialità (55mm·전자식 도징) mignon specialità 16cr 매트 블랙 화이트 크롬(18wd 컬러 변형) 매트 블랙, 화이트, 크롬(18wd 컬러 변형) 전동 플랫 55mm 경화강 본체 재질 미확인(금속 도징 포크) 스텝리스 마이크로메트릭 미확인(스텝리스) 에스프레소 1.8~2.5g/s 브루 2.5~3.5g/s(터키·모카·드립·프렌치프레스 표기) 1350rpm, 310w, 300g 호퍼, 5.6~6.5kg, 348×120×191mm, 터치 디스플레이 2도즈+연속. ace 정전기 방지·사일런트 테크놀로지. 홈 카페 표준형. 스텝리스"
     },
     {
       "id": "eureka-oro-single-dose",
@@ -12783,6 +12845,7 @@
       "notes": "1650rpm, 320W, 싱글도즈 호퍼 45g, 7.2kg, 370×133×260mm. 블로우업·15° 경사·제로 리텐션 챔버(Pro). 나사 구멍 없는 상부 블라인드 버로 리텐션 최대 70% 감소(제조사).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/eureka-oro-single-dose_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -12799,7 +12862,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "그라인더 eureka 유레카 오로 싱글도즈 (eureka oro single dose) oro mignon single dose (65mm pure diamond) oro mignon single dose / single dose pro 매트 블랙&크롬 화이트&크롬 올크롬 매트 블랙&크롬, 화이트&크롬, 올크롬 전동 플랫 65mm pure diamond(상부 블라인드 버) 본체 재질 미확인(15° 기울어진 보디) 스텝리스 마이크로메트릭(킹사이즈 다이얼·회전 카운터) 미확인(스텝리스) 에스프레소 2.5~3.0g/s 브루 3.0~4.1g/s 1650rpm, 320w, 싱글도즈 호퍼 45g, 7.2kg, 370×133×260mm. 블로우업·15° 경사·제로 리텐션 챔버(pro). 나사 구멍 없는 상부 블라인드 버로 리텐션 최대 70% 감소(제조사)."
+      "search_text": "그라인더 eureka 유레카 오로 싱글도즈 (eureka oro single dose) oro mignon single dose (65mm pure diamond) oro mignon single dose / single dose pro 매트 블랙&크롬 화이트&크롬 올크롬 매트 블랙&크롬, 화이트&크롬, 올크롬 전동 플랫 65mm pure diamond(상부 블라인드 버) 본체 재질 미확인(15° 기울어진 보디) 스텝리스 마이크로메트릭(킹사이즈 다이얼·회전 카운터) 미확인(스텝리스) 에스프레소 2.5~3.0g/s 브루 3.0~4.1g/s 1650rpm, 320w, 싱글도즈 호퍼 45g, 7.2kg, 370×133×260mm. 블로우업·15° 경사·제로 리텐션 챔버(pro). 나사 구멍 없는 상부 블라인드 버로 리텐션 최대 70% 감소(제조사). 스텝리스"
     },
     {
       "id": "acaia-orbit",
@@ -12828,6 +12891,7 @@
       "notes": "200W BLDC, 600/1000/1500rpm 프리셋(앱에서 600~1500 2단 프로파일), 6.13kg, 108×266×394mm, 블루투스 5.0. Lunar와 연동해 중량 도징. 리버스 버·노커·LED 스팟라이트.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/acaia-orbit_side.png",
       "grind_turkish": "0.6~2.9 (40~220μm)",
       "grind_espresso": "2.5~5.0 (180~380μm)",
@@ -12845,7 +12909,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1400","step_um":"7.5 (소눈금 1칸)","source":"Honest Coffee Guide 'acaia-orbit' 분쇄도표","url":"https://honestcoffeeguide.com/acaia-orbit-grind-settings/","note":"","methods":{"turkish":{"u":["0.6","2.9"],"n":[0.6,2.9],"um":[40,220],"notation":"rot"},"espresso":{"u":["2.5","5.0"],"n":[2.5,5.0],"um":[180,380],"notation":"rot"},"moka":{"u":["4.9","8.8"],"n":[4.9,8.8],"um":[360,660],"notation":"rot"},"aeropress":{"u":["4.3","1+2.8"],"n":[4.3,12.8],"um":[320,960],"notation":"plus"},"pourover":{"u":["5.5","1+2.4"],"n":[5.5,12.4],"um":[410,930],"notation":"plus"},"french_press":{"u":["9.3","1+7.3"],"n":[9.3,17.3],"um":[690,1300],"notation":"plus"},"cold_brew":{"u":["1+0.7","1+8.7"],"n":[10.7,18.7],"um":[800,1400],"notation":"plus"},"v60":{"u":["5.4","9.3"],"n":[5.4,9.3],"um":[400,700],"notation":"rot"}}},
-      "search_text": "그라인더 acaia 아카이아 오르빗 (acaia orbit) orbit (64mm·rpm 프로파일) aot007~aot015 (버·색상별) 화이트 블랙 스페이스 그레이 베이지 화이트 화이트, 블랙, 스페이스 그레이, 베이지 화이트 전동 플랫 64mm (mazzer 33m / ssp multipurpose / ssp lab sweet v3) 알루미늄, pc, 스테인리스 스텝리스(0.75mm 나사 피치·10대 눈금×10소눈금) 7.5 (소눈금 1칸) 터치 포인트 +2~+3(33m 기준) 푸어오버 +5~+10 / 배치필터 +6~+12 / 프렌치프레스·콜드브루 +7~+12 200w bldc, 600/1000/1500rpm 프리셋(앱에서 600~1500 2단 프로파일), 6.13kg, 108×266×394mm, 블루투스 5.0. lunar와 연동해 중량 도징. 리버스 버·노커·led 스팟라이트."
+      "search_text": "그라인더 acaia 아카이아 오르빗 (acaia orbit) orbit (64mm·rpm 프로파일) aot007~aot015 (버·색상별) 화이트 블랙 스페이스 그레이 베이지 화이트 화이트, 블랙, 스페이스 그레이, 베이지 화이트 전동 플랫 64mm (mazzer 33m / ssp multipurpose / ssp lab sweet v3) 알루미늄, pc, 스테인리스 스텝리스(0.75mm 나사 피치·10대 눈금×10소눈금) 7.5 (소눈금 1칸) 터치 포인트 +2~+3(33m 기준) 푸어오버 +5~+10 / 배치필터 +6~+12 / 프렌치프레스·콜드브루 +7~+12 200w bldc, 600/1000/1500rpm 프리셋(앱에서 600~1500 2단 프로파일), 6.13kg, 108×266×394mm, 블루투스 5.0. lunar와 연동해 중량 도징. 리버스 버·노커·led 스팟라이트. 스텝리스"
     },
     {
       "id": "femobook-a4",
@@ -12872,6 +12936,7 @@
       "notes": "53.7rpm(±12%) 정속, 18650 3셀 6000mAh 충전식(충전당 30~50회), 2.6kg, 130×60×245mm, 용량 30±5g. 수직 직낙하 슈트·자석 브러시·90초 자동 정지. USB-C 충전.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/femobook-a4_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "140~160 (180~380μm)",
@@ -12889,7 +12954,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"8","source":"Femobook 공식 FAQ(1회전 100클릭) — A4 에스프레소 140~160·핸드드립 260~300","url":"","note":"","methods":{"espresso":{"u":["140","160"],"n":[140.0,160.0],"um":[180,380],"notation":"clicks"},"pourover":{"u":["260","300"],"n":[260.0,300.0],"um":[410,930],"notation":"clicks"}}},
-      "search_text": "그라인더 femobook 페모북 a4 (femobook a4) a4 (48mm 티타늄 코팅·충전식) a4 샴페인 골드 블랙 샴페인 골드, 블랙 전동 코니컬 48mm 티타늄 코팅 알루미늄 보디(추정)·스테인리스 버 클릭(0.008mm, 300단 이상) 8 에스프레소 튠(300단 미세 조정) 필터도 가능(에스프레소 중심 설계) 53.7rpm(±12%) 정속, 18650 3셀 6000mah 충전식(충전당 30~50회), 2.6kg, 130×60×245mm, 용량 30±5g. 수직 직낙하 슈트·자석 브러시·90초 자동 정지. usb-c 충전."
+      "search_text": "그라인더 femobook 페모북 a4 (femobook a4) a4 (48mm 티타늄 코팅·충전식) a4 샴페인 골드 블랙 샴페인 골드, 블랙 전동 코니컬 48mm 티타늄 코팅 알루미늄 보디(추정)·스테인리스 버 클릭(0.008mm, 300단 이상) 8 에스프레소 튠(300단 미세 조정) 필터도 가능(에스프레소 중심 설계) 53.7rpm(±12%) 정속, 18650 3셀 6000mah 충전식(충전당 30~50회), 2.6kg, 130×60×245mm, 용량 30±5g. 수직 직낙하 슈트·자석 브러시·90초 자동 정지. usb-c 충전. 내부 클릭"
     },
     {
       "id": "femobook-a4z",
@@ -12913,6 +12978,7 @@
       "notes": "53.7rpm BLDC 정속, 2.6kg, 130×60×245mm, 6000mAh(30~50회). 2023 WBrC 챔피언이 사용한 ZP6 버를 전동화한 구성으로 클래리티 중심. 에스프레소는 권장하지 않음.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/femobook-a4z_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -12930,7 +12996,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"8","source":"Femobook 공식 FAQ(1회전 100클릭, 핸드드립 150~170) + Coffee Chronicler 집계(프렌치 6.5=650·에어로프레스 3=300·모카 2=200클릭 환산)","url":"","note":"","methods":{"moka":{"u":["200","200"],"n":[200.0,200.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["300","300"],"n":[300.0,300.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["150","170"],"n":[150.0,170.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["650","650"],"n":[650.0,650.0],"um":[690,1300],"notation":"clicks"}}},
-      "search_text": "그라인더 femobook 페모북 a4z (femobook a4z) a4z (zp6 버·필터 특화) a4z 미확인 전동 코니컬 48mm 1zpresso zp6 버(스테인리스) 알루미늄 보디(추정) 클릭(0.008mm, 300단 이상) 8 미지원(필터 전용 설계) 푸어오버·필터 특화 53.7rpm bldc 정속, 2.6kg, 130×60×245mm, 6000mah(30~50회). 2023 wbrc 챔피언이 사용한 zp6 버를 전동화한 구성으로 클래리티 중심. 에스프레소는 권장하지 않음."
+      "search_text": "그라인더 femobook 페모북 a4z (femobook a4z) a4z (zp6 버·필터 특화) a4z 미확인 전동 코니컬 48mm 1zpresso zp6 버(스테인리스) 알루미늄 보디(추정) 클릭(0.008mm, 300단 이상) 8 미지원(필터 전용 설계) 푸어오버·필터 특화 53.7rpm bldc 정속, 2.6kg, 130×60×245mm, 6000mah(30~50회). 2023 wbrc 챔피언이 사용한 zp6 버를 전동화한 구성으로 클래리티 중심. 에스프레소는 권장하지 않음. 내부 클릭"
     },
     {
       "id": "femobook-a68",
@@ -12954,6 +13020,7 @@
       "notes": "60rpm 고정 저속으로 분쇄 열 최소화. 100~240V 트랜스포머 유선형. A4Z(48mm)보다 분쇄가 빠름. 용량·무게·조정 단계 미공개.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/femobook-a68_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "75~95 (180~380μm)",
@@ -12995,6 +13062,7 @@
       "notes": "300W 브러시 AC, 900rpm 고정, 6.5kg, 130×307×287mm, 하이퍼정렬 <25µm, 중·저속 피더 오거+프리브레이커, 블라인드/트래디셔널 버 마운트 겸용. US$1,315(버별 상이).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/zerno-z1_side.png",
       "grind_turkish": "40~220μm",
       "grind_espresso": "180~380μm",
@@ -13012,7 +13080,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"micron","unit":"μm","range_um":"0 – 1400","step_um":"미확인(스텝리스)","source":"Honest Coffee Guide 'zerno-z1' 분쇄도표","url":"https://honestcoffeeguide.com/zerno-z1-grind-settings/","note":"","methods":{"turkish":{"u":["40","220"],"n":[40.0,220.0],"um":[40,220],"notation":"micron"},"espresso":{"u":["180","380"],"n":[180.0,380.0],"um":[180,380],"notation":"micron"},"moka":{"u":["360","660"],"n":[360.0,660.0],"um":[360,660],"notation":"micron"},"aeropress":{"u":["320","960"],"n":[320.0,960.0],"um":[320,960],"notation":"micron"},"pourover":{"u":["410","930"],"n":[410.0,930.0],"um":[410,930],"notation":"micron"},"french_press":{"u":["690","1300"],"n":[690.0,1300.0],"um":[690,1300],"notation":"micron"},"cold_brew":{"u":["800","1400"],"n":[800.0,1400.0],"um":[800,1400],"notation":"micron"},"v60":{"u":["400","700"],"n":[400.0,700.0],"um":[400,700],"notation":"micron"}}},
-      "search_text": "그라인더 zerno 제르노 z1 (zerno z1) z1 (64mm 플랫·버 선택) z1 미확인 전동 플랫 64mm (ssp hu·mp v2·lab sweet v2/v3·unimodal, mazzer 233m) 스테인리스·항공용 알루미늄 스텝리스(전면 다이얼) 미확인(스텝리스) 전 구간(0~1,400µm) 전 구간(에스프레소~푸어오버) 300w 브러시 ac, 900rpm 고정, 6.5kg, 130×307×287mm, 하이퍼정렬 <25µm, 중·저속 피더 오거+프리브레이커, 블라인드/트래디셔널 버 마운트 겸용. us$1,315(버별 상이)."
+      "search_text": "그라인더 zerno 제르노 z1 (zerno z1) z1 (64mm 플랫·버 선택) z1 미확인 전동 플랫 64mm (ssp hu·mp v2·lab sweet v2/v3·unimodal, mazzer 233m) 스테인리스·항공용 알루미늄 스텝리스(전면 다이얼) 미확인(스텝리스) 전 구간(0~1,400µm) 전 구간(에스프레소~푸어오버) 300w 브러시 ac, 900rpm 고정, 6.5kg, 130×307×287mm, 하이퍼정렬 <25µm, 중·저속 피더 오거+프리브레이커, 블라인드/트래디셔널 버 마운트 겸용. us$1,315(버별 상이). 스텝리스"
     },
     {
       "id": "ceado-e37s",
@@ -13036,6 +13104,7 @@
       "notes": "400W(구형 US 표기)·500W(체아도 2022 차트), 1480rpm(50Hz)/1700rpm(60Hz), 호퍼 1.6kg, 17g 약 4초. Steady Lock(버 간격 유지)·사일런트 시스템·터치스크린 3도즈. 무게 미확인.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/ceado-e37s_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13052,7 +13121,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "그라인더 ceado 체아도 e37s (ceado e37s) e37s (83mm 플랫·온디맨드) e37s 미확인 전동 플랫 83mm 본체 재질 미확인 스텝리스(quick set 웜기어) 미확인(스텝리스) 4~5g/s(제조사 표기) 거친 쪽 조정 가능(에스프레소 중심) 400w(구형 us 표기)·500w(체아도 2022 차트), 1480rpm(50hz)/1700rpm(60hz), 호퍼 1.6kg, 17g 약 4초. steady lock(버 간격 유지)·사일런트 시스템·터치스크린 3도즈. 무게 미확인."
+      "search_text": "그라인더 ceado 체아도 e37s (ceado e37s) e37s (83mm 플랫·온디맨드) e37s 미확인 전동 플랫 83mm 본체 재질 미확인 스텝리스(quick set 웜기어) 미확인(스텝리스) 4~5g/s(제조사 표기) 거친 쪽 조정 가능(에스프레소 중심) 400w(구형 us 표기)·500w(체아도 2022 차트), 1480rpm(50hz)/1700rpm(60hz), 호퍼 1.6kg, 17g 약 4초. steady lock(버 간격 유지)·사일런트 시스템·터치스크린 3도즈. 무게 미확인. 스텝리스"
     },
     {
       "id": "ditting-807-lab-sweet",
@@ -13076,6 +13145,7 @@
       "notes": "1400/1700rpm, 9g/s, 호퍼 510g, 700W, 216×536×300mm, 17.4kg, 버 수명 약 2,500kg(제조사).",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/ditting-807-lab-sweet_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1.5~3 (180~380μm)",
@@ -13117,6 +13187,7 @@
       "notes": "1400/1700rpm, 7.5g/s, 500W, 216×536×300mm, 17.4kg.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/ditting-807_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13157,6 +13228,7 @@
       "notes": "7.5g/s, 500W, 17.9kg, 226×536×353mm. 필터 커피 중심 모델.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/ditting-807-filter_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13197,6 +13269,7 @@
       "notes": "1400/1700rpm, 440/580W, 호퍼 1200g, 19.5×62×28.3cm, 12.2kg, 버 수명 약 800kg. GbW 중량 도징.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mahlkonig-e65s-gbw_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1.0~3.0 (180~380μm)",
@@ -13238,6 +13311,7 @@
       "notes": "1400/1700rpm, 440/580/510W, 호퍼 1200g, 19.5×58.3×28.3cm, 11.2kg, 버 수명 약 800kg.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mahlkonig-e65s_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1.0~3.0 (180~380μm)",
@@ -13279,6 +13353,7 @@
       "notes": "1400/1700rpm, 520/600W, 호퍼 1800g, 24×63×34cm, 18.0kg, 버 수명 약 1,500kg.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mahlkonig-e80s-gbw_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13319,6 +13394,7 @@
       "notes": "1400/1700rpm, 520/600W, 호퍼 1800g, 24×63×34cm, 17.6kg.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mahlkonig-e80s_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13362,6 +13438,7 @@
       "notes": "1370/1700rpm(출처 1480/1780), 호퍼 800g(매뉴얼 700g), 590W, 21×64×30cm, 15.5kg. 필터 중심 대용량.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/mahlkonig-tanzania_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13405,6 +13482,7 @@
       "notes": "1500/1800rpm, 440/530W(EU), 호퍼 2.0kg, 195×580×371mm, 11.2kg, 버 수명 약 800kg, 3.5인치 터치스크린.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/anfim-luna_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13451,6 +13529,7 @@
       "notes": "650rpm, 720W, 호퍼 2.0kg, 220×620×370mm, 16.3kg. 단종 모델.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/anfim-sp-ii_side.png",
       "grind_turkish": "0.0~2.0 (40~220μm)",
       "grind_espresso": "0.3~8.3 (180~380μm)",
@@ -13492,6 +13571,7 @@
       "notes": "800W, 230V, 호퍼 1.3kg, 188×510×400mm, 23kg(순중량). Clima Pro 온도 제어·Clump Crusher.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/victoria-arduino-mythos-one_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13535,6 +13615,7 @@
       "notes": "호퍼 1.5kg, 195×395×479mm, 23.8kg, 600/1200W, 터치스크린, 3도즈.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "스텝리스",
       "img_side_slot": "assets/db/grinders/victoria-arduino-my75_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13575,6 +13656,7 @@
       "notes": "호퍼 0.3kg, 700~800rpm, 300~350W, 39×15.4×28.5cm, 7.8kg, 2도즈+수동.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/la-marzocco-pico_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13615,6 +13697,7 @@
       "notes": "650rpm, 호퍼 300g, 빈 120g, 130×250×410mm, 3.2kg, 2.9~4.0g/s(#8E~#28), 200/240W. 내장 Acaia 저울 중량 도징.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/baratza-sette-270wi_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1~7 (180~380μm)",
@@ -13632,7 +13715,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"230 – 950","step_um":"미확인","source":"Honest Coffee Guide 'baratza-sette-270wi' 분쇄도표","url":"https://honestcoffeeguide.com/baratza-sette-270-wi-grind-settings/","note":"","methods":{"espresso":{"u":["1","7"],"n":[1.0,7.0],"um":[180,380],"notation":"dial"},"moka":{"u":["7","18"],"n":[7.0,18.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["5","31"],"n":[5.0,31.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["9","30"],"n":[9.0,30.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["21","31"],"n":[21.0,31.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["25","31"],"n":[25.0,31.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["9","20"],"n":[9.0,20.0],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 baratza 바라짜 세테 270wi (baratza sette 270wi) sette 270wi (내장 아카이아 저울) sette 270wi 미확인 전동 코니컬 40mm 에칭거 스틸 버 버: 스틸(본체 재질 미확인) 31 매크로 + 마이크로 (270단계) 230~950μm (유통 표기) 650rpm, 호퍼 300g, 빈 120g, 130×250×410mm, 3.2kg, 2.9~4.0g/s(#8e~#28), 200/240w. 내장 acaia 저울 중량 도징."
+      "search_text": "그라인더 baratza 바라짜 세테 270wi (baratza sette 270wi) sette 270wi (내장 아카이아 저울) sette 270wi 미확인 전동 코니컬 40mm 에칭거 스틸 버 버: 스틸(본체 재질 미확인) 31 매크로 + 마이크로 (270단계) 230~950μm (유통 표기) 650rpm, 호퍼 300g, 빈 120g, 130×250×410mm, 3.2kg, 2.9~4.0g/s(#8e~#28), 200/240w. 내장 acaia 저울 중량 도징. 외부 다이얼"
     },
     {
       "id": "baratza-sette-270",
@@ -13656,6 +13739,7 @@
       "notes": "650rpm, 호퍼 300g, 3.2kg. 270Wi와 같은 버·단계, 저울 없음.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/baratza-sette-270_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1~7 (180~380μm)",
@@ -13673,7 +13757,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"230 – 950","step_um":"미확인","source":"Honest Coffee Guide 'baratza-sette-270' 분쇄도표","url":"https://honestcoffeeguide.com/baratza-sette-270-grind-settings/","note":"","methods":{"espresso":{"u":["1","7"],"n":[1.0,7.0],"um":[180,380],"notation":"dial"},"moka":{"u":["7","18"],"n":[7.0,18.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["5","31"],"n":[5.0,31.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["9","30"],"n":[9.0,30.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["21","31"],"n":[21.0,31.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["25","31"],"n":[25.0,31.0],"um":[800,1400],"notation":"dial"},"v60":{"u":["9","20"],"n":[9.0,20.0],"um":[400,700],"notation":"dial"}}},
-      "search_text": "그라인더 baratza 바라짜 세테 270 (baratza sette 270) sette 270 (시간 도징) sette 270 미확인 전동 코니컬 40mm 에칭거 스틸 버 버: 스틸(본체 재질 미확인) 31 매크로 + 마이크로 (270단계) 650rpm, 호퍼 300g, 3.2kg. 270wi와 같은 버·단계, 저울 없음."
+      "search_text": "그라인더 baratza 바라짜 세테 270 (baratza sette 270) sette 270 (시간 도징) sette 270 미확인 전동 코니컬 40mm 에칭거 스틸 버 버: 스틸(본체 재질 미확인) 31 매크로 + 마이크로 (270단계) 650rpm, 호퍼 300g, 3.2kg. 270wi와 같은 버·단계, 저울 없음. 외부 다이얼"
     },
     {
       "id": "baratza-vario-plus",
@@ -13697,6 +13781,7 @@
       "notes": "1350rpm, 1.6~2.2g/s, 호퍼 230g, 빈 180g, 13×36×18cm, 4.1kg, 130W. 금속 포터필터 홀더.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/baratza-vario-plus_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1A~2N (180~380μm)",
@@ -13714,7 +13799,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"230 – 1150","step_um":"미확인","source":"Honest Coffee Guide 'baratza-vario-plus' 분쇄도표","url":"https://honestcoffeeguide.com/baratza-vario-plus-grind-settings/","note":"","methods":{"espresso":{"u":["1A","2N"],"n":[26.0,65.0],"um":[180,380],"notation":"letter"},"moka":{"u":["2J","5O"],"n":[61.0,144.0],"um":[360,660],"notation":"letter"},"aeropress":{"u":["2A","8T"],"n":[52.0,227.0],"um":[320,960],"notation":"letter"},"pourover":{"u":["2V","8M"],"n":[73.0,220.0],"um":[410,930],"notation":"letter"},"french_press":{"u":["6A","10V"],"n":[156.0,281.0],"um":[690,1300],"notation":"letter"},"cold_brew":{"u":["7E","10V"],"n":[186.0,281.0],"um":[800,1400],"notation":"letter"},"v60":{"u":["2T","6B"],"n":[71.0,157.0],"um":[400,700],"notation":"letter"}}},
-      "search_text": "그라인더 baratza 바라짜 바리오 플러스 (baratza vario+) vario+ (타임드) vario+ 미확인 전동 플랫 54mm 세라믹 버(디팅 스위스) 버: 세라믹(본체 재질 미확인) 75 매크로 + 9 마이크로 (약 220단계) 230~1150μm (스틸 버 옵션, 유통 표기) 1350rpm, 1.6~2.2g/s, 호퍼 230g, 빈 180g, 13×36×18cm, 4.1kg, 130w. 금속 포터필터 홀더."
+      "search_text": "그라인더 baratza 바라짜 바리오 플러스 (baratza vario+) vario+ (타임드) vario+ 미확인 전동 플랫 54mm 세라믹 버(디팅 스위스) 버: 세라믹(본체 재질 미확인) 75 매크로 + 9 마이크로 (약 220단계) 230~1150μm (스틸 버 옵션, 유통 표기) 1350rpm, 1.6~2.2g/s, 호퍼 230g, 빈 180g, 13×36×18cm, 4.1kg, 130w. 금속 포터필터 홀더. 외부 다이얼"
     },
     {
       "id": "baratza-forte-bg",
@@ -13738,6 +13823,7 @@
       "notes": "호퍼 300g, 6.0kg, 130W, 중량·시간 도징, 1950rpm.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/baratza-forte-bg_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1A~2Q (180~380μm)",
@@ -13755,7 +13841,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"230 – 1150","step_um":"미확인","source":"Honest Coffee Guide 'baratza-forte-bg' 분쇄도표","url":"https://honestcoffeeguide.com/baratza-forte-bg-grind-settings/","note":"","methods":{"espresso":{"u":["1A","2Q"],"n":[26.0,68.0],"um":[180,380],"notation":"letter"},"moka":{"u":["2L","5R"],"n":[63.0,147.0],"um":[360,660],"notation":"letter"},"aeropress":{"u":["2A","8X"],"n":[52.0,231.0],"um":[320,960],"notation":"letter"},"pourover":{"u":["2Z","8P"],"n":[77.0,223.0],"um":[410,930],"notation":"letter"},"french_press":{"u":["6A","10Z"],"n":[156.0,285.0],"um":[690,1300],"notation":"letter"},"cold_brew":{"u":["7F","10Z"],"n":[187.0,285.0],"um":[800,1400],"notation":"letter"},"v60":{"u":["2W","6C"],"n":[74.0,158.0],"um":[400,700],"notation":"letter"}}},
-      "search_text": "그라인더 baratza 바라짜 포르테 bg (baratza forte bg) forte bg (브루잉) forte bg 미확인 전동 플랫 54mm 스틸 버 버: 스틸, 본체 다이캐스트 아연 합금 10 매크로 × 26 마이크로 (260단계) 1.3~2.7g/s 호퍼 300g, 6.0kg, 130w, 중량·시간 도징, 1950rpm."
+      "search_text": "그라인더 baratza 바라짜 포르테 bg (baratza forte bg) forte bg (브루잉) forte bg 미확인 전동 플랫 54mm 스틸 버 버: 스틸, 본체 다이캐스트 아연 합금 10 매크로 × 26 마이크로 (260단계) 1.3~2.7g/s 호퍼 300g, 6.0kg, 130w, 중량·시간 도징, 1950rpm. 외부 다이얼"
     },
     {
       "id": "kalita-nice-cut-g",
@@ -13782,6 +13868,7 @@
       "notes": "120W, 호퍼·리시버 50g, 120×229×337mm, 2.3kg, 100V 일본 전용. 유통 무게 3kg 표기 있음.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/kalita-nice-cut-g_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13823,6 +13910,7 @@
       "notes": "60W, 100V, 호퍼·리시버 60g, 2300g, 205×275×420mm(박스), 정전기 방지, 5분 연속 정격.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/kalita-next-g2_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13868,6 +13956,7 @@
       "notes": "130×240×362mm, 4.6kg(구 카탈로그 5.0kg), 호퍼 200g, 100V, 130W.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/fuji-royal-r-220_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "1~2 (180~380μm)",
@@ -13911,6 +14000,7 @@
       "notes": "165W, 호퍼 450g, 21.4×16×38.9cm, 4kg(SG)·2.9kg(US), 0.2초 타이머 Dosing iQ, LCD, 50~54/58mm 포터필터 크래들.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/breville-smart-grinder-pro_side.png",
       "grind_turkish": "1~2 (40~220μm)",
       "grind_espresso": "1~18 (180~380μm)",
@@ -13955,6 +14045,7 @@
       "notes": "6.8kg, 275×176×525mm, 호퍼 200/1000g, 73dB.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/etzinger-etzmax-lt_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "6~10 (180~380μm)",
@@ -13972,7 +14063,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"매크로","range_um":"","step_um":"미확인","source":"Etzinger etzMAX 공식 매뉴얼(매크로 0.1mm/스텝·마이크로 0.01mm/스텝) — 리스트레토 4~8 · 에스프레소 6~10 · 필터 3~12 (마이크로 1 고정)","url":"","note":"","methods":{"espresso":{"u":["6","10"],"n":[6.0,10.0],"um":[180,380],"notation":"dial"},"pourover":{"u":["3","12"],"n":[3.0,12.0],"um":[410,930],"notation":"dial"}}},
-      "search_text": "그라인더 etzinger 에칭거 에츠맥스 lt (etzinger etzmax lt) etzmax lt 블랙 화이트 블랙, 화이트 전동 코니컬 32mm 버: 미확인 매크로 15단 × 0.1mm + 마이크로 10단 × 0.02mm 미확인 3.8~5.5g(에스프레소) 5.0~7.0g(필터) 6.8kg, 275×176×525mm, 호퍼 200/1000g, 73db."
+      "search_text": "그라인더 etzinger 에칭거 에츠맥스 lt (etzinger etzmax lt) etzmax lt 블랙 화이트 블랙, 화이트 전동 코니컬 32mm 버: 미확인 매크로 15단 × 0.1mm + 마이크로 10단 × 0.02mm 미확인 3.8~5.5g(에스프레소) 5.0~7.0g(필터) 6.8kg, 275×176×525mm, 호퍼 200/1000g, 73db. 외부 다이얼"
     },
     {
       "id": "etzinger-etzmax-plus",
@@ -13999,6 +14090,7 @@
       "notes": "9.05kg, 275×176×425mm, 66dB, 쿨링, GbT&W(중량·시간 도징), 220/230V 185W, 호퍼 200/1000g.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/etzinger-etzmax-plus_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "6~10 (180~380μm)",
@@ -14016,7 +14108,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"매크로","range_um":"","step_um":"미확인","source":"Etzinger etzMAX 공식 매뉴얼(plus도 같은 매크로·마이크로 조정계) — 에스프레소 6~10 · 필터 3~12","url":"","note":"","methods":{"espresso":{"u":["6","10"],"n":[6.0,10.0],"um":[180,380],"notation":"dial"},"pourover":{"u":["3","12"],"n":[3.0,12.0],"um":[410,930],"notation":"dial"}}},
-      "search_text": "그라인더 etzinger 에칭거 에츠맥스 플러스 (etzinger etzmax plus) etzmax plus 블랙 화이트 블랙, 화이트 전동 코니컬 32mm 버: 미확인 매크로 15단 × 0.1mm + 마이크로 10단 × 0.02mm 미확인 9.05kg, 275×176×425mm, 66db, 쿨링, gbt&w(중량·시간 도징), 220/230v 185w, 호퍼 200/1000g."
+      "search_text": "그라인더 etzinger 에칭거 에츠맥스 플러스 (etzinger etzmax plus) etzmax plus 블랙 화이트 블랙, 화이트 전동 코니컬 32mm 버: 미확인 매크로 15단 × 0.1mm + 마이크로 10단 × 0.02mm 미확인 9.05kg, 275×176×425mm, 66db, 쿨링, gbt&w(중량·시간 도징), 220/230v 185w, 호퍼 200/1000g. 외부 다이얼"
     },
     {
       "id": "comandante-c60-baracuda",
@@ -14044,6 +14136,7 @@
       "notes": "약 1018g, 용량 약 60g(캐치컵 40g), 195×200×60mm, 독일.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/comandante-c60-baracuda_side.png",
       "grind_turkish": "5~22 (40~220μm)",
       "grind_espresso": "19~38 (180~380μm)",
@@ -14085,6 +14178,7 @@
       "notes": "780g, 30~35g, 18×5.7×13cm.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/1zpresso-jx-pro_side.png",
       "grind_turkish": "0.2.1~1.2.0 (40~220μm)",
       "grind_espresso": "1.0.0~2.0.3 (180~380μm)",
@@ -14102,7 +14196,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 915","step_um":"12.5μm/클릭","source":"Honest Coffee Guide '1zpresso-jx-pro' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-jx-pro-grind-settings/","note":"","methods":{"turkish":{"u":["0.2.1","1.2.0"],"n":[21.0,120.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["1.0.0","2.0.3"],"n":[100.0,203.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.9.3","3.6.0"],"n":[193.0,360.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["1.7.2","5.0.0"],"n":[172.0,500.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["2.2.2","5.0.0"],"n":[222.0,500.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["3.7.3","5.0.0"],"n":[373.0,500.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["4.3.3","5.0.0"],"n":[433.0,500.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["2.2.0","3.8.1"],"n":[220.0,381.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso jx-pro jx-pro 미확인 핸드 코니컬 48mm 스테인리스 버 알루미늄·스테인리스·실리콘·우드 상단 내부 10숫자·1회전 40클릭 12.5μm/클릭 에스프레소 대응 필터 대응 780g, 30~35g, 18×5.7×13cm."
+      "search_text": "그라인더 1zpresso 1zpresso jx-pro jx-pro 미확인 핸드 코니컬 48mm 스테인리스 버 알루미늄·스테인리스·실리콘·우드 상단 내부 10숫자·1회전 40클릭 12.5μm/클릭 에스프레소 대응 필터 대응 780g, 30~35g, 18×5.7×13cm. 내부 클릭"
     },
     {
       "id": "1zpresso-k-max",
@@ -14126,6 +14220,7 @@
       "notes": "720g, 35~40g, 19×6×19.5cm. 단종, K-Ultra로 대체.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/1zpresso-k-max_side.png",
       "grind_turkish": "0.0.5~0.2.7 (40~220μm)",
       "grind_espresso": "0.2.3~0.4.7 (180~380μm)",
@@ -14143,7 +14238,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1400","step_um":"22μm/클릭","source":"Honest Coffee Guide '1zpresso-k-max' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-k-max-grind-settings/","note":"","methods":{"turkish":{"u":["0.0.5","0.2.7"],"n":[5.0,27.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.2.3","0.4.7"],"n":[23.0,47.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["0.4.5","0.8.2"],"n":[45.0,82.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.4.0","1.2.9"],"n":[40.0,129.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["0.5.1","1.2.5"],"n":[51.0,125.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["0.8.6","1.7.1"],"n":[86.0,171.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["1.1.0","1.8.4"],"n":[110.0,184.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["0.5.0","0.8.7"],"n":[50.0,87.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso k-max k-max (단종 — k-ultra로 대체) k-max 미확인 핸드 코니컬 48mm k-버 (칠각형) 스테인리스 알루미늄·스테인리스(마그네틱 캐치컵) 외부 9숫자·90클릭 22μm/클릭 에스프레소 대응 필터 대응 720g, 35~40g, 19×6×19.5cm. 단종, k-ultra로 대체."
+      "search_text": "그라인더 1zpresso 1zpresso k-max k-max (단종 — k-ultra로 대체) k-max 미확인 핸드 코니컬 48mm k-버 (칠각형) 스테인리스 알루미늄·스테인리스(마그네틱 캐치컵) 외부 9숫자·90클릭 22μm/클릭 에스프레소 대응 필터 대응 720g, 35~40g, 19×6×19.5cm. 단종, k-ultra로 대체. 외부 다이얼"
     },
     {
       "id": "1zpresso-j-max",
@@ -14167,6 +14262,7 @@
       "notes": "775g(구표기 750g), 35~40g, 18×5.7cm.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/1zpresso-j-max_side.png",
       "grind_turkish": "0.1.6~0.8.3 (40~220μm)",
       "grind_espresso": "0.6.9~1.5.3 (180~380μm)",
@@ -14184,7 +14280,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1190","step_um":"8.8μm/클릭","source":"Honest Coffee Guide '1zpresso-j-max' 분쇄도표","url":"https://honestcoffeeguide.com/1zpresso-j-max-grind-settings/","note":"","methods":{"turkish":{"u":["0.1.6","0.8.3"],"n":[16.0,83.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.6.9","1.5.3"],"n":[69.0,153.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.4.7","2.6.9"],"n":[147.0,269.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["1.3.2","4.0.3"],"n":[132.0,403.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.6.6","3.8.1"],"n":[166.0,381.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.8.1","5.0.0"],"n":[281.0,500.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["3.3.3","5.0.0"],"n":[333.0,500.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.6.2","2.8.4"],"n":[162.0,284.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 1zpresso 1zpresso j-max j-max (단종·재고) j-max 미확인 핸드 코니컬 48mm 티타늄 코팅 버 알루미늄·스테인리스(마그네틱 캐치컵) 외부 9숫자·90클릭 8.8μm/클릭 에스프레소 전용 775g(구표기 750g), 35~40g, 18×5.7cm."
+      "search_text": "그라인더 1zpresso 1zpresso j-max j-max (단종·재고) j-max 미확인 핸드 코니컬 48mm 티타늄 코팅 버 알루미늄·스테인리스(마그네틱 캐치컵) 외부 9숫자·90클릭 8.8μm/클릭 에스프레소 전용 775g(구표기 750g), 35~40g, 18×5.7cm. 외부 다이얼"
     },
     {
       "id": "kingrinder-k0",
@@ -14208,6 +14304,7 @@
       "notes": "580g, 호퍼 20~25g. 단종.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/kingrinder-k0_side.png",
       "grind_turkish": "6~29 (40~220μm)",
       "grind_espresso": "25~51 (180~380μm)",
@@ -14225,7 +14322,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1030","step_um":"18μm/클릭","source":"Honest Coffee Guide 'kingrinder-k0' 분쇄도표","url":"https://honestcoffeeguide.com/kingrinder-k0-grind-settings/","note":"","methods":{"turkish":{"u":["6","29"],"n":[6.0,29.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["25","51"],"n":[25.0,51.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["49","89"],"n":[49.0,89.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["44","130"],"n":[44.0,130.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["56","126"],"n":[56.0,126.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["94","140"],"n":[94.0,140.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["109","140"],"n":[109.0,140.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["55","95"],"n":[55.0,95.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 kingrinder 킹그라인더 k0 (kingrinder k0) k0 (단종) k0 미확인 핸드 코니컬 38mm 스테인리스 펜타곤 버 알루미늄 내부 조절 40클릭/회전 18μm/클릭 미확인 (필터·입문형) 580g, 호퍼 20~25g. 단종."
+      "search_text": "그라인더 kingrinder 킹그라인더 k0 (kingrinder k0) k0 (단종) k0 미확인 핸드 코니컬 38mm 스테인리스 펜타곤 버 알루미늄 내부 조절 40클릭/회전 18μm/클릭 미확인 (필터·입문형) 580g, 호퍼 20~25g. 단종. 내부 클릭"
     },
     {
       "id": "kingrinder-k1",
@@ -14249,6 +14346,7 @@
       "notes": "580g, 호퍼 20~25g.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/kingrinder-k1_side.png",
       "grind_turkish": "6~29 (40~220μm)",
       "grind_espresso": "25~51 (180~380μm)",
@@ -14266,7 +14364,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1030","step_um":"18μm/클릭","source":"Honest Coffee Guide 'kingrinder-k1' 분쇄도표","url":"https://honestcoffeeguide.com/kingrinder-k1-grind-settings/","note":"","methods":{"turkish":{"u":["6","29"],"n":[6.0,29.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["25","51"],"n":[25.0,51.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["49","89"],"n":[49.0,89.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["44","130"],"n":[44.0,130.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["56","126"],"n":[56.0,126.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["94","140"],"n":[94.0,140.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["109","140"],"n":[109.0,140.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["55","95"],"n":[55.0,95.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 kingrinder 킹그라인더 k1 (kingrinder k1) k1 미확인 핸드 코니컬 38mm 스틸 헥사곤 버 알루미늄 내부 조절 40클릭/회전 18μm/클릭 에스프레소 입문 580g, 호퍼 20~25g."
+      "search_text": "그라인더 kingrinder 킹그라인더 k1 (kingrinder k1) k1 미확인 핸드 코니컬 38mm 스틸 헥사곤 버 알루미늄 내부 조절 40클릭/회전 18μm/클릭 에스프레소 입문 580g, 호퍼 20~25g. 내부 클릭"
     },
     {
       "id": "kingrinder-k2",
@@ -14290,6 +14388,7 @@
       "notes": "595g, 호퍼 20~25g.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/kingrinder-k2_side.png",
       "grind_turkish": "6~29 (40~220μm)",
       "grind_espresso": "25~51 (180~380μm)",
@@ -14307,7 +14406,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1030","step_um":"18μm/클릭","source":"Honest Coffee Guide 'kingrinder-k2' 분쇄도표","url":"https://honestcoffeeguide.com/kingrinder-k2-grind-settings/","note":"","methods":{"turkish":{"u":["6","29"],"n":[6.0,29.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["25","51"],"n":[25.0,51.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["49","89"],"n":[49.0,89.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["44","130"],"n":[44.0,130.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["56","126"],"n":[56.0,126.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["94","140"],"n":[94.0,140.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["109","140"],"n":[109.0,140.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["55","95"],"n":[55.0,95.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 kingrinder 킹그라인더 k2 (kingrinder k2) k2 미확인 핸드 코니컬 48mm 스테인리스 헥사곤 버 알루미늄 내부 조절 40클릭/회전 18μm/클릭 겸용(올라운드) 595g, 호퍼 20~25g."
+      "search_text": "그라인더 kingrinder 킹그라인더 k2 (kingrinder k2) k2 미확인 핸드 코니컬 48mm 스테인리스 헥사곤 버 알루미늄 내부 조절 40클릭/회전 18μm/클릭 겸용(올라운드) 595g, 호퍼 20~25g. 내부 클릭"
     },
     {
       "id": "etzinger-etz-i",
@@ -14331,6 +14430,7 @@
       "notes": "Regular Ø55mm·805g(유통 705g), Trim Ø47mm·685g(665g), 높이 225mm, 용량 30g. 리히텐슈타인/스위스.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "미확인",
       "img_side_slot": "assets/db/grinders/etzinger-etz-i_side.png",
       "grind_turkish": "1~2.25 (40~220μm)",
       "grind_espresso": "1.5~5.5 (180~380μm)",
@@ -14376,6 +14476,7 @@
       "notes": "1030g, 용량 25g, 대만, 3년 보증.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "외부 다이얼",
       "img_side_slot": "assets/db/grinders/bplus-apollo_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "7~10 (180~380μm)",
@@ -14393,7 +14494,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"notch","unit":"노치","range_um":"","step_um":"30μm/클릭 (2021 대만판 10μm/클릭)","source":"BPLUS Apollo 사용설명서(에스프레소 10노치, 구형 가이드 7~9노치·2021년판 21~27) — 버전별 표기가 갈려 에스프레소만 기재","url":"","note":"","methods":{"espresso":{"u":["7","10"],"n":[7.0,10.0],"um":[180,380],"notation":"notch"}}},
-      "search_text": "그라인더 bplus 비플러스 아폴로 (bplus apollo) apollo (현행 / 2021 대만판) apollo 실버 샴페인 골드 매트 블랙 실버, 샴페인 골드, 매트 블랙 핸드 코니컬 48mm 이탈밀 나노테크 코팅 버 cnc 일체형 알루미늄, sus304 축 + 2볼베어링 외부 다이얼 80스텝(0~10, 숫자당 5스텝) 30μm/클릭 (2021 대만판 10μm/클릭) 에스프레소 대응 필터 대응 1030g, 용량 25g, 대만, 3년 보증."
+      "search_text": "그라인더 bplus 비플러스 아폴로 (bplus apollo) apollo (현행 / 2021 대만판) apollo 실버 샴페인 골드 매트 블랙 실버, 샴페인 골드, 매트 블랙 핸드 코니컬 48mm 이탈밀 나노테크 코팅 버 cnc 일체형 알루미늄, sus304 축 + 2볼베어링 외부 다이얼 80스텝(0~10, 숫자당 5스텝) 30μm/클릭 (2021 대만판 10μm/클릭) 에스프레소 대응 필터 대응 1030g, 용량 25g, 대만, 3년 보증. 외부 다이얼"
     },
     {
       "id": "hario-ceramic-slim",
@@ -14417,6 +14518,7 @@
       "notes": "W150×D72×H220mm, 24g 용량, 400g, 버 분리 세척 가능, 중국.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/hario-ceramic-slim_side.png",
       "grind_turkish": "1 (40~220μm)",
       "grind_espresso": "1~3 (180~380μm)",
@@ -14434,7 +14536,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"200 – 1400","step_um":"미확인","source":"Honest Coffee Guide 'hario-ceramic-slim' 분쇄도표","url":"https://honestcoffeeguide.com/hario-mini-mill-slim-grind-settings/","note":"하리오 미니밀 슬림(MSCS-2) 계열 도표","methods":{"turkish":{"u":["1","1"],"n":[1.0,1.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["1","3"],"n":[1.0,3.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["4","8"],"n":[4.0,8.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["3","13"],"n":[3.0,13.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["5","12"],"n":[5.0,12.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["9","18"],"n":[9.0,18.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["11","20"],"n":[11.0,20.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["5","8"],"n":[5.0,8.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 hario 하리오 세라믹 커피밀 슬림 (hario ceramic coffee mill slim mss-1b) mss-1b (slim) mss-1b 미확인 (모델 mss-1b) 핸드 코니컬 세라믹 버 메타크릴레이티드 수지·pp·스테인리스 클릭식 (단수 미확인) 미확인 w150×d72×h220mm, 24g 용량, 400g, 버 분리 세척 가능, 중국."
+      "search_text": "그라인더 hario 하리오 세라믹 커피밀 슬림 (hario ceramic coffee mill slim mss-1b) mss-1b (slim) mss-1b 미확인 (모델 mss-1b) 핸드 코니컬 세라믹 버 메타크릴레이티드 수지·pp·스테인리스 클릭식 (단수 미확인) 미확인 w150×d72×h220mm, 24g 용량, 400g, 버 분리 세척 가능, 중국. 내부 클릭"
     },
     {
       "id": "hario-ceramic-wood-n",
@@ -14460,6 +14562,7 @@
       "notes": "W167×D85×H215mm, 30g 용량, 약 700g(박스 포함), 일본.",
       "ble_support": "",
       "ble_protocol": "",
+      "adjust_style": "내부 클릭",
       "img_side_slot": "assets/db/grinders/hario-ceramic-wood-n_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -14476,7 +14579,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "그라인더 hario 하리오 세라믹 커피밀 우드 n (hario ceramic coffee mill wood n mcwn-2-ov) mcwn-2-ov (올리브 우드) mcwn-2-ov 올리브 우드 핸드 코니컬 세라믹 버 올리브 우드 본체·호퍼, 스테인리스 클릭식 (단수 미확인) 미확인 w167×d85×h215mm, 30g 용량, 약 700g(박스 포함), 일본."
+      "search_text": "그라인더 hario 하리오 세라믹 커피밀 우드 n (hario ceramic coffee mill wood n mcwn-2-ov) mcwn-2-ov (올리브 우드) mcwn-2-ov 올리브 우드 핸드 코니컬 세라믹 버 올리브 우드 본체·호퍼, 스테인리스 클릭식 (단수 미확인) 미확인 w167×d85×h215mm, 30g 용량, 약 700g(박스 포함), 일본. 내부 클릭"
     },
     {
       "id": "ikape-alkaid-i9",

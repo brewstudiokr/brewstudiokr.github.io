@@ -10,8 +10,8 @@
 'use strict';
 
 var CACHE_PREFIX = 'brew-studio-';
-var CACHE_NAME = CACHE_PREFIX + 'v4-2026-12-18';
-var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+var CACHE_NAME = CACHE_PREFIX + 'v5-2026-12-18';
+var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {
   self.skipWaiting();
