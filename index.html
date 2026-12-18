@@ -595,6 +595,8 @@ canvas{display:block;width:100%;border-radius:8px;background:#000;touch-action:p
 .cut-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
 .cut-actions .btn{min-height:46px;font-size:14px}
 .cut-actions .btn.primary{background:var(--green);color:#04140A}
+/* ✨ 프리스타일 컷 결과 — 이 추출을 자동 보정해 레시피로 저장 */
+.cut-actions .btn.save-recipe{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.55);color:#86EFAC;font-weight:800}
 
 /* tablet brew layout */
 /* 태블릿 모드는 앱 폭을 넓혀 2열이 실제로 숨 쉬게 한다 — 폭이 600px에 묶이면 원(300px)이 왼쪽 칸을
@@ -815,6 +817,16 @@ html[data-layout="tablet"] .legacy-wrap{max-width:820px}
 }
 .esp-recipe-meta::-webkit-scrollbar{display:none}
 .esp-recipe-meta .pill{flex:none;font-size:10.5px;padding:2px 7px}
+/* 프리스타일(레시피 없음) 에스프레소 도징 입력 칩 — 기존 메타 알약 줄에 나란히 */
+.esp-recipe-meta .pill.esp-free-dose{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08);color:#BBF7D0}
+.esp-free-dose .esp-free-dose-in{
+  width:46px;min-height:20px;padding:1px 4px;text-align:right;font-weight:800;font-size:11px;
+  border-radius:6px;border:1px solid var(--line);background:#0B0B0D;color:var(--text);
+  appearance:textfield;-moz-appearance:textfield;
+}
+.esp-free-dose .esp-free-dose-in::-webkit-outer-spin-button,
+.esp-free-dose .esp-free-dose-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.esp-free-dose .esp-free-dose-u{color:var(--muted);font-weight:700}
 select.esp-bean-select{
   flex:none;width:auto;max-width:36%;min-height:26px;padding:1px 22px 1px 8px;
   font-size:11px;border-radius:8px;
@@ -1429,6 +1441,19 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .input:disabled{opacity:.42;border-style:dashed;cursor:not-allowed}
 /* 레시피 시트 ✨ 추천 채우기 */
 .rec-fill{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px;border-color:rgba(45,212,191,.4);background:var(--cyan-soft);color:var(--teal);font-weight:800;line-height:1.25}
+/* ✨ 프리스타일 자동 분석 — 새 레시피 시트 위 보정 안내·반올림 단위 토글 */
+.freestyle-note{margin:0 0 10px;padding:9px 11px;border-radius:11px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.38);color:#BBF7D0;font-size:12px;line-height:1.5}
+.freestyle-note b{color:#86EFAC}
+.freestyle-note .fn-sub{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
+#rFreeRound{margin:0 0 10px}
+#rFreeRound button{display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+#rFreeRound .seg-chk{display:none;font-size:12.5px;font-weight:900;line-height:1}
+#rFreeRound button.on .seg-chk{display:inline}
+/* 추출 관리 — 프리스타일 기록의 '레시피로 만들기' 버튼 */
+.btn.free-make{border-color:rgba(34,197,94,.5);background:var(--green-soft);color:#86EFAC;font-weight:800}
+/* 추출 노트 — 프리스타일 결과 바로 위 '이 추출을 레시피로 저장' */
+.note-free-save{margin-top:10px}
+.note-free-save .hint{display:block;margin-top:6px;text-align:center}
 .rec-fill .rec-fill-sub{font-size:10.5px;font-weight:600;color:var(--dim)}
 .ble-status{font-size:12.5px;color:var(--muted);margin-bottom:8px}
 /* 설정 → 블루투스 저울 · 아이폰(iOS)은 사파리에 Web Bluetooth가 없어 Bluefy로 열어야 한다 */
@@ -1854,6 +1879,7 @@ body.landscape-rotate{overflow:hidden}
           </div>
           <div class="cut-saved" id="cutSaved">기록에 자동 저장됨 ✓</div>
           <div class="cut-actions">
+            <button id="btnCutSaveRecipe" class="btn save-recipe hidden" type="button">✨ 이 추출을 레시피로 저장</button>
             <button id="btnCutNote" class="btn primary" type="button">테이스팅 노트 작성</button>
             <button id="btnCutAgain" class="btn" type="button">다시 추출</button>
             <button id="btnCutHome" class="btn ghost" type="button">홈으로</button>
@@ -1975,6 +2001,10 @@ body.landscape-rotate{overflow:hidden}
           <div class="meta-grid" id="noteMeta"></div>
           <div style="margin-top:10px">
             <canvas id="noteChart" height="170"></canvas>
+          </div>
+          <div id="noteFreeSaveWrap" class="note-free-save hidden">
+            <button class="btn wide primary" id="btnNoteSaveRecipe" type="button">✨ 이 추출을 레시피로 저장</button>
+            <div class="hint" id="noteFreeSaveHint">프리스타일 추출을 자동 분석·보정한 새 레시피로 채웁니다</div>
           </div>
         </div>
 
@@ -2316,6 +2346,11 @@ body.landscape-rotate{overflow:hidden}
     </div>
     <div class="hint hidden" id="recipeKindHint" style="margin:-4px 0 10px">레시피 종류를 바꾸면 저장할 때 그 종류로 저장됩니다 · 푸어 단계는 에스프레소로 저장할 때 비워집니다</div>
     <div class="hint" id="recipeKindNote" style="margin:-4px 0 10px">✓ 표시된 종류로 저장됩니다 · 지금은 <b id="recipeKindNow">푸어 레시피</b></div>
+    <div class="freestyle-note hidden" id="rFreeNote" role="status"></div>
+    <div class="seg seg2 hidden" id="rFreeRound" role="group" aria-label="프리스타일 자동 보정 단위">
+      <button type="button" data-fround="5" class="on" aria-pressed="true"><span class="seg-chk" aria-hidden="true">✓</span><span>5g 단위 반올림</span></button>
+      <button type="button" data-fround="1" aria-pressed="false"><span class="seg-chk" aria-hidden="true">✓</span><span>1g 단위</span></button>
+    </div>
     <button class="btn wide rec-fill" id="btnRecipeRecommend" type="button">✨ 레시피 추천 채우기<span class="rec-fill-sub">원두·드리퍼만 골라 두면 온도·분쇄·물량·단계를 자동으로 채웁니다</span></button>
     <div class="rec-note hidden" id="rRecExplain"></div>
     <div class="stack">
@@ -2415,8 +2450,16 @@ body.landscape-rotate{overflow:hidden}
         <input class="input" id="rMemo" placeholder="선택">
       </div>
       <div class="esp-only">
-        <label class="field">목표 추출 시간 (초)</label>
-        <input class="input" id="rDuration" type="number" inputmode="decimal" step="1" placeholder="31">
+        <div class="grid2">
+          <div>
+            <label class="field">목표 추출 시간 (초)</label>
+            <input class="input" id="rDuration" type="number" inputmode="decimal" step="1" placeholder="31">
+          </div>
+          <div>
+            <label class="field">프리인퓨전 PI (초) <span class="hint">선택</span></label>
+            <input class="input" id="rPiSec" type="number" inputmode="decimal" step="0.1" placeholder="예: 8.5">
+          </div>
+        </div>
       </div>
       <div class="pour-only">
         <label class="field">푸어 단계 <span class="hint">시간 먼저 → 목표 물량(g) → 핸들링</span></label>
@@ -3031,6 +3074,7 @@ function defaultPrefs(){
     flow:4, flowPour:4, flowEsp:1.4, virtual:true, parseMode:'auto',
     beanId:null, recipeId:null, pourRecipeId:null, espRecipeId:null, mode:'pour',
     layout:'auto', sound:true, autoTare:true, espAutoStart:true, waterName:'', waterTds:'',
+    espFreeDose:18.5,
     landscapeSkin:'expert',
     seedClearedV1:false, immersionGearV1:false
   };
@@ -6610,17 +6654,38 @@ function commitBrewSecond(){
   if (brew.secondCommits.length > 3600) brew.secondCommits.shift();
   return true;
 }
-/* 들어올림으로 꺾인 꼬리를 잘라 낸 깨끗한 복사본 */
+/* 일시적 하중 스파이크 걷어 내기 — 한 샘플이 양옆보다 LIFT_GUARD_DROP_G 넘게 솟았다가
+   직전 무게로 돌아오면(저울 튐·손가락 스침) 그 샘플만 직전 무게로 눅인 복사본을 돌려준다.
+   들어올림 꼬리 자르기(trimLiftOffTail)와 프리스타일 분석이 이 스파이크를 '진짜 최고 무게'로
+   착각해 꼬리를 조기에 자르지 않게 한다. */
+function stripTransientLoadSpikes(points){
+  const src = Array.isArray(points) ? points : [];
+  const n = src.length;
+  if (n < 3) return src.slice();
+  const w = [];
+  for (let i = 0; i < n; i++) w.push(num(src[i] && src[i].w, 0));
+  const out = src.slice();
+  for (let i = 1; i < n - 1; i++){
+    const prev = w[i - 1], cur = w[i], next = w[i + 1];
+    if (cur - prev > LIFT_GUARD_DROP_G && cur - next > LIFT_GUARD_DROP_G && Math.abs(next - prev) <= LIFT_GUARD_DROP_G){
+      w[i] = prev;
+      out[i] = Object.assign({}, src[i], { w: round(prev, 1) });
+    }
+  }
+  return out;
+}
+/* 들어올림으로 꺾인 꼬리를 잘라 낸 깨끗한 복사본 — 일시적 하중 스파이크는 최고 무게에서 뺀다 */
 function trimLiftOffTail(points){
   const src = Array.isArray(points) ? points : [];
   if (src.length < 2) return src.slice();
+  const clean = stripTransientLoadSpikes(src);
   let peak = 0;
-  for (let i = 0; i < src.length; i++) if (num(src[i].w, 0) > peak) peak = num(src[i].w, 0);
-  if (!(peak > 0)) return src.slice();
+  for (let i = 0; i < clean.length; i++) if (num(clean[i].w, 0) > peak) peak = num(clean[i].w, 0);
+  if (!(peak > 0)) return clean;
   let lastGood = -1;
-  for (let i = 0; i < src.length; i++) if (num(src[i].w, 0) >= peak - LIFT_GUARD_DROP_G) lastGood = i;
-  if (lastGood < 0 || lastGood === src.length - 1) return src.slice();
-  return src.slice(0, lastGood + 1);
+  for (let i = 0; i < clean.length; i++) if (num(clean[i].w, 0) >= peak - LIFT_GUARD_DROP_G) lastGood = i;
+  if (lastGood < 0 || lastGood === clean.length - 1) return clean;
+  return clean.slice(0, lastGood + 1);
 }
 /* 단계별 중간 저장 — 단계 전환·드로다운·CUT 마다 깨끗한 brew.points 스냅샷을 남긴다 */
 function saveStepCheckpoint(stepIdx, reason){
@@ -7228,6 +7293,9 @@ function showCutOverlay(log, reason){
   if (cr) cr.textContent = ratioStr(log.dose, log.finalWeight != null ? log.finalWeight : log.water);
   if (cs) cs.textContent = '기록에 자동 저장됨 ✓';
   if (csub) csub.textContent = (log.recipeId ? log.recipeName : '자유 추출') + ' · ' + (reason === 'auto' ? '목표 시간 도달' : '컷');
+  /* ✨ 프리스타일(레시피 없음) 컷 결과일 때만 — 이 추출을 자동 보정해 레시피로 저장 */
+  const cutSaveBtn = $('#btnCutSaveRecipe');
+  if (cutSaveBtn) cutSaveBtn.classList.toggle('hidden', !logIsFreestyle(log));
   overlay.classList.remove('hidden');
   updateAutoTareIndicator();
 }
@@ -7639,12 +7707,32 @@ function updateEspClock(total, piSec){
 }
 
 /* ---------------- 에스프레소 화면 ---------------- */
+/* 프리스타일 에스프레소(레시피 없음) 도징 — 바의 입력 칩 · 기록(log.dose) · 레시피 변환까지 쓴다 */
+const ESP_FREE_DOSE_DEFAULT = 18.5;
+function espFreeDoseValue(){
+  const v = num(DB.prefs && DB.prefs.espFreeDose, ESP_FREE_DOSE_DEFAULT);
+  return round(clamp(v > 0 ? v : ESP_FREE_DOSE_DEFAULT, 1, 100), 1);
+}
+function setEspFreeDose(v, silent){
+  const n = num(v, NaN);
+  if (!isFinite(n) || n <= 0) return espFreeDoseValue();
+  const val = round(clamp(n, 1, 100), 1);
+  if (!DB.prefs) DB.prefs = defaultPrefs();
+  DB.prefs.espFreeDose = val;
+  if (!silent) saveDB();
+  return val;
+}
 function renderEspressoMeta(){
   const box = $('#espRecipeMeta');
   if (!box) return;
   const r = currentRecipe();
   if (!r || recipeKind(r) !== 'espresso'){
-    box.innerHTML = '';
+    /* 레시피 없음(프리스타일) — 도징(g)을 에스프레소 메타 알약 줄에 입력 칩으로 둔다 */
+    box.innerHTML = (brewMode === 'espresso')
+      ? '<label class="pill esp-free-dose" for="espFreeDose">프리스타일 도징 ' +
+        '<input id="espFreeDose" class="esp-free-dose-in mono" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="' + espFreeDoseValue() + '" aria-label="프리스타일 도징(g)">' +
+        '<span class="esp-free-dose-u">g</span></label>'
+      : '';
     const h0 = $('#espSub'); if (h0) h0.innerHTML = '';
     return;
   }
@@ -7867,7 +7955,7 @@ function finishEspresso(){
     grinder: r ? (r.grinder || '') : '',
     grind: r ? (r.grind || '') : '',
     temp: r ? r.temp : null,
-    dose: r ? r.dose : null,
+    dose: r ? r.dose : espFreeDoseValue(),
     water: r ? r.water : null,
     ice: r ? (r.ice || 0) : 0,
     duration: round(duration, 1),
@@ -7943,7 +8031,7 @@ function newDraft(){
     grinder: r ? (r.grinder || '') : '',
     grind: r ? (r.grind || '') : '',
     temp: r ? r.temp : null,
-    dose: r ? r.dose : null,
+    dose: r ? r.dose : (isEsp ? espFreeDoseValue() : null),
     water: r ? r.water : null,
     ice: r ? (r.ice || 0) : 0,
     duration: isEsp && r ? num(r.duration, 0) : 0,
@@ -8717,6 +8805,17 @@ function renderNote(){
   const hint = $('#noteHeadHint');
   if (hint) hint.textContent = draft.id ? '저장된 기록' : (draft.createdAt && draft.points && draft.points.length ? '방금 추출' : '수동 입력');
 
+  /* ✨ 프리스타일 추출(레시피 없음)이면 결과 바로 아래 레시피로 저장하는 길을 보여 준다 */
+  const freeWrap = $('#noteFreeSaveWrap');
+  if (freeWrap){
+    const can = noteCanSaveRecipe(draft);
+    freeWrap.classList.toggle('hidden', !can);
+    const freeHint = $('#noteFreeSaveHint');
+    if (freeHint) freeHint.textContent = isEsp
+      ? '첫 방울(PI) · 추출량 · 총 시간을 자동 분석해 새 에스프레소 레시피로 채웁니다'
+      : '무게·유량 시계열을 자동 분석·보정해 새 레시피로 채웁니다 · 핸들링·물높이는 기본값(1차 써클·2차~ 센터)으로 채워집니다';
+  }
+
   renderFlavorGroups();
   renderSelFlavors();
   renderScores();
@@ -8942,6 +9041,401 @@ function saveNote(){
   toast('노트를 저장했습니다');
 }
 
+/* ======================================================================
+   ✨ 프리스타일 자동 분석 — 레시피 없이 내린 추출을 레시피 초안으로
+   ----------------------------------------------------------------------
+   · 푸어: 유량(g/s) ≥ 0.8 구간을 푸어 구간으로 나누고, 1초 미만 흔들림·2g 미만 증가·
+     한 샘플 스파이크는 이웃 구간에 병합한다. 목표 물량은 5g(또는 1g) 단위, 시각은 정수 초로
+     보정해 [뜸(첫 물) → 푸어 단계 → 드로다운] steps 배열을 만든다.
+   · 에스프레소: 첫 방울 시각(PI 종료) · 총 추출량(g) · 총 시간(초)을 산출한다.
+   · openFreestyleRecipeSheet(log) → 통일된 #recipeModal('새 레시피')에 채워 열고,
+     사용자는 이름만 확인하고 그대로 저장하면 된다.
+   ====================================================================== */
+const FRE_MIN_FLOW = 0.8;         /* g/s — 이 이상이면 붓는 중 (추출 분석 ANA_POUR_MIN_GPS 와 같은 기준) */
+const FRE_MERGE_GAP = 1.0;        /* 초 — 푸어 사이 휴지가 이보다 짧으면 한 번의 푸어 */
+const FRE_MIN_POUR_SEC = 1.0;     /* 초 — 이보다 짧은 유량 흔들림은 노이즈 */
+const FRE_MIN_POUR_GAIN = 2.0;    /* g — 이보다 적게 는 구간은 노이즈 */
+const FRE_SPIKE_G = 3.0;          /* g — 한 샘플만 튀는 저울 스파이크 */
+const FRE_ROUND_DEFAULT = 5;      /* g — 목표 물량 기본 반올림 단위 */
+const FRE_MIN_DRAWDOWN = 3;       /* 초 — 마지막 푸어 뒤 남은 시간이 이보다 짧으면 기본 드로다운 */
+const FRE_DEFAULT_DRAWDOWN = 30;  /* 초 */
+let freestyleDraftSource = null;  /* #recipeModal 을 프리스타일로 연 원본 기록(또는 노트 초안) */
+let freestyleRoundG = FRE_ROUND_DEFAULT;
+
+function frePoints(src){
+  const raw = Array.isArray(src) ? src : ((src && Array.isArray(src.points)) ? src.points : []);
+  const out = [];
+  for (let i = 0; i < raw.length; i++){
+    const p = raw[i];
+    if (!p) continue;
+    const t = num(p.t, NaN), w = num(p.w, NaN);
+    if (!isFinite(t) || !isFinite(w)) continue;
+    out.push({ t: Math.max(0, t), w: Math.max(0, w), f: Math.max(0, num(p.f, 0)) });
+  }
+  out.sort(function(a, b){ return a.t - b.t; });
+  const ded = [];
+  for (let i = 0; i < out.length; i++){
+    const last = ded[ded.length - 1];
+    if (last && Math.abs(last.t - out[i].t) < 1e-6) ded[ded.length - 1] = out[i];
+    else ded.push(out[i]);
+  }
+  return ded;
+}
+/* 저울 스파이크·음의 흔들림 제거 — 무게는 붓는 동안 줄지 않는다 */
+function freCleanWeights(pts){
+  const n = pts.length;
+  const w = [];
+  for (let i = 0; i < n; i++) w.push(pts[i].w);
+  for (let i = 1; i < n - 1; i++){
+    /* 이웃 두 샘플보다 FRE_SPIKE_G 넘게 높이 솟은 한 샘플 = 저울 스파이크 (붓는 중에도 잡는다) */
+    const other = Math.max(w[i - 1], w[i + 1]);
+    if (w[i] - other > FRE_SPIKE_G) w[i] = w[i - 1];
+  }
+  for (let i = 1; i < n; i++) if (w[i] < w[i - 1]) w[i] = w[i - 1];
+  return w;
+}
+/* 유량 ≥ 기준(또는 무게 기울기) 구간을 뽑아 짧은 휴지로 갈라진 푸어를 합친다 */
+function frePourSegments(pts, w){
+  const raw = [];
+  let cur = null;
+  for (let i = 0; i < pts.length; i++){
+    const p = pts[i];
+    let slope = 0;
+    if (i > 0){
+      const dt = p.t - pts[i - 1].t;
+      if (dt > 1e-6) slope = Math.max(0, (w[i] - w[i - 1]) / dt);
+    }
+    const eff = Math.max(p.f, slope);
+    if (eff >= FRE_MIN_FLOW){
+      if (!cur) cur = { i0: i, i1: i, peak: eff };
+      cur.i1 = i;
+      if (eff > cur.peak) cur.peak = eff;
+    } else if (cur){ raw.push(cur); cur = null; }
+  }
+  if (cur) raw.push(cur);
+  const merged = [];
+  let gaps = 0;
+  raw.forEach(function(s){
+    const last = merged[merged.length - 1];
+    if (last && (pts[s.i0].t - pts[last.i1].t) < FRE_MERGE_GAP){
+      last.i1 = s.i1;
+      if (s.peak > last.peak) last.peak = s.peak;
+      gaps++;
+    } else merged.push({ i0: s.i0, i1: s.i1, peak: s.peak });
+  });
+  return { segs: merged, mergedCount: gaps };
+}
+function freRoundUnit(v, unit){
+  const u = (unit === 1) ? 1 : FRE_ROUND_DEFAULT;
+  const r = Math.round((Number(v) || 0) / u) * u;
+  return r < u ? u : r;
+}
+/* 푸어 시계열 → 보정된 steps 초안 */
+function freAnalyzePour(src, opts){
+  opts = opts || {};
+  const unit = (opts.roundG === 1) ? 1 : FRE_ROUND_DEFAULT;
+  const log = (src && !Array.isArray(src)) ? src : { points: Array.isArray(src) ? src : [] };
+  /* 들어올림 꼬리 자르기 전에 일시적 하중 스파이크(1샘플 급등 후 복귀)를 걷어 낸다 —
+     스파이크가 최고 무게로 잡혀 꼬리가 조기에 잘리면 뒤쪽 푸어·드로다운 분석이 통째로 사라진다 */
+  const pts = trimLiftOffTail(frePoints(log));
+  const n = pts.length;
+  const out = {
+    ok: false, kind: 'pour', unit: unit, steps: [], totalG: 0, rawTotalG: 0,
+    durationSec: 0, endSec: 0, pourCount: 0, noiseCount: 0, mergedCount: 0, drawdownSec: 0,
+    finalWeight: Math.max(0, num(log.finalWeight != null ? log.finalWeight : log.water, 0)), points: n
+  };
+  if (n < 2) return out;
+  const wRaw = freCleanWeights(pts);
+  const w0 = wRaw[0];
+  const wRel = wRaw.map(function(v){ return round(Math.max(0, v - w0), 1); });
+  const lastT = pts[n - 1].t;
+  const durationSec = Math.max(1, Math.round(Math.max(num(log.duration, 0), lastT, 0)));
+  out.durationSec = durationSec;
+  out.rawTotalG = wRel[n - 1];
+  if (!(out.finalWeight > 0)) out.finalWeight = wRel[n - 1];
+
+  const segRes = frePourSegments(pts, wRel);
+  out.mergedCount = segRes.mergedCount;
+  const kept = [];
+  let noise = 0;
+  segRes.segs.forEach(function(s){
+    const t0 = pts[s.i0].t, t1 = pts[s.i1].t;
+    const before = s.i0 > 0 ? wRel[s.i0 - 1] : 0;
+    const after = wRel[s.i1];
+    const dur = Math.max(0, t1 - t0);
+    const gain = round(after - before, 1);
+    if (dur < FRE_MIN_POUR_SEC || gain < FRE_MIN_POUR_GAIN){ noise++; return; }
+    kept.push({ t0: t0, t1: t1, wBefore: before, wAfter: after, gain: gain });
+  });
+  out.noiseCount = noise;
+
+  const segs = [], targets = [];
+  if (kept.length){
+    kept.forEach(function(s, i){
+      let tgt = freRoundUnit(s.wAfter, unit);
+      if (i > 0 && tgt <= targets[i - 1]) tgt = targets[i - 1] + unit;
+      targets.push(tgt);
+      segs.push(s);
+    });
+  } else if (wRel[n - 1] >= 1){
+    /* 유량이 잡히지 않아도 마지막 무게·시간만으로 한 단계 초안을 만든다 */
+    targets.push(freRoundUnit(wRel[n - 1], unit));
+    segs.push({ t0: pts[0].t, t1: lastT, wBefore: 0, wAfter: wRel[n - 1], gain: wRel[n - 1] });
+  } else return out;
+
+  const pourCount = segs.length;
+  const steps = [];
+  let prevEnd = 0, prevTarget = 0;
+  segs.forEach(function(s, i){
+    const lastPour = (i === pourCount - 1);
+    let endSec = Math.round(lastPour ? s.t1 : segs[i + 1].t0);
+    if (endSec <= prevEnd) endSec = prevEnd + 1;
+    const target = targets[i];
+    const add = Math.max(0, target - prevTarget);
+    let handling, label;
+    if (i === 0 && pourCount >= 2){ handling = '뜸들이기'; label = '뜸들이기'; }
+    else {
+      const order = (i === 0) ? 1 : i;
+      handling = (order === 1) ? '써클 푸어 (원두까지)' : '센터 푸어';
+      label = order + '차 푸어';
+    }
+    const tm = stepTimingFromEnd(prevEnd, endSec, add, handling);
+    steps.push({
+      label: label, handling: handling, kettleHeight: defaultKettleHeight(handling, i),
+      immersion: false, tempC: null,
+      add: tm.add, pour: tm.pour, wait: tm.wait, flow: tm.flow,
+      targetCumulativeG: round(target, 1),
+      startTimeSec: round(prevEnd, 1), endTimeSec: round(endSec, 1)
+    });
+    prevEnd = endSec; prevTarget = target;
+  });
+  /* 드로다운 — 마지막 푸어가 끝난 순간부터 추출 종료까지 */
+  let ddEnd = Math.max(durationSec, prevEnd + 1);
+  if (ddEnd - prevEnd < FRE_MIN_DRAWDOWN) ddEnd = prevEnd + FRE_DEFAULT_DRAWDOWN;
+  const ddTm = stepTimingFromEnd(prevEnd, ddEnd, 0, '드로다운');
+  steps.push({
+    label: '드로다운', handling: '드로다운', kettleHeight: '—',
+    immersion: false, tempC: null,
+    add: 0, pour: 0, wait: ddTm.wait, flow: 0,
+    targetCumulativeG: round(prevTarget, 1),
+    startTimeSec: round(prevEnd, 1), endTimeSec: round(ddEnd, 1)
+  });
+
+  out.steps = steps;
+  out.pourCount = pourCount;
+  out.totalG = prevTarget;
+  out.drawdownSec = ddEnd - prevEnd;
+  out.endSec = ddEnd;
+  out.ok = true;
+  return out;
+}
+/* 에스프레소 시계열 → 첫 방울(PI 종료) · 총 추출량 · 총 시간 */
+function freAnalyzeEspresso(src, opts){
+  const log = (src && !Array.isArray(src)) ? src : { points: Array.isArray(src) ? src : [] };
+  const pts = frePoints(log);
+  const n = pts.length;
+  const out = { ok: false, kind: 'espresso', yieldG: 0, rawYieldG: 0, durationSec: 0, piSec: 0, extractionSec: 0, firstDropSec: null, points: n };
+  let firstDrop = null, rawYield = 0;
+  if (n){
+    const w0 = pts[0].w;
+    let maxW = w0;
+    for (let i = 0; i < n; i++){
+      if (pts[i].w > maxW) maxW = pts[i].w;
+      if (firstDrop == null && (pts[i].w - w0) >= ESP_PI_DROP_G) firstDrop = pts[i].t;
+    }
+    /* 무게 0.5g 전에 유량 0.8 g/s 가 0.35초 이어지며 0.1g 늘면 그 순간이 첫 방울 (espPhaseTick 과 같은 기준) */
+    if (firstDrop == null && n > 2){
+      let since = null;
+      for (let i = 1; i < n; i++){
+        if (pts[i].f >= ESP_PI_FLOW_GPS){
+          if (since == null) since = pts[i].t;
+          if ((pts[i].t - since) >= (ESP_PI_FLOW_HOLD_MS / 1000) && (pts[i].w - w0) >= ESP_PI_FLOW_MIN_GAIN_G){ firstDrop = since; break; }
+        } else since = null;
+      }
+    }
+    rawYield = round(Math.max(0, maxW - w0), 1);
+  }
+  out.rawYieldG = rawYield;
+  out.firstDropSec = firstDrop;
+  const durRaw = Math.max(num(log.duration, 0), (n ? pts[n - 1].t : 0), 0);
+  out.durationSec = durRaw > 0 ? Math.max(1, Math.round(durRaw)) : 0;
+  let pi = num(log.piSec, 0);
+  if (!(pi > 0) && firstDrop != null) pi = firstDrop;
+  pi = round(Math.max(0, pi), 1);
+  if (out.durationSec > 0 && pi > out.durationSec) pi = out.durationSec;
+  out.piSec = pi;
+  let yg = num(log.actualYield, 0);
+  if (!(yg > 0)) yg = rawYield;
+  if (!(yg > 0)) yg = num(log.water, 0);
+  out.yieldG = round(Math.max(0, yg), 1);
+  out.extractionSec = Math.max(0, round(out.durationSec - out.piSec, 1));
+  out.ok = out.yieldG > 0 || out.durationSec > 0;
+  return out;
+}
+/* 레시피가 연결되지 않은 기록(레시피 없음 · 레시피가 지워진 기록) = 프리스타일 */
+function logIsFreestyle(l){
+  if (!l) return false;
+  return !(l.recipeId && recipeById(l.recipeId));
+}
+function freLogBean(log){
+  if (!log) return null;
+  if (log.beanId && beanById(log.beanId)) return beanById(log.beanId);
+  const nm = String(log.beanName || '').trim();
+  if (!nm) return null;
+  for (let i = 0; i < DB.beans.length; i++){
+    if (DB.beans[i] && String(DB.beans[i].name || '').trim() === nm) return DB.beans[i];
+  }
+  return null;
+}
+function freRecentRecipe(kind){
+  const list = DB.recipes.filter(function(r){ return r && recipeKind(r) === kind; });
+  return list.length ? list[list.length - 1] : null;
+}
+function frePickVal(){
+  for (let i = 0; i < arguments.length; i++){
+    const v = arguments[i];
+    if (v == null) continue;
+    if (typeof v === 'number' && isFinite(v)) return v;
+    if (typeof v === 'string' && v.trim() !== '') return v.trim();
+  }
+  return '';
+}
+function frePickNum(){
+  for (let i = 0; i < arguments.length; i++){
+    const v = arguments[i];
+    if (v != null && String(v).trim() !== '' && isFinite(num(v, NaN))) return num(v, 0);
+  }
+  return null;
+}
+/* 기록 → #recipeModal 에 채울 값 (원두·장비·온도 + 자동 분석 단계/값) */
+function freBuildRecipePrefill(log, analysis){
+  const isEsp = (log && log.kind === 'espresso');
+  const a = analysis || (isEsp ? freAnalyzeEspresso(log) : freAnalyzePour(log, { roundG: freestyleRoundG }));
+  const bean = freLogBean(log);
+  const recent = freRecentRecipe(isEsp ? 'espresso' : 'pour') || {};
+  const mainG = mainGrinder() ? mainGrinder().name : '';
+  const pre = {
+    beanId: bean ? bean.id : '',
+    beanName: frePickVal(log.beanName, bean && bean.name, recent.beanName, ''),
+    roast: frePickVal(log.roast, bean && bean.roast, recent.roast, ''),
+    grinder: frePickVal(log.grinder, recent.grinder, mainG, isEsp ? '말코닉 X64 SD' : '타임모어 휘리 01S'),
+    grind: frePickVal(log.grind, recent.grind, ''),
+    grindUm: frePickNum(log.grindUm, recent.grindUm, null),
+    ice: 0
+  };
+  if (isEsp){
+    const yTxt = fmtTargetWeight(a.yieldG);
+    Object.assign(pre, {
+      name: '프리스타일 샷 ' + yTxt + 'g',
+      machine: frePickVal(log.machine, recent.machine, '아이카프 알카이드 i9'),
+      basket: frePickVal(log.basket, recent.basket, 'IMS 빅뱅 18~20g'),
+      temp: frePickNum(log.temp, recent.temp, recEspressoTemp('미디엄')),
+      dose: frePickNum(log.dose, recent.dose, 18.5),
+      water: a.yieldG,
+      duration: a.durationSec,
+      piSec: a.piSec,
+      flow: frePickNum(log.flow, recent.flow, 1.4),
+      steps: [],
+      memo: '프리스타일 자동 분석 (실측 ' + yTxt + 'g · ' + fmtClock(a.durationSec) + (a.piSec > 0 ? ' · PI ' + a.piSec + '초' : '') + ')'
+    });
+  } else {
+    Object.assign(pre, {
+      name: '프리스타일 푸어 ' + fmtTargetWeight(a.totalG) + 'g',
+      dripper: frePickVal(log.dripper, recent.dripper, '오리가미 드리퍼 M'),
+      immersionGear: frePickVal(log.immersionGear, recent.immersionGear, ''),
+      temp: frePickNum(log.temp, recent.temp, 92),
+      dose: frePickNum(log.dose, recent.dose, 20),
+      water: a.totalG,
+      steps: clone(a.steps),
+      memo: '프리스타일 자동 분석 (실측 ' + fmtTargetWeight(a.finalWeight) + 'g · ' + fmtClock(a.durationSec) + ' · ' + a.unit + 'g 단위' + (a.noiseCount ? ' · 노이즈 ' + a.noiseCount + '건 병합' : '') + ')'
+    });
+  }
+  return pre;
+}
+function freAnalyzeNoteHtml(a){
+  if (!a) return '';
+  if (a.kind === 'espresso'){
+    return '✨ <b>프리스타일 자동 분석</b> · 첫 방울(PI) <b>' + a.piSec + '초</b> → 본 추출 ' + a.extractionSec + '초 · 총 <b>' + fmtClock(a.durationSec) + '</b> · 추출량 <b>' + fmtTargetWeight(a.yieldG) + 'g</b>';
+  }
+  const targets = (a.steps || []).filter(function(s){ return s.handling !== '드로다운'; }).map(function(s){ return fmtTargetWeight(s.targetCumulativeG); }).join(' → ');
+  return '✨ <b>프리스타일 자동 분석</b> · 푸어 ' + a.pourCount + '회 → 단계 <b>' + a.steps.length + '개</b> · 목표 ' + targets + 'g · 드로다운 ' + a.drawdownSec + '초' +
+    '<span class="fn-sub">실측 ' + fmtTargetWeight(a.finalWeight) + 'g · ' + fmtClock(a.durationSec) + ' · ' + a.unit + 'g 단위 반올림' +
+    (a.noiseCount ? ' · 노이즈 ' + a.noiseCount + '건 병합' : '') + (a.mergedCount ? ' · 짧은 휴지 ' + a.mergedCount + '회 병합' : '') + '</span>' +
+    '<span class="fn-sub fn-default">핸들링·물높이는 기본값(1차 써클·2차~ 센터)으로 채워집니다</span>';
+}
+/* 시트 위 프리스타일 안내·반올림 토글 표시 */
+function renderFreestyleSheetUI(fs){
+  const note = $('#rFreeNote');
+  const round = $('#rFreeRound');
+  const has = !!(fs && fs.source);
+  const isEsp = has && fs.source.kind === 'espresso';
+  if (note) note.classList.toggle('hidden', !has);
+  if (round) round.classList.toggle('hidden', !has || isEsp);
+  if (!has) return;
+  const a = fs.analysis || (isEsp ? freAnalyzeEspresso(fs.source) : freAnalyzePour(fs.source, { roundG: freestyleRoundG }));
+  if (note) note.innerHTML = freAnalyzeNoteHtml(a);
+  if (round){
+    $$('#rFreeRound button').forEach(function(b){
+      const g = b.getAttribute('data-fround') === '1' ? 1 : 5;
+      const on = (g === freestyleRoundG);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+}
+/* 반올림 단위(5g ↔ 1g)를 바꾸면 단계·총수량을 다시 보정 */
+function applyFreestyleRoundToSheet(roundG){
+  if (!freestyleDraftSource) return;
+  if (freestyleDraftSource.kind === 'espresso') return;
+  freestyleRoundG = (roundG === 1) ? 1 : FRE_ROUND_DEFAULT;
+  const a = freAnalyzePour(freestyleDraftSource, { roundG: freestyleRoundG });
+  if (!a.ok) return;
+  const box = $('#rSteps');
+  if (box) box.innerHTML = recipeFormRowsFromSteps(a.steps).map(stepRowHtml).join('');
+  const wEl = $('#rWater'); if (wEl) wEl.value = String(a.totalG);
+  sheetStepsManual = false;
+  renderFreestyleSheetUI({ source: freestyleDraftSource, analysis: a });
+  syncStepTempsFromTop();
+  updateRecipeSummary();
+}
+/* 기록(또는 노트 초안) → 통일된 #recipeModal '새 레시피'로 채워 연다 */
+function openFreestyleRecipeSheet(src){
+  if (!src){ toast('기록을 찾을 수 없습니다'); return false; }
+  const isEsp = (src.kind === 'espresso');
+  const a = isEsp ? freAnalyzeEspresso(src) : freAnalyzePour(src, { roundG: FRE_ROUND_DEFAULT });
+  if (!a.ok){
+    toast('자동 분석할 데이터가 부족합니다 — 무게·유량 시계열이 필요합니다');
+    return false;
+  }
+  const pre = freBuildRecipePrefill(src, a);
+  openRecipeSheet('new', isEsp ? 'espresso' : 'pour', null, {
+    freestyle: { source: src, analysis: a, roundG: FRE_ROUND_DEFAULT },
+    prefill: pre
+  });
+  toast(isEsp ? '프리스타일 샷을 에스프레소 레시피로 채웠습니다' : '프리스타일 추출을 ' + a.steps.length + '단계 레시피로 채웠습니다');
+  return true;
+}
+/* 추출 완료(CUT) 화면의 '✨ 이 추출을 레시피로 저장' */
+function cutSaveRecipe(){
+  const id = pourState.lastLogId;
+  const log = id ? DB.logs.find(function(l){ return l.id === id; }) : null;
+  if (!log){ toast('저장된 기록을 찾을 수 없습니다'); return; }
+  closeCutOverlay();
+  openFreestyleRecipeSheet(log);
+}
+/* 노트 초안(에스프레소 프리스타일 [완료] 등)을 레시피로 저장할 수 있는지 */
+function noteCanSaveRecipe(d){
+  if (!d) return false;
+  if (d.recipeId && recipeById(d.recipeId)) return false;
+  if (d.kind === 'espresso') return (Array.isArray(d.points) && d.points.length > 0) || num(d.actualYield, 0) > 0 || num(d.water, 0) > 0;
+  return (Array.isArray(d.points) && d.points.length > 1) || num(d.finalWeight, 0) > 0 || num(d.water, 0) > 0;
+}
+function noteSaveAsRecipe(){
+  if (!draft) return;
+  syncNoteFromForm();
+  openFreestyleRecipeSheet(draft);
+}
+
 /* ---------------- 기록 ---------------- */
 const openLogs = {};
 function scoreBars(scores){
@@ -8968,6 +9462,7 @@ function logBodyHtml(l){
   if (l.memo) out.push('<div class="memo">' + escapeHtml(l.memo) + '</div>');
   out.push('<div class="row" style="margin-top:12px;gap:8px">' +
     (l.recipeId && recipeById(l.recipeId) ? '<button class="btn small" type="button" data-reuse="' + l.recipeId + '">이 레시피로 추출</button>' : '') +
+    (logIsFreestyle(l) ? '<button class="btn small free-make" type="button" data-makerecipe="' + l.id + '">레시피로 만들기</button>' : '') +
     '<span class="spacer"></span>' +
     '<button class="btn small danger" type="button" data-dellog="' + l.id + '">삭제</button></div>');
   return out.join('');
@@ -13950,7 +14445,7 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt, opts){
   const isEsp = isEdit
     ? (kindOpt ? kindOpt === 'espresso' : (recipeKind(editRecipe) === 'espresso'))
     : (kindOpt ? kindOpt === 'espresso' : (brewMode === 'espresso'));
-  const r = isEdit ? editRecipe : (isEsp ? {
+  let r = isEdit ? editRecipe : (isEsp ? {
     name: '', beanName: '', machine: '아이카프 알카이드 i9', basket: 'IMS 빅뱅 18~20g', grinder: '말코닉 X64 SD', grind: '', grindUm: null,
     temp: recEspressoTemp('미디엄'), dose: 18.5, water: 36, ice: 0, duration: 30, flow: 1.4, memo: '', steps: []
   } : {
@@ -13962,6 +14457,15 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt, opts){
       { label:'드로다운', handling:'드로다운', kettleHeight:'—', add:0, pour:0, wait:75, flow:0 }
     ]
   });
+  /* 새 레시피에 미리 채울 값 — ✨ 프리스타일 자동 분석이 만든 값(원두·장비·온도·단계 등)이 들어온다 */
+  if (!isEdit && opts.prefill && typeof opts.prefill === 'object'){
+    Object.keys(opts.prefill).forEach(function(k){
+      if (opts.prefill[k] !== undefined) r[k] = opts.prefill[k];
+    });
+  }
+  /* 이 시트를 프리스타일 자동 분석으로 여는지 — 안내·반올림 토글을 그때만 보여 준다 */
+  freestyleDraftSource = (opts.freestyle && opts.freestyle.source) ? opts.freestyle.source : null;
+  freestyleRoundG = (opts.freestyle && opts.freestyle.roundG === 1) ? 1 : FRE_ROUND_DEFAULT;
   const modal = $('#recipeModal');
   modal.classList.toggle('espresso', isEsp);
   const title = $('#recipeSheetTitle'); if (title) title.textContent = recipeSheetRecommend ? '✨ 스마트 레시피 추천' : (isEdit ? '레시피 편집' : '새 레시피');
@@ -13988,7 +14492,7 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt, opts){
   setv('#rRoast', r.roast || '');
   {
     let pickId = '';
-    if (isEdit && r){
+    if (r){
       if (r.beanId && beanById(r.beanId)) pickId = r.beanId;
       else if (r.beanNo && beanByNo(r.beanNo)) pickId = beanByNo(r.beanNo).id;
     }
@@ -14020,6 +14524,7 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt, opts){
   setv('#rIce', r.ice != null ? r.ice : 0);
   initRecipeDrinkMode(r.ice != null ? r.ice : 0, { chillingBall: !!r.chillingBall });
   setv('#rDuration', r.duration != null ? r.duration : '');
+  setv('#rPiSec', r.piSec != null ? r.piSec : '');
   setv('#rMemo', r.memo || '');
   /* 레시피에 기록된 물 — 추천으로 채웠거나 저장해 둔 물 이름·수질·이유를 다시 보여 준다 */
   setv('#rWaterName', r.waterName || '');
@@ -14050,6 +14555,7 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt, opts){
   const delBtn = $('#btnRecipeDelete');
   if (delBtn) delBtn.classList.toggle('hidden', !isEdit);
   updateRecipeSummary();
+  renderFreestyleSheetUI(opts.freestyle || null);
   openModal('recipeModal');
 }
 function readRecipeForm(){
@@ -14080,6 +14586,7 @@ function readRecipeForm(){
     })(),
     chillingBall: (isEspSheet() && recipeDrinkMode() === 'ice' && espChillingBallOn()) ? true : false,
     duration: ($('#rDuration') && $('#rDuration').value !== '') ? num($('#rDuration').value, null) : null,
+    piSec: (isEspSheet() && $('#rPiSec') && $('#rPiSec').value !== '') ? num($('#rPiSec').value, null) : null,
     memo: ($('#rMemo') ? ($('#rMemo').value || '').trim() : ''),
     waterName: ($('#rWaterName') ? ($('#rWaterName').value || '').trim() : ''),
     waterWhy: ($('#rWaterWhy') ? ($('#rWaterWhy').value || '').trim() : ''),
@@ -14094,7 +14601,7 @@ function updateRecipeSummary(){
   if (isEsp){
     const r = readRecipeForm();
     out.innerHTML = '추출량 <b>' + (r.water != null ? r.water : '—') + 'g</b> · 비율 ' + ratioStr(r.dose, r.water) +
-      ' · 목표 ' + (r.duration ? fmtClock(r.duration) : '—') + recipeDrinkSummary();
+      ' · 목표 ' + (r.duration ? fmtClock(r.duration) : '—') + (r.piSec ? ' · PI ' + r.piSec + '초' : '') + recipeDrinkSummary();
     return;
   }
   const col = collectStepRows();
@@ -14130,7 +14637,7 @@ function saveRecipeForm(){
     if (col.errors.length){ toast(col.errors[0]); return; }
     if (!data.steps.length){ toast('푸어 단계를 하나 이상 넣어 주세요'); return; }
   }
-  if (isEsp){ data.steps = []; data.duration = data.duration || 30; }
+  if (isEsp){ data.steps = []; data.duration = data.duration || 30; } else { data.piSec = null; }
   if (editingRecipeId){
     const r = recipeById(editingRecipeId);
     if (!r){ toast('레시피를 찾을 수 없습니다'); return; }
@@ -15657,6 +16164,12 @@ function cleanRecipeSheetImmersionForDripper(){
   return true;
 }
 function fillRecipeSheetFromRecommendation(dbReady){
+  /* ✨ 프리스타일 자동 보정으로 연 시트에서 추천을 누르면 프리스타일 안내·원본은 내린다 — 추천값이 시트를 대신한다 */
+  if (freestyleDraftSource){
+    freestyleDraftSource = null;
+    const fnEl = $('#rFreeNote'); if (fnEl) fnEl.classList.add('hidden');
+    const frEl = $('#rFreeRound'); if (frEl) frEl.classList.add('hidden');
+  }
   /* 분쇄도표는 장비 DB(db/gear_catalog.json)에 있다. DB가 아직이면 내장 폴백(휘리 1.9 (58클릭))으로
      계산돼 버리므로, 먼저 DB를 불러온 뒤 다시 계산한다. (2026-12-18 마스터 제보) */
   if (dbReady !== true && typeof GearDB !== 'undefined' && GearDB.state !== 'ready' && typeof loadGearCatalog === 'function'){
@@ -15985,6 +16498,19 @@ function bindEvents(){
     else applyRecipe(e.target.value);
   });
   $('#espRecipeSelect').addEventListener('change', function(e){ if (!e.target.value) selectNoRecipe(); else applyRecipe(e.target.value); });
+  /* 프리스타일 에스프레소 도징 칩(#espFreeDose) — 입력하는 대로 prefs 에 저장, 마무리 시 정규화 */
+  const espMetaBox = $('#espRecipeMeta');
+  if (espMetaBox){
+    espMetaBox.addEventListener('input', function(e){
+      if (!e.target || e.target.id !== 'espFreeDose') return;
+      const n = num(String(e.target.value || '').trim(), NaN);
+      if (isFinite(n) && n > 0) setEspFreeDose(n);
+    });
+    espMetaBox.addEventListener('change', function(e){
+      if (!e.target || e.target.id !== 'espFreeDose') return;
+      e.target.value = String(setEspFreeDose(e.target.value));
+    });
+  }
   function onBeanChange(e){
     selectedBeanId = e.target.value;
     DB.prefs.beanId = selectedBeanId;
@@ -16076,6 +16602,8 @@ function bindEvents(){
     }
     finishPourCut('manual');
   });
+  const cutSaveBtn = $('#btnCutSaveRecipe');
+  if (cutSaveBtn) cutSaveBtn.addEventListener('click', cutSaveRecipe);
   $('#btnCutNote').addEventListener('click', cutGoNote);
   $('#btnCutAgain').addEventListener('click', cutAgain);
   $('#btnCutHome').addEventListener('click', cutGoHome);
@@ -16092,6 +16620,16 @@ function bindEvents(){
   $('#btnRecipeSave').addEventListener('click', saveRecipeForm);
   const recFillBtn = $('#btnRecipeRecommend');
   if (recFillBtn) recFillBtn.addEventListener('click', fillRecipeSheetFromRecommendation);
+  /* ✨ 프리스타일 자동 보정 — 5g ↔ 1g 반올림 단위를 바꾸면 단계·총수량을 다시 보정한다 */
+  const freeRound = $('#rFreeRound');
+  if (freeRound) freeRound.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-fround]');
+    if (!b || !freestyleDraftSource) return;
+    const g = b.getAttribute('data-fround') === '1' ? 1 : 5;
+    if (g === freestyleRoundG) return;
+    applyFreestyleRoundToSheet(g);
+    toast(g + 'g 단위로 다시 보정');
+  });
   $('#btnRecipeDelete').addEventListener('click', deleteCurrentRecipe);
   $('#btnAddStep').addEventListener('click', function(){
     $('#rSteps').insertAdjacentHTML('beforeend', stepRowHtml(nextStepRowDefaults()));
@@ -16233,6 +16771,8 @@ function bindEvents(){
     if (lab) lab.textContent = String(v);
   });
   $('#btnSaveNote').addEventListener('click', saveNote);
+  const noteFreeBtn = $('#btnNoteSaveRecipe');
+  if (noteFreeBtn) noteFreeBtn.addEventListener('click', noteSaveAsRecipe);
 
   /* 기록 */
   $('#btnExport').addEventListener('click', exportJSON);
@@ -16260,6 +16800,14 @@ function bindEvents(){
       const card = tog.closest('.log');
       if (card) card.classList.toggle('open', !!openLogs[id]);
       if (openLogs[id]) setTimeout(drawOpenLogCharts, 20);
+      return;
+    }
+    const mkRecipe = e.target.closest('[data-makerecipe]');
+    if (mkRecipe){
+      const lid = mkRecipe.getAttribute('data-makerecipe');
+      const lg = DB.logs.find(function(x){ return x.id === lid; });
+      if (!lg){ toast('기록을 찾을 수 없습니다'); return; }
+      openFreestyleRecipeSheet(lg);
       return;
     }
     const reuse = e.target.closest('[data-reuse]');

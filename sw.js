@@ -10,7 +10,7 @@
 'use strict';
 
 var CACHE_PREFIX = 'brew-studio-';
-var CACHE_NAME = CACHE_PREFIX + 'v14-2026-12-18';   /* 내 장비 상세 시트 · 내 데이터 수정/이력 · 기본값 복원 · 저울 칩 롱프레스 */
+var CACHE_NAME = CACHE_PREFIX + 'v16-2026-12-18';   /* 프리스타일 자동 보정 → 레시피 저장 + 제안 3건(에스프레소 도징 칩 · 핸들링/물높이 기본값 안내 · 스파이크 꼬리 보강) */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {
