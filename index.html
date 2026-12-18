@@ -3805,7 +3805,7 @@ const BLE_SERVICES = [
    Web Bluetooth 의 namePrefix 는 이름의 앞부분 일치라, 제품군 이름(영문)을 넣는다.
    이어폰·TV·밴드가 이름에 이 문자열로 시작할 일은 없어 목록에서 걸러진다. */
 const BLE_NAME_PREFIXES = [
-  'Timemore', 'TIMEMORE', 'Black Mirror', 'Bookoo', 'BOOKOO', 'Decent', 'Felicita', 'FELICITA',
+  'Timemore', 'TIMEMORE', 'Black Mirror', 'BLACK MIRROR', 'Dot', 'DOT', 'Bookoo', 'BOOKOO', 'Decent', 'Felicita', 'FELICITA',
   'ACAIA', 'Acaia', 'LUNAR', 'PEARL', 'PYXIS', 'CINCO', 'DiFluid', 'Microbalance', 'Varia', 'AKU',
   'Skale', 'Eclair', 'Hiroia', 'Jimmy', 'Mischief', 'SearchPean', 'Tiny', 'MHW', 'Bomber', 'CERA', 'IKAPE'
 ];
@@ -4340,6 +4340,15 @@ async function connectScale(opts){
     BLE.connecting = false;
     BLE.connected = false;
     BLE.lastError = (e && e.name) ? e.name : 'error';
+    /* 기억된 저울 확인(await getDevices) 뒤 브라우저가 사용자 제스처를 소진해 기기 선택 창이 막힌 경우.
+       한 번 더 누르면(제스처가 살아 있는 새 클릭) 곧바로 기기 선택 창을 다시 연다. */
+    if (e && e.name === 'NotAllowedError' && !opts.allDevices){
+      resetScaleRetry();
+      scaleRetry.failed = true; scaleRetry.needGesture = true;
+      updateConnUI();
+      toast('저울 선택 창을 열지 못했습니다 — 한 번 더 눌러 저울을 선택하세요');
+      return;
+    }
     const msg = (e && e.name === 'NotFoundError')
       ? (opts.allDevices ? '저울 선택이 취소되었습니다' : '목록에 내 저울이 없거나 선택이 취소되었습니다 — [전체 기기에서 찾기]로 다시 시도해 보세요')
       : (e && e.name === 'SecurityError') ? '블루투스 권한이 거부되었습니다'
@@ -4355,9 +4364,9 @@ async function connectScale(opts){
    먼저 붙어 본다. 사용자가 따로 기기를 고르지 않아도 되는 길이다.
    1차 시도: '저울을 켜세요' → 잠시 뒤 2·3차: '연결 중입니다' → 그래도 안 되면 '설정에서 연결하세요'. */
 const SCALE_RETRY = { tries: 3, delayMs: 1200 };
-const scaleRetry = { active: false, attempt: 0, phase: '', failed: false };
+const scaleRetry = { active: false, attempt: 0, phase: '', failed: false, needGesture: false };
 function resetScaleRetry(){
-  scaleRetry.active = false; scaleRetry.attempt = 0; scaleRetry.phase = ''; scaleRetry.failed = false;
+  scaleRetry.active = false; scaleRetry.attempt = 0; scaleRetry.phase = ''; scaleRetry.failed = false; scaleRetry.needGesture = false;
 }
 /* 저울 칩 · 계기판 저울 버튼이 함께 쓰는 문구 */
 function scaleStatusText(){
@@ -4366,7 +4375,7 @@ function scaleStatusText(){
     return (BLE.name || '저울') + (label ? ' · ' + label : '') + (BLE.battery != null ? ' · ' + BLE.battery + '%' : '');
   }
   if (scaleRetry.active) return (scaleRetry.attempt <= 1) ? '저울을 켜세요' : '연결 중입니다';
-  if (scaleRetry.failed) return '설정에서 연결';
+  if (scaleRetry.failed) return scaleRetry.needGesture ? '다시 누르세요' : '설정에서 연결';
   if (BLE.connecting) return '연결 중입니다';
   return '저울 연결';
 }
@@ -4387,9 +4396,16 @@ async function reconnectRememberedScale(){
   scaleRetry.attempt = 1;
   scaleRetry.phase = 'wake';
   updateConnUI();
-  toast('저울을 켜세요 — 켜져 있으면 잠시 뒤 자동으로 연결합니다');
   const devices = await rememberedScaleDevices();
-  if (!devices.length) return finishScaleRetry(false, true);
+  if (!devices.length){
+    /* 기억된 저울이 없으면(새로고침 직후·첫 연결·안드로이드 크롬) 3단계 대기로 끝내지 않고
+       이 탭의 제스처 안에서 곧바로 기기 선택 창을 연다. getDevices()는 마이크로태스크 안에 끝나
+       사용자 활성화가 살아 있다. */
+    resetScaleRetry();
+    updateConnUI();
+    return connectScale();
+  }
+  toast('저울을 켜세요 — 켜져 있으면 잠시 뒤 자동으로 연결합니다');
   for (let i = 0; i < SCALE_RETRY.tries; i++){
     if (!scaleRetry.active || BLE.connected) break;
     scaleRetry.attempt = i + 1;
@@ -4440,7 +4456,13 @@ async function tryConnectRememberedScale(devices){
 function onScaleChipTap(){
   if (BLE.connected){ openModal('settingsModal'); updateSettingsUI(); return; }
   if (scaleRetry.active || BLE.connecting) return;
-  if (scaleRetry.failed){ scaleRetry.failed = false; updateConnUI(); openModal('settingsModal'); updateSettingsUI(); return; }
+  if (scaleRetry.failed){
+    const retryDirect = scaleRetry.needGesture;
+    scaleRetry.failed = false; scaleRetry.needGesture = false;
+    updateConnUI();
+    if (retryDirect) return connectScale();
+    openModal('settingsModal'); updateSettingsUI(); return;
+  }
   return reconnectRememberedScale();
 }
 /* 저울 칩 길게 누르기 (600ms · contextmenu) — 연결됨: 해제 / 미연결: 원터치 재연결 한 번 더 시도
@@ -4454,7 +4476,7 @@ function onScaleChipLongPress(){
     return true;
   }
   if (scaleRetry.active || BLE.connecting) return false;
-  scaleRetry.failed = false;
+  scaleRetry.failed = false; scaleRetry.needGesture = false;
   updateConnUI();
   reconnectRememberedScale();
   return true;

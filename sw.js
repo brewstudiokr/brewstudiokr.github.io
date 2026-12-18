@@ -10,7 +10,7 @@
 'use strict';
 
 var CACHE_PREFIX = 'brew-studio-';
-var CACHE_NAME = CACHE_PREFIX + 'v16-2026-12-18';   /* 프리스타일 자동 보정 → 레시피 저장 + 제안 3건(에스프레소 도징 칩 · 핸들링/물높이 기본값 안내 · 스파이크 꼬리 보강) */
+var CACHE_NAME = CACHE_PREFIX + 'v17-2026-12-18';   /* 타임모어 닷 원터치 연결 — getDevices 빈 배열이면 바로 기기 선택 창 + BLACK MIRROR·Dot·DOT 이름 필터 + NotAllowedError 재시도 안내 */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {
