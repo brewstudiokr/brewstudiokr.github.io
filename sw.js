@@ -11,7 +11,7 @@
 
 var CACHE_PREFIX = 'pour-archive-';
 var LEGACY_CACHE_PREFIXES = ['brew-studio-'];   /* 브랜드 변경 전 캐시도 activate 에서 정리한다 */
-var CACHE_NAME = CACHE_PREFIX + 'v18-2026-12-19';   /* 브랜드 변경 BREW STUDIO → POUR ARCHIVE (타이틀·로고·매니페스트·알림 문구), 저장 키·백업 스키마는 그대로 */
+var CACHE_NAME = CACHE_PREFIX + 'v19-2026-12-19';   /* 홈 브루잉 카드 아이콘 86% 축소(테두리 여백 균형) */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {
