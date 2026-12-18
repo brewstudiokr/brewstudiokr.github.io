@@ -14019,11 +14019,11 @@ function recImmersionStyleFor(roast, proc){
 /* =====================================================================
    그라인더 '분쇄도 조절 방식' 배지 — 레시피 시트 '분쇄도' 글자 옆 (2026-12-18 마스터 요청)
    · gear_catalog.json 의 adjust_style — 2026-12-18 마스터 확정 5분류
-     핸드: 하단 조절식 / 상단 조절식 / 외부 조절식 · 전동: 외부 다이얼 / 전자식 (+미확인)
+     핸드: 하단 조절식(클릭) / 상단 조절식 / 외부 조절식 · 전동: 외부 다이얼 / 전자식 (+미확인)
    · 그라인더를 바꾸면 배지·플레이스홀더·참고 숫자가 그 기종 표기법(클릭/다이얼)으로 함께 바뀐다.
    · 숫자는 DB 7단계 분쇄도표 해당 단계(푸어오버/V60/에스프레소)의 u 범위에서 나온다.
    ===================================================================== */
-const GRIND_ADJUST_LABELS = { '하단 조절식':1, '상단 조절식':1, '외부 조절식':1, '외부 다이얼':1, '전자식':1, '미확인':1 };
+const GRIND_ADJUST_LABELS = { '하단 조절식(클릭)':1, '상단 조절식':1, '외부 조절식':1, '외부 다이얼':1, '전자식':1, '미확인':1 };
 /* 등록 장비 이름으로 조절 방식을 찾는다 — 장비 DB 우선, 없으면 이름으로 보수적 추정 */
 function grindAdjustStyleOf(grinderName){
   const cat = recGearCatalogItem(grinderName);
@@ -14031,7 +14031,7 @@ function grindAdjustStyleOf(grinderName){
   if (v && GRIND_ADJUST_LABELS[v]) return v;
   const s = String(grinderName || '').toLowerCase();
   /* 핸드 — 하단 클릭 / 상단 클릭 / 외부 링·다이얼 (2026-12-18 기준) */
-  if (/코만단테|comandante|c40|c60|타임모어\s*c2|타임모어\s*c3|timemore\s*c[23]|휘리|whirly|포렉스|porlex|스커튼|skerton|미니\s*슬림|mini\s*slim|wizard|q-?air|\bq2\b|kingrinder\s*p2/.test(s)) return '하단 조절식';
+  if (/코만단테|comandante|c40|c60|타임모어\s*c2|타임모어\s*c3|timemore\s*c[23]|휘리|whirly|포렉스|porlex|스커튼|skerton|미니\s*슬림|mini\s*slim|wizard|q-?air|\bq2\b|kingrinder\s*p2/.test(s)) return '하단 조절식(클릭)';
   if (/jx-?pro|kingrinder\s*k[012]\b|\bk[012]\b|키누|kinu|m47/.test(s)) return '상단 조절식';
   if (/k-?ultra|k-?max|j-?ultra|j-?max|x-?ultra|zp6|1zpresso|킹그라인더|kingrinder|s3\b|s5\b|c5\b|m01|millab|팬톡스|phantox|아폴로|apollo|pietro|etz-?i/.test(s)) return '외부 조절식';
   /* 전동 — 전자식 아니면 외부 다이얼 */

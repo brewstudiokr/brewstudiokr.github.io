@@ -10862,7 +10862,7 @@
       "notes": "휴대용 배터리 전동(7.4Wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60W 모터, 760g, Ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/timemore-whirly-01s_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "0.1~0.7 (180~380μm)",
@@ -10880,7 +10880,7 @@
       "owned": true,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"25","source":"TIMEMORE Whirly 01S 제조사 권장(에스프레소 0.1~0.7·모카 0.6~0.8·푸어 1.7~2.1·프렌치 2.3~2.7), 에어로프레스 0.9~1.6은 유통(Brave Hardy) 표기","url":"","note":"클릭식 다이얼 — 다이얼 0~9(사이 눈금 2개) · 1회전 30클릭(0.1=3클릭) · 1클릭 25μm → 클릭 수 = 다이얼 × 30 (0.1~0.7 = 3~21클릭 · 0.6~0.8 = 18~24클릭 · 1.7~2.1 = 51~63클릭 · 2.3~2.7 = 69~81클릭). 출처: TIMEMORE Whirly 01S 매뉴얼·pullandpour 리뷰·こまめ家 리뷰(2026-12-18 확인)","methods":{"espresso":{"u":["0.1","0.7"],"n":[0.1,0.7],"um":[180,380],"notation":"dial"},"moka":{"u":["0.6","0.8"],"n":[0.6,0.8],"um":[360,660],"notation":"dial"},"aeropress":{"u":["0.9","1.6"],"n":[0.9,1.6],"um":[320,960],"notation":"dial"},"pourover":{"u":["1.7","2.1"],"n":[1.7,2.1],"um":[410,930],"notation":"dial"},"french_press":{"u":["2.3","2.7"],"n":[2.3,2.7],"um":[690,1300],"notation":"dial"}},"clicks_per_dial":30},
-      "search_text": "그라인더 timemore 타임모어 휘리 01s (timemore whirly 01s) 현행(휴대용 배터리) whirly 01s 블랙 화이트 블랙, 화이트 전동 코니컬 42mm s2c-042-ei (sus420 경화강, 58hrc) 알루미늄 합금, abs 클릭(다이얼 0.1~2.7 스케일, 1회전 30클릭) 25 0.1~0.7 푸어오버 1.7~2.1 / 프렌치프레스 2.3~2.7 (모카 0.6~0.8) 휴대용 배터리 전동(7.4wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60w 모터, 760g, ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유. 하단 조절식"
+      "search_text": "그라인더 timemore 타임모어 휘리 01s (timemore whirly 01s) 현행(휴대용 배터리) whirly 01s 블랙 화이트 블랙, 화이트 전동 코니컬 42mm s2c-042-ei (sus420 경화강, 58hrc) 알루미늄 합금, abs 클릭(다이얼 0.1~2.7 스케일, 1회전 30클릭) 25 0.1~0.7 푸어오버 1.7~2.1 / 프렌치프레스 2.3~2.7 (모카 0.6~0.8) 휴대용 배터리 전동(7.4wh, 약 3시간 충전, 에스프레소 20샷·푸어 35잔). 60w 모터, 760g, ø72×190mm, 호퍼 50g·캐치컵 45g(58mm 포터필터 대응), 18g 에스프레소 약 90초·15g 푸어 약 30초. ★ 마스터 보유. 하단 조절식(클릭)"
     },
     {
       "id": "timemore-c2",
@@ -10906,7 +10906,7 @@
       "notes": "용량 20g(25g Max). 38mm 버·83μm/클릭은 C3와 같지만 버 형상이 다름(스파이크-투-컷 없음). 필터 전용으로 분류.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/timemore-c2_side.png",
       "grind_turkish": "2~6 (40~220μm)",
       "grind_espresso": "6~12 (180~380μm)",
@@ -10924,7 +10924,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 950","step_um":"83","source":"Honest Coffee Guide 'timemore-c2' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart, Notchbook, JayArr Coffee, BrewMark, Cherrybook Coffee","url":"https://honestcoffeeguide.com/timemore-c2-grind-settings/ · https://coffeechronicler.com/grind-size-chart/ · https://notchbook.coffee/grinders/timemore-c3 · https://jayarr.coffee/blog/top-10-best-manual-coffee-grinders/ · https://brewmark.io/grinders/compare/timemore-c2-vs-timemore-c3 · https://cherrybookcoffee.com/brew/grinders/timemore-c3","note":"2026-12-18 실사용 대조 반영 — 모카포트 9~15 [medium] Coffee Chronicler 9~15, BrewMark 12. / 에어로프레스 10~17 [medium] Coffee Chronicler 10~17, BrewMark 14. / 푸어오버 15~24 [medium] 제조사 매뉴얼 15~24, Coffee Chronicler 15~20, BrewMark V60 15~17, Cherrybook 16~19, 판매처 18~24. / 프렌치프레스 22~26 [medium] Coffee Chronicler 20~25, BrewMark 21~24, 판매처 25~27, 제조사 24. / 콜드브루 24~27 [medium] BrewMark 24~27, Cherrybook 25~28.","methods":{"turkish":{"u":["2","6"],"n":[2.0,6.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["6","12"],"n":[6.0,12.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["9","15"],"n":[9.0,15.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["10","17"],"n":[10.0,17.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["15","24"],"n":[15.0,24.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["22","26"],"n":[22.0,26.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["24","27"],"n":[24.0,27.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c2 1세대(엔트리) chestnut c2 / c2 max 블랙 등(모델별 상이) 핸드 코니컬 38mm 스테인리스(일반 버) 알루미늄 합금 + 일부 플라스틱 부품 클릭(내부 다이얼) 83 미확인 (제조사 필터 중심; 에스프레소 대응 미표기) 필터·푸어오버 중심 (약 20단계 이상) 용량 20g(25g max). 38mm 버·83μm/클릭은 c3와 같지만 버 형상이 다름(스파이크-투-컷 없음). 필터 전용으로 분류. 하단 조절식"
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c2 1세대(엔트리) chestnut c2 / c2 max 블랙 등(모델별 상이) 핸드 코니컬 38mm 스테인리스(일반 버) 알루미늄 합금 + 일부 플라스틱 부품 클릭(내부 다이얼) 83 미확인 (제조사 필터 중심; 에스프레소 대응 미표기) 필터·푸어오버 중심 (약 20단계 이상) 용량 20g(25g max). 38mm 버·83μm/클릭은 c3와 같지만 버 형상이 다름(스파이크-투-컷 없음). 필터 전용으로 분류. 하단 조절식(클릭)"
     },
     {
       "id": "timemore-c3",
@@ -10950,7 +10950,7 @@
       "notes": "S2C660 버는 상단에 홈을 새겨 분쇄 전 파쇄(스파이크-투-컷). 용량 20g(25g Max). C3S는 전 알루미늄·실리콘 베이스.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/timemore-c3_side.png",
       "grind_turkish": "2~5 (40~220μm)",
       "grind_espresso": "7~9 (180~380μm)",
@@ -10968,7 +10968,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 950","step_um":"83","source":"Honest Coffee Guide 'timemore-c3' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart, BrewMark, Notchbook","url":"https://honestcoffeeguide.com/timemore-c3-grind-settings/ · https://coffeechronicler.com/grind-size-chart/ · https://brewmark.io/grinders/compare/timemore-c2-vs-timemore-c3 · https://notchbook.coffee/grinders/timemore-c3","note":"2026-12-18 실사용 대조 반영 — 에스프레소 7~9 [medium] Coffee Chronicler 7~9. 제조사 매뉴얼은 0~6클릭 금지 권고. 현재 5~10은 하단 5~6이 금지 구간. / 모카포트 9~13 [medium] Coffee Chronicler 9~12, BrewMark 12, Cherrybook 13~15. / 에어로프레스 11~15 [medium] Coffee Chronicler 11~15, BrewMark 13, Cherrybook 14~17. / 푸어오버 13~18 [medium] Coffee Chronicler 13~15, HCG 11~18, BrewMark V60 14~16, Cherrybook 15~19. / 프렌치프레스 16~22 [medium] Coffee Chronicler 16, BrewMark 22, Cherrybook 22~26, HCG 19~25.","methods":{"turkish":{"u":["2","5"],"n":[2.0,5.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["7","9"],"n":[7.0,9.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["9","13"],"n":[9.0,13.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["11","15"],"n":[11.0,15.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["13","18"],"n":[13.0,18.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["16","22"],"n":[16.0,22.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["22","25"],"n":[22.0,25.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 2세대(s2c 버) chestnut c3 / c3 max / c3 pro 블랙 등 핸드 코니컬 38mm s2c660 (스테인리스) 알루미늄 합금(일부 플라스틱), 스테인리스 버 클릭(12클릭/회전) 83 미확인 (83μm/클릭으로 에스프레소 미세 조정 어려움) 필터·푸어오버 중심(약 20단계 이상) s2c660 버는 상단에 홈을 새겨 분쇄 전 파쇄(스파이크-투-컷). 용량 20g(25g max). c3s는 전 알루미늄·실리콘 베이스. 하단 조절식"
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 2세대(s2c 버) chestnut c3 / c3 max / c3 pro 블랙 등 핸드 코니컬 38mm s2c660 (스테인리스) 알루미늄 합금(일부 플라스틱), 스테인리스 버 클릭(12클릭/회전) 83 미확인 (83μm/클릭으로 에스프레소 미세 조정 어려움) 필터·푸어오버 중심(약 20단계 이상) s2c660 버는 상단에 홈을 새겨 분쇄 전 파쇄(스파이크-투-컷). 용량 20g(25g max). c3s는 전 알루미늄·실리콘 베이스. 하단 조절식(클릭)"
     },
     {
       "id": "timemore-c3-esp",
@@ -10994,7 +10994,7 @@
       "notes": "C3S(83μm) 대비 3.5배 미세한 23μm/클릭. 용량 25g, 약 530g(제조사; 유통 표기 423~430g으로 차이). 에스프레소 대응 모델.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/timemore-c3-esp_side.png",
       "grind_turkish": "0.1.1~0.6.1 (40~220μm)",
       "grind_espresso": "0.5.2~1.1.0 (180~380μm)",
@@ -11012,7 +11012,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"rot","unit":"회전","range_um":"0 – 1009","step_um":"23.3","source":"Honest Coffee Guide 'timemore-c3-esp' 분쇄도표","url":"https://honestcoffeeguide.com/timemore-c3-esp-grind-settings/","note":"","methods":{"turkish":{"u":["0.1.1","0.6.1"],"n":[11.0,61.0],"um":[40,220],"notation":"rnn"},"espresso":{"u":["0.5.2","1.1.0"],"n":[52.0,110.0],"um":[180,380],"notation":"rnn"},"moka":{"u":["1.1.0","1.9.1"],"n":[110.0,191.0],"um":[360,660],"notation":"rnn"},"aeropress":{"u":["0.9.2","2.8.1"],"n":[92.0,281.0],"um":[320,960],"notation":"rnn"},"pourover":{"u":["1.2.1","2.7.1"],"n":[121.0,271.0],"um":[410,930],"notation":"rnn"},"french_press":{"u":["2.0.2","3.0.0"],"n":[202.0,300.0],"um":[690,1300],"notation":"rnn"},"cold_brew":{"u":["2.4.0","3.0.0"],"n":[240.0,300.0],"um":[800,1400],"notation":"rnn"},"v60":{"u":["1.2.0","2.0.2"],"n":[120.0,202.0],"um":[400,700],"notation":"rnn"}}},
-      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 esp esp(에스프레소 세분 조정) chestnut c3 esp / c3 esp pro 블랙 등 핸드 코니컬 38mm s2c660 알루미늄 합금, 스테인리스, 실리콘 베이스 클릭(cnc 다이얼, 30클릭/회전, 2회전 범위) 23.3 약 0.6~1.0회전 (리뷰 권장) 푸어오버 1.4~2.0회전 / 프렌치프레스 2.0~2.3회전 c3s(83μm) 대비 3.5배 미세한 23μm/클릭. 용량 25g, 약 530g(제조사; 유통 표기 423~430g으로 차이). 에스프레소 대응 모델. 하단 조절식"
+      "search_text": "그라인더 timemore 타임모어 체스트넛 c3 esp esp(에스프레소 세분 조정) chestnut c3 esp / c3 esp pro 블랙 등 핸드 코니컬 38mm s2c660 알루미늄 합금, 스테인리스, 실리콘 베이스 클릭(cnc 다이얼, 30클릭/회전, 2회전 범위) 23.3 약 0.6~1.0회전 (리뷰 권장) 푸어오버 1.4~2.0회전 / 프렌치프레스 2.0~2.3회전 c3s(83μm) 대비 3.5배 미세한 23μm/클릭. 용량 25g, 약 530g(제조사; 유통 표기 423~430g으로 차이). 에스프레소 대응 모델. 하단 조절식(클릭)"
     },
     {
       "id": "timemore-chestnut-c5",
@@ -11442,7 +11442,7 @@
       "notes": "MK4와 버·분쇄 성능은 동일. 유리 빈자 2개 구성이라 무겁고, 상부 베어링 주변에 원두가 끼는 구조적 불편이 있었음. 현재는 구형.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/comandante-c40-mk3_side.png",
       "grind_turkish": "2~8 (40~220μm)",
       "grind_espresso": "7~13 (180~380μm)",
@@ -11460,7 +11460,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1090","step_um":"30 (Red Clix 장착 시 15)","source":"Honest Coffee Guide 'comandante-c40-mk3' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart, Notchbook","url":"https://honestcoffeeguide.com/comandante-c40-mk4-grind-settings/ · https://coffeechronicler.com/grind-size-chart/ · https://notchbook.coffee/grinders/comandante-c40","note":"HCG C40 MK4 도표를 적용 — MK3와 버·클릭 기구가 같고 클릭 표기만 0~40 기준 | 2026-12-18 실사용 대조 반영 — 모카포트 12~20 [medium] Coffee Chronicler 12~15, Notchbook/커피포크 15~20. 현재 상단 24가 너무 굵음. / 에어로프레스 14~24 [medium] Coffee Chronicler 14~24. 현재 상단 35가 너무 굵음. / 푸어오버 20~32 [medium] Coffee Chronicler 20~32, Hedrick 24·25~30, Hoffmann 25~30, ECT 18~30, 커피포크 22~32. / 프렌치프레스 26~34 [medium] Coffee Chronicler 30~34, 커피포크 25~30, Notchbook 25~34. 현재 상단 40이 너무 굵음.","methods":{"turkish":{"u":["2","8"],"n":[2.0,8.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["7","13"],"n":[7.0,13.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["12","20"],"n":[12.0,20.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["14","24"],"n":[14.0,24.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["20","32"],"n":[20.0,32.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["26","34"],"n":[26.0,34.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["30","40"],"n":[30.0,40.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 comandante 코만단테 c40 mk3 (구형) mk3 (구형) c40 mk3 nitro blade 우드 종류별(체리·월넛 등) 핸드 코니컬 39mm nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트, 유리 빈자 2개 클릭(3단 별형 다이얼, 35단계) 30 (red clix 장착 시 15) 7~12클릭 (red clix 14~24클릭) 푸어오버 약 18~35클릭 mk4와 버·분쇄 성능은 동일. 유리 빈자 2개 구성이라 무겁고, 상부 베어링 주변에 원두가 끼는 구조적 불편이 있었음. 현재는 구형. 하단 조절식"
+      "search_text": "그라인더 comandante 코만단테 c40 mk3 (구형) mk3 (구형) c40 mk3 nitro blade 우드 종류별(체리·월넛 등) 핸드 코니컬 39mm nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트, 유리 빈자 2개 클릭(3단 별형 다이얼, 35단계) 30 (red clix 장착 시 15) 7~12클릭 (red clix 14~24클릭) 푸어오버 약 18~35클릭 mk4와 버·분쇄 성능은 동일. 유리 빈자 2개 구성이라 무겁고, 상부 베어링 주변에 원두가 끼는 구조적 불편이 있었음. 현재는 구형. 하단 조절식(클릭)"
     },
     {
       "id": "comandante-c40-mk4",
@@ -11495,7 +11495,7 @@
       "notes": "용량 40~45g, 약 726g, Ø61×160mm. 공장 출고 24클릭. MK4는 상부 베어링 마운트를 재설계해 원두 끼임을 줄이고 빈자 1개를 폴리머로 교체(정전기 증가, 1~2클릭 미세 조정 필요할 수 있음). 공식 FAQ·매뉴얼 기준 클릭 범위.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/comandante-c40-mk4_side.png",
       "grind_turkish": "2~8 (40~220μm)",
       "grind_espresso": "7~13 (180~380μm)",
@@ -11513,7 +11513,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1090","step_um":"30 (제조사 공식 30μm; Red Clix 옵션 15μm)","source":"Honest Coffee Guide 'comandante-c40-mk4' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart, Notchbook","url":"https://honestcoffeeguide.com/comandante-c40-mk4-grind-settings/ · https://coffeechronicler.com/grind-size-chart/ · https://notchbook.coffee/grinders/comandante-c40","note":"2026-12-18 실사용 대조 반영 — 모카포트 12~20 [medium] Coffee Chronicler 12~15, Notchbook/커피포크 15~20. 현재 상단 24가 너무 굵음. / 에어로프레스 14~24 [medium] Coffee Chronicler 14~24. 현재 상단 35가 너무 굵음. / 푸어오버 20~32 [medium] Coffee Chronicler 20~32, Hedrick 24·25~30, Hoffmann 25~30, ECT 18~30, 커피포크 22~32. / 프렌치프레스 26~34 [medium] Coffee Chronicler 30~34, 커피포크 25~30, Notchbook 25~34. 현재 상단 40이 너무 굵음.","methods":{"turkish":{"u":["2","8"],"n":[2.0,8.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["7","13"],"n":[7.0,13.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["12","20"],"n":[12.0,20.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["14","24"],"n":[14.0,24.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["20","32"],"n":[20.0,32.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["26","34"],"n":[26.0,34.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["30","40"],"n":[30.0,40.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 comandante 코만단테 c40 mk4 (nitro blade) mk4 (현행) c40 mk4 nitro blade american cherry liquid amber virginia walnut black alpine lagoon sunset copper mountain snow white racing green deep purple american cherry, liquid amber, virginia walnut, black, alpine lagoon, sunset, copper mountain, snow white, racing green, deep purple 핸드 코니컬 39mm (내경 30mm) nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트·크랭크, 천연 오크 노브, tritan 내부 프레임, 유리 1 + 폴리머 빈자 1 클릭(3단 별형 다이얼, 0에서 세어 열기) 30 (제조사 공식 30μm; red clix 옵션 15μm) 7~13클릭 (공식 faq) 푸어오버 18~35 / 모카 14~20 / 프렌치프레스·컵핑 25~35 / 터키 3~8 용량 40~45g, 약 726g, ø61×160mm. 공장 출고 24클릭. mk4는 상부 베어링 마운트를 재설계해 원두 끼임을 줄이고 빈자 1개를 폴리머로 교체(정전기 증가, 1~2클릭 미세 조정 필요할 수 있음). 공식 faq·매뉴얼 기준 클릭 범위. 하단 조절식"
+      "search_text": "그라인더 comandante 코만단테 c40 mk4 (nitro blade) mk4 (현행) c40 mk4 nitro blade american cherry liquid amber virginia walnut black alpine lagoon sunset copper mountain snow white racing green deep purple american cherry, liquid amber, virginia walnut, black, alpine lagoon, sunset, copper mountain, snow white, racing green, deep purple 핸드 코니컬 39mm (내경 30mm) nitro blade 고질소 마르텐사이트 스테인리스 스테인리스 본체·샤프트·크랭크, 천연 오크 노브, tritan 내부 프레임, 유리 1 + 폴리머 빈자 1 클릭(3단 별형 다이얼, 0에서 세어 열기) 30 (제조사 공식 30μm; red clix 옵션 15μm) 7~13클릭 (공식 faq) 푸어오버 18~35 / 모카 14~20 / 프렌치프레스·컵핑 25~35 / 터키 3~8 용량 40~45g, 약 726g, ø61×160mm. 공장 출고 24클릭. mk4는 상부 베어링 마운트를 재설계해 원두 끼임을 줄이고 빈자 1개를 폴리머로 교체(정전기 증가, 1~2클릭 미세 조정 필요할 수 있음). 공식 faq·매뉴얼 기준 클릭 범위. 하단 조절식(클릭)"
     },
     {
       "id": "comandante-red-clix",
@@ -11539,7 +11539,7 @@
       "notes": "C40 MK3·MK4 모두 장착 가능. 에스프레소 다이얼인과 대회용 정밀 조정에 쓰임. 독일 제조.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/comandante-red-clix_side.png",
       "grind_turkish": "3~16 (40~220μm)",
       "grind_espresso": "14~26 (180~380μm)",
@@ -11557,7 +11557,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1090","step_um":"15 (표준 30의 절반)","source":"Honest Coffee Guide 'comandante-red-clix' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart, Notchbook","url":"https://honestcoffeeguide.com/comandante-c40-mk4-with-red-clix-grind-settings/ · https://coffeechronicler.com/grind-size-chart/ · https://notchbook.coffee/grinders/comandante-c40","note":"2026-12-18 실사용 대조 반영 — 에스프레소 14~26 [medium] C40 MK4 제안(7~13)의 2배 — Red Clix는 표준 클릭의 절반 해상도. / 모카포트 24~40 [medium] C40 제안(12~20)의 2배. / 에어로프레스 28~48 [medium] C40 제안(14~24)의 2배. / 푸어오버 40~64 [medium] C40 제안(20~32)의 2배. / 프렌치프레스 52~68 [medium] C40 제안(26~34)의 2배. / 콜드브루 60~80 [medium] C40 제안(30~40)의 2배.","methods":{"turkish":{"u":["3","16"],"n":[3.0,16.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["14","26"],"n":[14.0,26.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["24","40"],"n":[24.0,40.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["28","48"],"n":[28.0,48.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["40","64"],"n":[40.0,64.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["52","68"],"n":[52.0,68.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["60","80"],"n":[60.0,80.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 comandante 코만단테 레드클릭스 rx35 (액세서리) 옵션 액세서리 red clix rx35 레드 액세서리 해당 없음(축·다이얼 교체) 스테인리스 축, 다이얼·스프링·베어링 와셔 클릭(표준의 2배 조정 해상도) 15 (표준 30의 절반) 14~24클릭 (표준 7~12클릭에 대응) 표준 클릭값 ×2로 환산(예: 푸어오버 25클릭 → 50클릭) c40 mk3·mk4 모두 장착 가능. 에스프레소 다이얼인과 대회용 정밀 조정에 쓰임. 독일 제조. 하단 조절식"
+      "search_text": "그라인더 comandante 코만단테 레드클릭스 rx35 (액세서리) 옵션 액세서리 red clix rx35 레드 액세서리 해당 없음(축·다이얼 교체) 스테인리스 축, 다이얼·스프링·베어링 와셔 클릭(표준의 2배 조정 해상도) 15 (표준 30의 절반) 14~24클릭 (표준 7~12클릭에 대응) 표준 클릭값 ×2로 환산(예: 푸어오버 25클릭 → 50클릭) c40 mk3·mk4 모두 장착 가능. 에스프레소 다이얼인과 대회용 정밀 조정에 쓰임. 독일 제조. 하단 조절식(클릭)"
     },
     {
       "id": "1zpresso-zp6-special",
@@ -11717,7 +11717,7 @@
       "notes": "500g 이하, 에어로프레스 플런저 안에 들어가는 크기. Q와 버·조정은 같고 보디 재질만 다름(경량 플라스틱).",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/1zpresso-q-air_side.png",
       "grind_turkish": "4~19 (40~220μm)",
       "grind_espresso": "16~22 (180~380μm)",
@@ -11735,7 +11735,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1360","step_um":"25","source":"Honest Coffee Guide '1zpresso-q-air' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart","url":"https://honestcoffeeguide.com/1zpresso-q-air-grind-settings/ · https://coffeechronicler.com/grind-size-chart/","note":"2026-12-18 실사용 대조 반영 — 에스프레소 16~22클릭 [medium] Coffee Chronicler 16~22클릭. / 모카포트 30클릭 [medium] Coffee Chronicler 30클릭. / 에어로프레스 45클릭 [medium] Coffee Chronicler 45클릭. / 푸어오버 60~90클릭 [medium] Coffee Chronicler 60~90클릭. 현재 1.2.1~2.7.1(37~82클릭)은 하단이 너무 피니. / 프렌치프레스 80~110클릭 [medium] Coffee Chronicler 80~110클릭.","methods":{"turkish":{"u":["4","19"],"n":[4.0,19.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["16","22"],"n":[16.0,22.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["30","30"],"n":[30.0,30.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["45","45"],"n":[45.0,45.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["60","90"],"n":[60.0,90.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["80","110"],"n":[80.0,110.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["71","120"],"n":[71.0,120.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 1zpresso 1zpresso q air q 시리즈(휴대·경량) q air 블랙 등 핸드 코니컬 38mm 칠각형(헵타고날) 스테인리스 내구성 플라스틱 보디(알루미늄 q와 구분), 스테인리스 버 클릭(내부, 30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭, 가능하나 느림) 필터·푸어오버 중심 500g 이하, 에어로프레스 플런저 안에 들어가는 크기. q와 버·조정은 같고 보디 재질만 다름(경량 플라스틱). 하단 조절식"
+      "search_text": "그라인더 1zpresso 1zpresso q air q 시리즈(휴대·경량) q air 블랙 등 핸드 코니컬 38mm 칠각형(헵타고날) 스테인리스 내구성 플라스틱 보디(알루미늄 q와 구분), 스테인리스 버 클릭(내부, 30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭, 가능하나 느림) 필터·푸어오버 중심 500g 이하, 에어로프레스 플런저 안에 들어가는 크기. q와 버·조정은 같고 보디 재질만 다름(경량 플라스틱). 하단 조절식(클릭)"
     },
     {
       "id": "1zpresso-q2",
@@ -11761,7 +11761,7 @@
       "notes": "Q Air의 알루미늄 보디 버전. 버 형상(펜타/헵타)에 따라 컵 성향이 달라 같은 모델명 안에서도 버 옵션이 갈림.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/1zpresso-q2_side.png",
       "grind_turkish": "4~19 (40~220μm)",
       "grind_espresso": "25~33 (180~380μm)",
@@ -11779,7 +11779,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1360","step_um":"25","source":"Honest Coffee Guide '1zpresso-q2' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart, Notchbook","url":"https://honestcoffeeguide.com/1zpresso-q2-pentagonal-burrs-grind-settings/ · https://coffeechronicler.com/grind-size-chart/ · https://notchbook.coffee/grinders/1zpresso-q2","note":"펜타고널 버 기준. 헵타고널(E버) 버전은 같은 클릭에서 조금 더 굵게 나옴 | 2026-12-18 실사용 대조 반영 — 에스프레소 25~33클릭 [medium] Coffee Chronicler 33클릭. 현재 0.5.1~1.1.0(16~33클릭)은 하단이 25클릭보다 피니. / 모카포트 40클릭 [medium] Coffee Chronicler 40클릭. / 에어로프레스 45클릭 [medium] Coffee Chronicler 45클릭. / 푸어오버 60~75클릭 [medium] Coffee Chronicler 60~75클릭. 현재 1.2.1~2.7.1(37~82클릭)은 넓고 하단이 피니. / 프렌치프레스 80클릭 [medium] Coffee Chronicler 80클릭. / 콜드브루 80~90클릭 [low] 프렌치프레스 상단 기준 추정.","methods":{"turkish":{"u":["4","19"],"n":[4.0,19.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["25","33"],"n":[25.0,33.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["40","40"],"n":[40.0,40.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["45","45"],"n":[45.0,45.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["60","75"],"n":[60.0,75.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["80","80"],"n":[80.0,80.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["80","90"],"n":[80.0,90.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 1zpresso 1zpresso q2 q 시리즈(알루미늄) q2 / q2 s 블랙 등 핸드 코니컬 38mm (펜타고날 또는 헵타고날 버) 알루미늄 합금 보디, 스테인리스 버 클릭(30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭) 필터·푸어오버 중심 q air의 알루미늄 보디 버전. 버 형상(펜타/헵타)에 따라 컵 성향이 달라 같은 모델명 안에서도 버 옵션이 갈림. 하단 조절식"
+      "search_text": "그라인더 1zpresso 1zpresso q2 q 시리즈(알루미늄) q2 / q2 s 블랙 등 핸드 코니컬 38mm (펜타고날 또는 헵타고날 버) 알루미늄 합금 보디, 스테인리스 버 클릭(30클릭/회전) 25 0.5.1~1.1.0 (회전.눈금.클릭) 필터·푸어오버 중심 q air의 알루미늄 보디 버전. 버 형상(펜타/헵타)에 따라 컵 성향이 달라 같은 모델명 안에서도 버 옵션이 갈림. 하단 조절식(클릭)"
     },
     {
       "id": "bookoo-motto80",
@@ -12595,7 +12595,7 @@
       "notes": "330g, 용량 20~25g. K시리즈보다 가볍고 저렴한 입문·여행용. 내부 조정이라 분해 없이 미세 조정이 어려움.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/kingrinder-p2_side.png",
       "grind_turkish": "4~20 (40~220μm)",
       "grind_espresso": "17~35 (180~380μm)",
@@ -12613,7 +12613,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1400","step_um":"33.3","source":"Honest Coffee Guide 'kingrinder-p2' 분쇄도표","url":"https://honestcoffeeguide.com/kingrinder-p2-grind-settings/","note":"","methods":{"turkish":{"u":["4","20"],"n":[4.0,20.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["17","35"],"n":[17.0,35.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["34","61"],"n":[34.0,61.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["30","89"],"n":[30.0,89.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["39","86"],"n":[39.0,86.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["65","120"],"n":[65.0,120.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["75","130"],"n":[75.0,130.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["38","65"],"n":[38.0,65.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 kingrinder 킹그라인더 p2 (kingrinder p2) p2 (경량·내부 조정) p2 미확인 핸드 코니컬 38mm 7날 sus420 스테인리스 abs 보디 클릭(내부 다이얼, 1회전 30클릭) 33.3 미지원(33µm/클릭으로 에스프레소 조정 불가) 푸어오버·에어로프레스·모카·프렌치프레스 330g, 용량 20~25g. k시리즈보다 가볍고 저렴한 입문·여행용. 내부 조정이라 분해 없이 미세 조정이 어려움. 하단 조절식"
+      "search_text": "그라인더 kingrinder 킹그라인더 p2 (kingrinder p2) p2 (경량·내부 조정) p2 미확인 핸드 코니컬 38mm 7날 sus420 스테인리스 abs 보디 클릭(내부 다이얼, 1회전 30클릭) 33.3 미지원(33µm/클릭으로 에스프레소 조정 불가) 푸어오버·에어로프레스·모카·프렌치프레스 330g, 용량 20~25g. k시리즈보다 가볍고 저렴한 입문·여행용. 내부 조정이라 분해 없이 미세 조정이 어려움. 하단 조절식(클릭)"
     },
     {
       "id": "kinu-m47-classic",
@@ -12850,7 +12850,7 @@
       "notes": "용량 20g, 440g, 높이 약 15.5cm·지름 5cm(손잡이 포함 17cm), P5 듀얼 베어링. 버가 분리돼 펜타곤(Versatile)·헥사고날(Espresso) 버로 교체 가능. 입문용.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/mavo-wizard-2.0_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "10~20 (180~380μm)",
@@ -12868,7 +12868,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"40 (0.04mm/클릭)","source":"MAVO Wizard 2.0 제조사 권장(버전별 버: Versatile·Espresso) · 1회전 24클릭·40μm/클릭","url":"","note":"","methods":{"espresso":{"u":["10","20"],"n":[10.0,20.0],"um":[180,380],"notation":"clicks"},"pourover":{"u":["38","42"],"n":[38.0,42.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["42","46"],"n":[42.0,46.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["44","46"],"n":[44.0,46.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 mavo 마보 위자드 2.0 (mavo wizard 2.0) wizard 2.0 (versatile·espresso 버 선택) wizard 2.0 미확인 핸드 코니컬 38mm 420 스테인리스(6축 cnc, 55~58hrc) 알루미늄 보디, 원목 노브 클릭(내부 숫자 다이얼, 1회전 24클릭) 40 (0.04mm/클릭) versatile 버 14~18클릭 / espresso 버 10~20클릭 푸어오버 38~42클릭 / 프렌치프레스 42~46 / 콜드브루 44~46 용량 20g, 440g, 높이 약 15.5cm·지름 5cm(손잡이 포함 17cm), p5 듀얼 베어링. 버가 분리돼 펜타곤(versatile)·헥사고날(espresso) 버로 교체 가능. 입문용. 하단 조절식"
+      "search_text": "그라인더 mavo 마보 위자드 2.0 (mavo wizard 2.0) wizard 2.0 (versatile·espresso 버 선택) wizard 2.0 미확인 핸드 코니컬 38mm 420 스테인리스(6축 cnc, 55~58hrc) 알루미늄 보디, 원목 노브 클릭(내부 숫자 다이얼, 1회전 24클릭) 40 (0.04mm/클릭) versatile 버 14~18클릭 / espresso 버 10~20클릭 푸어오버 38~42클릭 / 프렌치프레스 42~46 / 콜드브루 44~46 용량 20g, 440g, 높이 약 15.5cm·지름 5cm(손잡이 포함 17cm), p5 듀얼 베어링. 버가 분리돼 펜타곤(versatile)·헥사고날(espresso) 버로 교체 가능. 입문용. 하단 조절식(클릭)"
     },
     {
       "id": "mavo-phantox-pro",
@@ -12982,7 +12982,7 @@
       "notes": "용량 100g(분쇄 기준), 167×95×195mm, 유리 볼은 일본·분쇄부·손잡이는 중국 제. 무게는 제조사 미공개. 세라믹 버라 열 전달이 적고 물·냄새 흡수·녹 없음. US$58.50.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/hario-skerton-pro_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "3 (180~380μm)",
@@ -13000,7 +13000,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"notch","unit":"노치","range_um":"350 – 1400","step_um":"미확인","source":"Honest Coffee Guide 'hario-skerton-pro' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart","url":"https://honestcoffeeguide.com/hario-skerton-pro-grind-settings/ · https://coffeechronicler.com/grind-size-chart/","note":"2026-12-18 실사용 대조 반영 — 에스프레소 3클릭 [medium] Coffee Chronicler 3클릭. / 모카포트 5클릭 [medium] Coffee Chronicler 5클릭. / 에어로프레스 8클릭 [medium] Coffee Chronicler 8클릭. / 푸어오버 10클릭 [medium] Coffee Chronicler 10클릭. 현재 2~5(노치)는 다른 단위·값으로 보임. / 프렌치프레스 13클릭 [medium] Coffee Chronicler 13클릭. / 콜드브루 13~15클릭 [low] 프렌치프레스 상단 기준 추정.","methods":{"espresso":{"u":["3","3"],"n":[3.0,3.0],"um":[180,380],"notation":"notch"},"moka":{"u":["5","5"],"n":[5.0,5.0],"um":[360,660],"notation":"notch"},"aeropress":{"u":["8","8"],"n":[8.0,8.0],"um":[320,960],"notation":"notch"},"pourover":{"u":["10","10"],"n":[10.0,10.0],"um":[410,930],"notation":"notch"},"french_press":{"u":["13","13"],"n":[13.0,13.0],"um":[690,1300],"notation":"notch"},"cold_brew":{"u":["13","15"],"n":[13.0,15.0],"um":[800,1400],"notation":"notch"}}},
-      "search_text": "그라인더 hario 하리오 스커튼 프로 (hario skerton pro) skerton pro (현행) mmcs-2b 클리어 보디 + 블랙·스테인리스 부품 핸드 코니컬 세라믹 알루미늄 손잡이, 붕규산 유리 볼(일본 제), 실리콘 미끄럼 방지 커버 노치(스텝, 클릭 수·µm 미공개) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 콜드브루·프렌치프레스(중간~굵게) 용량 100g(분쇄 기준), 167×95×195mm, 유리 볼은 일본·분쇄부·손잡이는 중국 제. 무게는 제조사 미공개. 세라믹 버라 열 전달이 적고 물·냄새 흡수·녹 없음. us$58.50. 하단 조절식"
+      "search_text": "그라인더 hario 하리오 스커튼 프로 (hario skerton pro) skerton pro (현행) mmcs-2b 클리어 보디 + 블랙·스테인리스 부품 핸드 코니컬 세라믹 알루미늄 손잡이, 붕규산 유리 볼(일본 제), 실리콘 미끄럼 방지 커버 노치(스텝, 클릭 수·µm 미공개) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 콜드브루·프렌치프레스(중간~굵게) 용량 100g(분쇄 기준), 167×95×195mm, 유리 볼은 일본·분쇄부·손잡이는 중국 제. 무게는 제조사 미공개. 세라믹 버라 열 전달이 적고 물·냄새 흡수·녹 없음. us$58.50. 하단 조절식(클릭)"
     },
     {
       "id": "hario-mini-slim-plus",
@@ -13026,7 +13026,7 @@
       "notes": "용량 24g(분쇄 기준·약 2잔), 150×72×220mm, 중국 제. 원형 Mini-Slim보다 손잡이·축 결합을 개선해 그립이 좋아짐. US$40. 무게 미공개.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/hario-mini-slim-plus_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -13044,7 +13044,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"미확인","source":"Coffee Chronicler 집계(푸어 12·에어로프레스 7~11·모카 6·프렌치 15클릭) + Pourist(푸어 5~12) 대조 — 제조사 클릭 도표 미공개 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart","url":"https://coffeechronicler.com/grind-size-chart/","note":"2026-12-18 실사용 대조 반영 — 푸어오버 11~12클릭 [medium] Coffee Chronicler 12클릭, Pourist 5~12. 하단 9를 11로 좁힘.","methods":{"moka":{"u":["6","6"],"n":[6.0,6.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["7","11"],"n":[7.0,11.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["11","12"],"n":[11.0,12.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["15","15"],"n":[15.0,15.0],"um":[690,1300],"notation":"clicks"}}},
-      "search_text": "그라인더 hario 하리오 미니슬림 플러스 (hario mini-slim+) mini-slim+ (mss-1 계열 개선) mss-1dtb 트랜스패런트 블랙 핸드 코니컬 세라믹 스테인리스 손잡이·축, 메타크릴 수지 병, 폴리프로필렌 호퍼 조정 너트(눈금·클릭 없음) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 프렌치프레스(중간~굵게) 용량 24g(분쇄 기준·약 2잔), 150×72×220mm, 중국 제. 원형 mini-slim보다 손잡이·축 결합을 개선해 그립이 좋아짐. us$40. 무게 미공개. 하단 조절식"
+      "search_text": "그라인더 hario 하리오 미니슬림 플러스 (hario mini-slim+) mini-slim+ (mss-1 계열 개선) mss-1dtb 트랜스패런트 블랙 핸드 코니컬 세라믹 스테인리스 손잡이·축, 메타크릴 수지 병, 폴리프로필렌 호퍼 조정 너트(눈금·클릭 없음) 미확인 미지원(제조사 분쇄 표에 에스프레소 없음) 드립(미세~중간), 프렌치프레스(중간~굵게) 용량 24g(분쇄 기준·약 2잔), 150×72×220mm, 중국 제. 원형 mini-slim보다 손잡이·축 결합을 개선해 그립이 좋아짐. us$40. 무게 미공개. 하단 조절식(클릭)"
     },
     {
       "id": "porlex-mini-ii",
@@ -13070,7 +13070,7 @@
       "notes": "용량 20~22g, Ø47×130mm, 250~280g, 에어로프레스 안에 들어가는 크기. 1세대보다 같은 회전수에 분쇄량 1.3배·미분/굵은 입자 감소. 일본 가고시마 제조.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/porlex-mini-ii_side.png",
       "grind_turkish": "1~3 (40~220μm)",
       "grind_espresso": "미확인",
@@ -13088,7 +13088,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1400","step_um":"37","source":"Honest Coffee Guide 'porlex-mini-ii' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart","url":"https://honestcoffeeguide.com/porlex-mini-ii-grind-settings/ · https://coffeechronicler.com/grind-size-chart/","note":"에스프레소 불가 — Coffee Chronicler Porlex Mini espresso n/a. 현재 4~6은 근거 없음. | 2026-12-18 실사용 대조 반영 — 모카포트 4~6 [medium] Coffee Chronicler 4~6. / 에어로프레스 7~9 [medium] Coffee Chronicler 7~9. / 푸어오버 11~14 [medium] Coffee Chronicler 11~14. 현재 8~15는 넓음. / 프렌치프레스 13~16 [medium] Coffee Chronicler 13~16. 현재 12~22는 상단이 과굵음. / 콜드브루 14~16 [low] 프렌치프레스 상단 기준 추정.","methods":{"turkish":{"u":["1","3"],"n":[1.0,3.0],"um":[40,220],"notation":"clicks"},"moka":{"u":["4","6"],"n":[4.0,6.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["7","9"],"n":[7.0,9.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["11","14"],"n":[11.0,14.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["13","16"],"n":[13.0,16.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["14","16"],"n":[14.0,16.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 porlex 포렉스 미니 ii (porlex mini ii) mini ii (2018, 버 재설계) mini ii 스테인리스 무도장 핸드 코니컬 세라믹(가고시마 자사 제조) 스테인리스 보디·캐치컵·손잡이, bpa-free 플라스틱 내부 클릭(눈금 없음, 1회전 16클릭) 37 미권장(에스프레소 정밀도 부족; 가압 바스켓은 가능) 에어로프레스 8클릭 / 푸어오버 9~11클릭 / 프렌치프레스 11~12클릭 용량 20~22g, ø47×130mm, 250~280g, 에어로프레스 안에 들어가는 크기. 1세대보다 같은 회전수에 분쇄량 1.3배·미분/굵은 입자 감소. 일본 가고시마 제조. 하단 조절식"
+      "search_text": "그라인더 porlex 포렉스 미니 ii (porlex mini ii) mini ii (2018, 버 재설계) mini ii 스테인리스 무도장 핸드 코니컬 세라믹(가고시마 자사 제조) 스테인리스 보디·캐치컵·손잡이, bpa-free 플라스틱 내부 클릭(눈금 없음, 1회전 16클릭) 37 미권장(에스프레소 정밀도 부족; 가압 바스켓은 가능) 에어로프레스 8클릭 / 푸어오버 9~11클릭 / 프렌치프레스 11~12클릭 용량 20~22g, ø47×130mm, 250~280g, 에어로프레스 안에 들어가는 크기. 1세대보다 같은 회전수에 분쇄량 1.3배·미분/굵은 입자 감소. 일본 가고시마 제조. 하단 조절식(클릭)"
     },
     {
       "id": "weber-eg-1",
@@ -14708,7 +14708,7 @@
       "notes": "약 1018g, 용량 약 60g(캐치컵 40g), 195×200×60mm, 독일.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/comandante-c60-baracuda_side.png",
       "grind_turkish": "5~22 (40~220μm)",
       "grind_espresso": "10~19 (180~380μm)",
@@ -14726,7 +14726,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"0 – 1090","step_um":"약 41.6μm 버 수직 이동/클릭 (입자 약 21μm/클릭)","source":"Honest Coffee Guide 'comandante-c60-baracuda' 분쇄도표 · 2026-12-18 실사용 대조: BrewMark, Coffeeholic, The Basic Barista 리뷰","url":"https://honestcoffeeguide.com/comandante-c60-baracuda-with-gold-clix-grind-settings/ · https://brewmark.io/grinders/comandante-c60-baracuda · https://coffeeholic.me/grinders/comandante-c60-baracuda-grind-settings · https://thebasicbarista.com/blogs/reviews/comandante-c60-baracuda-review","note":"2026-12-18 실사용 대조 반영 — 에스프레소 10~19 [high] Comandante C60 매뉴얼 9~19클릭(Gold Clix 41.6µm 포함 표준). 현재 19~38은 HCG가 2배 클릭축(110클릭)으로 잡은 값. / 모카포트 20~28 [high] Comandante 매뉴얼 20~27/28클릭. / 에어로프레스 26~37 [medium] Comandante 매뉴얼/추정 26~37클릭. / 푸어오버 28~42 [high] Comandante 매뉴얼 V60/푸어 28~42클릭(베이직바리스타 28~42). 현재 42~93은 2배 클릭축. / 프렌치프레스 38~51 [high] Comandante 매뉴얼 38~51클릭. / 콜드브루 47~55 [high] Comandante 매뉴얼 47~55클릭.","methods":{"turkish":{"u":["5","22"],"n":[5.0,22.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["10","19"],"n":[10.0,19.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["20","28"],"n":[20.0,28.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["26","37"],"n":[26.0,37.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["28","42"],"n":[28.0,42.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["38","51"],"n":[38.0,51.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["47","55"],"n":[47.0,55.0],"um":[800,1400],"notation":"clicks"}}},
-      "search_text": "그라인더 comandante 코만단테 c60 바라쿠다 (comandante c60 baracuda) c60 baracuda (현행) c60 baracuda 스톤워시드 노틸러스 블루 블랙 스톤워시드, 노틸러스 블루, 블랙 핸드 코니컬 60mm baracuda 질화 스테인리스 버 스테인리스 일체형 gx50 gold clix 약 41.6μm 버 수직 이동/클릭 (입자 약 21μm/클릭) 미확인 (곱게 조절 가능) 미확인 약 1018g, 용량 약 60g(캐치컵 40g), 195×200×60mm, 독일. 하단 조절식"
+      "search_text": "그라인더 comandante 코만단테 c60 바라쿠다 (comandante c60 baracuda) c60 baracuda (현행) c60 baracuda 스톤워시드 노틸러스 블루 블랙 스톤워시드, 노틸러스 블루, 블랙 핸드 코니컬 60mm baracuda 질화 스테인리스 버 스테인리스 일체형 gx50 gold clix 약 41.6μm 버 수직 이동/클릭 (입자 약 21μm/클릭) 미확인 (곱게 조절 가능) 미확인 약 1018g, 용량 약 60g(캐치컵 40g), 195×200×60mm, 독일. 하단 조절식(클릭)"
     },
     {
       "id": "1zpresso-jx-pro",
@@ -15090,7 +15090,7 @@
       "notes": "W150×D72×H220mm, 24g 용량, 400g, 버 분리 세척 가능, 중국.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/hario-ceramic-slim_side.png",
       "grind_turkish": "1 (40~220μm)",
       "grind_espresso": "1~3 (180~380μm)",
@@ -15108,7 +15108,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"clicks","unit":"클릭","range_um":"200 – 1400","step_um":"미확인","source":"Honest Coffee Guide 'hario-ceramic-slim' 분쇄도표","url":"https://honestcoffeeguide.com/hario-mini-mill-slim-grind-settings/","note":"하리오 미니밀 슬림(MSCS-2) 계열 도표","methods":{"turkish":{"u":["1","1"],"n":[1.0,1.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["1","3"],"n":[1.0,3.0],"um":[180,380],"notation":"clicks"},"moka":{"u":["4","8"],"n":[4.0,8.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["3","13"],"n":[3.0,13.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["5","12"],"n":[5.0,12.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["9","18"],"n":[9.0,18.0],"um":[690,1300],"notation":"clicks"},"cold_brew":{"u":["11","20"],"n":[11.0,20.0],"um":[800,1400],"notation":"clicks"},"v60":{"u":["5","8"],"n":[5.0,8.0],"um":[400,700],"notation":"clicks"}}},
-      "search_text": "그라인더 hario 하리오 세라믹 커피밀 슬림 (hario ceramic coffee mill slim mss-1b) mss-1b (slim) mss-1b 미확인 (모델 mss-1b) 핸드 코니컬 세라믹 버 메타크릴레이티드 수지·pp·스테인리스 클릭식 (단수 미확인) 미확인 w150×d72×h220mm, 24g 용량, 400g, 버 분리 세척 가능, 중국. 하단 조절식"
+      "search_text": "그라인더 hario 하리오 세라믹 커피밀 슬림 (hario ceramic coffee mill slim mss-1b) mss-1b (slim) mss-1b 미확인 (모델 mss-1b) 핸드 코니컬 세라믹 버 메타크릴레이티드 수지·pp·스테인리스 클릭식 (단수 미확인) 미확인 w150×d72×h220mm, 24g 용량, 400g, 버 분리 세척 가능, 중국. 하단 조절식(클릭)"
     },
     {
       "id": "hario-ceramic-wood-n",
@@ -15134,7 +15134,7 @@
       "notes": "W167×D85×H215mm, 30g 용량, 약 700g(박스 포함), 일본.",
       "ble_support": "",
       "ble_protocol": "",
-      "adjust_style": "하단 조절식",
+      "adjust_style": "하단 조절식(클릭)",
       "img_side_slot": "assets/db/grinders/hario-ceramic-wood-n_side.png",
       "grind_turkish": "미확인",
       "grind_espresso": "미확인",
@@ -15151,7 +15151,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "그라인더 hario 하리오 세라믹 커피밀 우드 n (hario ceramic coffee mill wood n mcwn-2-ov) mcwn-2-ov (올리브 우드) mcwn-2-ov 올리브 우드 핸드 코니컬 세라믹 버 올리브 우드 본체·호퍼, 스테인리스 클릭식 (단수 미확인) 미확인 w167×d85×h215mm, 30g 용량, 약 700g(박스 포함), 일본. 하단 조절식"
+      "search_text": "그라인더 hario 하리오 세라믹 커피밀 우드 n (hario ceramic coffee mill wood n mcwn-2-ov) mcwn-2-ov (올리브 우드) mcwn-2-ov 올리브 우드 핸드 코니컬 세라믹 버 올리브 우드 본체·호퍼, 스테인리스 클릭식 (단수 미확인) 미확인 w167×d85×h215mm, 30g 용량, 약 700g(박스 포함), 일본. 하단 조절식(클릭)"
     },
     {
       "id": "ikape-alkaid-i9",
