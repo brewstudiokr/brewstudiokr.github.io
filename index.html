@@ -199,8 +199,11 @@ html[data-layout="mobile"] .home-wrap{max-width:560px}
 /* inputs */
 label.field{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
 /* 분쇄도 조절 방식 배지 — 그라인더를 바꾸면 바로 갱신 (2026-12-18 마스터 요청: 글자 옆에 다이얼/클릭, 초록으로 반짝) */
-.grind-adjust{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.02em;color:#04140A;background:var(--green);box-shadow:0 0 9px rgba(34,197,94,.55);animation:grindAdjustGlow 1.8s ease-in-out infinite;vertical-align:middle}
+.grind-adjust{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.02em;color:#04140A;background:var(--green);box-shadow:0 0 9px rgba(34,197,94,.55);animation:grindAdjustGlow 1.8s ease-in-out infinite;vertical-align:middle;white-space:nowrap}
 .grind-adjust[hidden]{display:none}
+/* 그라인더 '현재 메인' 토글 (2026-12-18 마스터 지시) */
+.gear-main{margin-top:6px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;cursor:pointer}
+.gear-main.on{background:var(--green);color:#04140A;border-color:transparent;box-shadow:0 0 8px rgba(34,197,94,.45)}
 .grind-adjust.unknown{background:transparent;color:var(--dim);border:1px solid var(--line);box-shadow:none;animation:none}
 @keyframes grindAdjustGlow{0%,100%{opacity:1;box-shadow:0 0 7px rgba(34,197,94,.45)}50%{opacity:.62;box-shadow:0 0 16px rgba(57,255,20,.85)}}
 @media (prefers-reduced-motion: reduce){.grind-adjust{animation:none}}
@@ -3025,6 +3028,7 @@ function loadDB(){
     const parsed = normalizeDB(JSON.parse(raw));
     DB.beans = parsed.beans; DB.waters = parsed.waters; DB.gear = parsed.gear; DB.recipes = parsed.recipes;
     DB.logs = parsed.logs; DB.prefs = parsed.prefs;
+    normalizeMainGrinder();   /* 옛 데이터: 둘 이상 켜졌으면 하나만, 그라인더 아닌 장비의 isMain 은 지움 */
   } catch (e){ seedDB(); return; }
   if (!DB.prefs.seedClearedV1){
     clearLegacySampleRecipes();
@@ -3119,6 +3123,36 @@ function recipeById(id){
 }
 function gearByCat(cat){
   return DB.gear.filter(function(g){ return g.cat === cat; });
+}
+/* 그라인더 '현재 메인' — 장비 등록 화면에서 켜고 끈다(2026-12-18 마스터 지시).
+   메인은 보통 하나만 — 새로 켜면 다른 그라인더의 isMain 은 꺼진다. */
+function mainGrinder(){
+  const list = DB.gear.filter(function(g){ return g && g.cat === '그라인더'; });
+  return list.filter(function(g){ return g.isMain === true; })[0] || null;
+}
+function setMainGrinder(id){
+  let picked = null;
+  DB.gear.forEach(function(g){
+    if (!g || g.cat !== '그라인더') { if (g) delete g.isMain; return; }
+    const on = (g.id === id);
+    if (on) picked = g; else delete g.isMain;
+    if (on) g.isMain = true;
+  });
+  saveDB();
+  return picked;
+}
+/* 저장된 데이터 정리 — 옛 데이터에는 isMain 이 없거나(정상) 둘 이상 켜져 있을 수 있다.
+   하나만 남기고, 그라인더가 아닌 장비에 붙은 값은 지운다. */
+function normalizeMainGrinder(){
+  let seen = null;
+  DB.gear.forEach(function(g){
+    if (!g) return;
+    if (g.cat !== '그라인더'){ delete g.isMain; return; }
+    if (g.isMain === true){
+      if (seen) delete g.isMain; else seen = g;
+    }
+  });
+  return seen;
 }
 function recipeKind(r){ return (r && r.kind === 'espresso') ? 'espresso' : 'pour'; }
 function beanKind(b){ return (b && b.kind === 'espresso') ? 'espresso' : 'pour'; }
@@ -11513,7 +11547,8 @@ function renderGear(){
         gearThumbHtml(g) +
         '<div class="mid"><div class="nm">' + escapeHtml(g.name) + '</div>' +
           (meta ? '<div class="meta">' + escapeHtml(meta) + '</div>' : '') +
-          (g.memo ? '<div class="notes">' + escapeHtml(g.memo) + '</div>' : '') + '</div>' +
+          (g.memo ? '<div class="notes">' + escapeHtml(g.memo) + '</div>' : '') +
+          (cat === '그라인더' ? gearMainBtnHtml(g) : '') + '</div>' +
         '<div class="right">' + badge +
           '<button class="btn iconbtn ghost" type="button" data-delgear="' + escapeHtml(g.id) + '" aria-label="삭제">✕</button></div></div>';
     }).join('');
@@ -11521,6 +11556,13 @@ function renderGear(){
   fillDatalists();
   /* 장비 목록이 바뀌면 열려 있는 레시피 시트의 드롭다운 선택지를 다시 채운다 */
   if (typeof syncRecipeGearPicks === 'function' && $('#recipeModal') && $('#recipeModal').classList.contains('open')) syncRecipeGearPicks();
+}
+/* 그라인더 카드의 '현재 메인' 토글 — 켜 두면 새 레시피·스마트 추천의 기본 그라인더가 된다 */
+function gearMainBtnHtml(g){
+  const on = g && g.isMain === true;
+  return '<button class="gear-main' + (on ? ' on' : '') + '" type="button" data-maingear="' + escapeHtml(g.id) + '"'
+    + ' aria-pressed="' + (on ? 'true' : 'false') + '" title="지금 쓰는 그라인더를 메인으로 — 새 레시피·스마트 추천 기본값">'
+    + (on ? '★ 현재 메인' : '☆ 메인 사용') + '</button>';
 }
 function fillDatalists(){
   const d = $('#dripperList'), g = $('#grinderList'), m = $('#machineList'), b = $('#basketList');
@@ -12838,7 +12880,7 @@ function openRecipeSheet(mode, kindOpt, recipeIdOpt){
     name: '', beanName: '', machine: '아이카프 알카이드 i9', basket: 'IMS 빅뱅 18~20g', grinder: '말코닉 X64 SD', grind: '', grindUm: null,
     temp: recEspressoTemp('미디엄'), dose: 18.5, water: 36, ice: 0, duration: 30, flow: 1.4, memo: '', steps: []
   } : {
-    name: '', beanName: '', dripper: '오리가미 드리퍼 M', grinder: '타임모어 휘리 01S', grind: '', grindUm: null, temp: 92, dose: 20, water: 120, ice: 0,
+    name: '', beanName: '', dripper: '오리가미 드리퍼 M', grinder: ((mainGrinder() || {}).name || '타임모어 휘리 01S'), grind: '', grindUm: null, temp: 92, dose: 20, water: 120, ice: 0,
     steps: [
       { label:'뜸들이기', handling:'뜸들이기', kettleHeight:'4~5cm', add:40, pour:10, wait:25, flow:4.0 },
       { label:'1차 푸어', handling:'써클 푸어 (원두까지)', kettleHeight:'4~5cm', add:40, pour:10, wait:20, flow:4.0 },
@@ -13976,21 +14018,25 @@ function recImmersionStyleFor(roast, proc){
 
 /* =====================================================================
    그라인더 '분쇄도 조절 방식' 배지 — 레시피 시트 '분쇄도' 글자 옆 (2026-12-18 마스터 요청)
-   · gear_catalog.json 의 adjust_style(내부 클릭 / 외부 다이얼 / 외부 링 / 스텝리스 / 미확인)
+   · gear_catalog.json 의 adjust_style — 2026-12-18 마스터 확정 5분류
+     핸드: 하단 조절식 / 상단 조절식 / 외부 조절식 · 전동: 외부 다이얼 / 전자식 (+미확인)
    · 그라인더를 바꾸면 배지·플레이스홀더·참고 숫자가 그 기종 표기법(클릭/다이얼)으로 함께 바뀐다.
    · 숫자는 DB 7단계 분쇄도표 해당 단계(푸어오버/V60/에스프레소)의 u 범위에서 나온다.
    ===================================================================== */
-const GRIND_ADJUST_LABELS = { '내부 클릭':1, '외부 다이얼':1, '외부 링':1, '스텝리스':1, '미확인':1 };
+const GRIND_ADJUST_LABELS = { '하단 조절식':1, '상단 조절식':1, '외부 조절식':1, '외부 다이얼':1, '전자식':1, '미확인':1 };
 /* 등록 장비 이름으로 조절 방식을 찾는다 — 장비 DB 우선, 없으면 이름으로 보수적 추정 */
 function grindAdjustStyleOf(grinderName){
   const cat = recGearCatalogItem(grinderName);
   const v = cat && cat.adjust_style;
   if (v && GRIND_ADJUST_LABELS[v]) return v;
   const s = String(grinderName || '').toLowerCase();
-  if (/코만단테|comandante|c40|c2\b|c3\b|킹그라인더|kingrinder|jx-?pro|j-?max/.test(s)) return '내부 클릭';
-  if (/k-?ultra|k-?plus|k-?max|zp6|1zpresso/.test(s)) return '외부 링';
-  if (/휘리|whirly|타임모어|timemore|ek43/.test(s)) return '외부 다이얼';
-  if (/스텝리스|mahlk|말코/.test(s)) return '스텝리스';
+  /* 핸드 — 하단 클릭 / 상단 클릭 / 외부 링·다이얼 (2026-12-18 기준) */
+  if (/코만단테|comandante|c40|c60|타임모어\s*c2|타임모어\s*c3|timemore\s*c[23]|휘리|whirly|포렉스|porlex|스커튼|skerton|미니\s*슬림|mini\s*slim|wizard|q-?air|\bq2\b|kingrinder\s*p2/.test(s)) return '하단 조절식';
+  if (/jx-?pro|kingrinder\s*k[012]\b|\bk[012]\b|키누|kinu|m47/.test(s)) return '상단 조절식';
+  if (/k-?ultra|k-?max|j-?ultra|j-?max|x-?ultra|zp6|1zpresso|킹그라인더|kingrinder|s3\b|s5\b|c5\b|m01|millab|팬톡스|phantox|아폴로|apollo|pietro|etz-?i/.test(s)) return '외부 조절식';
+  /* 전동 — 전자식 아니면 외부 다이얼 */
+  if (/e65s\s*gbw|e80s\s*gbw|모토\s*80|motto|\bzm\b/.test(s)) return '전자식';
+  if (/스텝리스|mahlk|말코|ek43|eureka|유레카|niche|df64|df83|lagom|라곰|ode|opus|sculptor|스컬프터|ditting|디팅|세아도|ceado|anfim|mazzer|마저|피코|pico|칼리타|kalita|후지|fuji|브레빌|breville|펠로우|fellow|바랏자|baratza/.test(s)) return '외부 다이얼';
   return '미확인';
 }
 /* 레시피 시트의 추출 단계 — 에스프레소면 espresso, 푸어는 드리퍼 구조에 맞는 7단계 키 */
@@ -14265,12 +14311,43 @@ function recUpdateAutoImmersion(){
   recState.immersionAuto = auto || '';
   return next;
 }
+/* 브루잉 화면에서 지금 선택된 레시피(currentPourRecipe)의 입력값 — 추천 모달을 열었을 때
+   이 값으로 입력칸을 채우고 계산한다. 레시피 시트에서 '✨ 레시피 추천 채우기'를 누른 것과
+   같은 원두·배전도·가공·드리퍼·침출 장비·그라인더·도징·핫/아이스 조건이 되게 하려는 것.
+   (2026-12-18 마스터: '아침 에티오피아(시티)'를 보고 추천을 눌렀는데 미디엄 기본값으로 계산됐다) */
+function recCurrentRecipeSync(){
+  const cur = currentPourRecipe();
+  if (!cur) return null;
+  const bi = recipeBeanInfo(cur);
+  let bean = (bi.beanId && beanById(bi.beanId)) ? beanById(bi.beanId) : null;
+  if (bean && beanKind(bean) === 'espresso') bean = null;
+  if (!bean && bi.beanName){
+    bean = DB.beans.filter(function(b){ return b && b.name === bi.beanName && beanKind(b) !== 'espresso'; })[0] || null;
+  }
+  const roastTxt = recipeRoast(cur) || (bean && bean.roast) || '';
+  const doseN = num(cur.dose, 0);
+  return {
+    recipe: cur,
+    bean: bean,
+    roast: recRoastSpec(roastTxt).key,
+    process: recProcessSpec((bean && bean.process) || '').key,
+    dripper: String(cur.dripper || '').trim(),
+    immersion: String(cur.immersionGear || '').trim(),
+    grinder: String(cur.grinder || '').trim(),
+    dose: (doseN > 0) ? doseN : null,
+    mode: (cur.mode === 'ice') ? 'ice' : 'hot'
+  };
+}
 function recFillForm(){
   const beanSel = $('#recBean');
   const beans = DB.beans.filter(function(b){ return beanKind(b) !== 'espresso'; });
   const keepBean = beanSel.value;
   let pick = '__custom__';
-  if (keepBean && keepBean !== '__custom__' && beanById(keepBean)) pick = keepBean;
+  /* 지금 브루잉 화면의 레시피가 있으면 그 원두가 우선 — 이전에 골라 둔 값(keepBean)이나
+     선택 원두(selectedBeanId)가 레시피를 가리지 않게 한다(2026-12-18 마스터 지시) */
+  const sync = recCurrentRecipeSync();
+  if (sync && sync.bean && beanById(sync.bean.id)) pick = sync.bean.id;
+  else if (keepBean && keepBean !== '__custom__' && beanById(keepBean)) pick = keepBean;
   else if (selectedBeanId && beanById(selectedBeanId) && beanKind(beanById(selectedBeanId)) !== 'espresso') pick = selectedBeanId;
   beanSel.innerHTML = '<option value="__custom__">직접 선택 (원두 없이 배전도만)</option>' + beans.map(function(b){
     return '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.name) + '</option>';
@@ -14289,8 +14366,17 @@ function recFillForm(){
     isel.value = (keepI && immGear.some(function(g){ return g.name === keepI; })) ? keepI : '';
   }
   const cur = currentPourRecipe();
-  const wantG = keepG || (cur && cur.grinder) || '';
-  if (wantG) gsel.value = wantG;
+  const mainG = (mainGrinder() || {}).name || '';
+  const wantG = (sync && sync.grinder) || mainG || keepG || (cur && cur.grinder) || '';
+  if (wantG){
+    if (!grinders.some(function(g){ return g.name === wantG; })){
+      gsel.insertAdjacentHTML('beforeend', '<option value="' + escapeHtml(wantG) + '">' + escapeHtml(wantG) + '</option>');
+    }
+    gsel.value = wantG;
+  } else if (grinders.length && !gsel.value){
+    /* 지금 레시피에 그라인더가 없으면 '현재 메인' 그라인더를 기본값으로 (2026-12-18 마스터 지시) */
+    gsel.value = (mainGrinder() || {}).name || grinders[0].name;
+  }
   recFillWaterSelect();
 
   if (pick === '__custom__'){
@@ -14299,16 +14385,52 @@ function recFillForm(){
   } else {
     recAutoFillFromBean(beanById(pick));
   }
+  /* 레시피의 배전도·가공이 원두 기본값과 다르면 레시피 값으로 맞춘다(두 화면이 같은 조건이 되게) */
+  if (sync && sync.roast) $('#recRoast').value = sync.roast;
+  if (sync && sync.process) $('#recProcess').value = sync.process;
+  /* 핫/아이스도 레시피 값을 그대로 — 레시피가 핫이면 이전에 골라 둔 아이스가 남지 않게 한다 */
+  if (sync) recState.mode = sync.mode;
   if (recState.mode !== 'ice' && recState.mode !== 'hot') recState.mode = 'hot';
   $$('#recModeToggle button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === recState.mode); });
   const doseEl = $('#recDose');
+  if (doseEl && sync && sync.dose) doseEl.value = String(sync.dose);
   if (doseEl && !(num(doseEl.value, 0) > 0)) doseEl.value = '20';
   /* 모달을 열 때는 등록 장비 중 최적 드리퍼를 자동으로 골라 둔다 */
   recState.dripperManual = false;
   recState.immersionManual = false;
   recState.immersionAuto = '';
   recAutoPickDripper();
+  /* 지금 레시피의 드리퍼·침출 장비가 등록 장비에 있으면 그 값을 그대로 선택하고 '직접 고른 값'으로 지킨다 */
+  if (sync){
+    recApplyRecipeGearSync(sync);
+  }
   recUpdateImmersionNote();
+}
+/* 추천 모달 입력칸에 지금 레시피의 드리퍼·침출 장비를 그대로 앉힌다 (등록 장비에 없으면 임시 선택지로 추가) */
+function recApplyRecipeGearSync(sync){
+  const dsel = $('#recDripper'), isel = $('#recImmersion');
+  if (dsel && sync.dripper){
+    const vals = Array.prototype.map.call(dsel.options, function(o){ return o.value; });
+    if (vals.indexOf(sync.dripper) < 0){
+      dsel.insertAdjacentHTML('beforeend', '<option value="' + escapeHtml(sync.dripper) + '">' + escapeHtml(sync.dripper) + '</option>');
+    }
+    dsel.value = sync.dripper;
+    recState.dripperManual = true;
+    recUpdateAutoNote(null);
+    recUpdateAutoImmersion();
+  }
+  if (isel){
+    const vals = Array.prototype.map.call(isel.options, function(o){ return o.value; });
+    const want = sync.immersion || '';
+    if (want && vals.indexOf(want) < 0){
+      isel.insertAdjacentHTML('beforeend', '<option value="' + escapeHtml(want) + '">' + escapeHtml(want) + '</option>');
+    }
+    if (want){
+      isel.value = want;
+      recState.immersionManual = true;
+      recState.immersionAuto = recImmersionForDripper(dsel ? dsel.value : '') || '';
+    }
+  }
 }
 /* 등록 드리퍼 중 이 배전도·가공에 가장 맞는 드리퍼를 골라 #recDripper 에 반영 (침출 장비는 #recImmersion 쪽) */
 function recAutoPickDripper(){
@@ -14561,6 +14683,9 @@ function recEquipContinue(){
     add.push({ id: uid('gear'), cat:'그라인더', name:v, memo: built ? built.memo : '' });
   }
   add.forEach(function(g){ DB.gear.push(g); });
+  /* 추천 화면에서 새로 등록한 그라인더 — 아직 메인이 없으면 바로 메인으로 (2026-12-18) */
+  const addedGr = add.filter(function(g){ return g.cat === '그라인더'; })[0];
+  if (addedGr && !mainGrinder()) addedGr.isMain = true;
   saveDB();
   renderGear();
   recShowForm();
@@ -14692,7 +14817,14 @@ function renderRecommendOutput(){
     why.push('<b>물</b> ' + escapeHtml(wPick.name) + ' → ' + escapeHtml(wPick.why) + (others ? ' · 다른 후보 ' + escapeHtml(others) : ''));
   }
 
+  /* 드리퍼 조언 카드 본문 — 새 레시피 시트와 똑같은 제목·옵션으로 만든다(두 화면 구도 통일) */
+  const adviceHtml = recDripperAdviceHtml(rs.key, rec.process.key, rec.dripperName,
+    { title:'스마트 추천 · 왜 이 드리퍼인가', bestNote:true, immersionName: rec.immersionName });
+
   out.innerHTML =
+    /* 맨 위 = 새 레시피 시트(#rRecExplain)와 같은 '스마트 추천 · 왜 이 드리퍼인가' 카드.
+       두 화면을 열었을 때 상단 구도·내용이 같아야 헷갈리지 않는다 (2026-12-18 마스터 지시). */
+    (adviceHtml ? '<div class="rec-note rec-dripper-advice" id="recDripperAdvice">' + adviceHtml + '</div>' : '') +
     '<div class="rec-cards">' +
       '<div class="rec-card"><span>물 온도</span><b id="recTemp">' + rec.temp + '℃</b></div>' +
       '<div class="rec-card"><span>목표 분쇄도</span><b id="recGrindUm">' + rec.um + 'μm</b><small id="recGrindRef">' + escapeHtml(rec.grinder.known ? rec.grinder.text : '눈금 참고값 없음') + '</small></div>' +
@@ -14703,8 +14835,6 @@ function renderRecommendOutput(){
     recGrindChartHtml(rec) +
     '<ol class="rec-steps" id="recSteps">' + stepsHtml + '</ol>' +
     '<div class="rec-note" id="recWhy">' + why.join('<br>') + '</div>' +
-    '<div class="rec-note rec-dripper-advice" id="recDripperAdvice">' +
-      recDripperAdviceHtml(rs.key, rec.process.key, rec.dripperName, { title:'왜 이 드리퍼인가', immersionName: rec.immersionName }) + '</div>' +
     '<div class="rec-note rec-water-note" id="recWaterNote">' +
       (wPick
         ? '<b>물 — ' + (wAdv.manual ? '내가 고른 물' : '추천') + '</b> ' + escapeHtml(wPick.name) +
@@ -15776,6 +15906,19 @@ function bindEvents(){
   });
 
   $('#gearList').addEventListener('click', function(e){
+    /* '현재 메인' 토글 — 같은 그라인더를 다시 누르면 해제된다 */
+    const mainBtn = e.target.closest('[data-maingear]');
+    if (mainBtn){
+      e.preventDefault();
+      const mid = mainBtn.getAttribute('data-maingear');
+      const g = DB.gear.filter(function(x){ return x.id === mid; })[0];
+      if (!g) return;
+      const wasMain = g.isMain === true;
+      setMainGrinder(wasMain ? null : mid);
+      renderGear();
+      toast(wasMain ? '메인 그라인더 해제' : '★ ' + g.name + ' — 현재 메인으로 지정 (새 레시피·스마트 추천 기본값)');
+      return;
+    }
     const del = e.target.closest('[data-delgear]');
     if (!del) return;
     const id = del.getAttribute('data-delgear');

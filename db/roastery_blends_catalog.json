@@ -13,15 +13,17 @@
       "minor": "소분류 — blend_name(블렌딩명)"
     },
     "counts": {
-      "total": 35,
+      "total": 41,
       "by_major": {
         "나무사이로 (Namusairo)": 4,
         "앤트러사이트 (Anthracite Coffee)": 4,
         "180커피로스터스 (180 Coffee Roasters)": 3,
+        "502커피로스터스 (502 Coffee Roasters)": 3,
         "모모스커피 (Momos Coffee)": 3,
         "블랙업커피 (BLACKUP COFFEE)": 3,
         "빈브라더스 (Bean Brothers)": 3,
         "센터커피 (Center Coffee)": 3,
+        "커피몽타주 (Coffee Montage)": 3,
         "테라로사 (TERAROSA)": 3,
         "프릳츠 (Fritz Coffee Company)": 3,
         "로우키 (Lowkey Coffee)": 2,
@@ -31,12 +33,12 @@
       "by_roast_group": {
         "라이트": 1,
         "미디엄라이트": 4,
-        "미디엄": 7,
-        "미디엄다크": 7,
-        "다크": 7,
-        "미확인": 9
+        "미디엄": 9,
+        "미디엄다크": 9,
+        "다크": 8,
+        "미확인": 10
       },
-      "composition_disclosed": 25
+      "composition_disclosed": 31
     },
     "fields": {
       "roast_level": "로스터리 표기 원문(예: '미디엄 다크 (Difluid 색도 61)') — 정규화 값은 medium(roast_group)",
@@ -169,6 +171,42 @@
       ]
     },
     {
+      "major": "502커피로스터스 (502 Coffee Roasters)",
+      "count": 3,
+      "mediums": [
+        {
+          "medium": "다크",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "워커스 (WORKERS)",
+              "id": "502-workers"
+            }
+          ]
+        },
+        {
+          "medium": "미디엄",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "블루스 (BLUES)",
+              "id": "502-blues"
+            }
+          ]
+        },
+        {
+          "medium": "미디엄다크",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "클래식 (CLASSIC)",
+              "id": "502-classic"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "major": "모모스커피 (Momos Coffee)",
       "count": 3,
       "mediums": [
@@ -277,6 +315,42 @@
             {
               "minor": "아이스브레이커 (Icebreaker Blend)",
               "id": "center-icebreaker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "major": "커피몽타주 (Coffee Montage)",
+      "count": 3,
+      "mediums": [
+        {
+          "medium": "미디엄",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "센스 앤 센서빌리티 (Sense & Sensibility)",
+              "id": "montage-sense-sensibility"
+            }
+          ]
+        },
+        {
+          "medium": "미디엄다크",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "비터스윗 라이프 에디션1 (A Bittersweet Life Ed.1)",
+              "id": "montage-bittersweet-life-ed1"
+            }
+          ]
+        },
+        {
+          "medium": "미확인",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "2026-2027 홀리데이 블렌드 비긴 어게인 (2026-2027 Holiday Blend 'Begin Again')",
+              "id": "montage-holiday-begin-again"
             }
           ]
         }
@@ -1016,6 +1090,108 @@
       "official_url": "https://180coffee.com/product/180%EC%BB%A4%ED%94%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98-%EB%B8%94%EB%A0%8C%EB%93%9C-%EC%BB%A4%ED%94%BC-200g/308/",
       "notes": "구성 비율은 공식 판매처(코케) 표기, 로스팅 포인트(1차 팝 종료 전 배출)는 180커피로스터스 납품 소개 기준 — 180의 블렌드 중 가장 밝은 축. 200g 15,800원.",
       "search_text": "180커피로스터스 (180 coffee roasters) 미디엄라이트 바이올렛 블렌드 (violet blend) 라이트~미디엄 (1차 팝 종료 전 배출) 콜롬비아 60% · 에티오피아 40% true 오렌지, 건포도, 카라멜, 화사한 과일 산미 에스프레소·필터 바디 약~중 · 산미 강 · 단맛 중 구성 비율은 공식 판매처(코케) 표기, 로스팅 포인트(1차 팝 종료 전 배출)는 180커피로스터스 납품 소개 기준 — 180의 블렌드 중 가장 밝은 축. 200g 15,800원."
+    },
+    {
+      "id": "502-classic",
+      "major": "502커피로스터스 (502 Coffee Roasters)",
+      "medium": "미디엄다크",
+      "minor": "클래식 (CLASSIC)",
+      "roastery": "502커피로스터스 (502 Coffee Roasters)",
+      "blend_name": "클래식 (CLASSIC)",
+      "roast_level": "중강배전",
+      "composition": "브라질, 과테말라, 콜롬비아 (비율 미공개)",
+      "composition_disclosed": true,
+      "tasting_notes": "토스트, 구운 견과, 초콜릿",
+      "recommended_use": "아메리카노·밀크 베이스 음료 (제조사 안내)",
+      "body_acidity_balance": "산미 1/5 · 단맛 3/5 · 바디 4/5 (제조사 지표)",
+      "official_url": "https://502coffee.com/product/classic-%ED%81%B4%EB%9E%98%EC%8B%9D/9/",
+      "notes": "공식 설명 '익숙함이 좋은 분들을 위한 블렌드 — 낮은 산미와 견과류의 고소한 향미, 초콜릿의 단맛과 라운드한 질감'. 낮은 산미를 원하는 분께 추천. 14,000원, 로스팅 7일 이내 발송. 2026-12-18 공식 확인.",
+      "search_text": "502커피로스터스 (502 coffee roasters) 미디엄다크 클래식 (classic) 중강배전 브라질, 과테말라, 콜롬비아 (비율 미공개) true 토스트, 구운 견과, 초콜릿 아메리카노·밀크 베이스 음료 (제조사 안내) 산미 1/5 · 단맛 3/5 · 바디 4/5 (제조사 지표) 공식 설명 '익숙함이 좋은 분들을 위한 블렌드 — 낮은 산미와 견과류의 고소한 향미, 초콜릿의 단맛과 라운드한 질감'. 낮은 산미를 원하는 분께 추천. 14,000원, 로스팅 7일 이내 발송. 2026-12-18 공식 확인."
+    },
+    {
+      "id": "502-workers",
+      "major": "502커피로스터스 (502 Coffee Roasters)",
+      "medium": "다크",
+      "minor": "워커스 (WORKERS)",
+      "roastery": "502커피로스터스 (502 Coffee Roasters)",
+      "blend_name": "워커스 (WORKERS)",
+      "roast_level": "강배전",
+      "composition": "콜롬비아, 케냐, 에티오피아 (비율 미공개)",
+      "composition_disclosed": true,
+      "tasting_notes": "다크 초콜릿, 카카오, 블랙 슈가",
+      "recommended_use": "미확인 (제조사 추천 추출 용도 별도 표기 없음)",
+      "body_acidity_balance": "산미 2/5 · 단맛 4/5 · 바디 4/5 (제조사 지표)",
+      "official_url": "https://502coffee.com/product/workers-%EC%9B%8C%EC%BB%A4%EC%8A%A4/10/",
+      "notes": "'근로자의 날 기념 스페셜티 강배전 블렌드 공단향(구로공단의 향기)'의 새 이름. 다크 초콜릿의 짙은 단맛·기분 좋은 쓴맛·은은한 과일 산미. 16,000원, 로스팅 7일 이내 발송. 2026-12-18 공식 확인.",
+      "search_text": "502커피로스터스 (502 coffee roasters) 다크 워커스 (workers) 강배전 콜롬비아, 케냐, 에티오피아 (비율 미공개) true 다크 초콜릿, 카카오, 블랙 슈가 미확인 (제조사 추천 추출 용도 별도 표기 없음) 산미 2/5 · 단맛 4/5 · 바디 4/5 (제조사 지표) '근로자의 날 기념 스페셜티 강배전 블렌드 공단향(구로공단의 향기)'의 새 이름. 다크 초콜릿의 짙은 단맛·기분 좋은 쓴맛·은은한 과일 산미. 16,000원, 로스팅 7일 이내 발송. 2026-12-18 공식 확인."
+    },
+    {
+      "id": "502-blues",
+      "major": "502커피로스터스 (502 Coffee Roasters)",
+      "medium": "미디엄",
+      "minor": "블루스 (BLUES)",
+      "roastery": "502커피로스터스 (502 Coffee Roasters)",
+      "blend_name": "블루스 (BLUES)",
+      "roast_level": "중배전",
+      "composition": "콜롬비아, 에티오피아 (비율 미공개)",
+      "composition_disclosed": true,
+      "tasting_notes": "감귤, 베리, 초콜렛",
+      "recommended_use": "미확인 (제조사: 커피 산미를 처음 즐기는 분께 입문용으로 추천)",
+      "body_acidity_balance": "산미 3/5 · 단맛 4/5 · 바디 3/5 (제조사 지표)",
+      "official_url": "https://502coffee.com/product/blues-%EB%B8%94%EB%A3%A8%EC%8A%A4/121/",
+      "notes": "부담스럽지 않은 산미·풍성한 과일 향미·초콜릿 단맛. 16,000원, 로스팅 7일 이내 발송. 2026-12-18 공식 확인.",
+      "search_text": "502커피로스터스 (502 coffee roasters) 미디엄 블루스 (blues) 중배전 콜롬비아, 에티오피아 (비율 미공개) true 감귤, 베리, 초콜렛 미확인 (제조사: 커피 산미를 처음 즐기는 분께 입문용으로 추천) 산미 3/5 · 단맛 4/5 · 바디 3/5 (제조사 지표) 부담스럽지 않은 산미·풍성한 과일 향미·초콜릿 단맛. 16,000원, 로스팅 7일 이내 발송. 2026-12-18 공식 확인."
+    },
+    {
+      "id": "montage-holiday-begin-again",
+      "major": "커피몽타주 (Coffee Montage)",
+      "medium": "미확인",
+      "minor": "2026-2027 홀리데이 블렌드 비긴 어게인 (2026-2027 Holiday Blend 'Begin Again')",
+      "roastery": "커피몽타주 (Coffee Montage)",
+      "blend_name": "2026-2027 홀리데이 블렌드 비긴 어게인 (2026-2027 Holiday Blend 'Begin Again')",
+      "roast_level": "미확인 (공식 로스팅 포인트 미표기)",
+      "composition": "에티오피아 예가체프 첼베사 워시드 50% · 에티오피아 시다모 벤사 보데 바샤 베켈레 내추럴 50% (Ethiopia Yirgacheffe Chelbesa Washed / Ethiopia Sidamo Bensa Bode Basha Bekele Natural)",
+      "composition_disclosed": true,
+      "tasting_notes": "라즈베리, 딸기, 얼그레이, 바닐라, 밀크초콜릿, 라운드 (Raspberry, Strawberry, Earl grey, Vanilla, Milk chocolate, Round)",
+      "recommended_use": "미확인 (성내 매장에서 2026-12-21~2027-01-31 원두·시그니처 메뉴·브루잉 메뉴로 제공)",
+      "body_acidity_balance": "미확인 (베리류 과일+초콜릿 향미, 라운드한 질감 — 공식 설명)",
+      "official_url": "https://coffeemontage.com/goods/goods_view.php?goodsNo=1000000218",
+      "notes": "100g 15,000원. 2026-12-21(월)부터 2027-01-28(목)까지 매주 월요일 로스팅, 재고 소진 시 화~목 추가 로스팅. 2026-12-18 기준 공식 판매 중.",
+      "search_text": "커피몽타주 (coffee montage) 미확인 2026-2027 홀리데이 블렌드 비긴 어게인 (2026-2027 holiday blend 'begin again') 미확인 (공식 로스팅 포인트 미표기) 에티오피아 예가체프 첼베사 워시드 50% · 에티오피아 시다모 벤사 보데 바샤 베켈레 내추럴 50% (ethiopia yirgacheffe chelbesa washed / ethiopia sidamo bensa bode basha bekele natural) true 라즈베리, 딸기, 얼그레이, 바닐라, 밀크초콜릿, 라운드 (raspberry, strawberry, earl grey, vanilla, milk chocolate, round) 미확인 (성내 매장에서 2026-12-21~2027-01-31 원두·시그니처 메뉴·브루잉 메뉴로 제공) 미확인 (베리류 과일+초콜릿 향미, 라운드한 질감 — 공식 설명) 100g 15,000원. 2026-12-21(월)부터 2027-01-28(목)까지 매주 월요일 로스팅, 재고 소진 시 화~목 추가 로스팅. 2026-12-18 기준 공식 판매 중."
+    },
+    {
+      "id": "montage-sense-sensibility",
+      "major": "커피몽타주 (Coffee Montage)",
+      "medium": "미디엄",
+      "minor": "센스 앤 센서빌리티 (Sense & Sensibility)",
+      "roastery": "커피몽타주 (Coffee Montage)",
+      "blend_name": "센스 앤 센서빌리티 (Sense & Sensibility)",
+      "roast_level": "중배전 (Medium Roasting)",
+      "composition": "에티오피아 100% (공식 상품 페이지 표기)",
+      "composition_disclosed": true,
+      "tasting_notes": "꽃향, 오렌지, 자두, 카라멜, 산미와 단맛의 조화 (코케 홈카페 셀러 페이지)",
+      "recommended_use": "에스프레소·브루잉 겸용 (제조사: 에스프레소 머신으로 추출해도 맛있고 브루잉을 해도 맛있는 커피를 지향)",
+      "body_acidity_balance": "Bright & Sweet — 산미와 단맛의 조화 (제조사 로스팅 포인트 표기 · 바디/단맛 수치 미확인)",
+      "official_url": "https://coffeemontage.com/goods/goods_view.php?goodsNo=1000000023",
+      "notes": "200g/500g 17,000원. 커피몽타주 1st Seasonal Blend. 공식 도매 안내 Medium Roasting·'#Bright & Sweet'. 2014년 초기 블렌드는 케냐·에티오피아·니카라과 구성이었으나 현행 공식 상품 페이지는 '에티오피아 100%'. 코케 추출 가이드: 에스프레소 18g 바스켓·92~93℃·19~20g→38~40g·약 30초.",
+      "search_text": "커피몽타주 (coffee montage) 미디엄 센스 앤 센서빌리티 (sense & sensibility) 중배전 (medium roasting) 에티오피아 100% (공식 상품 페이지 표기) true 꽃향, 오렌지, 자두, 카라멜, 산미와 단맛의 조화 (코케 홈카페 셀러 페이지) 에스프레소·브루잉 겸용 (제조사: 에스프레소 머신으로 추출해도 맛있고 브루잉을 해도 맛있는 커피를 지향) bright & sweet — 산미와 단맛의 조화 (제조사 로스팅 포인트 표기 · 바디/단맛 수치 미확인) 200g/500g 17,000원. 커피몽타주 1st seasonal blend. 공식 도매 안내 medium roasting·'#bright & sweet'. 2014년 초기 블렌드는 케냐·에티오피아·니카라과 구성이었으나 현행 공식 상품 페이지는 '에티오피아 100%'. 코케 추출 가이드: 에스프레소 18g 바스켓·92~93℃·19~20g→38~40g·약 30초."
+    },
+    {
+      "id": "montage-bittersweet-life-ed1",
+      "major": "커피몽타주 (Coffee Montage)",
+      "medium": "미디엄다크",
+      "minor": "비터스윗 라이프 에디션1 (A Bittersweet Life Ed.1)",
+      "roastery": "커피몽타주 (Coffee Montage)",
+      "blend_name": "비터스윗 라이프 에디션1 (A Bittersweet Life Ed.1)",
+      "roast_level": "미디엄 다크 (Medium Dark Roasting)",
+      "composition": "인도 50% · 콜롬비아 30% · 에티오피아 20%",
+      "composition_disclosed": true,
+      "tasting_notes": "카라멜, 황설탕, 밀크초콜릿, 균형감 있는 단맛 (코케 홈카페 셀러 페이지)",
+      "recommended_use": "에스프레소·우유 베리에이션 (제조사: 우유가 들어간 음료에 강점)",
+      "body_acidity_balance": "Sweet & Balance — 풍부한 바디감, 쌉쌀하면서 달콤한 애프터테이스트 (제조사 설명)",
+      "official_url": "https://coffeemontage.com/goods/goods_view.php?goodsNo=1000000021",
+      "notes": "200g/500g 13,000원(1kg 44,200원). 커피몽타주의 첫 에스프레소 블렌딩. 도매 안내 Medium Dark Roasting·'#Sweet & Balance'. 2026-12-18 공식 확인.",
+      "search_text": "커피몽타주 (coffee montage) 미디엄다크 비터스윗 라이프 에디션1 (a bittersweet life ed.1) 미디엄 다크 (medium dark roasting) 인도 50% · 콜롬비아 30% · 에티오피아 20% true 카라멜, 황설탕, 밀크초콜릿, 균형감 있는 단맛 (코케 홈카페 셀러 페이지) 에스프레소·우유 베리에이션 (제조사: 우유가 들어간 음료에 강점) sweet & balance — 풍부한 바디감, 쌉쌀하면서 달콤한 애프터테이스트 (제조사 설명) 200g/500g 13,000원(1kg 44,200원). 커피몽타주의 첫 에스프레소 블렌딩. 도매 안내 medium dark roasting·'#sweet & balance'. 2026-12-18 공식 확인."
     }
   ]
 }
