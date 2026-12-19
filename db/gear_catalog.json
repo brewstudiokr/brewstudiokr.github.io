@@ -17,14 +17,14 @@
       "minor": "소분류 — 모델·세대·재질·규격 구분명(제품명)"
     },
     "counts": {
-      "total": 576,
+      "total": 589,
       "by_major": {
-        "드리퍼": 176,
+        "드리퍼": 178,
         "침출장비": 30,
-        "그라인더": 104,
+        "그라인더": 113,
         "수동머신": 51,
         "바스켓": 40,
-        "저울": 40,
+        "저울": 42,
         "탬퍼": 36,
         "분배기/WDT": 35,
         "도징/퍽스크린": 32,
@@ -218,11 +218,11 @@
   "taxonomy": [
     {
       "major": "드리퍼",
-      "count": 176,
+      "count": 178,
       "mediums": [
         {
           "medium": "HARIO",
-          "count": 38,
+          "count": 40,
           "minors": [
             {
               "minor": "하리오 V60 01 수지 (AS·PP)",
@@ -375,6 +375,14 @@
             {
               "minor": "하리오 V60 티타늄 02 (Hario V60 Titanium 02)",
               "id": "hario-v60-titanium-02"
+            },
+            {
+              "minor": "하리오 V60 NEO 세라믹 01 (HARIO V60 Dripper NEO Ceramic 01)",
+              "id": "hario-v60-neo-ceramic-01"
+            },
+            {
+              "minor": "하리오 V60 NEO 세라믹 02 (HARIO V60 Dripper NEO Ceramic 02)",
+              "id": "hario-v60-neo-ceramic-02"
             }
           ]
         },
@@ -1396,11 +1404,11 @@
     },
     {
       "major": "그라인더",
-      "count": 104,
+      "count": 113,
       "mediums": [
         {
           "medium": "TIMEMORE",
-          "count": 13,
+          "count": 16,
           "minors": [
             {
               "minor": "타임모어 휘리 01S (Timemore Whirly 01S)",
@@ -1453,6 +1461,18 @@
             {
               "minor": "타임모어 스컬프터 078 (터보 버·스텝)",
               "id": "timemore-sculptor-078"
+            },
+            {
+              "minor": "타임모어 × 밀랩 E01 (TIMEMORE × MILLAB E01)",
+              "id": "timemore-millab-e01"
+            },
+            {
+              "minor": "타임모어 스컬프터 064S II (TIMEMORE Sculptor 064S Gen II)",
+              "id": "timemore-sculptor-064s-gen2"
+            },
+            {
+              "minor": "타임모어 스컬프터 064 (터보 버·필터 전용·단종)",
+              "id": "timemore-sculptor-064"
             }
           ]
         },
@@ -1571,6 +1591,36 @@
             {
               "minor": "메저 ZM / ZM Plus (필터·에스프레소 겸용)",
               "id": "mazzer-zm"
+            }
+          ]
+        },
+        {
+          "medium": "Femobook",
+          "count": 6,
+          "minors": [
+            {
+              "minor": "페모북 A4 (Femobook A4)",
+              "id": "femobook-a4"
+            },
+            {
+              "minor": "페모북 A4Z (Femobook A4Z)",
+              "id": "femobook-a4z"
+            },
+            {
+              "minor": "페모북 A68 (Femobook A68)",
+              "id": "femobook-a68"
+            },
+            {
+              "minor": "페모북 A2 (Femobook A2)",
+              "id": "femobook-a2"
+            },
+            {
+              "minor": "페모북 A3 (Femobook A3)",
+              "id": "femobook-a3"
+            },
+            {
+              "minor": "페모북 A5 (Femobook A5)",
+              "id": "femobook-a5"
             }
           ]
         },
@@ -1747,24 +1797,6 @@
             {
               "minor": "펠로우 오푸스 2 (Opus 2)",
               "id": "fellow-opus-2"
-            }
-          ]
-        },
-        {
-          "medium": "Femobook",
-          "count": 3,
-          "minors": [
-            {
-              "minor": "페모북 A4 (Femobook A4)",
-              "id": "femobook-a4"
-            },
-            {
-              "minor": "페모북 A4Z (Femobook A4Z)",
-              "id": "femobook-a4z"
-            },
-            {
-              "minor": "페모북 A68 (Femobook A68)",
-              "id": "femobook-a68"
             }
           ]
         },
@@ -1999,12 +2031,42 @@
           ]
         },
         {
+          "medium": "MHW-3BOMBER",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "쓰리바머 F74 내비게이터 (MHW-3BOMBER F74 Navigator)",
+              "id": "mhw-3bomber-f74-navigator"
+            }
+          ]
+        },
+        {
+          "medium": "OutIn",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "아웃인 피노 (OutIn Fino Portable Electric Coffee Grinder)",
+              "id": "outin-fino"
+            }
+          ]
+        },
+        {
           "medium": "Porlex",
           "count": 1,
           "minors": [
             {
               "minor": "포렉스 미니 II (Porlex Mini II)",
               "id": "porlex-mini-ii"
+            }
+          ]
+        },
+        {
+          "medium": "Varia",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "바리아 VS3 2세대 (Varia VS3 Gen 2)",
+              "id": "varia-vs3-gen2"
             }
           ]
         },
@@ -2578,11 +2640,11 @@
     },
     {
       "major": "저울",
-      "count": 40,
+      "count": 42,
       "mediums": [
         {
           "medium": "Acaia",
-          "count": 9,
+          "count": 10,
           "minors": [
             {
               "minor": "아카이아 루나 2021 (Acaia Lunar 2021)",
@@ -2619,6 +2681,10 @@
             {
               "minor": "아카이아 옴브라 (Acaia Umbra)",
               "id": "acaia-umbra"
+            },
+            {
+              "minor": "아카이아 옴브라 듀오 (Acaia Umbra Duo)",
+              "id": "acaia-umbra-duo"
             }
           ]
         },
@@ -2791,6 +2857,16 @@
             {
               "minor": "디센트 하프 디센트 스케일 (Half Decent Scale, HDS)",
               "id": "decent-half-decent-scale"
+            }
+          ]
+        },
+        {
+          "medium": "Fellow",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "펠로우 탤리 프로 (Fellow Tally Pro Precision Scale, Studio Edition)",
+              "id": "fellow-tally-pro"
             }
           ]
         },
@@ -4371,7 +4447,7 @@
       "material": "PCT 수지(트라이탄) + 실리콘 러버 베이스",
       "compatible_filters": "하리오 V60 01 필터",
       "flow_profile": "빠름",
-      "notes": "약 20년 만의 리브 재설계. 벽면 72개 극세 나선 리브가 하단 9개로 수렴해 유속이 기존 V60보다 빠름. 손잡이 없음, 약 110g, 식세기 가능.",
+      "notes": "약 20년 만의 리브 재설계. 벽면 72개 극세 나선 리브가 하단 9개로 수렴해 유속이 기존 V60보다 빠름. 손잡이 없음, 약 110g, 식세기 가능. 2026-10-19 V60 NEO 세라믹 01(VDNC-01-GR/W) 출시 — 세라믹 별도 모델.",
       "img_side_slot": "assets/db/drippers/hario-v60-neo-01_side.png",
       "img_top_slot": "assets/db/drippers/hario-v60-neo-01_top.png",
       "shape": "원뿔",
@@ -4384,7 +4460,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 hario 하리오 v60 neo 01 신형(neo, 2025) vdn-01-b(블랙) / vdn-01-ab(앰버) 블랙 앰버(투명 착색) 블랙, 앰버(투명 착색) 01 (1~2컵) w108×d108×h86mm pct 수지(트라이탄) + 실리콘 러버 베이스 하리오 v60 01 필터 빠름 약 20년 만의 리브 재설계. 벽면 72개 극세 나선 리브가 하단 9개로 수렴해 유속이 기존 v60보다 빠름. 손잡이 없음, 약 110g, 식세기 가능. 원뿔 60 스위치 베이스(하리오) 호환 — neo 기본 베이스를 떼고 직접 장착(제조사 공식) 호환 호환 직접 장착 — neo 기본 베이스 제거 후 제조사 공식(하리오 uk·usa·jp) v60 neo 01·02 모두 스위치 베이스 대응. 상충 직접 장착 — 사용자 보고 상충 사용자 보고 상충 smzdm 12-01 'neo严丝合缝' vs earl·cgn·beanbook '꽉 안 물림' v60 neo 01·02 — 스위치 베이스 공식 호환. 타임모어 델타는 사용자 보고가 갈림. https://www.hario.co.uk/blogs/news/hario-switch-and-match-guide https://www.hario-usa.com/products/switch-bases https://gearcoffe.com/coffee/hario-v60-dripper/ https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://post.smzdm.com/p/ad7o6epx/"
+      "search_text": "드리퍼 hario 하리오 v60 neo 01 신형(neo, 2025) vdn-01-b(블랙) / vdn-01-ab(앰버) 블랙 앰버(투명 착색) 블랙, 앰버(투명 착색) 01 (1~2컵) w108×d108×h86mm pct 수지(트라이탄) + 실리콘 러버 베이스 하리오 v60 01 필터 빠름 약 20년 만의 리브 재설계. 벽면 72개 극세 나선 리브가 하단 9개로 수렴해 유속이 기존 v60보다 빠름. 손잡이 없음, 약 110g, 식세기 가능. 2026-10-19 v60 neo 세라믹 01(vdnc-01-gr/w) 출시 — 세라믹 별도 모델. 원뿔 60 스위치 베이스(하리오) 호환 — neo 기본 베이스를 떼고 직접 장착(제조사 공식) 호환 호환 직접 장착 — neo 기본 베이스 제거 후 제조사 공식(하리오 uk·usa·jp) v60 neo 01·02 모두 스위치 베이스 대응. 상충 직접 장착 — 사용자 보고 상충 사용자 보고 상충 smzdm 12-01 'neo严丝合缝' vs earl·cgn·beanbook '꽉 안 물림' v60 neo 01·02 — 스위치 베이스 공식 호환. 타임모어 델타는 사용자 보고가 갈림. https://www.hario.co.uk/blogs/news/hario-switch-and-match-guide https://www.hario-usa.com/products/switch-bases https://gearcoffe.com/coffee/hario-v60-dripper/ https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://post.smzdm.com/p/ad7o6epx/"
     },
     {
       "id": "hario-v60-neo-02",
@@ -4406,7 +4482,7 @@
       "material": "PCT 수지(트라이탄, 내열 100°C) + 실리콘 베이스(내열 180°C)",
       "compatible_filters": "하리오 V60 02 필터",
       "flow_profile": "빠름",
-      "notes": "본체 약 135g, 개별박스 포함 약 190g. 개구부 128mm로 V60 02(116mm)보다 넓음. 콘과 베이스가 분리돼 SWITCH 침출 베이스에 장착 가능.",
+      "notes": "본체 약 135g, 개별박스 포함 약 190g. 개구부 128mm로 V60 02(116mm)보다 넓음. 콘과 베이스가 분리돼 SWITCH 침출 베이스에 장착 가능. 2026-10-19 V60 NEO 세라믹 02(VDNC-02-GR/W) 출시 — 세라믹 별도 모델.",
       "img_side_slot": "assets/db/drippers/hario-v60-neo-02_side.png",
       "img_top_slot": "assets/db/drippers/hario-v60-neo-02_top.png",
       "shape": "원뿔",
@@ -4419,7 +4495,7 @@
       },
       "owned": false,
       "app_default": false,
-      "search_text": "드리퍼 hario 하리오 v60 neo 02 신형(neo, 2025) vdn-02-b(블랙) / vdn-02-t(클리어) / vdn-02-ab(앰버) 블랙 클리어 앰버 블랙, 클리어, 앰버 02 (1~4컵) w128×d128×h103mm pct 수지(트라이탄, 내열 100°c) + 실리콘 베이스(내열 180°c) 하리오 v60 02 필터 빠름 본체 약 135g, 개별박스 포함 약 190g. 개구부 128mm로 v60 02(116mm)보다 넓음. 콘과 베이스가 분리돼 switch 침출 베이스에 장착 가능. 원뿔 60 스위치 베이스(하리오) 호환 — neo 기본 베이스를 떼고 직접 장착(제조사 공식) 호환 호환 직접 장착 — neo 기본 베이스 제거 후 제조사 공식(하리오 uk·usa·jp) v60 neo 01·02 모두 스위치 베이스 대응. 상충 직접 장착 — 사용자 보고 상충 사용자 보고 상충 smzdm 12-01 'neo严丝合缝' vs earl·cgn·beanbook '꽉 안 물림' v60 neo 01·02 — 스위치 베이스 공식 호환. 타임모어 델타는 사용자 보고가 갈림. https://www.hario.co.uk/blogs/news/hario-switch-and-match-guide https://www.hario-usa.com/products/switch-bases https://gearcoffe.com/coffee/hario-v60-dripper/ https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://post.smzdm.com/p/ad7o6epx/"
+      "search_text": "드리퍼 hario 하리오 v60 neo 02 신형(neo, 2025) vdn-02-b(블랙) / vdn-02-t(클리어) / vdn-02-ab(앰버) 블랙 클리어 앰버 블랙, 클리어, 앰버 02 (1~4컵) w128×d128×h103mm pct 수지(트라이탄, 내열 100°c) + 실리콘 베이스(내열 180°c) 하리오 v60 02 필터 빠름 본체 약 135g, 개별박스 포함 약 190g. 개구부 128mm로 v60 02(116mm)보다 넓음. 콘과 베이스가 분리돼 switch 침출 베이스에 장착 가능. 2026-10-19 v60 neo 세라믹 02(vdnc-02-gr/w) 출시 — 세라믹 별도 모델. 원뿔 60 스위치 베이스(하리오) 호환 — neo 기본 베이스를 떼고 직접 장착(제조사 공식) 호환 호환 직접 장착 — neo 기본 베이스 제거 후 제조사 공식(하리오 uk·usa·jp) v60 neo 01·02 모두 스위치 베이스 대응. 상충 직접 장착 — 사용자 보고 상충 사용자 보고 상충 smzdm 12-01 'neo严丝合缝' vs earl·cgn·beanbook '꽉 안 물림' v60 neo 01·02 — 스위치 베이스 공식 호환. 타임모어 델타는 사용자 보고가 갈림. https://www.hario.co.uk/blogs/news/hario-switch-and-match-guide https://www.hario-usa.com/products/switch-bases https://gearcoffe.com/coffee/hario-v60-dripper/ https://earlcoffee.co.uk/products/timemore-delta-flow-control-pour-over-dripper https://post.smzdm.com/p/ad7o6epx/"
     },
     {
       "id": "hario-v60-mugen-plastic",
@@ -9645,6 +9721,74 @@
       "search_text": "드리퍼 mhw-3bomber 쓰리바머 엘프 글래스 드리퍼 v01 (mhw-3bomber elf glass coffee dripper) elf glass (붕규산 유리 + pc 베이스, 2026) v01 elf glass dripper — 품번 미확인 블랙 그레이 화이트 멀티컬러 클리어-화이트 클리어-블랙 블랙, 그레이, 화이트, 멀티컬러, 클리어-화이트, 클리어-블랙 v01 (1~2인) ø110×h80mm 붕규산 유리 본체 + 분리형 pc 베이스 표준 원뿔형(60°) 필터 보통 — 삼각 원뿔 33리브(유통 페이지 표기; 수지 엘프는 30리브) 원뿔 60 스위치 베이스 없음 무게 약 295g. 유리 본체 + 탈착 pc 베이스(단열·충격 완충). 국내 29cm '쓰리바머 엘프 유리 드리퍼 v60'(2026-10 출시, 18,900원)과 동일 라인. 리브 수 33개 표기는 유리 버전 유통 페이지 기준이며 제조사 공식 확인 필요. 비호환 60° 원뿔이지만 스위치 베이스용 바닥 규격이 없어 별도 스위치 베이스 장착을 제조사가 안내하지 않는다."
     },
     {
+      "id": "hario-v60-neo-ceramic-01",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 V60 NEO 세라믹 01 (HARIO V60 Dripper NEO Ceramic 01)",
+      "name": "하리오 V60 NEO 세라믹 01 (HARIO V60 Dripper NEO Ceramic 01)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "NEO 세라믹 (2026-10, 무유 도자기)",
+      "model_code": "VDNC-01-GR(그레이) / VDNC-01-W(화이트)",
+      "colors": [
+        "그레이",
+        "화이트 (무유)"
+      ],
+      "colors_text": "그레이, 화이트 (무유)",
+      "spec_size": "01 (1~2컵) 107×107×88mm",
+      "material": "본체 세라믹(무유) + 홀더 실리콘 고무",
+      "compatible_filters": "하리오 V60 01 필터 (NEO 01과 같은 규격으로 기재 — 세라믹 공식 페이지에 필터 규격 별도 표기 없음)",
+      "flow_profile": "빠름",
+      "shape": "원뿔",
+      "angle_deg": "60",
+      "compatibility": "스위치 베이스(하리오) 호환 — 본체와 홀더(실리콘 베이스)가 분리돼 장착 가능(제조사 공식)",
+      "img_side_slot": "assets/db/drippers/hario-v60-neo-ceramic-01_side.png",
+      "img_top_slot": "assets/db/drippers/hario-v60-neo-ceramic-01_top.png",
+      "notes": "2026-10-19 일본 발매(유통 표기) · HARIO 넷숍 품절(입하 시기 미정, 2026-12-19 확인) · ¥13,200(세금 포함). NEO 리브 구조(벽면 72리브→하단 9리브)를 무유 자기로 재현, 일본 제조. 상자 포함 283g. iF Design Award 2026·Red Dot Design Award 2026(NEO 공통). ※기존 V60 NEO(수지)와 별도 모델.",
+      "switch_compat": {"status":"호환","note":"V60 NEO 세라믹 01 — 본체와 실리콘 홀더(베이스)가 분리돼 하리오 스위치 베이스에 직접 장착 가능(제조사 공식)."},
+      "images": {
+        "side": "assets/db/drippers/hario-v60-neo-ceramic-01_side.png",
+        "top": "assets/db/drippers/hario-v60-neo-ceramic-01_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 v60 neo 세라믹 01 (hario v60 dripper neo ceramic 01) neo 세라믹 (2026-10, 무유 도자기) vdnc-01-gr(그레이) / vdnc-01-w(화이트) 그레이 화이트 (무유) 그레이, 화이트 (무유) 01 (1~2컵) 107×107×88mm 본체 세라믹(무유) + 홀더 실리콘 고무 하리오 v60 01 필터 (neo 01과 같은 규격으로 기재 — 세라믹 공식 페이지에 필터 규격 별도 표기 없음) 빠름 원뿔 60 스위치 베이스(하리오) 호환 — 본체와 홀더(실리콘 베이스)가 분리돼 장착 가능(제조사 공식) 2026-10-19 일본 발매(유통 표기) · hario 넷숍 품절(입하 시기 미정, 2026-12-19 확인) · ¥13,200(세금 포함). neo 리브 구조(벽면 72리브→하단 9리브)를 무유 자기로 재현, 일본 제조. 상자 포함 283g. if design award 2026·red dot design award 2026(neo 공통). ※기존 v60 neo(수지)와 별도 모델. 호환 v60 neo 세라믹 01 — 본체와 실리콘 홀더(베이스)가 분리돼 하리오 스위치 베이스에 직접 장착 가능(제조사 공식)."
+    },
+    {
+      "id": "hario-v60-neo-ceramic-02",
+      "major": "드리퍼",
+      "medium": "HARIO",
+      "minor": "하리오 V60 NEO 세라믹 02 (HARIO V60 Dripper NEO Ceramic 02)",
+      "name": "하리오 V60 NEO 세라믹 02 (HARIO V60 Dripper NEO Ceramic 02)",
+      "category": "드리퍼",
+      "brand": "HARIO",
+      "generation_variant": "NEO 세라믹 (2026-10, 무유 도자기)",
+      "model_code": "VDNC-02-GR(그레이) / VDNC-02-W(화이트)",
+      "colors": [
+        "그레이",
+        "화이트 (무유)"
+      ],
+      "colors_text": "그레이, 화이트 (무유)",
+      "spec_size": "02 (1~4컵) 127×127×104mm",
+      "material": "본체 세라믹(무유) + 홀더 실리콘 고무",
+      "compatible_filters": "하리오 V60 02 필터 (NEO 02와 같은 규격으로 기재 — 세라믹 공식 페이지에 필터 규격 별도 표기 없음)",
+      "flow_profile": "빠름",
+      "shape": "원뿔",
+      "angle_deg": "60",
+      "compatibility": "스위치 베이스(하리오) 호환 — 본체와 홀더(실리콘 베이스)가 분리돼 장착 가능(제조사 공식)",
+      "img_side_slot": "assets/db/drippers/hario-v60-neo-ceramic-02_side.png",
+      "img_top_slot": "assets/db/drippers/hario-v60-neo-ceramic-02_top.png",
+      "notes": "2026-10-19 일본 발매(유통 표기) · HARIO 넷숍 품절(입하 시기 미정) · ¥16,500(세금 포함). 상자 포함 352g. 72리브→9리브 구조를 무유 자기로 재현, 일본 제조. ※기존 V60 NEO 02(수지)와 별도 모델.",
+      "switch_compat": {"status":"호환","note":"V60 NEO 세라믹 02 — 본체와 실리콘 홀더(베이스)가 분리돼 하리오 스위치 베이스에 직접 장착 가능(제조사 공식)."},
+      "images": {
+        "side": "assets/db/drippers/hario-v60-neo-ceramic-02_side.png",
+        "top": "assets/db/drippers/hario-v60-neo-ceramic-02_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "드리퍼 hario 하리오 v60 neo 세라믹 02 (hario v60 dripper neo ceramic 02) neo 세라믹 (2026-10, 무유 도자기) vdnc-02-gr(그레이) / vdnc-02-w(화이트) 그레이 화이트 (무유) 그레이, 화이트 (무유) 02 (1~4컵) 127×127×104mm 본체 세라믹(무유) + 홀더 실리콘 고무 하리오 v60 02 필터 (neo 02와 같은 규격으로 기재 — 세라믹 공식 페이지에 필터 규격 별도 표기 없음) 빠름 원뿔 60 스위치 베이스(하리오) 호환 — 본체와 홀더(실리콘 베이스)가 분리돼 장착 가능(제조사 공식) 2026-10-19 일본 발매(유통 표기) · hario 넷숍 품절(입하 시기 미정) · ¥16,500(세금 포함). 상자 포함 352g. 72리브→9리브 구조를 무유 자기로 재현, 일본 제조. ※기존 v60 neo 02(수지)와 별도 모델. 호환 v60 neo 세라믹 02 — 본체와 실리콘 홀더(베이스)가 분리돼 하리오 스위치 베이스에 직접 장착 가능(제조사 공식)."
+    },
+    {
       "id": "hario-v60-switch-02-glass",
       "major": "침출장비",
       "medium": "HARIO",
@@ -11315,7 +11459,7 @@
       "micron_per_step": "미확인(스텝리스)",
       "espresso_range": "미확인 (제조사 에스프레소 대응 표기)",
       "brew_range": "미확인 (푸어오버·프렌치프레스·사이폰 대응)",
-      "notes": "150W 브러시리스(PID·홀센서), 800~1200rpm, 4.1kg, 22.5×10×25.6cm. 로터리 노커·자기 도징컵(Φ57)·자기 빈 리드. 호퍼 공식 약 30g(유통 45~50g 표기).",
+      "notes": "150W 브러시리스(PID·홀센서), 800~1200rpm, 4.1kg, 22.5×10×25.6cm. 로터리 노커·자기 도징컵(Φ57)·자기 빈 리드. 호퍼 공식 약 30g(유통 45~50g 표기). 2026-10 Sculptor 064S II(Gen II) 별도 모델 출시 — 16마크/회전·0.0033mm·800~1600rpm·4.6kg(후보 timemore-sculptor-064s-gen2 참고).",
       "ble_support": "",
       "ble_protocol": "",
       "adjust_style": "외부 다이얼",
@@ -11336,7 +11480,7 @@
       "owned": false,
       "app_default": false,
       "grind": {"notation":"dial","unit":"다이얼","range_um":"235 – 1035","step_um":"미확인(스텝리스)","source":"Honest Coffee Guide 'timemore-sculptor-064s' 분쇄도표 · 2026-12-18 실사용 대조: Coffee Chronicler Grind Size Chart","url":"https://honestcoffeeguide.com/timemore-sculptor-064s-grind-settings/ · https://coffeechronicler.com/grind-size-chart/","note":"2026-12-18 실사용 대조 반영 — 모카포트 4~6 [medium] Coffee Chronicler 4~6. / 에어로프레스 6~8 [medium] Coffee Chronicler 6~8. / 푸어오버 8~11 [medium] Coffee Chronicler 8~11. 현재 3.5~13.9는 하단이 에스프레소급. / 프렌치프레스 10~12 [medium] Coffee Chronicler 10~12.","methods":{"espresso":{"u":["0","2.9"],"n":[0.0,2.9],"um":[180,380],"notation":"dial"},"moka":{"u":["4","6"],"n":[4.0,6.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["6","8"],"n":[6.0,8.0],"um":[320,960],"notation":"dial"},"pourover":{"u":["8","11"],"n":[8.0,11.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["10","12"],"n":[10.0,12.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["11.3","16"],"n":[11.3,16.0],"um":[800,1400],"notation":"dial"}}},
-      "search_text": "그라인더 timemore 타임모어 스컬프터 064s s(스텝리스·에스프레소) sculptor 064s 블랙 화이트 블랙, 화이트 전동 플랫 64mm (064s 전용) 스테인리스·알루미늄 합금 하우징 스텝리스 미확인(스텝리스) 미확인 (제조사 에스프레소 대응 표기) 미확인 (푸어오버·프렌치프레스·사이폰 대응) 150w 브러시리스(pid·홀센서), 800~1200rpm, 4.1kg, 22.5×10×25.6cm. 로터리 노커·자기 도징컵(φ57)·자기 빈 리드. 호퍼 공식 약 30g(유통 45~50g 표기). 외부 다이얼"
+      "search_text": "그라인더 timemore 타임모어 스컬프터 064s s(스텝리스·에스프레소) sculptor 064s 블랙 화이트 블랙, 화이트 전동 플랫 64mm (064s 전용) 스테인리스·알루미늄 합금 하우징 스텝리스 미확인(스텝리스) 미확인 (제조사 에스프레소 대응 표기) 미확인 (푸어오버·프렌치프레스·사이폰 대응) 150w 브러시리스(pid·홀센서), 800~1200rpm, 4.1kg, 22.5×10×25.6cm. 로터리 노커·자기 도징컵(φ57)·자기 빈 리드. 호퍼 공식 약 30g(유통 45~50g 표기). 2026-10 sculptor 064s ii(gen ii) 별도 모델 출시 — 16마크/회전·0.0033mm·800~1600rpm·4.6kg(후보 timemore-sculptor-064s-gen2 참고). 외부 다이얼"
     },
     {
       "id": "timemore-sculptor-078s",
@@ -13595,11 +13739,11 @@
       "type": "전동",
       "burr_type_mm": "코니컬 68mm",
       "material": "미확인",
-      "step_unit": "미확인",
-      "micron_per_step": "미확인",
+      "step_unit": "클릭(외부 상단 링, 1회전 100클릭·약 3회전)",
+      "micron_per_step": "8",
       "espresso_range": "에스프레소~모카 대응",
       "brew_range": "푸어오버·에어로프레스·프렌치프레스·터키",
-      "notes": "60rpm 고정 저속으로 분쇄 열 최소화. 100~240V 트랜스포머 유선형. A4Z(48mm)보다 분쇄가 빠름. 용량·무게·조정 단계 미공개.",
+      "notes": "60rpm 고정 저속으로 분쇄 열 최소화. 100~240V 트랜스포머 유선형. A4Z(48mm)보다 분쇄가 빠름. 상단 외부 조절 링(1회전 100클릭·8μm/클릭·약 3회전·공식 대만 FAQ 每圈100格). 공식 권장: 에스프레소 75~95클릭·푸어오버 170~190클릭(대만 FAQ) — 실사용(Sprometheus 65~80 등)보다 공식이 넓음. 호퍼·캐치컵 용량·무게 공식 수치 미확인.",
       "ble_support": "",
       "ble_protocol": "",
       "adjust_style": "외부 다이얼",
@@ -13612,15 +13756,15 @@
       "grind_french_press": "미확인",
       "grind_cold_brew": "미확인",
       "grind_micron_range": "미확인",
-      "grind_step_um": "미확인",
-      "grind_source_note": "Femobook 공식 FAQ(1회전 100클릭) — A68 에스프레소 75~95·핸드드립 170~190 · 2026-12-18 실사용 대조: Notchbook · 2026-12-18 실사용 대조 반영 — 에스프레소 65~80클릭 [medium] Sprometheus 65~80클릭. 현재 75~95는 상단이 굵음. · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://notchbook.coffee/grinders/femobook-a68",
+      "grind_step_um": "8",
+      "grind_source_note": "Femobook 공식 FAQ(1회전 100클릭) — A68 에스프레소 75~95·핸드드립 170~190 · Femobook TW 공식 FAQ(每圈100格·8μm/클릭·약 3회전) · 2026-12-18 실사용 대조: Notchbook · 2026-12-19 재확인: Daddy Got Coffee(3회전·0.008mm/스텝) · 2026-12-18 실사용 대조 반영 — 에스프레소 65~80클릭 [medium] Sprometheus 65~80클릭. 현재 75~95는 상단이 굵음. | 2026-12-19 보강: 상단 외부 조절 링 1회전 100클릭·8μm/클릭·약 3회전. 공식 대만 FAQ 권장은 에스프레소 75~95클릭·푸어오버 170~190클릭으로 실사용(65~80)보다 넓음 — 실사용 범위는 그대로 두고 공식 값만 참고로 병기. 호퍼·캐치컵 용량·무게 공식 수치 미확인. · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://notchbook.coffee/grinders/femobook-a68 · https://www.femobook.com.tw/pages/faq-manual",
       "images": {
         "side": "assets/db/grinders/femobook-a68_side.png"
       },
       "owned": false,
       "app_default": false,
-      "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"미확인","source":"Femobook 공식 FAQ(1회전 100클릭) — A68 에스프레소 75~95·핸드드립 170~190 · 2026-12-18 실사용 대조: Notchbook","url":"https://notchbook.coffee/grinders/femobook-a68","note":"2026-12-18 실사용 대조 반영 — 에스프레소 65~80클릭 [medium] Sprometheus 65~80클릭. 현재 75~95는 상단이 굵음.","methods":{"espresso":{"u":["65","80"],"n":[65.0,80.0],"um":[180,380],"notation":"clicks"},"pourover":{"u":["170","190"],"n":[170.0,190.0],"um":[410,930],"notation":"clicks"}}},
-      "search_text": "그라인더 femobook 페모북 a68 (femobook a68) a68 (68mm 코니컬·유선) a68 미확인 전동 코니컬 68mm 에스프레소~모카 대응 푸어오버·에어로프레스·프렌치프레스·터키 60rpm 고정 저속으로 분쇄 열 최소화. 100~240v 트랜스포머 유선형. a4z(48mm)보다 분쇄가 빠름. 용량·무게·조정 단계 미공개. 외부 다이얼"
+      "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"8","source":"Femobook 공식 FAQ(1회전 100클릭) — A68 에스프레소 75~95·핸드드립 170~190 · Femobook TW 공식 FAQ(每圈100格·8μm/클릭·약 3회전) · 2026-12-18 실사용 대조: Notchbook · 2026-12-19 재확인: Daddy Got Coffee(3회전·0.008mm/스텝)","url":"https://notchbook.coffee/grinders/femobook-a68 · https://www.femobook.com.tw/pages/faq-manual","note":"2026-12-18 실사용 대조 반영 — 에스프레소 65~80클릭 [medium] Sprometheus 65~80클릭. 현재 75~95는 상단이 굵음. | 2026-12-19 보강: 상단 외부 조절 링 1회전 100클릭·8μm/클릭·약 3회전. 공식 대만 FAQ 권장은 에스프레소 75~95클릭·푸어오버 170~190클릭으로 실사용(65~80)보다 넓음 — 실사용 범위는 그대로 두고 공식 값만 참고로 병기. 호퍼·캐치컵 용량·무게 공식 수치 미확인.","methods":{"espresso":{"u":["65","80"],"n":[65.0,80.0],"um":[180,380],"notation":"clicks"},"pourover":{"u":["170","190"],"n":[170.0,190.0],"um":[410,930],"notation":"clicks"}}},
+      "search_text": "그라인더 femobook 페모북 a68 (femobook a68) a68 (68mm 코니컬·유선) a68 미확인 전동 코니컬 68mm 클릭(외부 상단 링, 1회전 100클릭·약 3회전) 8 에스프레소~모카 대응 푸어오버·에어로프레스·프렌치프레스·터키 60rpm 고정 저속으로 분쇄 열 최소화. 100~240v 트랜스포머 유선형. a4z(48mm)보다 분쇄가 빠름. 상단 외부 조절 링(1회전 100클릭·8μm/클릭·약 3회전·공식 대만 faq 每圈100格). 공식 권장: 에스프레소 75~95클릭·푸어오버 170~190클릭(대만 faq) — 실사용(sprometheus 65~80 등)보다 공식이 넓음. 호퍼·캐치컵 용량·무게 공식 수치 미확인. 외부 다이얼"
     },
     {
       "id": "zerno-z1",
@@ -15207,6 +15351,407 @@
       "owned": false,
       "app_default": false,
       "search_text": "그라인더 hario 하리오 세라믹 커피밀 우드 n (hario ceramic coffee mill wood n mcwn-2-ov) mcwn-2-ov (올리브 우드) mcwn-2-ov 올리브 우드 핸드 코니컬 세라믹 버 올리브 우드 본체·호퍼, 스테인리스 클릭식 (단수 미확인) 미확인 w167×d85×h215mm, 30g 용량, 약 700g(박스 포함), 일본. 하단 조절식(클릭)"
+    },
+    {
+      "id": "femobook-a2",
+      "major": "그라인더",
+      "medium": "Femobook",
+      "minor": "페모북 A2 (Femobook A2)",
+      "name": "페모북 A2 (Femobook A2)",
+      "category": "그라인더",
+      "brand": "Femobook",
+      "generation_variant": "A2 (38mm 헵타고날·하단 클릭·2026)",
+      "model_code": "A2",
+      "colors": [
+        "블랙",
+        "화이트"
+      ],
+      "colors_text": "블랙, 화이트",
+      "type": "전동",
+      "burr_type_mm": "코니컬 38mm 스테인리스 헵타고날(7각)",
+      "material": "스테인리스 버·메탈 버 시트 / 본체 대부분 플라스틱(정확 재질 미확인)",
+      "step_unit": "클릭(하단 내부 다이얼, 1회전 40클릭·약 3회전)",
+      "adjust_style": "하단 조절식(클릭)",
+      "micron_per_step": "18",
+      "espresso_range": "미확인 (현행 제조사 에스프레소 문구 삭제 — 구형·일부 실사용만 1~3클릭)",
+      "brew_range": "모카포트 10~30 · 푸어오버 50~80 (제조사 대만 FAQ)",
+      "grind_turkish": "미확인",
+      "grind_espresso": "미확인",
+      "grind_moka": "10~30 (360~660μm)",
+      "grind_aeropress": "40~50 (320~960μm)",
+      "grind_pourover": "50~80 (410~930μm)",
+      "grind_french_press": "70~100 (690~1300μm)",
+      "grind_cold_brew": "미확인",
+      "grind_micron_range": "미확인",
+      "grind_step_um": "18",
+      "grind_source_note": "Femobook 공식 FAQ(하단 조절·1회전 40클릭·푸어오버 50~80·18μm/클릭) · Femobook TW FAQ(모카포트 10~30·푸어오버 50~80) · Coffee Chronicler 리뷰(2026-10-27)·그라인드 DB(에어로프레스 40·푸어 50~80·프렌치 70~90) · The Way To Coffee(에어로프레스 40~50·프렌치 100+·V60 50클릭) · μm 밴드 = Honest Coffee Guide 표준 밴드 · 에스프레소 미확인 — 현행 모델은 제조사가 에스프레소 문구를 삭제했고 구형·일부 사용자만 1~3클릭 가능(Coffee Chronicler·The Way To Coffee: 현행 분쇄 한계). 에어로프레스·프렌치프레스는 공식 수치 없이 실사용 근거(CC 40 / 70~90 · The Way To Coffee 40~50 / 100+)로만 채움. 120+클릭(40클릭/회전·최대 3회전). · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://femobook.myshopify.com/products/a2-electric-coffee-grinder · https://www.femobook.com.tw/products/a2 · https://www.femobook.com/pages/faq_2026 · https://coffeechronicler.com/femobook-a2-review/ · https://www.thewaytocoffee.com/femobook-a2-electric-coffee-grinder-review/",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/femobook-a2_side.png",
+      "notes": "2026년 공식 판매 $139. 38mm 헵타고날 스테인리스 버, 120+ 클릭(40클릭/회전·최대 3회전), 18μm/클릭. 60±12rpm, 650g, 60×60×210mm, 용량 35±5g, 18650 2000mAh×2, USB-C, 자동 정지·역회전. 캐치컵 아래 금속 클릭 조절기(제조사 FAQ 'Bottom-Adjustment design') — 하단 내부 클릭식. Coffee Chronicler·The Way To Coffee 기준 현행 모델은 에스프레소 분쇄에 못 미쳐 제조사가 에스프레소 문구를 삭제(구형만 가능). 정전기 발생 시 RDT로 완화.",
+      "images": {
+        "side": "assets/db/grinders/femobook-a2_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"18","source":"Femobook 공식 FAQ(하단 조절·1회전 40클릭·푸어오버 50~80·18μm/클릭) · Femobook TW FAQ(모카포트 10~30·푸어오버 50~80) · Coffee Chronicler 리뷰(2026-10-27)·그라인드 DB(에어로프레스 40·푸어 50~80·프렌치 70~90) · The Way To Coffee(에어로프레스 40~50·프렌치 100+·V60 50클릭) · μm 밴드 = Honest Coffee Guide 표준 밴드","url":"https://femobook.myshopify.com/products/a2-electric-coffee-grinder · https://www.femobook.com.tw/products/a2 · https://www.femobook.com/pages/faq_2026 · https://coffeechronicler.com/femobook-a2-review/ · https://www.thewaytocoffee.com/femobook-a2-electric-coffee-grinder-review/","note":"에스프레소 미확인 — 현행 모델은 제조사가 에스프레소 문구를 삭제했고 구형·일부 사용자만 1~3클릭 가능(Coffee Chronicler·The Way To Coffee: 현행 분쇄 한계). 에어로프레스·프렌치프레스는 공식 수치 없이 실사용 근거(CC 40 / 70~90 · The Way To Coffee 40~50 / 100+)로만 채움. 120+클릭(40클릭/회전·최대 3회전).","methods":{"moka":{"u":["10","30"],"n":[10.0,30.0],"um":[360,660],"notation":"clicks"},"aeropress":{"u":["40","50"],"n":[40.0,50.0],"um":[320,960],"notation":"clicks"},"pourover":{"u":["50","80"],"n":[50.0,80.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["70","100"],"n":[70.0,100.0],"um":[690,1300],"notation":"clicks"}}},
+      "search_text": "그라인더 femobook 페모북 a2 (femobook a2) a2 (38mm 헵타고날·하단 클릭·2026) a2 블랙 화이트 블랙, 화이트 전동 코니컬 38mm 스테인리스 헵타고날(7각) 스테인리스 버·메탈 버 시트 / 본체 대부분 플라스틱(정확 재질 미확인) 클릭(하단 내부 다이얼, 1회전 40클릭·약 3회전) 하단 조절식(클릭) 18 미확인 (현행 제조사 에스프레소 문구 삭제 — 구형·일부 실사용만 1~3클릭) 모카포트 10~30 · 푸어오버 50~80 (제조사 대만 faq) 2026년 공식 판매 $139. 38mm 헵타고날 스테인리스 버, 120+ 클릭(40클릭/회전·최대 3회전), 18μm/클릭. 60±12rpm, 650g, 60×60×210mm, 용량 35±5g, 18650 2000mah×2, usb-c, 자동 정지·역회전. 캐치컵 아래 금속 클릭 조절기(제조사 faq 'bottom-adjustment design') — 하단 내부 클릭식. coffee chronicler·the way to coffee 기준 현행 모델은 에스프레소 분쇄에 못 미쳐 제조사가 에스프레소 문구를 삭제(구형만 가능). 정전기 발생 시 rdt로 완화."
+    },
+    {
+      "id": "femobook-a3",
+      "major": "그라인더",
+      "medium": "Femobook",
+      "minor": "페모북 A3 (Femobook A3)",
+      "name": "페모북 A3 (Femobook A3)",
+      "category": "그라인더",
+      "brand": "Femobook",
+      "generation_variant": "A3 (38mm·충전식)",
+      "model_code": "A3",
+      "colors": [
+        "샴페인 골드",
+        "블랙"
+      ],
+      "colors_text": "샴페인 골드, 블랙",
+      "type": "전동",
+      "burr_type_mm": "코니컬 38mm 420 스테인리스",
+      "material": "미확인 (스테인리스 버·메탈 버 시트)",
+      "step_unit": "클릭(외부 상단 조절 링, 1회전 100클릭·약 3회전)",
+      "adjust_style": "외부 다이얼",
+      "micron_per_step": "8",
+      "espresso_range": "70~90 (제조사 대만 FAQ)",
+      "brew_range": "푸어오버 180~200 (제조사 대만 FAQ)",
+      "grind_turkish": "미확인",
+      "grind_espresso": "70~90 (180~380μm)",
+      "grind_moka": "미확인",
+      "grind_aeropress": "미확인",
+      "grind_pourover": "180~200 (410~930μm)",
+      "grind_french_press": "미확인",
+      "grind_cold_brew": "미확인",
+      "grind_micron_range": "미확인",
+      "grind_step_um": "8",
+      "grind_source_note": "Femobook TW 공식 FAQ(에스프레소 70~90클릭·푸어오버 180~200클릭·1회전 100클릭·8μm/클릭) · 공식 스펙(38mm 420 스테인리스·53.7±12% rpm) · Our Coffee Shelter 실사용 리뷰(2024-12) · 나머지 추출법 공식 수치 없음 · μm 밴드 = Honest Coffee Guide 표준 밴드 · 터키·모카·에어로프레스·프렌치프레스·콜드브루는 공식 수치가 없어 미확인. · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://www.femobook.com.tw/products/a3 · https://www.femobook.com.tw/pages/faq-manual · https://femobook.myshopify.com/products/a3-electric-coffee-grinder · https://www.femobook.com/blogs/blog/femobook-all-electric-grinders-review-our-coffee-shelter",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/femobook-a3_side.png",
+      "notes": "충전식(18650 2000mAh×3·6000mAh·충전당 30~50회), 53.7±12% rpm, 130×60×250mm, 30±5g, 2.6±0.2kg, USB-C, 90초 자동 정지. 상단 외부 조절 링(100클릭/회전·8μm/클릭·약 3회전·300단 이상). Our Coffee Shelter: 푸어오버 성능 우수·에스프레소도 가능, 배터리 테스트 푸어 15g 약 138회·에스프레소 약 45회. 정가 $399(공식 스토어 품절 표시).",
+      "images": {
+        "side": "assets/db/grinders/femobook-a3_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"8","source":"Femobook TW 공식 FAQ(에스프레소 70~90클릭·푸어오버 180~200클릭·1회전 100클릭·8μm/클릭) · 공식 스펙(38mm 420 스테인리스·53.7±12% rpm) · Our Coffee Shelter 실사용 리뷰(2024-12) · 나머지 추출법 공식 수치 없음 · μm 밴드 = Honest Coffee Guide 표준 밴드","url":"https://www.femobook.com.tw/products/a3 · https://www.femobook.com.tw/pages/faq-manual · https://femobook.myshopify.com/products/a3-electric-coffee-grinder · https://www.femobook.com/blogs/blog/femobook-all-electric-grinders-review-our-coffee-shelter","note":"터키·모카·에어로프레스·프렌치프레스·콜드브루는 공식 수치가 없어 미확인.","methods":{"espresso":{"u":["70","90"],"n":[70.0,90.0],"um":[180,380],"notation":"clicks"},"pourover":{"u":["180","200"],"n":[180.0,200.0],"um":[410,930],"notation":"clicks"}}},
+      "search_text": "그라인더 femobook 페모북 a3 (femobook a3) a3 (38mm·충전식) a3 샴페인 골드 블랙 샴페인 골드, 블랙 전동 코니컬 38mm 420 스테인리스 미확인 (스테인리스 버·메탈 버 시트) 클릭(외부 상단 조절 링, 1회전 100클릭·약 3회전) 외부 다이얼 8 70~90 (제조사 대만 faq) 푸어오버 180~200 (제조사 대만 faq) 충전식(18650 2000mah×3·6000mah·충전당 30~50회), 53.7±12% rpm, 130×60×250mm, 30±5g, 2.6±0.2kg, usb-c, 90초 자동 정지. 상단 외부 조절 링(100클릭/회전·8μm/클릭·약 3회전·300단 이상). our coffee shelter: 푸어오버 성능 우수·에스프레소도 가능, 배터리 테스트 푸어 15g 약 138회·에스프레소 약 45회. 정가 $399(공식 스토어 품절 표시)."
+    },
+    {
+      "id": "femobook-a5",
+      "major": "그라인더",
+      "medium": "Femobook",
+      "minor": "페모북 A5 (Femobook A5)",
+      "name": "페모북 A5 (Femobook A5)",
+      "category": "그라인더",
+      "brand": "Femobook",
+      "generation_variant": "A5 (53mm 헵타고날·충전식)",
+      "model_code": "A5",
+      "colors": [
+        "샴페인 골드",
+        "블랙",
+        "골드-레드",
+        "블랙-레드",
+        "블랙-골드 (유통별 상이)"
+      ],
+      "colors_text": "샴페인 골드, 블랙, 골드-레드, 블랙-레드, 블랙-골드 (유통별 상이)",
+      "type": "전동",
+      "burr_type_mm": "코니컬 53mm 스테인리스 헵타고날",
+      "material": "미확인 (스테인리스 버·알루미늄 합금 계열 보디)",
+      "step_unit": "클릭(외부 상단 조절 링, 1회전 100클릭·약 3회전)",
+      "adjust_style": "외부 다이얼",
+      "micron_per_step": "8",
+      "espresso_range": "90~100 (제조사 대만 FAQ)",
+      "brew_range": "푸어오버 200~220 (제조사) · 프렌치프레스 260~290(유통) · 터키 60~80(유통)",
+      "grind_turkish": "60~80 (40~220μm)",
+      "grind_espresso": "90~100 (180~380μm)",
+      "grind_moka": "미확인",
+      "grind_aeropress": "미확인",
+      "grind_pourover": "200~220 (410~930μm)",
+      "grind_french_press": "260~290 (690~1300μm)",
+      "grind_cold_brew": "미확인",
+      "grind_micron_range": "미확인",
+      "grind_step_um": "8",
+      "grind_source_note": "Femobook TW 공식 FAQ(에스프레소 90~100·푸어오버 200~220·1회전 100클릭·8μm/클릭) · Rogue Wave 커피(터키 60~80·프렌치 260~290) · Pourist(프렌치 260~290) · Our Coffee Shelter(터키까지 가능) · Coffee Chronicler 리뷰(2025-07-09) · μm 밴드 = Honest Coffee Guide 표준 밴드 · 모카포트·에어로프레스·콜드브루는 공식 수치 미확인(유통: 에어로프레스는 레시피에 따라 전 구간 중 선택). 터키·프렌치프레스는 유통 표기. · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://www.femobook.com.tw/pages/faq-manual · https://roguewavecoffee.ca/products/femobook-a5-electric-grinder · https://pourist.app/en/grinders/femobook-a5 · https://coffeechronicler.com/femobook-a4z-a5-review/ · https://www.femobook.com/blogs/blog/femobook-a5-electric-grinder-review-our-coffee-shelter",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/femobook-a5_side.png",
+      "notes": "53mm 스테인리스 헵타고날 버, 53.7±12% rpm(실측 약 60rpm), 6000mAh(18650 10C 2000mAh×3), 130×60×245mm, 35±5g, 2.6±0.2kg, USB-C, 90초 자동 정지·약 3회전·8μm/클릭. Coffee Chronicler: A4Z와 같은 몸체, 에스프레소는 50~70초로 느리지만 밝고 깨끗한 산미·가벼운 바디. 푸어오버 20g 45~52초. 플러그인(상시전원) 버전도 판매.",
+      "images": {
+        "side": "assets/db/grinders/femobook-a5_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"clicks","unit":"클릭","range_um":"","step_um":"8","source":"Femobook TW 공식 FAQ(에스프레소 90~100·푸어오버 200~220·1회전 100클릭·8μm/클릭) · Rogue Wave 커피(터키 60~80·프렌치 260~290) · Pourist(프렌치 260~290) · Our Coffee Shelter(터키까지 가능) · Coffee Chronicler 리뷰(2025-07-09) · μm 밴드 = Honest Coffee Guide 표준 밴드","url":"https://www.femobook.com.tw/pages/faq-manual · https://roguewavecoffee.ca/products/femobook-a5-electric-grinder · https://pourist.app/en/grinders/femobook-a5 · https://coffeechronicler.com/femobook-a4z-a5-review/ · https://www.femobook.com/blogs/blog/femobook-a5-electric-grinder-review-our-coffee-shelter","note":"모카포트·에어로프레스·콜드브루는 공식 수치 미확인(유통: 에어로프레스는 레시피에 따라 전 구간 중 선택). 터키·프렌치프레스는 유통 표기.","methods":{"turkish":{"u":["60","80"],"n":[60.0,80.0],"um":[40,220],"notation":"clicks"},"espresso":{"u":["90","100"],"n":[90.0,100.0],"um":[180,380],"notation":"clicks"},"pourover":{"u":["200","220"],"n":[200.0,220.0],"um":[410,930],"notation":"clicks"},"french_press":{"u":["260","290"],"n":[260.0,290.0],"um":[690,1300],"notation":"clicks"}}},
+      "search_text": "그라인더 femobook 페모북 a5 (femobook a5) a5 (53mm 헵타고날·충전식) a5 샴페인 골드 블랙 골드-레드 블랙-레드 블랙-골드 (유통별 상이) 샴페인 골드, 블랙, 골드-레드, 블랙-레드, 블랙-골드 (유통별 상이) 전동 코니컬 53mm 스테인리스 헵타고날 미확인 (스테인리스 버·알루미늄 합금 계열 보디) 클릭(외부 상단 조절 링, 1회전 100클릭·약 3회전) 외부 다이얼 8 90~100 (제조사 대만 faq) 푸어오버 200~220 (제조사) · 프렌치프레스 260~290(유통) · 터키 60~80(유통) 53mm 스테인리스 헵타고날 버, 53.7±12% rpm(실측 약 60rpm), 6000mah(18650 10c 2000mah×3), 130×60×245mm, 35±5g, 2.6±0.2kg, usb-c, 90초 자동 정지·약 3회전·8μm/클릭. coffee chronicler: a4z와 같은 몸체, 에스프레소는 50~70초로 느리지만 밝고 깨끗한 산미·가벼운 바디. 푸어오버 20g 45~52초. 플러그인(상시전원) 버전도 판매."
+    },
+    {
+      "id": "outin-fino",
+      "major": "그라인더",
+      "medium": "OutIn",
+      "minor": "아웃인 피노 (OutIn Fino Portable Electric Coffee Grinder)",
+      "name": "아웃인 피노 (OutIn Fino Portable Electric Coffee Grinder)",
+      "category": "그라인더",
+      "brand": "OutIn",
+      "generation_variant": "Fino (무선 휴대용·2025~2026)",
+      "model_code": "OTCG-01",
+      "colors": [
+        "Tundra Brown",
+        "Sandstone White"
+      ],
+      "colors_text": "Tundra Brown, Sandstone White",
+      "type": "전동",
+      "burr_type_mm": "코니컬 38mm 7포인트 (420 스테인리스, HRC55~60)",
+      "material": "알루미늄·식품용 플라스틱·실리콘·스테인리스 버",
+      "step_unit": "클릭(외부 회전 링, 10대 숫자×3소스텝=28단계 + 스텝리스 미세조정)",
+      "adjust_style": "외부 다이얼",
+      "micron_per_step": "60 (프리셋 스텝 0.06mm · 사이는 스텝리스 연속 조정)",
+      "espresso_range": "1-0~2-2 (제조사 — 58mm 비가압에는 미달, OutIn Nano·51mm 포터블 기준)",
+      "brew_range": "모카 3-0~5-2 · 에어로프레스 2-0~6-2 · 푸어오버 6-0~10-0 · 프렌치프레스 9-0~10-0 (제조사)",
+      "grind_turkish": "미확인",
+      "grind_espresso": "1-0~2-2 (180~380μm)",
+      "grind_moka": "3-0~5-2 (360~660μm)",
+      "grind_aeropress": "2-0~6-2 (320~960μm)",
+      "grind_pourover": "6-0~10-0 (410~930μm)",
+      "grind_french_press": "9-0~10-0 (690~1300μm)",
+      "grind_cold_brew": "미확인",
+      "grind_micron_range": "미확인",
+      "grind_step_um": "60",
+      "grind_source_note": "OutIn Fino 공식 제품 페이지·FAQ(28단계+스텝리스·프리셋 0.06mm·에스프레소 1-0~2-2·모카 3-0~5-2·에어로프레스 2-0~6-2·푸어 6-0~10-0) · OutIn Malaysia·Coffeedesk(프렌치프레스 9-0~10-0) · Coffee Chronicler 리뷰(2026-10-29) · The Way To Coffee(2026-08) · μm 밴드 = Honest Coffee Guide 표준 밴드 · 다이얼은 '숫자-소스텝' 표기(1-0·2-2 …) — 앱 보간용 n은 숫자.소스텝을 소수(1.0~2.2)로 옮긴 근사치다. 프렌치프레스는 outin.com 본문이 퍼콜레이션과 같은 6-0~10-0으로 중복 표기되나 말레이시아 공식·Coffeedesk·RaHygge의 9-0~10-0을 채택(상충 기록). Coffee Chronicler 실사용: 다크 18g 58mm 비가압 17초로 일반 머신 에스프레소에는 미달, OutIn Nano·51mm 포터블 기준. 터키·콜드브루 공식 없음. · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://outin.com/products/fino-portable-electric-coffee-grinder · https://outin.com/pages/outin-fino-faqs · https://outinpartnership.com.my/products/outin-fino-portable-electric-coffee-grinder · https://coffeechronicler.com/outin-fino-review/ · https://www.thewaytocoffee.com/outin-fino-grinder-review/",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/outin-fino_side.png",
+      "notes": "무선 휴대용(2×1000mAh·USB-C 5V/1A 약 1시간 충전·최대 18회 분쇄), 690g, Φ73×199mm, 용량 최대 25g, <60dB, 최대 5분 연속 후 3분 쿨다운. 18g 에스프레소 약 2분~2분12초·15g 푸어 약 1분. 호퍼를 돌려 열고 닫는 구조. OutIn Nano/Mino 호환 2-1 이상. 58mm 비가압 바스켓에는 미달(다크로스트 18g 17초), Nano·51mm 포터블·가압 바스켓에 적합. 샌드스톤 화이트·툰드라 브라운.",
+      "images": {
+        "side": "assets/db/grinders/outin-fino_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"60","source":"OutIn Fino 공식 제품 페이지·FAQ(28단계+스텝리스·프리셋 0.06mm·에스프레소 1-0~2-2·모카 3-0~5-2·에어로프레스 2-0~6-2·푸어 6-0~10-0) · OutIn Malaysia·Coffeedesk(프렌치프레스 9-0~10-0) · Coffee Chronicler 리뷰(2026-10-29) · The Way To Coffee(2026-08) · μm 밴드 = Honest Coffee Guide 표준 밴드","url":"https://outin.com/products/fino-portable-electric-coffee-grinder · https://outin.com/pages/outin-fino-faqs · https://outinpartnership.com.my/products/outin-fino-portable-electric-coffee-grinder · https://coffeechronicler.com/outin-fino-review/ · https://www.thewaytocoffee.com/outin-fino-grinder-review/","note":"다이얼은 '숫자-소스텝' 표기(1-0·2-2 …) — 앱 보간용 n은 숫자.소스텝을 소수(1.0~2.2)로 옮긴 근사치다. 프렌치프레스는 outin.com 본문이 퍼콜레이션과 같은 6-0~10-0으로 중복 표기되나 말레이시아 공식·Coffeedesk·RaHygge의 9-0~10-0을 채택(상충 기록). Coffee Chronicler 실사용: 다크 18g 58mm 비가압 17초로 일반 머신 에스프레소에는 미달, OutIn Nano·51mm 포터블 기준. 터키·콜드브루 공식 없음.","methods":{"espresso":{"u":["1-0","2-2"],"n":[1.0,2.2],"um":[180,380],"notation":"dial"},"moka":{"u":["3-0","5-2"],"n":[3.0,5.2],"um":[360,660],"notation":"dial"},"aeropress":{"u":["2-0","6-2"],"n":[2.0,6.2],"um":[320,960],"notation":"dial"},"pourover":{"u":["6-0","10-0"],"n":[6.0,10.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["9-0","10-0"],"n":[9.0,10.0],"um":[690,1300],"notation":"dial"}}},
+      "search_text": "그라인더 outin 아웃인 피노 (outin fino portable electric coffee grinder) fino (무선 휴대용·2025~2026) otcg-01 tundra brown sandstone white tundra brown, sandstone white 전동 코니컬 38mm 7포인트 (420 스테인리스, hrc55~60) 알루미늄·식품용 플라스틱·실리콘·스테인리스 버 클릭(외부 회전 링, 10대 숫자×3소스텝=28단계 + 스텝리스 미세조정) 외부 다이얼 60 (프리셋 스텝 0.06mm · 사이는 스텝리스 연속 조정) 1-0~2-2 (제조사 — 58mm 비가압에는 미달, outin nano·51mm 포터블 기준) 모카 3-0~5-2 · 에어로프레스 2-0~6-2 · 푸어오버 6-0~10-0 · 프렌치프레스 9-0~10-0 (제조사) 무선 휴대용(2×1000mah·usb-c 5v/1a 약 1시간 충전·최대 18회 분쇄), 690g, φ73×199mm, 용량 최대 25g, <60db, 최대 5분 연속 후 3분 쿨다운. 18g 에스프레소 약 2분~2분12초·15g 푸어 약 1분. 호퍼를 돌려 열고 닫는 구조. outin nano/mino 호환 2-1 이상. 58mm 비가압 바스켓에는 미달(다크로스트 18g 17초), nano·51mm 포터블·가압 바스켓에 적합. 샌드스톤 화이트·툰드라 브라운."
+    },
+    {
+      "id": "timemore-millab-e01",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 × 밀랩 E01 (TIMEMORE × MILLAB E01)",
+      "name": "타임모어 × 밀랩 E01 (TIMEMORE × MILLAB E01)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "MILLAB E01 (무선 휴대용·Red Dot 2024)",
+      "model_code": "E01 (E-01)",
+      "colors": [
+        "매트 블랙"
+      ],
+      "colors_text": "매트 블랙",
+      "type": "전동",
+      "burr_type_mm": "코니컬 42mm S2C890 (SUS420 스테인리스)",
+      "material": "알루미늄 합금·스테인리스·식품용 ABS",
+      "step_unit": "클릭(하단 다이얼, 1회전 60클릭 — 숫자 20칸×3클릭)",
+      "adjust_style": "하단 조절식(클릭)",
+      "micron_per_step": "25 (0.025mm/스텝)",
+      "espresso_range": "0~4 (다이얼 숫자 — 0~12클릭)",
+      "brew_range": "모카 4~6 · 푸어오버 9~18 · 프렌치프레스 16~20 (다이얼 숫자)",
+      "grind_turkish": "0~0.1 (40~220μm)",
+      "grind_espresso": "0~4 (180~380μm)",
+      "grind_moka": "4~6 (360~660μm)",
+      "grind_aeropress": "3.1~19.2 (320~960μm)",
+      "grind_pourover": "9~18 (410~930μm)",
+      "grind_french_press": "16~20 (690~1300μm)",
+      "grind_cold_brew": "16.1~19.2 (800~1400μm)",
+      "grind_micron_range": "205~925μm",
+      "grind_step_um": "25",
+      "grind_source_note": "TIMEMORE/유통(Kafava·Bean Bros·MOTO) 표기: 다이얼 20숫자·60클릭/회전·0.025mm(25μm)/스텝·에스프레소 0~4·모카 4~6·푸어 9~18·프렌치 16~20 (다이얼 숫자) · Coffee Magazine 리뷰(2025-08: 하단 다이얼·숫자 사이 3클릭) · CoffeeGeek 리뷰(2026-01: 클릭 환산 에스프레소 0~12·모카 12~18·푸어 27~54) · Honest Coffee Guide 'timemore-x-millab-e01' 분쇄도표(터키 0~0.1·에어로프레스 3.1~19.2·콜드브루 16.1~19.2·205~925μm) · μm 밴드 = HCG 표준 밴드 · 다이얼 표기 숫자 기준(1회전 60클릭 — 숫자 20칸×3클릭, 클릭 환산은 에스프레소 0~12·모카 12~18·푸어 27~54·프렌치 48~60). 터키 0~0.1·에어로프레스 3.1~19.2·콜드브루 16.1~19.2는 HCG 표기로 제조사 수치가 아님. 버 지름은 제조사·유통 대부분 42mm(S2C890, CoffeeGeek 비교표만 40mm), 호퍼/캐치컵은 TIMEMORE EU 30g/50g 채택(일부 유통 50/30 반대로 표기 — 상충). · 전체 입도 205~925μm · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://timemoreeu.com/products/millab-e01-coffee-grinder · https://www.kafava.com/en-kr/products/timemore-x-millab-e01-coffee-grinder · https://beanbros.co/products/millab-e01-portable-electric-coffee-grinder-matt-black · https://coffeegeek.co/equipment/coffee-grinders/electric-grinders/timemore-whirly-01s-vs-millab-e01 · https://honestcoffeeguide.com/timemore-x-millab-e01-grind-settings/",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-millab-e01_side.png",
+      "notes": "TIMEMORE × MILLAB 무선 휴대 전동(모터 상단 장착·990g 본체+310g 스탠드·Φ72×197mm·25W·5000mAh(2×2500)·USB-C 5V·푸어 15g 약 130회/에스프레소 20g 약 30회). S2C890 버, Red Dot Design Award 2024. 하단 다이얼을 돌려 0점을 맞춘 뒤 클릭 조절(시계방향=가늘게). 호퍼 30g·캐치컵 50g(TIMEMORE EU 공식; 일부 유통 50/30 반대로 표기 — 상충). 자동 정지·안티잼 역회전.",
+      "images": {
+        "side": "assets/db/grinders/timemore-millab-e01_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"dial","unit":"다이얼","range_um":"205 – 925","step_um":"25","source":"TIMEMORE/유통(Kafava·Bean Bros·MOTO) 표기: 다이얼 20숫자·60클릭/회전·0.025mm(25μm)/스텝·에스프레소 0~4·모카 4~6·푸어 9~18·프렌치 16~20 (다이얼 숫자) · Coffee Magazine 리뷰(2025-08: 하단 다이얼·숫자 사이 3클릭) · CoffeeGeek 리뷰(2026-01: 클릭 환산 에스프레소 0~12·모카 12~18·푸어 27~54) · Honest Coffee Guide 'timemore-x-millab-e01' 분쇄도표(터키 0~0.1·에어로프레스 3.1~19.2·콜드브루 16.1~19.2·205~925μm) · μm 밴드 = HCG 표준 밴드","url":"https://timemoreeu.com/products/millab-e01-coffee-grinder · https://www.kafava.com/en-kr/products/timemore-x-millab-e01-coffee-grinder · https://beanbros.co/products/millab-e01-portable-electric-coffee-grinder-matt-black · https://coffeegeek.co/equipment/coffee-grinders/electric-grinders/timemore-whirly-01s-vs-millab-e01 · https://honestcoffeeguide.com/timemore-x-millab-e01-grind-settings/","note":"다이얼 표기 숫자 기준(1회전 60클릭 — 숫자 20칸×3클릭, 클릭 환산은 에스프레소 0~12·모카 12~18·푸어 27~54·프렌치 48~60). 터키 0~0.1·에어로프레스 3.1~19.2·콜드브루 16.1~19.2는 HCG 표기로 제조사 수치가 아님. 버 지름은 제조사·유통 대부분 42mm(S2C890, CoffeeGeek 비교표만 40mm), 호퍼/캐치컵은 TIMEMORE EU 30g/50g 채택(일부 유통 50/30 반대로 표기 — 상충).","methods":{"turkish":{"u":["0","0.1"],"n":[0.0,0.1],"um":[40,220],"notation":"dial"},"espresso":{"u":["0","4"],"n":[0.0,4.0],"um":[180,380],"notation":"dial"},"moka":{"u":["4","6"],"n":[4.0,6.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["3.1","19.2"],"n":[3.1,19.2],"um":[320,960],"notation":"dial"},"pourover":{"u":["9","18"],"n":[9.0,18.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["16","20"],"n":[16.0,20.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["16.1","19.2"],"n":[16.1,19.2],"um":[800,1400],"notation":"dial"}}},
+      "search_text": "그라인더 timemore 타임모어 × 밀랩 e01 (timemore × millab e01) millab e01 (무선 휴대용·red dot 2024) e01 (e-01) 매트 블랙 전동 코니컬 42mm s2c890 (sus420 스테인리스) 알루미늄 합금·스테인리스·식품용 abs 클릭(하단 다이얼, 1회전 60클릭 — 숫자 20칸×3클릭) 하단 조절식(클릭) 25 (0.025mm/스텝) 0~4 (다이얼 숫자 — 0~12클릭) 모카 4~6 · 푸어오버 9~18 · 프렌치프레스 16~20 (다이얼 숫자) timemore × millab 무선 휴대 전동(모터 상단 장착·990g 본체+310g 스탠드·φ72×197mm·25w·5000mah(2×2500)·usb-c 5v·푸어 15g 약 130회/에스프레소 20g 약 30회). s2c890 버, red dot design award 2024. 하단 다이얼을 돌려 0점을 맞춘 뒤 클릭 조절(시계방향=가늘게). 호퍼 30g·캐치컵 50g(timemore eu 공식; 일부 유통 50/30 반대로 표기 — 상충). 자동 정지·안티잼 역회전."
+    },
+    {
+      "id": "varia-vs3-gen2",
+      "major": "그라인더",
+      "medium": "Varia",
+      "minor": "바리아 VS3 2세대 (Varia VS3 Gen 2)",
+      "name": "바리아 VS3 2세대 (Varia VS3 Gen 2)",
+      "category": "그라인더",
+      "brand": "Varia",
+      "generation_variant": "VS3 2세대 (스텝리스·2023)",
+      "model_code": "VS3 (2nd Generation)",
+      "colors": [],
+      "colors_text": "미확인",
+      "type": "전동",
+      "burr_type_mm": "코니컬 48mm(외경)·38mm(내경) 6코어 고질소 420 스테인리스 (HRC58)",
+      "material": "미확인",
+      "step_unit": "스텝리스(0~10 다이얼·0.1 눈금, 0점 기준 회전 수 기록)",
+      "adjust_style": "외부 다이얼",
+      "micron_per_step": "약 10 (Varia 공식 가이드 — 배포 매뉴얼 PDF에는 20μm/0.02mm 표기로 상충)",
+      "espresso_range": "1~3 (제조사 공식, 0~1 구간 분쇄 금지)",
+      "brew_range": "모카 3~6 · 푸어오버 6~12 · 프렌치프레스 12~15 · 콜드브루 15~18 (제조사 공식)",
+      "grind_turkish": "미확인",
+      "grind_espresso": "1~3 (180~380μm)",
+      "grind_moka": "3~6 (360~660μm)",
+      "grind_aeropress": "미확인",
+      "grind_pourover": "6~12 (410~930μm)",
+      "grind_french_press": "12~15 (690~1300μm)",
+      "grind_cold_brew": "15~18 (800~1400μm)",
+      "grind_micron_range": "170~1400μm",
+      "grind_step_um": "10",
+      "grind_source_note": "Varia 공식 VS3 가이드(공장 스테인리스 버 시작값: 에스프레소 1~3·모카 3~6·푸어 6~12·프렌치 12~15·콜드브루 15~18·0~1 분쇄 금지·마크당 약 10μm) · Honest Coffee Guide 'varia-vs3-gen-2'(에스프레소 0.2~3.3·모카 3.1~7.8·푸어 3.9~12.1·프렌치 8.3~18·콜드브루 10.1~19.6·170~1400μm) · Bean Bros · μm 밴드 = HCG 표준 밴드 · 제조사 공식 시작값 채택(HCG 범위는 참고로만 병기). 마크당 μm는 Varia 공식 가이드 '약 10μm'와 배포 매뉴얼 PDF '20μm/0.02mm'가 상충해 10μm 채택. 터키는 제조사 0~1 분쇄 금지 vs HCG 0~0.7이 상충하고 에어로프레스는 제조사 수치가 없어 미확인. 무게 2.7~3.2kg(출처 상충), 색상 미확인. · 전체 입도 170~1400μm · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://www.variabrewing.com/pages/faqs?view=varia-guide-vs3 · https://honestcoffeeguide.com/varia-vs3-gen-2-grind-settings/ · https://beanbros.co/pages/varia-vs3-coffee-grinder · https://www.kaffeezentrale.de/media/pdf/b5/dc/35/Varia_VS3_Grinder_User_Manual.pdf",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/varia-vs3-gen2_side.png",
+      "notes": "2세대(2023): 100W DC 모터, 190rpm 버스트(공식 가이드 상시 부하 170rpm), 스테인리스 기어박스, 30g 호퍼, 310×90×147mm, 60초 연속/90초 휴식. 무게 2.7~3.2kg(출처 상충). 조절은 30g 호퍼 자체를 다이얼처럼 회전(스텝리스·0~10·0.1 눈금). Gen1 컬러 드리프트·스톨 개선.",
+      "images": {
+        "side": "assets/db/grinders/varia-vs3-gen2_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"dial","unit":"다이얼","range_um":"170 – 1400","step_um":"10","source":"Varia 공식 VS3 가이드(공장 스테인리스 버 시작값: 에스프레소 1~3·모카 3~6·푸어 6~12·프렌치 12~15·콜드브루 15~18·0~1 분쇄 금지·마크당 약 10μm) · Honest Coffee Guide 'varia-vs3-gen-2'(에스프레소 0.2~3.3·모카 3.1~7.8·푸어 3.9~12.1·프렌치 8.3~18·콜드브루 10.1~19.6·170~1400μm) · Bean Bros · μm 밴드 = HCG 표준 밴드","url":"https://www.variabrewing.com/pages/faqs?view=varia-guide-vs3 · https://honestcoffeeguide.com/varia-vs3-gen-2-grind-settings/ · https://beanbros.co/pages/varia-vs3-coffee-grinder · https://www.kaffeezentrale.de/media/pdf/b5/dc/35/Varia_VS3_Grinder_User_Manual.pdf","note":"제조사 공식 시작값 채택(HCG 범위는 참고로만 병기). 마크당 μm는 Varia 공식 가이드 '약 10μm'와 배포 매뉴얼 PDF '20μm/0.02mm'가 상충해 10μm 채택. 터키는 제조사 0~1 분쇄 금지 vs HCG 0~0.7이 상충하고 에어로프레스는 제조사 수치가 없어 미확인. 무게 2.7~3.2kg(출처 상충), 색상 미확인.","methods":{"espresso":{"u":["1","3"],"n":[1.0,3.0],"um":[180,380],"notation":"dial"},"moka":{"u":["3","6"],"n":[3.0,6.0],"um":[360,660],"notation":"dial"},"pourover":{"u":["6","12"],"n":[6.0,12.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["12","15"],"n":[12.0,15.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["15","18"],"n":[15.0,18.0],"um":[800,1400],"notation":"dial"}}},
+      "search_text": "그라인더 varia 바리아 vs3 2세대 (varia vs3 gen 2) vs3 2세대 (스텝리스·2023) vs3 (2nd generation) 미확인 전동 코니컬 48mm(외경)·38mm(내경) 6코어 고질소 420 스테인리스 (hrc58) 스텝리스(0~10 다이얼·0.1 눈금, 0점 기준 회전 수 기록) 외부 다이얼 약 10 (varia 공식 가이드 — 배포 매뉴얼 pdf에는 20μm/0.02mm 표기로 상충) 1~3 (제조사 공식, 0~1 구간 분쇄 금지) 모카 3~6 · 푸어오버 6~12 · 프렌치프레스 12~15 · 콜드브루 15~18 (제조사 공식) 2세대(2023): 100w dc 모터, 190rpm 버스트(공식 가이드 상시 부하 170rpm), 스테인리스 기어박스, 30g 호퍼, 310×90×147mm, 60초 연속/90초 휴식. 무게 2.7~3.2kg(출처 상충). 조절은 30g 호퍼 자체를 다이얼처럼 회전(스텝리스·0~10·0.1 눈금). gen1 컬러 드리프트·스톨 개선."
+    },
+    {
+      "id": "mhw-3bomber-f74-navigator",
+      "major": "그라인더",
+      "medium": "MHW-3BOMBER",
+      "minor": "쓰리바머 F74 내비게이터 (MHW-3BOMBER F74 Navigator)",
+      "name": "쓰리바머 F74 내비게이터 (MHW-3BOMBER F74 Navigator)",
+      "category": "그라인더",
+      "brand": "MHW-3BOMBER",
+      "generation_variant": "F74 Navigator (74mm 플랫·2025)",
+      "model_code": "F74 Navigator (블랙 G7056 / 화이트 G7059W)",
+      "colors": [
+        "블랙",
+        "화이트"
+      ],
+      "colors_text": "블랙, 화이트",
+      "type": "전동",
+      "burr_type_mm": "플랫 74mm 티타늄 코팅",
+      "material": "AL6061·SUS304·실리콘·SUS420·PC·ABS",
+      "step_unit": "스텝리스(90 마크 스케일 0~9×10, 0.01mm 정밀 조정)",
+      "adjust_style": "외부 다이얼",
+      "micron_per_step": "미확인 (0.01mm=10μm 정밀 조정 표기·90마크)",
+      "espresso_range": "0~2 (제조사 매뉴얼)",
+      "brew_range": "모카 2~4 · 푸어오버/사이폰 5~7 · 콜드브루/프렌치프레스 7~9 (제조사 매뉴얼)",
+      "grind_turkish": "미확인",
+      "grind_espresso": "0~2 (180~380μm)",
+      "grind_moka": "2~4 (360~660μm)",
+      "grind_aeropress": "미확인",
+      "grind_pourover": "5~7 (410~930μm)",
+      "grind_french_press": "7~9 (690~1300μm)",
+      "grind_cold_brew": "7~9 (800~1400μm)",
+      "grind_micron_range": "미확인",
+      "grind_step_um": "미확인",
+      "grind_source_note": "MHW-3BOMBER F74 공식 매뉴얼(90 마크 스케일 0~9×10·0.01mm stepless·에스프레소 0~2·모카 2~4·푸어오버/사이폰 5~7·콜드브루/프렌치 7~9) · Coffee Chronicler 리뷰(2025-07-04: 에스프레소 약 2·필터 7.5~9·터키 가능) · Cremabench 리뷰(2026-12-06) · μm 밴드 = HCG 표준 밴드 · 공식 매뉴얼 구간 채택. Coffee Chronicler 실사용은 에스프레소 약 2·필터 7.5~9(공식 5~7보다 굵음). 터키·에어로프레스·μm 범위는 공식 표 없음(CC는 터키 가능만 언급). 90-Step Stepless — 클릭이 아니라 90마크 연속 조절. · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://mhw3bomber.com/products/mhw-3bomber-f74-navigator-electric-coffee-grinder · https://mhw3bomber.com/cdn/shop/files/F74_Navigator_Electric_Grinder_User_Manual.pdf?v=16761449600870352530 · https://coffeechronicler.com/mhw-3bomber-f74-navigator-review/ · https://cremabench.com/mhw-3bomber-f74-navigator-review/",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/mhw-3bomber-f74-navigator_side.png",
+      "notes": "74mm 티타늄 코팅 플랫 버(유효 분쇄 면적 3736mm²), 400W BLDC, 800~1600rpm(측면 노브·디지털), 3모드 A1(자동 리버스)/A2(자동)/M(수동), 플라즈마 정전기 방지, 7.5kg, 320×100×280mm, 싱글 도징·자기 도징컵. 정가 €1,040.95. CC 실사용: 18g 분쇄 약 6~9초. 연속 1분 제한.",
+      "images": {
+        "side": "assets/db/grinders/mhw-3bomber-f74-navigator_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"dial","unit":"눈금","range_um":"","step_um":"미확인 (0.01mm·90마크 표기)","source":"MHW-3BOMBER F74 공식 매뉴얼(90 마크 스케일 0~9×10·0.01mm stepless·에스프레소 0~2·모카 2~4·푸어오버/사이폰 5~7·콜드브루/프렌치 7~9) · Coffee Chronicler 리뷰(2025-07-04: 에스프레소 약 2·필터 7.5~9·터키 가능) · Cremabench 리뷰(2026-12-06) · μm 밴드 = HCG 표준 밴드","url":"https://mhw3bomber.com/products/mhw-3bomber-f74-navigator-electric-coffee-grinder · https://mhw3bomber.com/cdn/shop/files/F74_Navigator_Electric_Grinder_User_Manual.pdf?v=16761449600870352530 · https://coffeechronicler.com/mhw-3bomber-f74-navigator-review/ · https://cremabench.com/mhw-3bomber-f74-navigator-review/","note":"공식 매뉴얼 구간 채택. Coffee Chronicler 실사용은 에스프레소 약 2·필터 7.5~9(공식 5~7보다 굵음). 터키·에어로프레스·μm 범위는 공식 표 없음(CC는 터키 가능만 언급). 90-Step Stepless — 클릭이 아니라 90마크 연속 조절.","methods":{"espresso":{"u":["0","2"],"n":[0.0,2.0],"um":[180,380],"notation":"dial"},"moka":{"u":["2","4"],"n":[2.0,4.0],"um":[360,660],"notation":"dial"},"pourover":{"u":["5","7"],"n":[5.0,7.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["7","9"],"n":[7.0,9.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["7","9"],"n":[7.0,9.0],"um":[800,1400],"notation":"dial"}}},
+      "search_text": "그라인더 mhw-3bomber 쓰리바머 f74 내비게이터 (mhw-3bomber f74 navigator) f74 navigator (74mm 플랫·2025) f74 navigator (블랙 g7056 / 화이트 g7059w) 블랙 화이트 블랙, 화이트 전동 플랫 74mm 티타늄 코팅 al6061·sus304·실리콘·sus420·pc·abs 스텝리스(90 마크 스케일 0~9×10, 0.01mm 정밀 조정) 외부 다이얼 미확인 (0.01mm=10μm 정밀 조정 표기·90마크) 0~2 (제조사 매뉴얼) 모카 2~4 · 푸어오버/사이폰 5~7 · 콜드브루/프렌치프레스 7~9 (제조사 매뉴얼) 74mm 티타늄 코팅 플랫 버(유효 분쇄 면적 3736mm²), 400w bldc, 800~1600rpm(측면 노브·디지털), 3모드 a1(자동 리버스)/a2(자동)/m(수동), 플라즈마 정전기 방지, 7.5kg, 320×100×280mm, 싱글 도징·자기 도징컵. 정가 €1,040.95. cc 실사용: 18g 분쇄 약 6~9초. 연속 1분 제한."
+    },
+    {
+      "id": "timemore-sculptor-064s-gen2",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 스컬프터 064S II (TIMEMORE Sculptor 064S Gen II)",
+      "name": "타임모어 스컬프터 064S II (TIMEMORE Sculptor 064S Gen II)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "2세대 (2026, 64mm GRINDINGLABS 플랫·800~1600rpm)",
+      "model_code": "Sculptor 064S II (064S Ⅱ)",
+      "colors": [],
+      "colors_text": "미확인",
+      "type": "전동",
+      "burr_type_mm": "플랫 64mm (GRINDINGLABS 064S 버 세트)",
+      "material": "미확인 (150W 브러시리스 모터)",
+      "step_unit": "스텝리스(16 마크/회전, 0.0033mm/마크)",
+      "adjust_style": "외부 다이얼",
+      "micron_per_step": "3.3 (0.0033mm/마크)",
+      "espresso_range": "1~4 (제조사 064S II)",
+      "brew_range": "모카 3~5 · 푸어오버 8~13 · 프렌치프레스 13~16 (제조사)",
+      "grind_turkish": "미확인",
+      "grind_espresso": "1~4 (180~380μm)",
+      "grind_moka": "3~5 (360~660μm)",
+      "grind_aeropress": "미확인",
+      "grind_pourover": "8~13 (410~930μm)",
+      "grind_french_press": "13~16 (690~1300μm)",
+      "grind_cold_brew": "미확인",
+      "grind_micron_range": "미확인",
+      "grind_step_um": "3.3",
+      "grind_source_note": "TIMEMORE-EU 공지 'Sculptor 064S Gen II'(2026-10-13): 16마크/회전·0.0033mm/마크·0.6mm 나사 피치·스텝리스·800~1600rpm·150W·4.6kg·50g 호퍼·50g 캐치컵·220×100×280mm · 제품 페이지(정가 €750 → 예약 €489, 2027-02 말경 발송 예정) · μm 밴드 = HCG 표준 밴드 · 제조사 공개 구간: 에스프레소 1~4·모카 3~5·푸어 8~13·프렌치 13~16(16마크/회전). 터키·에어로프레스·콜드브루는 미확인. 1세대 timemore-sculptor-064s와 다이얼 스케일·스텝 단위가 달라 별도 모델(버는 같은 GRINDINGLABS 64mm). 컬러·본체 재질 미확인. 064SSP II(SSP Multipurpose)는 2027-05 예정. · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://timemoreeu.com/blogs/read-our-blog/sculptor-064s-gen-ii · https://timemoreeu.com/products/timemore-electric-coffee-grinder-sculptor-064s-gen2",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-sculptor-064s-gen2_side.png",
+      "notes": "2026-10-13 공개, 유럽 예약 판매(정가 €750 → 예약가 €489·2027-02 말경 발송 예정). 1세대와 같은 GRINDINGLABS 64mm 플랫 버를 유지하고 하우징·호퍼(자기식·안티팝콘 실드)·툴프리 버 캐리어·상단 그라인드 인디케이터(12시)·측면 통합 RPM 다이얼/파워 버튼(800~1600rpm)·58mm 포터필터용 자기 캐치컵·로터리 노커를 변경. 064SSP II(SSP Multipurpose 버)는 2027-05 예정. 1세대 064S와 다이얼 스케일이 달라 별도 모델로 분리.",
+      "images": {
+        "side": "assets/db/grinders/timemore-sculptor-064s-gen2_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"dial","unit":"다이얼","range_um":"","step_um":"3.3","source":"TIMEMORE-EU 공지 'Sculptor 064S Gen II'(2026-10-13): 16마크/회전·0.0033mm/마크·0.6mm 나사 피치·스텝리스·800~1600rpm·150W·4.6kg·50g 호퍼·50g 캐치컵·220×100×280mm · 제품 페이지(정가 €750 → 예약 €489, 2027-02 말경 발송 예정) · μm 밴드 = HCG 표준 밴드","url":"https://timemoreeu.com/blogs/read-our-blog/sculptor-064s-gen-ii · https://timemoreeu.com/products/timemore-electric-coffee-grinder-sculptor-064s-gen2","note":"제조사 공개 구간: 에스프레소 1~4·모카 3~5·푸어 8~13·프렌치 13~16(16마크/회전). 터키·에어로프레스·콜드브루는 미확인. 1세대 timemore-sculptor-064s와 다이얼 스케일·스텝 단위가 달라 별도 모델(버는 같은 GRINDINGLABS 64mm). 컬러·본체 재질 미확인. 064SSP II(SSP Multipurpose)는 2027-05 예정.","methods":{"espresso":{"u":["1","4"],"n":[1.0,4.0],"um":[180,380],"notation":"dial"},"moka":{"u":["3","5"],"n":[3.0,5.0],"um":[360,660],"notation":"dial"},"pourover":{"u":["8","13"],"n":[8.0,13.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["13","16"],"n":[13.0,16.0],"um":[690,1300],"notation":"dial"}}},
+      "search_text": "그라인더 timemore 타임모어 스컬프터 064s ii (timemore sculptor 064s gen ii) 2세대 (2026, 64mm grindinglabs 플랫·800~1600rpm) sculptor 064s ii (064s ⅱ) 미확인 전동 플랫 64mm (grindinglabs 064s 버 세트) 미확인 (150w 브러시리스 모터) 스텝리스(16 마크/회전, 0.0033mm/마크) 외부 다이얼 3.3 (0.0033mm/마크) 1~4 (제조사 064s ii) 모카 3~5 · 푸어오버 8~13 · 프렌치프레스 13~16 (제조사) 2026-10-13 공개, 유럽 예약 판매(정가 €750 → 예약가 €489·2027-02 말경 발송 예정). 1세대와 같은 grindinglabs 64mm 플랫 버를 유지하고 하우징·호퍼(자기식·안티팝콘 실드)·툴프리 버 캐리어·상단 그라인드 인디케이터(12시)·측면 통합 rpm 다이얼/파워 버튼(800~1600rpm)·58mm 포터필터용 자기 캐치컵·로터리 노커를 변경. 064ssp ii(ssp multipurpose 버)는 2027-05 예정. 1세대 064s와 다이얼 스케일이 달라 별도 모델로 분리."
+    },
+    {
+      "id": "timemore-sculptor-064",
+      "major": "그라인더",
+      "medium": "TIMEMORE",
+      "minor": "타임모어 스컬프터 064 (터보 버·필터 전용·단종)",
+      "name": "타임모어 스컬프터 064 (터보 버·필터 전용·단종)",
+      "category": "그라인더",
+      "brand": "TIMEMORE",
+      "generation_variant": "터보 버(필터 전용·단종)",
+      "model_code": "Sculptor 064",
+      "colors": [
+        "블랙",
+        "화이트"
+      ],
+      "colors_text": "블랙, 화이트",
+      "type": "전동",
+      "burr_type_mm": "플랫 64mm 터보 버(그라인딩랩스 협업 3열 톱니)",
+      "material": "스테인리스·알루미늄 합금 하우징 (1세대 스컬프터 공통)",
+      "step_unit": "스텝(36단)",
+      "adjust_style": "외부 다이얼",
+      "micron_per_step": "미확인",
+      "espresso_range": "미지원 (터보 버·필터 전용)",
+      "brew_range": "필터·푸어오버·프렌치프레스·사이폰",
+      "grind_turkish": "미확인",
+      "grind_espresso": "미확인",
+      "grind_moka": "0~5 (360~660μm)",
+      "grind_aeropress": "0~10.5 (320~960μm)",
+      "grind_pourover": "1~10 (410~930μm)",
+      "grind_french_press": "6~16 (690~1300μm)",
+      "grind_cold_brew": "8~16 (800~1400μm)",
+      "grind_micron_range": "370~1260μm",
+      "grind_step_um": "미확인",
+      "grind_source_note": "Honest Coffee Guide 'timemore-sculptor-064'(터키 N/A·에스프레소 0·모카 0~5·에어로프레스 0~10.5·푸어 1~10·V60 1~5.5·프렌치 6~16·콜드브루 8~16·370~1260μm) · Daily Coffee News(2023-05-30: 064/064S 64mm 터보 버·스텝 36단·$449) · TIMEMORE Australia 사양(36단·800~1200rpm·4.1kg·256×100×225mm) · BrewMark(단종) · μm 밴드 = HCG 표준 밴드 · 64mm 터보 버 필터 전용 — 에스프레소 미지원(제조사·HCG 모두 불가). 단종되어 신품 구매 불가(중고 시장용), DB 누락분 보강. 스텝 36단. HCG 도표 기준. · 전체 입도 370~1260μm · μm 밴드 = Honest Coffee Guide 표준 밴드 · https://honestcoffeeguide.com/timemore-sculptor-064-grind-settings/ · https://dailycoffeenews.com/2023/05/30/a-closer-look-at-the-timemore-grinder-line-that-fetched-nearly-5-million-on-kickstarter/ · https://www.timemore.com.au/products/sculptor-064-electric-coffee-grinder-filter-only · https://brewmark.io/grinders/timemore-sculptor-064/buying-guide",
+      "ble_support": "",
+      "ble_protocol": "",
+      "img_side_slot": "assets/db/grinders/timemore-sculptor-064_side.png",
+      "notes": "1세대 스컬프터 4종 중 064S(에스프레소)의 쌍둥이 필터 모델. 64mm 터보 버·스텝 36단·800~1200rpm·150W·4.1kg·256×100×225mm·$449(출시). 단종되어 신품 구매 불가(중고 시장용) — DB 누락분 보강용.",
+      "images": {
+        "side": "assets/db/grinders/timemore-sculptor-064_side.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "grind": {"notation":"dial","unit":"다이얼","range_um":"370 – 1260","step_um":"미확인","source":"Honest Coffee Guide 'timemore-sculptor-064'(터키 N/A·에스프레소 0·모카 0~5·에어로프레스 0~10.5·푸어 1~10·V60 1~5.5·프렌치 6~16·콜드브루 8~16·370~1260μm) · Daily Coffee News(2023-05-30: 064/064S 64mm 터보 버·스텝 36단·$449) · TIMEMORE Australia 사양(36단·800~1200rpm·4.1kg·256×100×225mm) · BrewMark(단종) · μm 밴드 = HCG 표준 밴드","url":"https://honestcoffeeguide.com/timemore-sculptor-064-grind-settings/ · https://dailycoffeenews.com/2023/05/30/a-closer-look-at-the-timemore-grinder-line-that-fetched-nearly-5-million-on-kickstarter/ · https://www.timemore.com.au/products/sculptor-064-electric-coffee-grinder-filter-only · https://brewmark.io/grinders/timemore-sculptor-064/buying-guide","note":"64mm 터보 버 필터 전용 — 에스프레소 미지원(제조사·HCG 모두 불가). 단종되어 신품 구매 불가(중고 시장용), DB 누락분 보강. 스텝 36단. HCG 도표 기준.","methods":{"moka":{"u":["0","5"],"n":[0.0,5.0],"um":[360,660],"notation":"dial"},"aeropress":{"u":["0","10.5"],"n":[0.0,10.5],"um":[320,960],"notation":"dial"},"pourover":{"u":["1","10"],"n":[1.0,10.0],"um":[410,930],"notation":"dial"},"french_press":{"u":["6","16"],"n":[6.0,16.0],"um":[690,1300],"notation":"dial"},"cold_brew":{"u":["8","16"],"n":[8.0,16.0],"um":[800,1400],"notation":"dial"}}},
+      "search_text": "그라인더 timemore 타임모어 스컬프터 064 (터보 버·필터 전용·단종) 터보 버(필터 전용·단종) sculptor 064 블랙 화이트 블랙, 화이트 전동 플랫 64mm 터보 버(그라인딩랩스 협업 3열 톱니) 스테인리스·알루미늄 합금 하우징 (1세대 스컬프터 공통) 스텝(36단) 외부 다이얼 미확인 미지원 (터보 버·필터 전용) 필터·푸어오버·프렌치프레스·사이폰 1세대 스컬프터 4종 중 064s(에스프레소)의 쌍둥이 필터 모델. 64mm 터보 버·스텝 36단·800~1200rpm·150w·4.1kg·256×100×225mm·$449(출시). 단종되어 신품 구매 불가(중고 시장용) — db 누락분 보강용."
     },
     {
       "id": "ikape-alkaid-i9",
@@ -18988,6 +19533,70 @@
       "owned": false,
       "app_default": false,
       "search_text": "저울 acaia 아카이아 옴브라 (acaia umbra) umbra (2025-04 출시, 디스플레이 없는 스케일) aul001 블랙 ble연동 1000 0.01 (판독 0.1 / 0.01) 지원중 미확인 (bluetooth low energy 5.4 — acaia 앱·magic relay, 기존 ef dd 프레임 호환 여부 미확인) 1100mah 리튬이온 · usb-c 5v/500ma · 40~48시간 연속 · 대기 최대 14일 미확인 (아노다이징 알루미늄) 105×105×15 300±5g, 최소 0.1/0.01g, 반복성·직선성 0.1g, 표시 한계 1030g, 디스플레이 없음. magic relay로 pearl/pearl s/lunar/pyxis와 표시를 공유하고, 단독으로는 스마트폰 앱으로 사용. 알루미늄·pc. $135. 2026-12-18 기준 공식 판매 중(한국 출시 정보 미확인)."
+    },
+    {
+      "id": "fellow-tally-pro",
+      "major": "저울",
+      "medium": "Fellow",
+      "minor": "펠로우 탤리 프로 (Fellow Tally Pro Precision Scale, Studio Edition)",
+      "name": "펠로우 탤리 프로 (Fellow Tally Pro Precision Scale, Studio Edition)",
+      "category": "저울",
+      "brand": "Fellow",
+      "generation_variant": "Tally Pro Studio Edition (2023-06 출시)",
+      "model_code": "D1300PROS-US (매트 블랙)",
+      "colors": [
+        "매트 블랙"
+      ],
+      "colors_text": "매트 블랙",
+      "scale_type": "일반커피저울",
+      "max_weight_g": "2500",
+      "resolution_g": "0.1 (반복성 0.1)",
+      "ble_support": "미지원",
+      "ble_protocol": "없음 (Bluetooth 미탑재 — 앱 없음)",
+      "battery_charge": "리튬이온 충전식 · USB-C 5V/1A · 연속 13시간 · 충전 1~2시간",
+      "waterproof_rating": "생활 방수(방수 아님 — 공식 'water resistant but NOT waterproof')",
+      "dimensions_mm": "177×150×33",
+      "img_top_slot": "assets/db/scales/fellow-tally-pro_top.png",
+      "img_side_slot": "assets/db/scales/fellow-tally-pro_side.png",
+      "notes": "최대 2500g, 판독·반복성 0.1g, 단위 g/oz/lbs/ml, OLED, 3모드(Brew Assist·Timer·Weight), 분리형 계량 팬, 무게 553.5g(0.54kg), 재질 실리콘·유리·금속 다이얼·아노다이징 알루미늄·플라스틱. 가격 $199.95(2026-12 공식) · 미국 출시 2023-06 $185. 유량계·자동 타이머 없음 · Bluetooth/앱 없음. 한국 판매처(수입 유통) ₩243,000~₩273,000(2026-12).",
+      "images": {
+        "side": "assets/db/scales/fellow-tally-pro_side.png",
+        "top": "assets/db/scales/fellow-tally-pro_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "저울 fellow 펠로우 탤리 프로 (fellow tally pro precision scale, studio edition) tally pro studio edition (2023-06 출시) d1300pros-us (매트 블랙) 매트 블랙 일반커피저울 2500 0.1 (반복성 0.1) 미지원 없음 (bluetooth 미탑재 — 앱 없음) 리튬이온 충전식 · usb-c 5v/1a · 연속 13시간 · 충전 1~2시간 생활 방수(방수 아님 — 공식 'water resistant but not waterproof') 177×150×33 최대 2500g, 판독·반복성 0.1g, 단위 g/oz/lbs/ml, oled, 3모드(brew assist·timer·weight), 분리형 계량 팬, 무게 553.5g(0.54kg), 재질 실리콘·유리·금속 다이얼·아노다이징 알루미늄·플라스틱. 가격 $199.95(2026-12 공식) · 미국 출시 2023-06 $185. 유량계·자동 타이머 없음 · bluetooth/앱 없음. 한국 판매처(수입 유통) ₩243,000~₩273,000(2026-12)."
+    },
+    {
+      "id": "acaia-umbra-duo",
+      "major": "저울",
+      "medium": "Acaia",
+      "minor": "아카이아 옴브라 듀오 (Acaia Umbra Duo)",
+      "name": "아카이아 옴브라 듀오 (Acaia Umbra Duo)",
+      "category": "저울",
+      "brand": "Acaia",
+      "generation_variant": "Umbra Duo (2025-06 출시, 2배 패널·디스플레이 없음)",
+      "model_code": "AUL101",
+      "colors": [],
+      "colors_text": "미확인 (아노다이징 알루미늄)",
+      "scale_type": "BLE연동",
+      "max_weight_g": "1500",
+      "resolution_g": "0.01 (판독 0.1 / 0.01)",
+      "ble_support": "지원중",
+      "ble_protocol": "미확인 (Bluetooth Low Energy 5.4 — Acaia 앱·Magic Relay, 기존 EF DD 프레임 호환 여부 미확인)",
+      "battery_charge": "1100mAh 리튬이온 · USB-C 5V/500mA · 40~48시간 연속 · 대기 최대 14일",
+      "waterproof_rating": "미확인",
+      "dimensions_mm": "105×210×21",
+      "img_top_slot": "assets/db/scales/acaia-umbra-duo_top.png",
+      "img_side_slot": "assets/db/scales/acaia-umbra-duo_side.png",
+      "notes": "490±5g, 최소 0.1/0.01g, 반복성·직선성 0.1g, 표시 한계 1530g. 디스플레이 없음. Magic Relay로 Lunar/Pearl/Pearl Model S 등과 표시 공유, 단독으로는 스마트폰(Acaia Brewmaster 앱) 연결. 아노다이징 알루미늄·PC. $225. 2025-06-18 출시(공식 블로그). 2026-12-19 기준 공식 판매 중(한국 출시 정보 미확인).",
+      "images": {
+        "side": "assets/db/scales/acaia-umbra-duo_side.png",
+        "top": "assets/db/scales/acaia-umbra-duo_top.png"
+      },
+      "owned": false,
+      "app_default": false,
+      "search_text": "저울 acaia 아카이아 옴브라 듀오 (acaia umbra duo) umbra duo (2025-06 출시, 2배 패널·디스플레이 없음) aul101 미확인 (아노다이징 알루미늄) ble연동 1500 0.01 (판독 0.1 / 0.01) 지원중 미확인 (bluetooth low energy 5.4 — acaia 앱·magic relay, 기존 ef dd 프레임 호환 여부 미확인) 1100mah 리튬이온 · usb-c 5v/500ma · 40~48시간 연속 · 대기 최대 14일 미확인 105×210×21 490±5g, 최소 0.1/0.01g, 반복성·직선성 0.1g, 표시 한계 1530g. 디스플레이 없음. magic relay로 lunar/pearl/pearl model s 등과 표시 공유, 단독으로는 스마트폰(acaia brewmaster 앱) 연결. 아노다이징 알루미늄·pc. $225. 2025-06-18 출시(공식 블로그). 2026-12-19 기준 공식 판매 중(한국 출시 정보 미확인)."
     },
     {
       "id": "mhw-yu-force-impact-tamper",

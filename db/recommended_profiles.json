@@ -1,0 +1,831 @@
+{
+  "meta": {
+    "title": "POUR ARCHIVE 추천 엔진 전용 프로파일 — 브루잉 레시피 5 · 에스프레소 샷 프로파일 5",
+    "version": "recommended-profiles-1.0",
+    "created": "2026-12-19",
+    "generated_by": "db/build_db.py",
+    "visibility": "recommendation-engine-only",
+    "visibility_note": "스마트 추천 엔진·근거 카탈로그에서만 쓴다. 사용자 레시피북(DB.recipes · db/immersion_recipes.json)에는 기본 노출하지 않는다(제품 id·내용 모두 비중복).",
+    "sources": [
+      "work/daily-db-2026-12-19/candidates.json (recommended_brews · espresso_shot_profiles)"
+    ],
+    "counts": {
+      "total": 10,
+      "recommended_brews": 5,
+      "espresso_shot_profiles": 5
+    },
+    "brew_dripper_families": [
+      "hario-v60-neo",
+      "flat-bottom"
+    ],
+    "fields": {
+      "recommended_brews": "퍼콜레이션 브루잉 레시피 — gear_type · dripper_family(hario-v60-neo | flat-bottom) · dose_g · water_g · ratio · temp_c · grind_text · total_sec · steps[{seq, label, handling, immersion, tempC, startSec, endSec, targetG, note}] · why · notes · verified · source_url(s)",
+      "espresso_shot_profiles": "에스프레소 샷 프로파일 — machine_ids(gear_espresso.csv id) · dose_g · yield_g · ratio · temp_c · pre_infusion_sec · pre_infusion_bar · peak_pressure_bar · flow_g_per_s · total_sec · pressure_profile · basket · grind_text · roast_fit · steps[{seq, label, startSec, endSec, pressureBar, note}] · why · notes · verified · source_url(s)",
+      "app_mapping_hint": "기존 앱 에스프레소 레시피 필드로 옮길 때: yield_g→water · total_sec→duration · flow_g_per_s→flow · pre_infusion_sec→piSec"
+    }
+  },
+  "recommended_brews": [
+    {
+      "id": "v60-kasuya-4-6",
+      "name_ko": "카스야 4:6 방식 (V60)",
+      "name_en": "Tetsu Kasuya 4:6 Method (V60)",
+      "author": "테츠 카스야 (Tetsu Kasuya)",
+      "author_role": "2016 월드 브루어스 컵 챔피언 (Coffee Factory)",
+      "tier": "special",
+      "gear_type": "퍼콜레이션",
+      "dripper_family": "hario-v60-neo",
+      "compatible_drippers": "하리오 V60 01/02(원저자 V60 02), 원뿔형 드리퍼",
+      "roast_fit": "라이트~다크 — 물온도: 라이트 약 93℃ / 미디엄 88℃ / 다크 83℃",
+      "dose_g": 20,
+      "water_g": 300,
+      "ratio": "1:15",
+      "temp_c": "93 (라이트) / 88 (미디엄) / 83 (다크)",
+      "temp_start_c": 93,
+      "temp_end_c": 93,
+      "grind_um": "미확인",
+      "grind_text": "중굵은 분쇄(원저자 '평소 V60보다 굵게') — Comandante C40 약 31클릭(Pourist 환산), C40 약 18클릭보다 1~2스텝 굵게(Coffee Aeye)",
+      "total_sec": 210,
+      "acidity": 4,
+      "sweetness": 4,
+      "body": 3,
+      "clarity": 4,
+      "difficulty": "보통",
+      "beginner_ok": true,
+      "why": "앞 40%(120g)를 두 번에 나눠 붓는 방식이 산미·단맛 균형을 정하고, 뒤 60%(180g)를 세 번에 나눠 붓는 방식이 농도를 정한다. 1회차 물을 줄이면(예 50→70 순서) 더 단맛, 늘리면(70→50) 더 산미. 굵게 갈아 5회 푸어의 긴 접촉 시간을 견디게 한다.",
+      "notes": "5회 각 60g, 45초 간격(0:00·0:45·1:30·2:15·3:00 — 출처에 따라 5회차 2:45 표기, 완료 3:30). 물 30~50ppm·pH 6.6(원저자 우승 당시). 총 추출 3:30~4:00. 출처: Pourist, Coffee Guide JP, Coffee Aeye, Kafetama, AeroPrecipe, LONG & SHORT.",
+      "verified": "high",
+      "source": "Tetsu Kasuya 4:6 Method — WBrC 2016 우승 레시피, 교차 확인 4+ 출처",
+      "source_url": "https://pourist.app/en/recipes/tetsu-kasuya-4-6-method",
+      "source_urls": [
+        "https://pourist.app/en/recipes/tetsu-kasuya-4-6-method",
+        "https://coffee-guide.jp/en/recipe/advanced-v60-recipe-tetsu-kasuya",
+        "https://coffeeaeye.com/guides/four-six-method.html",
+        "https://kafetama.com/en/recipes/hario-v60-tetsu-kasuya-46-method",
+        "https://longshortlondon.com/4-6-method-brewers-cup-champ-tetsu-kasuya/"
+      ],
+      "steps": [
+        {
+          "seq": 1,
+          "label": "1차 붓기 (앞 40%의 절반)",
+          "handling": "물 60g을 나선으로. 다음 붓기까지 45초",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 0,
+          "endSec": 45,
+          "targetG": 60,
+          "note": "1회차를 줄이면 단맛, 늘리면 산미(예 50→70 단맛 / 60→60 균형 / 70→50 산미)"
+        },
+        {
+          "seq": 2,
+          "label": "2차 붓기 (앞 40% 완료)",
+          "handling": "물 60g → 누적 120g",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 45,
+          "endSec": 90,
+          "targetG": 120,
+          "note": "앞 40%(120g)에서 향미 균형 결정"
+        },
+        {
+          "seq": 3,
+          "label": "3차 붓기 (뒤 60% 1/3)",
+          "handling": "물 60g → 누적 180g",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 90,
+          "endSec": 135,
+          "targetG": 180,
+          "note": "뒤 60%는 3등분(3회) 또는 2회·1회로 농도 조절"
+        },
+        {
+          "seq": 4,
+          "label": "4차 붓기 (뒤 60% 2/3)",
+          "handling": "물 60g → 누적 240g",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 135,
+          "endSec": 180,
+          "targetG": 240,
+          "note": ""
+        },
+        {
+          "seq": 5,
+          "label": "5차 붓기 (뒤 60% 완료)",
+          "handling": "물 60g → 누적 300g",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 180,
+          "endSec": 210,
+          "targetG": 300,
+          "note": "출처에 따라 2:45 시작 표기. 3:30~4:00 사이 드로다운 완료"
+        }
+      ]
+    },
+    {
+      "id": "v60-hoffmann-better-1cup",
+      "name_ko": "호프만 1잔 V60 베터 테크닉 (15g/250g·50g 5분할)",
+      "name_en": "James Hoffmann: A Better 1 Cup V60 Technique",
+      "author": "제임스 호프만 (James Hoffmann)",
+      "author_role": "2007 월드 바리스타 챔피언 · Square Mile Coffee Roasters",
+      "tier": "special",
+      "gear_type": "퍼콜레이션",
+      "dripper_family": "hario-v60-neo",
+      "compatible_drippers": "하리오 V60 01·02(원저자 플라스틱 V60 추천), 원뿔형 드리퍼",
+      "roast_fit": "라이트 중심 — 물온도: 라이트 100℃ / 미디엄 96℃ / 다크 90℃",
+      "dose_g": 15,
+      "water_g": 250,
+      "ratio": "1:16.7",
+      "temp_c": "100 (라이트) / 96 (미디엄) / 90 (다크)",
+      "temp_start_c": 100,
+      "temp_end_c": 100,
+      "grind_um": "미확인",
+      "grind_text": "중세분쇄(medium-fine) — '가능한 한 가늘게, 떫지 않을 때까지'(원저자)",
+      "total_sec": 180,
+      "acidity": 4,
+      "sweetness": 4,
+      "body": 3,
+      "clarity": 4,
+      "difficulty": "보통",
+      "beginner_ok": true,
+      "why": "250g을 50g(20%) 블록 5개로 나눠, 뜸 후 '10초 붓기 + 10초 쉼'을 반복한다. 얕은 진동으로 채널링 없이 균일하게 추출하고, 뜸 45초로 CO2를 뺀다. 분쇄는 기존 V60보다 가늘게.",
+      "notes": "원저자 영상(2022-11-22) 기준. 15g/250g(1:16.7), 물은 끓는 점 기준. 2:00 가볍게 스월 후 2:30~3:00 드로다운. Hario USA·Pourist·Coffee Notes·Opie·Pour Along 교차 확인. 원저자: 2:50 이전 완료면 가늘게, 4:10 이후면 굵게.",
+      "verified": "high",
+      "source": "James Hoffmann YouTube 'A Better 1 Cup V60 Technique'(2022-11-22) + Hario USA 게시판",
+      "source_url": "https://www.youtube.com/watch?v=1oB1oDrDkHM",
+      "source_urls": [
+        "https://www.youtube.com/watch?v=1oB1oDrDkHM",
+        "https://www.hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-1-cup-v60-technique",
+        "https://pourist.app/en/recipes/james-hoffmann-better-one-cup-v60",
+        "https://www.coffeenotes.fyi/recipe/v60-hoffmann-better-1cup"
+      ],
+      "steps": [
+        {
+          "seq": 1,
+          "label": "뜸 (50g)",
+          "handling": "0:00–0:10 물 50g, 0:10–0:15 가볍게 스월, 0:45까지 정지",
+          "immersion": false,
+          "tempC": 100,
+          "startSec": 0,
+          "endSec": 45,
+          "targetG": 50,
+          "note": "전체의 20%"
+        },
+        {
+          "seq": 2,
+          "label": "1차 푸어 → 100g",
+          "handling": "0:45–1:00 물 50g을 원으로(약 5g/s)",
+          "immersion": false,
+          "tempC": 100,
+          "startSec": 45,
+          "endSec": 60,
+          "targetG": 100,
+          "note": "1:00–1:10 쉼"
+        },
+        {
+          "seq": 3,
+          "label": "2차 푸어 → 150g",
+          "handling": "1:10–1:20 물 50g",
+          "immersion": false,
+          "tempC": 100,
+          "startSec": 70,
+          "endSec": 80,
+          "targetG": 150,
+          "note": "1:20–1:30 쉼"
+        },
+        {
+          "seq": 4,
+          "label": "3차 푸어 → 200g",
+          "handling": "1:30–1:40 물 50g",
+          "immersion": false,
+          "tempC": 100,
+          "startSec": 90,
+          "endSec": 100,
+          "targetG": 200,
+          "note": "1:40–1:50 쉼"
+        },
+        {
+          "seq": 5,
+          "label": "4차 푸어 → 250g + 스월",
+          "handling": "1:50–2:00 물 50g → 2:00–2:05 가볍게 스월, 드로다운",
+          "immersion": false,
+          "tempC": 100,
+          "startSec": 110,
+          "endSec": 120,
+          "targetG": 250,
+          "note": "드로다운은 약 3:00 완료"
+        }
+      ]
+    },
+    {
+      "id": "april-patrik-rolf-wbrc-2019",
+      "name_ko": "파트리크 롤프 April 브루어 3푸어 (WBrC 2019 파이널)",
+      "name_en": "Patrik Rolf (April Coffee) WBrC Final Round April Brewer Recipe",
+      "author": "파트리크 롤프 (Patrik Rolf)",
+      "author_role": "April Coffee Roasters 창립자 · 2019 월드 브루어스 컵 준우승",
+      "tier": "special",
+      "gear_type": "퍼콜레이션 (평평한 바닥)",
+      "dripper_family": "flat-bottom",
+      "compatible_drippers": "April Brewer(전용 필터 또는 Kalita Wave 155/185), 평평한 바닥 드리퍼",
+      "roast_fit": "라이트~미디엄(노르딕 스타일 라이트 로스트)",
+      "dose_g": 12,
+      "water_g": 200,
+      "ratio": "1:16.7",
+      "temp_c": "92",
+      "temp_start_c": 92,
+      "temp_end_c": 92,
+      "grind_um": "미확인 (참고 추정 680~820μm)",
+      "grind_text": "중굵은 분쇄 — Comandante C40 30~34클릭(BELCO WBrC 레시피), EK43 9.6~14(April)",
+      "total_sec": 160,
+      "acidity": 4,
+      "sweetness": 4,
+      "body": 2,
+      "clarity": 5,
+      "difficulty": "보통",
+      "beginner_ok": true,
+      "why": "플랫바텀·빠른 배수의 April Brewer에 맞춘 큰 세 번의 붓기. 원형(50g)으로 전체를 적시고 센터(100g)로 바닥을 밀어내며, 1:20 원형(50g)으로 마무리해 얇고 깨끗한 티 라이크 컵을 만든다.",
+      "notes": "Gota가 원저자(aprilcoffeeroasters.com) 기준으로 정리한 WBrC 파이널 레시피. 물 경도 90~110ppm, TDS 1.25~1.35%. 별도 April 공식 2푸어 버전(같은 12g/200g·92℃·0:00 100g→0:35 100g, 완료 2:20~2:50)도 있음(Kaffebox). BELCO 카탈로그: 12g·200g·92℃·C40 30~34클릭·물 경도 90~110ppm·푸어 50g(7초)→0:30 100g→1:20 50g·총 2:40~3:00.",
+      "verified": "high",
+      "source": "Patrik Rolf / April Coffee Roasters — WBrC 2019 Final Round (Gota 정리·BELCO 카탈로그·acupofstories 교차)",
+      "source_url": "https://gota.cafe/en/recipes/april-brewer/patrik-rolf-april",
+      "source_urls": [
+        "https://gota.cafe/en/recipes/april-brewer/patrik-rolf-april",
+        "https://acupofstories.com/brew/april-brewer",
+        "https://www.kaffebox.no/meet-the-roaster-the-first-taste-of-2-0-april-coffee-roastery/",
+        "https://cherrybookcoffee.com/brew/methods/patrik-april"
+      ],
+      "steps": [
+        {
+          "seq": 1,
+          "label": "1차 붓기 (원형·뜸)",
+          "handling": "0:00–0:09 물 50g을 나선(원형)으로",
+          "immersion": false,
+          "tempC": 92,
+          "startSec": 0,
+          "endSec": 9,
+          "targetG": 50,
+          "note": "약 5.6g/s"
+        },
+        {
+          "seq": 2,
+          "label": "2차 붓기 (센터)",
+          "handling": "0:30–0:47 물 100g을 센터로 → 누적 150g",
+          "immersion": false,
+          "tempC": 92,
+          "startSec": 30,
+          "endSec": 47,
+          "targetG": 150,
+          "note": "센터 푸어 유지"
+        },
+        {
+          "seq": 3,
+          "label": "3차 붓기 (원형)",
+          "handling": "1:20–1:29 물 50g을 원형으로 → 누적 200g",
+          "immersion": false,
+          "tempC": 92,
+          "startSec": 80,
+          "endSec": 89,
+          "targetG": 200,
+          "note": "2:40 전후 드로다운 완료(2:30~3:00)"
+        }
+      ]
+    },
+    {
+      "id": "orea-martin-woelfl-wbrc-2024",
+      "name_ko": "마르틴 뵐플 2024 WBrC 우승 (Orea V4·630μm)",
+      "name_en": "Martin Wölfl — 2024 World Brewers Cup Champion (Orea V4 Fast Bottom)",
+      "author": "마르틴 뵐플 (Martin Wölfl)",
+      "author_role": "2024 월드 브루어스 컵 챔피언 (Wildkaffee Austria)",
+      "tier": "special",
+      "gear_type": "퍼콜레이션 (평평한 바닥·빠른 배수)",
+      "dripper_family": "flat-bottom",
+      "compatible_drippers": "Orea V4 + Fast Bottom + Sibarist FAST 필터(원저자 장비) · 평평한 바닥 고유속 드리퍼",
+      "roast_fit": "라이트~미디엄 — 원저자: 물온도 89~95℃ 범위에서 조절(더 진하게 원하면 높게)",
+      "dose_g": 17,
+      "water_g": 270,
+      "ratio": "1:15.9",
+      "temp_c": "93",
+      "temp_start_c": 93,
+      "temp_end_c": 93,
+      "grind_um": "630",
+      "grind_text": "630μm(중세) — Comandante C40 21~25클릭 (원저자 630μm)",
+      "total_sec": 145,
+      "acidity": 4,
+      "sweetness": 4,
+      "body": 3,
+      "clarity": 5,
+      "difficulty": "보통",
+      "beginner_ok": false,
+      "why": "빠른 플랫바텀(Orea V4 Fast Bottom)과 Sibarist FAST 필터로 4번의 큰 붓기를 빠르게 완료. 0:40의 60g 푸어로 밀도 높은 추출을 만들고, 1:20에 50g, 2:00에 100g로 마무리해 2:20~2:25에 끝낸다.",
+      "notes": "원저자 장비: Orea V4 Fast Bottom, Sibarist FAST 필터, (있으면) 멜로드립. 17g/270g, 93℃, 630μm(C40 21~25클릭). 0:00 60g → 0:40 120g → 1:20 170g → 2:00 270g, 완료 2:20~2:25. 출처: Wildkaffee 공식 레시피, European Coffee Trip, Tazzina, First Crack(일부 타임라인 0:30/1:00/1:20 표기 — Wildkaffee·ECT 기준 채택).",
+      "verified": "high",
+      "source": "Martin Wölfl / Wildkaffee 공식 필터 레시피 + European Coffee Trip(2024-10-24)",
+      "source_url": "https://wild-kaffee.com/en/pages/filter-coffee-recipes-martin-woelfl",
+      "source_urls": [
+        "https://wild-kaffee.com/en/pages/filter-coffee-recipes-martin-woelfl",
+        "https://europeancoffeetrip.com/winning-pour-over-recipe-martin-woelfl/",
+        "https://tazzina.app/recipes/woelfl_orea",
+        "https://www.goccio.co.uk/method/martin-wolfl-2024-world-brewers-cup/"
+      ],
+      "steps": [
+        {
+          "seq": 1,
+          "label": "1차 붓기 (뜸, 60g)",
+          "handling": "0:00–0:10 물 60g 스파이럴, 0:30까지 정지(최소 30초 블룸)",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 0,
+          "endSec": 40,
+          "targetG": 60,
+          "note": "커피 무게의 약 3.5배"
+        },
+        {
+          "seq": 2,
+          "label": "2차 붓기 (+60g → 120g)",
+          "handling": "0:40–0:50 물 60g 스파이럴",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 40,
+          "endSec": 50,
+          "targetG": 120,
+          "note": "빠른 붓기"
+        },
+        {
+          "seq": 3,
+          "label": "3차 붓기 (+50g → 170g)",
+          "handling": "1:20–1:28 물 50g 스파이럴",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 80,
+          "endSec": 88,
+          "targetG": 170,
+          "note": ""
+        },
+        {
+          "seq": 4,
+          "label": "4차 붓기 (+100g → 270g)",
+          "handling": "2:00–2:17 물 100g 스파이럴 후 드로다운",
+          "immersion": false,
+          "tempC": 93,
+          "startSec": 120,
+          "endSec": 137,
+          "targetG": 270,
+          "note": "2:20~2:25 완료"
+        }
+      ]
+    },
+    {
+      "id": "hario-v60-official-basic",
+      "name_ko": "하리오 V60 공식 기본 레시피 (15g/210g·뜸 2배+4배씩 3회)",
+      "name_en": "HARIO Official V60 Basic Recipe",
+      "author": "HARIO (하리오)",
+      "author_role": "제조사 공식 (global.hario.com V60 기본 레시피)",
+      "tier": "standard",
+      "gear_type": "퍼콜레이션",
+      "dripper_family": "hario-v60-neo",
+      "compatible_drippers": "하리오 V60 01/02/03, V60 계열 원뿔 드리퍼",
+      "roast_fit": "배전도 구분 없음(제조사 원문) — 중배전 기준",
+      "dose_g": 15,
+      "water_g": 210,
+      "ratio": "1:14",
+      "temp_c": "미확인 (제조사 원문 온도 수치 없음 — Hario UK 익스퍼트 가이드 92~96℃)",
+      "temp_start_c": "",
+      "temp_end_c": "",
+      "grind_um": "미확인",
+      "grind_text": "중간 분쇄(medium) — 제조사 원문 입자·μm 미표기(2차 정리 기준)",
+      "total_sec": 180,
+      "acidity": 3,
+      "sweetness": 3,
+      "body": 4,
+      "clarity": 3,
+      "difficulty": "쉬움",
+      "beginner_ok": true,
+      "why": "제조사 공식 기본 배수: 뜸은 커피 무게의 2배, 이후 커피 무게의 4배씩 3회. 15g이면 뜸 30g + 60g×3 = 210g(약 1:14). 3분 이내 완료.",
+      "notes": "global.hario.com V60 기본 레시피: 뜸 2배→30초 대기→커피 무게 4배씩 3회 나눠 나선으로(종이에 직접 붓지 않게), 3분 이내. 온도·분쇄도 수치는 제조사 원문 미표기 — Hario UK Expert 가이드 92~96℃(15g/250g), acupofstories 정리 93℃·medium.",
+      "verified": "high",
+      "source": "HARIO 공식 V60 시리즈 페이지(global.hario.com)",
+      "source_url": "https://global.hario.com/v60/v60series.html",
+      "source_urls": [
+        "https://global.hario.com/v60/v60series.html",
+        "https://acupofstories.com/brew/v60/hario",
+        "https://www.hario.co.uk/pages/brew-guides-v60-expert"
+      ],
+      "steps": [
+        {
+          "seq": 1,
+          "label": "뜸 (커피의 2배)",
+          "handling": "0:00 물 30g을 천천히 부어 전체 적시고 30초 대기",
+          "immersion": false,
+          "tempC": null,
+          "startSec": 0,
+          "endSec": 30,
+          "targetG": 30,
+          "note": "제조사 원문: 커피의 2배"
+        },
+        {
+          "seq": 2,
+          "label": "1차 푸어 (+4배)",
+          "handling": "30초 후 물 60g을 나선으로 → 90g",
+          "immersion": false,
+          "tempC": null,
+          "startSec": 30,
+          "endSec": 90,
+          "targetG": 90,
+          "note": "종이 필터에 직접 붓지 않는다"
+        },
+        {
+          "seq": 3,
+          "label": "2차 푸어 (+4배)",
+          "handling": "물 60g → 150g",
+          "immersion": false,
+          "tempC": null,
+          "startSec": 90,
+          "endSec": 135,
+          "targetG": 150,
+          "note": ""
+        },
+        {
+          "seq": 4,
+          "label": "3차 푸어 (+4배)",
+          "handling": "물 60g → 210g, 드로다운",
+          "immersion": false,
+          "tempC": null,
+          "startSec": 135,
+          "endSec": 180,
+          "targetG": 210,
+          "note": "전체 3분 이내"
+        }
+      ]
+    }
+  ],
+  "espresso_shot_profiles": [
+    {
+      "id": "flair-58-official-start",
+      "name_ko": "플레어 58 공식 시작 레시피 (18g→40g·30초·3→6~7 bar)",
+      "name_en": "Flair 58 Official Starting Recipe",
+      "tier": "official",
+      "machine_ids": [
+        "flair-58",
+        "flair-58-plus",
+        "flair-58-plus-2",
+        "flair-58x"
+      ],
+      "machine_names": "플레어 58 / 58 Plus / 58 Plus 2 / 58x",
+      "author": "Flair Espresso",
+      "author_role": "제조사 공식 ('Dialing-In Your Flair 58 Plus', 2024-10-22)",
+      "dose_g": 18,
+      "yield_g": 40,
+      "ratio": "1:2.2",
+      "temp_c": "예열 LOW 85℃(다크)·MEDIUM 90℃(미디엄)·HIGH 95℃(라이트), 케틀 물온도도 동일 설정",
+      "pre_infusion_sec": "5~10",
+      "pre_infusion_bar": 3,
+      "peak_pressure_bar": "6~7",
+      "flow_g_per_s": "약 1.3 (40g÷30초 평균, 계산값)",
+      "total_sec": 30,
+      "pressure_profile": "3 bar 5~10초 프리인퓨전 → 6~7 bar로 올려 40g까지(총 30초 목표)",
+      "basket": "Flair 58 하이플로우 18g 바스켓 (58 Plus 동봉)",
+      "grind_text": "에스프레소 파인 — 손가락에 거친 모래처럼 느껴지지 않고 뭉치지 않는 농도에서 시작(제조사 안내)",
+      "roast_fit": "다크 LOW 85℃ / 미디엄 MEDIUM 90℃ / 라이트 HIGH 95℃",
+      "steps": [
+        {
+          "seq": 1,
+          "label": "예열·도징",
+          "startSec": 0,
+          "endSec": 0,
+          "pressureBar": null,
+          "note": "예열 선택(85/90/95℃), 5분 예열. 18g 분쇄·탬핑·포터필터 장착."
+        },
+        {
+          "seq": 2,
+          "label": "프리인퓨전",
+          "startSec": 0,
+          "endSec": 8,
+          "pressureBar": "3",
+          "note": "레버를 천천히 내려 3 bar로 5~10초 유지 — 커피 베드가 천천히 팽창"
+        },
+        {
+          "seq": 3,
+          "label": "추출",
+          "startSec": 8,
+          "endSec": 30,
+          "pressureBar": "6~7",
+          "note": "6~7 bar로 올려 30초 목표, 40g 도달 시 레버 상승으로 컷"
+        },
+        {
+          "seq": 4,
+          "label": "컷",
+          "startSec": 30,
+          "endSec": 30,
+          "pressureBar": "0",
+          "note": "40g 도달 즉시 레버 올려 유량 차단"
+        }
+      ],
+      "why": "저압(3 bar) 프리인퓨전으로 커피 베드가 팽창해 채널링을 줄이고, 6~7 bar에서 안정적으로 추출한다. 1:2 비율에서 시작해 맛으로 조정.",
+      "notes": "Flair 블로그 2024-10-22. 제조사 지원: 58/58x은 25~35초 추출 권장(넓고 얕은 베드), 매뉴얼은 18~20g 도징·30~35초·6~10 bar. 라이트는 수율 3배까지, 다크는 도징의 1~1.5배. 신맛→온도↑·분쇄↑·도징↓ / 쓴맛→온도↓·분쇄↓·도징↑. 탱크 90mL·최대 수율 55mL.",
+      "verified": "high",
+      "source": "Flair Espresso 공식 블로그·매뉴얼·지원 자료",
+      "source_url": "https://flairespresso.com/blogs/news/dialing-in-flair-58-plus-manual-espresso-maker",
+      "source_urls": [
+        "https://flairespresso.com/blogs/news/dialing-in-flair-58-plus-manual-espresso-maker",
+        "https://support.flairespresso.com/knowledge/what",
+        "https://www.essentialutensil.au/cdn/shop/files/Flair-Espresso-Flair-58-User-Manual.pdf"
+      ]
+    },
+    {
+      "id": "cafelat-robot-official-1-2",
+      "name_ko": "카페랫 로봇 공식 기본 (16g→32g·6 bar·25~35초)",
+      "name_en": "Cafelat Robot Official Basic Recipe",
+      "tier": "official",
+      "machine_ids": [
+        "cafelat-robot-standard",
+        "cafelat-robot-barista"
+      ],
+      "machine_names": "카페랫 로봇 스탠다드 / 바리스타",
+      "author": "Cafelat",
+      "author_role": "제조사 공식(로봇 매뉴얼 2.0·브루잉 팁)",
+      "dose_g": 16,
+      "yield_g": 32,
+      "ratio": "1:2",
+      "temp_c": "끓는 물 직후(약 95~100℃) — 제조사 수치 표기 없음, 라이트 로스트는 바스켓 예열 권장",
+      "pre_infusion_sec": "5",
+      "pre_infusion_bar": "1~2",
+      "peak_pressure_bar": "6~7",
+      "flow_g_per_s": "약 1.0~1.3 (32g÷25~35초 평균, 계산값)",
+      "total_sec": "25~35",
+      "pressure_profile": "1~2 bar 5초 프리인퓨전 → 6 bar 20초 추출",
+      "basket": "Cafelat Robot 58mm 바스켓 (12~20g, 공식 16g 시작 권장)",
+      "grind_text": "에스프레소 파인 — 16g이 25~35초에 32g 나오도록 조정",
+      "roast_fit": "전 로스트. 라이트는 바스켓·포터필터 예열",
+      "steps": [
+        {
+          "seq": 1,
+          "label": "물 붓기·레버 낙하 (2초)",
+          "startSec": 0,
+          "endSec": 2,
+          "pressureBar": "~0",
+          "note": "바스켓에 끓는 물을 림 5~8mm 아래까지 채우고 잠금. 손으로 받치며 레버를 자연 낙하"
+        },
+        {
+          "seq": 2,
+          "label": "프리인퓨전 (5~10초)",
+          "startSec": 2,
+          "endSec": 7,
+          "pressureBar": "1~2",
+          "note": "천천히 눌러 커피 방울이 바스켓 바닥에 맺히게(떨어지지 않게). 공식 '1~2 bar 5초'"
+        },
+        {
+          "seq": 3,
+          "label": "추출 (20초)",
+          "startSec": 7,
+          "endSec": 27,
+          "pressureBar": "6~7",
+          "note": "6 bar로 눌러 32g까지. 펌핑 금지, 압력 유지"
+        },
+        {
+          "seq": 4,
+          "label": "컷",
+          "startSec": 27,
+          "endSec": 30,
+          "pressureBar": "0",
+          "note": "32g 도달 시 레버를 들어 유량 차단"
+        }
+      ],
+      "why": "레버 머신은 6~7 bar가 실질 추출 압력(9 bar는 펌프 기준값). 프리인퓨전으로 균일한 팽창을 유도하고 레버를 한 번에 꾸준히 내린다.",
+      "notes": "공식 매뉴얼: 도징 10~21g(14g 시작 예시·16g 권장), '9 bar는 잊고 6~7 bar', 레버 펌핑 금지, 물은 바스켓 림 5~8mm 아래까지. Barista(게이지) 페이지: '전형적인 샷 프로파일: 1~2 bar 5초 → 6 bar 20초'. 물 온도는 수치 미표기('hot water just off the boil').",
+      "verified": "high",
+      "source": "Cafelat Robot 매뉴얼 2.0(2020-06)·Cafelat UK 'Barista vs Regular'·cafelat.com",
+      "source_url": "https://www.cafelat.com/robot.html",
+      "source_urls": [
+        "https://www.cafelat.com/robot.html",
+        "https://www.cafelat.co.uk/blogs/cafelat-robot-manual/barista-vs-regular",
+        "https://www.cafelat.co.uk/blogs/cafelat-robot-manual/robot-tips",
+        "https://www.cafelat.com/uploads/1/5/3/6/15367184/robot_user_manual.pdf"
+      ]
+    },
+    {
+      "id": "cafelat-robot-shokunin-1-3",
+      "name_ko": "쇼쿠닌 카페랫 로봇 1:3 스트레이트 에스프레소 (18g→54g·100℃)",
+      "name_en": "Shokunin Cafelat Robot 1:3 Straight Espresso",
+      "tier": "special",
+      "machine_ids": [
+        "cafelat-robot-standard",
+        "cafelat-robot-barista"
+      ],
+      "machine_names": "카페랫 로봇 스탠다드 / 바리스타",
+      "author": "Shokunin",
+      "author_role": "커피 스튜디오 Shokunin 공개 레시피",
+      "dose_g": 18,
+      "yield_g": 54,
+      "ratio": "1:3",
+      "temp_c": "100",
+      "pre_infusion_sec": "10",
+      "pre_infusion_bar": 1,
+      "peak_pressure_bar": 6,
+      "flow_g_per_s": "약 1.5 (54g÷35초 평균, 계산값)",
+      "total_sec": "35~40",
+      "pressure_profile": "1 bar 프리인퓨전 10초(방울이 맺히되 떨어지지 않게) → 6 bar로 54g까지",
+      "basket": "Cafelat Robot 58mm (18g) — 메탈 스크린 또는 종이 필터",
+      "grind_text": "에스프레소 파인 — 18g/54g이 35~40초에 나오도록",
+      "roast_fit": "라이트~미디엄 (1:3 롱 샷)",
+      "steps": [
+        {
+          "seq": 1,
+          "label": "프리인퓨전",
+          "startSec": 0,
+          "endSec": 10,
+          "pressureBar": "1",
+          "note": "1 bar로 천천히 — 10초쯤 방울이 맺히지만 떨어지지 않게"
+        },
+        {
+          "seq": 2,
+          "label": "추출",
+          "startSec": 10,
+          "endSec": 40,
+          "pressureBar": "6",
+          "note": "6 bar로 54g까지. 흐름이 빨라지면 압력을 조금 낮춰 안정"
+        },
+        {
+          "seq": 3,
+          "label": "컷",
+          "startSec": 40,
+          "endSec": 40,
+          "pressureBar": "0",
+          "note": "54g 도달 시 종료"
+        }
+      ],
+      "why": "1:3 롱 샷으로 부드럽고 섬세한 컵. 1 bar 프리인퓨전으로 10초간 포화시킨 뒤 6 bar로 낮고 고르게 짜낸다.",
+      "notes": "Shokunin: 18g·물 83g 끓는 물(커피가 자기 무게 1.5배 흡수 → 54g 수율)·100℃·6 bar·35~40초. '같은 에스프레소 레시피를 매뉴얼 워크플로에 맞춘 것'이라며 블루밍 에스프레소(1:3·1:10) 변형도 공개.",
+      "verified": "medium-high",
+      "source": "Shokunin Recipes (shokunin.coffee) + Tazzina 정리",
+      "source_url": "https://shokunin.coffee/learning-portal/recipes/",
+      "source_urls": [
+        "https://shokunin.coffee/learning-portal/recipes/",
+        "https://tazzina.app/recipes/shokunin_robot_espresso"
+      ]
+    },
+    {
+      "id": "ikape-alkaid-i9-official",
+      "name_ko": "아이카프 알카이드 i9 공식 압력 구간 레시피 (18g→36g·3~5→9 bar)",
+      "name_en": "IKAPE ALKAID i9 Pressure-Zone Recipe",
+      "tier": "official",
+      "machine_ids": [
+        "ikape-alkaid-i9"
+      ],
+      "machine_names": "아이카프 알카이드 i9 (IKAPE ALKAID i9)",
+      "author": "IKAPE",
+      "author_role": "제조사·판매처 가이드 + Blackwater Issue 리뷰(2026-09-17)",
+      "dose_g": 18,
+      "yield_g": 36,
+      "ratio": "1:2",
+      "temp_c": "미확인 (무전원·예열식 — 끓는 물로 그룹헤드 1~2회 예열; 제조사 추출 온도 수치 없음)",
+      "pre_infusion_sec": "미확인 (압력계를 보며 3~5 bar 구간에서)",
+      "pre_infusion_bar": "3~5",
+      "peak_pressure_bar": "6~9 (9 bar 골든)",
+      "flow_g_per_s": "미확인 (36g÷25~30초 ≈ 1.2~1.4g/s 평균, 계산값)",
+      "total_sec": "25~30",
+      "pressure_profile": "3~5 bar 프리인퓨전 → 6~9 bar(9 bar 골든) 추출 → 선택 9~12 bar",
+      "basket": "58mm E61 바스켓 (E61·58mm 호환)",
+      "grind_text": "에스프레소 파인 — 18g으로 25~30초 36~40g",
+      "roast_fit": "전 로스트 — 라이트는 프리인퓨전 길게",
+      "steps": [
+        {
+          "seq": 1,
+          "label": "예열",
+          "startSec": 0,
+          "endSec": 0,
+          "pressureBar": null,
+          "note": "끓는 물을 그룹헤드에 1~2회 부어 회당 약 1분 예열(무전원)"
+        },
+        {
+          "seq": 2,
+          "label": "도징·탬핑",
+          "startSec": 0,
+          "endSec": 0,
+          "pressureBar": null,
+          "note": "18g, WDT, 템핑"
+        },
+        {
+          "seq": 3,
+          "label": "급수·체결",
+          "startSec": 0,
+          "endSec": 0,
+          "pressureBar": null,
+          "note": "물 약 100mL까지 붓고 포터필터 체결(물탱크 최대 약 100mL)"
+        },
+        {
+          "seq": 4,
+          "label": "프리인퓨전",
+          "startSec": 0,
+          "endSec": 8,
+          "pressureBar": "3~5",
+          "note": "크랭크를 천천히 돌려 압력계가 프리인퓨전 구간(3~5 bar)을 가리키게"
+        },
+        {
+          "seq": 5,
+          "label": "추출",
+          "startSec": 8,
+          "endSec": 30,
+          "pressureBar": "6~9",
+          "note": "9 bar(골든)에 맞춰 일정 속도로 회전, 36g까지 25~30초"
+        },
+        {
+          "seq": 6,
+          "label": "컷·잔수 회수",
+          "startSec": 30,
+          "endSec": 30,
+          "pressureBar": "0",
+          "note": "36g 도달 시 역회전(반시계)으로 잔수 회수 후 포터필터 분리"
+        }
+      ],
+      "why": "나사 구동으로 적은 힘으로도 9 bar를 안정적으로 만들 수 있고, 압력계로 프리인퓨전·본 추출·후반부 감압 구간을 직접 조절할 수 있다. 58mm E61 그룹헤드라 58mm 바스켓·도구를 공유한다.",
+      "notes": "IKAPE 공식: 나사(스크류) 구동, 목표 9 bar, 58mm E61 그룹헤드, 물탱크 약 100mL(출처에 따라 100~130mL), '6바퀴 돌리면 압력 변화가 보인다', E61·58mm 액세서리 호환. 압력계 구간: 프리인퓨전 3~5 bar / 추출 6~9 bar(9 bar 골든) / 9~12 bar. IKAPE 판매 가이드: 더블샷 18~20g, 25~30초, 36~40mL(1:2). Blackwater Issue(2026-09-17): 프리인퓨전 후 승압·저압 유지·후반 감압 등 압력 프로파일 실험 가능. ★ 마스터 보유.",
+      "verified": "medium-high",
+      "source": "IKAPE 제품 페이지·판매 가이드, Cup To Machine(압력 구간), Blackwater Issue(2026-09-17)",
+      "source_url": "https://ikapestore.com/collections/ikape-portable-coffee-maker-1/products/ikape-hand-cranked-manual-coffee-machine-alkaid",
+      "source_urls": [
+        "https://ikapestore.com/collections/ikape-portable-coffee-maker-1/products/ikape-hand-cranked-manual-coffee-machine-alkaid",
+        "https://ikapestore.com/blogs/guides/ikape-portable-coffee-maker-using-guides",
+        "https://cuptomachineusa.com/products/ikape-alkaid-manual-espresso-machine",
+        "https://bwissue.com/coffeestory/2657127"
+      ]
+    },
+    {
+      "id": "cera-pcm03s-max-official",
+      "name_ko": "세라플러스 PCM03S-MAX(=IKAPE KAPO K2 PRO) 공식 레시피 (18g→36g·92℃·10초 PI)",
+      "name_en": "CERA+ PCM03S-MAX / IKAPE KAPO K2 PRO Official Recipe",
+      "tier": "official",
+      "machine_ids": [
+        "ceraplus-pcm03s-max",
+        "ikape-kapo-k2-pro"
+      ],
+      "machine_names": "세라플러스 PCM03S-MAX · 아이카프 카포 K2 프로 58mm",
+      "author": "CERA+ (매뉴얼) · IKAPE",
+      "author_role": "제조사 매뉴얼 + IKAPE 가이드 · 실사용(Barista Magazine·Tom's Guide·Kaffee-Netz)",
+      "dose_g": 18,
+      "yield_g": 36,
+      "ratio": "1:2",
+      "temp_c": "92℃ 기본(매뉴얼 Extraction Temp 92℃) · 앱 38~96℃ · CERA+ 프리셋 84/88/92/96℃ — 실사용은 열손실 보정 위해 +2℃ 권장",
+      "pre_infusion_sec": "10 (기본 자동; 앱에서 조절)",
+      "pre_infusion_bar": "미확인 (압력계 없음 — 앱 Flow Speed로 간접 조절)",
+      "peak_pressure_bar": "9 표준·최대 20",
+      "flow_g_per_s": "앱 Flow Speed 15단계(구 low/mid/high) — 펌프 유량 실측 6.0~7.3g/s",
+      "total_sec": "25~30",
+      "pressure_profile": "자동 10초 프리인퓨전 → 자동 추출(펌프) · 앱에서 PI 시간·대기(standstill)·총 추출 시간·Flow Speed 설정",
+      "basket": "58mm 바스켓 18~20g (바텀리스)",
+      "grind_text": "에스프레소 파인 — 18g으로 25~30초 36~40g",
+      "roast_fit": "전 로스트 (다크는 온도 낮춤)",
+      "steps": [
+        {
+          "seq": 1,
+          "label": "물 채우기",
+          "startSec": 0,
+          "endSec": 0,
+          "pressureBar": null,
+          "note": "물 70mL 채움(최소 50mL·최대 70~80mL)"
+        },
+        {
+          "seq": 2,
+          "label": "도징·체결",
+          "startSec": 0,
+          "endSec": 0,
+          "pressureBar": null,
+          "note": "18g 분쇄·WDT·탬퍼·퍽 스크린, 포터필터 체결"
+        },
+        {
+          "seq": 3,
+          "label": "예열",
+          "startSec": 0,
+          "endSec": 0,
+          "pressureBar": null,
+          "note": "뜨거운 물 직접 투입 또는 가열(3~4분)"
+        },
+        {
+          "seq": 4,
+          "label": "프리인퓨전→추출(자동)",
+          "startSec": 0,
+          "endSec": 35,
+          "pressureBar": "9 표준",
+          "note": "더블 클릭 → 자동 10초 프리인퓨전 → 자동 추출 시작. 앱에서 PI·대기·총 시간·Flow Speed 설정"
+        },
+        {
+          "seq": 5,
+          "label": "컷",
+          "startSec": 30,
+          "endSec": 35,
+          "pressureBar": "0",
+          "note": "36~40g 도달 시 버튼 1회로 정지 (체크밸브 없어 잔류압으로 몇 g 더 나올 수 있음 → 미리 컷)"
+        }
+      ],
+      "why": "58mm 바스켓·58mm 포터필터·퍽스크린을 쓰는 포터블 전동. 매뉴얼 기본값(10초 자동 프리인퓨전·92℃·9 bar)이 출발점이고 앱으로 온도·PI·대기·Flow Speed를 조절한다.",
+      "notes": "매뉴얼: 58mm 바스켓 18~20g, 표준 9 bar·최대 20 bar, 810g, 150W, 3×4500mAh, 80mL 탱크, 추출 온도 92℃, 자동 10초 프리인퓨전. IKAPE KAPO K2 PRO와 동일 하드웨어('HappyGo Cera+' 앱 공유; Tom's Guide·Barista Magazine 확인). Barista Magazine 실사용: 18g·1:2 중다크 블렌드 우수, 목표보다 2℃ 높게 설정, 예열 후 추출. Kaffee-Netz 사용자: 18g→34g, Flow Speed low가 압력 더 높음(펌프 유량 6.0~7.3g/s), 17g→34g/25s.",
+      "verified": "high (공식 매뉴얼) / medium (실사용)",
+      "source": "CERA+ PCM03S-MAX 사용자 매뉴얼, ceracafe.com, IKAPE 가이드, Barista Magazine(2026-05-04)·Tom's Guide(2026-07-06)",
+      "source_url": "https://device.report/m/7d78b6c6f7b439221ae2f763fec31ba513592b66e399eb597001c05966e129e1_optim.pdf",
+      "source_urls": [
+        "https://device.report/m/7d78b6c6f7b439221ae2f763fec31ba513592b66e399eb597001c05966e129e1_optim.pdf",
+        "https://www.ceracafe.com/products/ceramax-portable-coffee-machine-with-app-control",
+        "https://www.baristamagazine.com/test-drive-ikape-kapo-k2-pro/",
+        "https://ikapestore.com/blogs/guides/ikape-portable-coffee-maker-using-guides"
+      ]
+    }
+  ]
+}

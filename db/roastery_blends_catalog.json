@@ -13,13 +13,13 @@
       "minor": "소분류 — blend_name(블렌딩명)"
     },
     "counts": {
-      "total": 41,
+      "total": 43,
       "by_major": {
         "나무사이로 (Namusairo)": 4,
+        "모모스커피 (Momos Coffee)": 4,
         "앤트러사이트 (Anthracite Coffee)": 4,
         "180커피로스터스 (180 Coffee Roasters)": 3,
         "502커피로스터스 (502 Coffee Roasters)": 3,
-        "모모스커피 (Momos Coffee)": 3,
         "블랙업커피 (BLACKUP COFFEE)": 3,
         "빈브라더스 (Bean Brothers)": 3,
         "센터커피 (Center Coffee)": 3,
@@ -28,17 +28,18 @@
         "프릳츠 (Fritz Coffee Company)": 3,
         "로우키 (Lowkey Coffee)": 2,
         "커피리브레 (Coffee Libre)": 2,
-        "펠트커피 (FELT Coffee)": 2
+        "펠트커피 (FELT Coffee)": 2,
+        "커피루소 (Coffee Lusso)": 1
       },
       "by_roast_group": {
         "라이트": 1,
-        "미디엄라이트": 4,
-        "미디엄": 9,
+        "미디엄라이트": 5,
+        "미디엄": 10,
         "미디엄다크": 9,
         "다크": 8,
         "미확인": 10
       },
-      "composition_disclosed": 31
+      "composition_disclosed": 33
     },
     "fields": {
       "roast_level": "로스터리 표기 원문(예: '미디엄 다크 (Difluid 색도 61)') — 정규화 값은 medium(roast_group)",
@@ -83,6 +84,40 @@
             {
               "minor": "봄의 제전 (Rite of Spring)",
               "id": "namusairo-rite-of-spring"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "major": "모모스커피 (Momos Coffee)",
+      "count": 4,
+      "mediums": [
+        {
+          "medium": "미확인",
+          "count": 3,
+          "minors": [
+            {
+              "minor": "에스 쇼콜라 (S Chocolat)",
+              "id": "momos-s-chocolat"
+            },
+            {
+              "minor": "프루티 봉봉 (Fruity Bonbon)",
+              "id": "momos-fruity-bonbon"
+            },
+            {
+              "minor": "부산 (Busan)",
+              "id": "momos-busan"
+            }
+          ]
+        },
+        {
+          "medium": "미디엄라이트",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "스무 번째 겨울 (The Twentieth Winter) — 시즈널 블렌드",
+              "id": "momos-twentieth-winter"
             }
           ]
         }
@@ -201,30 +236,6 @@
             {
               "minor": "클래식 (CLASSIC)",
               "id": "502-classic"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "major": "모모스커피 (Momos Coffee)",
-      "count": 3,
-      "mediums": [
-        {
-          "medium": "미확인",
-          "count": 3,
-          "minors": [
-            {
-              "minor": "에스 쇼콜라 (S Chocolat)",
-              "id": "momos-s-chocolat"
-            },
-            {
-              "minor": "프루티 봉봉 (Fruity Bonbon)",
-              "id": "momos-fruity-bonbon"
-            },
-            {
-              "minor": "부산 (Busan)",
-              "id": "momos-busan"
             }
           ]
         }
@@ -489,6 +500,22 @@
             {
               "minor": "시즈널 에스프레소 블렌드 (Seasonal Espresso Blend)",
               "id": "felt-seasonal-espresso"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "major": "커피루소 (Coffee Lusso)",
+      "count": 1,
+      "mediums": [
+        {
+          "medium": "미디엄",
+          "count": 1,
+          "minors": [
+            {
+              "minor": "에스프레션 (Espression)",
+              "id": "lusso-espression"
             }
           ]
         }
@@ -1192,6 +1219,40 @@
       "official_url": "https://coffeemontage.com/goods/goods_view.php?goodsNo=1000000021",
       "notes": "200g/500g 13,000원(1kg 44,200원). 커피몽타주의 첫 에스프레소 블렌딩. 도매 안내 Medium Dark Roasting·'#Sweet & Balance'. 2026-12-18 공식 확인.",
       "search_text": "커피몽타주 (coffee montage) 미디엄다크 비터스윗 라이프 에디션1 (a bittersweet life ed.1) 미디엄 다크 (medium dark roasting) 인도 50% · 콜롬비아 30% · 에티오피아 20% true 카라멜, 황설탕, 밀크초콜릿, 균형감 있는 단맛 (코케 홈카페 셀러 페이지) 에스프레소·우유 베리에이션 (제조사: 우유가 들어간 음료에 강점) sweet & balance — 풍부한 바디감, 쌉쌀하면서 달콤한 애프터테이스트 (제조사 설명) 200g/500g 13,000원(1kg 44,200원). 커피몽타주의 첫 에스프레소 블렌딩. 도매 안내 medium dark roasting·'#sweet & balance'. 2026-12-18 공식 확인."
+    },
+    {
+      "id": "momos-twentieth-winter",
+      "major": "모모스커피 (Momos Coffee)",
+      "medium": "미디엄라이트",
+      "minor": "스무 번째 겨울 (The Twentieth Winter) — 시즈널 블렌드",
+      "roastery": "모모스커피 (Momos Coffee)",
+      "blend_name": "스무 번째 겨울 (The Twentieth Winter) — 시즈널 블렌드",
+      "roast_level": "미디엄 라이트 (Medium Light)",
+      "composition": "에티오피아 내추럴 70% · 에티오피아 워시드 10% · 케냐 풀리 워시드 15% · 콜롬비아 발효 워시드 5%",
+      "composition_disclosed": true,
+      "tasting_notes": "체리, 오렌지, 자두, 다즐링 홍차, 라운드",
+      "recommended_use": "미확인 (공식 용도 표기 없음)",
+      "body_acidity_balance": "오렌지 산미 · 자두 단맛 · 다즐링 홍차 여운 · 라운드(모모스 공식; 수치 미공개)",
+      "official_url": "https://momos.co.kr/shop_view/?idx=4244",
+      "notes": "2007년 부산 창업 이래 20번째 겨울 시즌 블렌드(2026-12). 200g 20,000원(29CM, 2026-12-17 등록·신상품) · 200g/500g/1kg 옵션(momos.co.kr 상품고시). 글로벌 스토어 $16/200g·$32/500g. 모모스 글로벌 스토어 표기: 에티오피아·케냐 중심, 라즈베리·체리·자두·오렌지·다즐링. https://momoscoffee.net/products/seasonal-blend-winter",
+      "search_text": "모모스커피 (momos coffee) 미디엄라이트 스무 번째 겨울 (the twentieth winter) — 시즈널 블렌드 미디엄 라이트 (medium light) 에티오피아 내추럴 70% · 에티오피아 워시드 10% · 케냐 풀리 워시드 15% · 콜롬비아 발효 워시드 5% true 체리, 오렌지, 자두, 다즐링 홍차, 라운드 미확인 (공식 용도 표기 없음) 오렌지 산미 · 자두 단맛 · 다즐링 홍차 여운 · 라운드(모모스 공식; 수치 미공개) 2007년 부산 창업 이래 20번째 겨울 시즌 블렌드(2026-12). 200g 20,000원(29cm, 2026-12-17 등록·신상품) · 200g/500g/1kg 옵션(momos.co.kr 상품고시). 글로벌 스토어 $16/200g·$32/500g. 모모스 글로벌 스토어 표기: 에티오피아·케냐 중심, 라즈베리·체리·자두·오렌지·다즐링. https://momoscoffee.net/products/seasonal-blend-winter"
+    },
+    {
+      "id": "lusso-espression",
+      "major": "커피루소 (Coffee Lusso)",
+      "medium": "미디엄",
+      "minor": "에스프레션 (Espression)",
+      "roastery": "커피루소 (Coffee Lusso)",
+      "blend_name": "에스프레션 (Espression)",
+      "roast_level": "미디엄 (코케비즈 판매 페이지 표기 — 공식 상세 표기 미확인)",
+      "composition": "콜롬비아 30% · 인도네시아 30% · 에티오피아 20% · 브라질 BSCA 20%",
+      "composition_disclosed": true,
+      "tasting_notes": "바스마티쌀, 맥아, 조청, 밀크초콜릿",
+      "recommended_use": "에스프레소·밀크 베이스 (공식 '우유와 잘 어울리는 풍부한 바디감'·'모든 레시피에 어울리는 블렌드')",
+      "body_acidity_balance": "밀크초콜릿 단맛과 곡물의 고소함 조화(공식) · 코케비즈 5점 척도 바디 4·산미 2·단맛 4·쓴맛 3",
+      "official_url": "https://m.lussolab.co.kr/goods/goods_view.php?goodsNo=1000000004",
+      "notes": "공식몰 PC(lussolab.co.kr)은 403, 모바일(m.lussolab.co.kr)에서 확인. 200g/500g 24,000원. 공식 에스프레소 가이드(2샷 기준): 원두 18g(±1) · 추출 시간 25s(±3) · 추출량 35g(±3) · 아메리카노 물 250mL. 로스팅 1개월 이내 발송. 같은 루소의 클래식·밸런스·아로마는 공식 상세 텍스트 미확보로 보류(코케비즈 데이터만 확인).",
+      "search_text": "커피루소 (coffee lusso) 미디엄 에스프레션 (espression) 미디엄 (코케비즈 판매 페이지 표기 — 공식 상세 표기 미확인) 콜롬비아 30% · 인도네시아 30% · 에티오피아 20% · 브라질 bsca 20% true 바스마티쌀, 맥아, 조청, 밀크초콜릿 에스프레소·밀크 베이스 (공식 '우유와 잘 어울리는 풍부한 바디감'·'모든 레시피에 어울리는 블렌드') 밀크초콜릿 단맛과 곡물의 고소함 조화(공식) · 코케비즈 5점 척도 바디 4·산미 2·단맛 4·쓴맛 3 공식몰 pc(lussolab.co.kr)은 403, 모바일(m.lussolab.co.kr)에서 확인. 200g/500g 24,000원. 공식 에스프레소 가이드(2샷 기준): 원두 18g(±1) · 추출 시간 25s(±3) · 추출량 35g(±3) · 아메리카노 물 250ml. 로스팅 1개월 이내 발송. 같은 루소의 클래식·밸런스·아로마는 공식 상세 텍스트 미확보로 보류(코케비즈 데이터만 확인)."
     }
   ]
 }
