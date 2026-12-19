@@ -11,7 +11,7 @@
 
 var CACHE_PREFIX = 'pour-archive-';
 var LEGACY_CACHE_PREFIXES = ['brew-studio-'];   /* 브랜드 변경 전 캐시도 activate 에서 정리한다 */
-var CACHE_NAME = CACHE_PREFIX + 'v19-2026-12-19';   /* 홈 브루잉 카드 아이콘 86% 축소(테두리 여백 균형) */
+var CACHE_NAME = CACHE_PREFIX + 'v20-2026-12-19';   /* 푸어량 부족(5g+) 경고 — 드로다운·대기 초록 깜박 안내 + 경고음 */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json'];
 
 self.addEventListener('install', function (event) {

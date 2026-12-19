@@ -439,6 +439,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 /* 레시피 없음(프리스타일) — 컷으로만 끝난다 안내 */
 .ring-status.free .rs-main{color:#FCD34D;font-size:clamp(12px,3.3vw,14px);line-height:1.3}
 .ring-status.free .rs-sub{color:#FDE68A}
+/* 푸어량 부족(목표 대비 5g 이상) — 메인(드로다운/다음 푸어까지)은 그대로 두고 아래 줄에 녹색 깜박임 */
+.ring-status .rs-shortage{margin-top:4px;font-size:11.5px;font-weight:800;line-height:1.2;color:#4ADE80;letter-spacing:.01em;animation:shortPulse 1s ease-in-out infinite}
+@keyframes shortPulse{
+  0%,100%{opacity:1;color:#4ADE80;text-shadow:0 0 10px rgba(74,222,128,.7)}
+  50%{opacity:.4;color:#86EFAC;text-shadow:0 0 4px rgba(74,222,128,.25)}
+}
+.shortage-msg{
+  display:block;width:max-content;max-width:100%;margin:4px auto 0;padding:3px 11px;border-radius:999px;
+  background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.6);color:#4ADE80;
+  font-size:12px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+  animation:shortPulse 1s ease-in-out infinite;
+}
 .step-badge.imm .hnd{color:#FCD34D}
 .step-badge.valve .hnd{color:#86EFAC}
 #spiralProgress{filter:drop-shadow(0 0 6px rgba(34,211,238,.55))}
@@ -1675,6 +1687,10 @@ body.expert-dash #expertDash{display:flex}
 .ed-overlay.count .ed-ov b{color:#FDE68A}
 .ed-overlay.imm .ed-ov b{color:#FCD34D}
 .ed-overlay.free .ed-ov b{color:#FCD34D}
+/* 푸어량 부족 — 가로모드도 메인(드로다운/다음 푸어까지) 아래 줄에 녹색 깜박임 */
+.ed-ov .ed-ov-shortage{font-size:clamp(11px,calc(var(--edh) * 0.034),22px);font-weight:800;color:#4ADE80;line-height:1.25;animation:shortPulse 1s ease-in-out infinite}
+.ed-overlay.shortage .ed-ov{border-color:rgba(74,222,128,.5)}
+.ed-next.short{color:#4ADE80;animation:shortPulse 1s ease-in-out infinite}
 
 /* ---- 진행 바 · 안내 줄 · 버튼 ---- */
 .ed-bar{flex:none;height:clamp(5px,calc(var(--edh) * 0.022),14px);border-radius:999px;background:#161618;border:1px solid #2A2A2E;overflow:hidden}
@@ -1809,6 +1825,7 @@ body.landscape-rotate{overflow:hidden}
               <div class="ring-status hidden" id="ringStatus">
                 <div class="rs-main" id="ringStatusMain"></div>
                 <div class="rs-sub" id="ringStatusSub"></div>
+                <div class="rs-shortage hidden" id="ringShortage" aria-live="polite"></div>
               </div>
             </div>
             <div class="dial-corner pos-11">
@@ -1834,6 +1851,7 @@ body.landscape-rotate{overflow:hidden}
             <div id="pourWeight" class="weight-big mono">0.0<span class="u">g</span></div>
             <span id="pourTargetInline" class="weight-target mono hidden">/ 40g</span>
           </div>
+          <div class="shortage-msg hidden" id="pourShortageMsg" aria-live="polite"></div>
           <div class="target-signal-msg hidden" id="pourSignalMsg" data-target-signal-msg aria-live="polite"></div>
           <div class="arm-hint hidden" id="pourArmHint" aria-live="polite"></div>
         </div>
@@ -2305,7 +2323,7 @@ body.landscape-rotate{overflow:hidden}
           <span class="ed-target mono" id="edTarget">/ —</span>
         </div>
         <div class="ed-overlay" id="edOverlay" aria-hidden="true">
-          <div class="ed-ov"><b id="edOvTitle"></b><span id="edOvSub"></span></div>
+          <div class="ed-ov"><b id="edOvTitle"></b><span id="edOvSub"></span><span class="ed-ov-shortage hidden" id="edOvShortage"></span></div>
         </div>
       </div>
       <div class="ed-sub">
@@ -4744,7 +4762,10 @@ const pourState = {
   pourResumed: false,
   lastLogId: null,
   cutOpen: false,
-  stepChangedAt: 0
+  stepChangedAt: 0,
+  shortage: null,        /* 현재 푸어량 부족 상태 { type:'drawdown'|'rest'|'pour', diff, prevDiff?, needPour?, key } */
+  shortWarnKey: '',      /* 부족 경고음을 이미 울린 단계 키 — 같은 단계에서 한 번만 울린다 */
+  shortWarnCount: 0      /* 부족 경고음 트리거 횟수 (진단·테스트용) */
 };
 
 /* '대기 중 재푸어' 조기 전환 판정값
@@ -4754,6 +4775,10 @@ const pourState = {
 const POUR_RESUME_FLOW_GPS = 1.5;
 const POUR_RESUME_PAUSE_SEC = 1.0;
 const POUR_RESUME_OVER_G = 10.0;
+
+/* 푸어량 부족 경고 기준 — 레시피 목표 누적 무게보다 이만큼(이상) 부족하면 경고.
+   드로다운 · 대기(rest) · 다음 푸어(pour) 모두 같은 잣대(5.0g)를 쓴다 — 1~4.9g 부족은 정상으로 둔다. */
+const POUR_SHORT_G = 5.0;
 
 /* 추출 전 자동 영점 (idle 시 반복) */
 const AUTO_TARE_STABLE_MS = 1500;
@@ -4844,6 +4869,22 @@ function beep(freq, dur, vol){
     o.connect(g); g.connect(ctx.destination);
     o.start(t); o.stop(t + (dur || 0.08) + 0.02);
   } catch (e){}
+}
+/* 푸어량 부족 경고 — 낮은 주의음 1회 + 짧은 진동. 단계 키마다 한 번만 울린다.
+   (소리 OFF 여도 키는 기록해 두어, 같은 단계에서 소리를 켜도 뒤늦게 울리지 않는다) */
+function warnPourShortage(key){
+  if (!key || pourState.shortWarnKey === key) return false;
+  pourState.shortWarnKey = key;
+  pourState.shortWarnCount++;
+  beep(330, 0.16, 0.06);
+  vibrate([35, 50, 35]);
+  return true;
+}
+/* 부족 안내 문구 — 드로다운·대기: 아래 줄 「푸어량이 부족합니다 (+XXg)」 / 다음 푸어: 합산 안내 */
+function pourShortageText(sh){
+  if (!sh) return '';
+  if (sh.type === 'pour') return '직전 -' + sh.prevDiff.toFixed(0) + 'g 부족 · 이번엔 +' + sh.needPour.toFixed(0) + 'g 붓기';
+  return '푸어량이 부족합니다 (+' + sh.diff.toFixed(0) + 'g)';
 }
 /* 띠롱 — 목표 무게 근접 알림 (두 음) */
 function playChime(){
@@ -5248,6 +5289,12 @@ function expertDashStep(esp){
     if (brew.paused) o.hnd = (o.hnd ? o.hnd + ' · ' : '') + '일시정지';
     o.next = ph ? ('목표 ' + fmtTargetWeight(ph.targetCumulativeG) + 'g · ' + (num(ph.flow, 0) > 0 ? num(ph.flow, 0).toFixed(1) : '—') + 'g/s') : '';
   }
+  /* 푸어량 부족 안내 — 가로 계기판에서도 세로와 같은 문구를 그대로 쓴다.
+     드로다운·대기는 중앙 오버레이(아래 줄), 다음 푸어는 하단 안내줄(#edNext)에 합산 안내. */
+  if (pourState.shortage && brew.running){
+    o.shortage = pourShortageText(pourState.shortage);
+    if (pourState.shortage.type === 'pour'){ o.next = o.shortage; o.short = true; }
+  }
   o.state = '브루잉' + (r && r.dose && r.water ? ' · ' + ratioStr(r.dose, num(r.water, 0) + num(r.ice, 0)) : '');
   return o;
 }
@@ -5270,13 +5317,16 @@ function dashOverlayInfo(){
     sub = '';
   }
   if (!title) return null;
+  const shortEl = $('#ringShortage');
+  const shortage = (shortEl && !shortEl.classList.contains('hidden')) ? String(shortEl.textContent || '').trim() : '';
   return {
     title: title,
     sub: sub,
     countdown: !!cd,
     imm: st.classList.contains('immersion'),
     valve: st.classList.contains('valve-open'),
-    free: st.classList.contains('free')
+    free: st.classList.contains('free'),
+    shortage: shortage
   };
 }
 /* 가로 계기판 왼쪽 아래 '*프로파일 정보' — 원두·도구·분쇄도·온도·총량·비율 */
@@ -5392,7 +5442,7 @@ function renderExpertDash(){
   const st = expertDashStep(esp);
   if (stepEl) stepEl.textContent = st.name;
   if (hndEl) hndEl.textContent = st.hnd || '';
-  if (nextEl) nextEl.textContent = st.next || '';
+  if (nextEl){ nextEl.textContent = st.next || ''; nextEl.classList.toggle('short', !!st.short); }
   if (stateEl) stateEl.textContent = st.state || '';
   if (topEl){
     const phaseTxt = brew.running ? (brew.paused ? '일시정지' : (esp ? (espState.phase === 'pi' ? '프리인퓨전' : '추출 중') : '추출 중'))
@@ -5416,11 +5466,16 @@ function renderExpertDash(){
     ovEl.classList.toggle('count', !!(ov && ov.countdown));
     ovEl.classList.toggle('imm', !!(ov && (ov.imm || ov.valve)));
     ovEl.classList.toggle('free', !!(ov && ov.free));
+    ovEl.classList.toggle('shortage', !!(ov && ov.shortage));
     ovEl.setAttribute('aria-hidden', ov ? 'false' : 'true');
     if (ov){
-      const t = $('#edOvTitle'), s = $('#edOvSub');
+      const t = $('#edOvTitle'), s = $('#edOvSub'), sh = $('#edOvShortage');
       if (t) t.textContent = ov.title;
       if (s) s.textContent = ov.sub;
+      if (sh){ sh.textContent = ov.shortage || ''; sh.classList.toggle('hidden', !ov.shortage); }
+    } else {
+      const sh = $('#edOvShortage');
+      if (sh){ sh.textContent = ''; sh.classList.add('hidden'); }
     }
   }
 
@@ -6205,7 +6260,7 @@ function renderPourUI(){
 
   let statusKind = '', valveOpenShown = false;
   let freeStyle = false;
-  const statusMain = $('#ringStatusMain'), statusSub = $('#ringStatusSub');
+  const statusMain = $('#ringStatusMain'), statusSub = $('#ringStatusSub'), statusShort = $('#ringShortage');
   if (showAnim && ph){
     /* 직전 단계가 침출이었고 지금은 개방 단계 — '밸브 열기'는 단계 초반 10초만이 아니라
        이 단계가 끝날 때까지(푸어·대기 내내) 계속 보여 준다. */
@@ -6268,15 +6323,32 @@ function renderPourUI(){
   }
   if (status){
     const showStatus = !!(statusKind && (showAnim || freeStyle));
+    /* 푸어량 부족 — 메인(드로다운/다음 푸어까지)은 그대로 두고 아래 줄에 초록 깜박임 */
+    const shortTxt = (showStatus && brew.running && (statusKind === 'drawdown' || statusKind === 'rest') && pourState.shortage)
+      ? pourShortageText(pourState.shortage) : '';
     status.classList.toggle('hidden', !showStatus);
     status.classList.toggle('drawdown', statusKind === 'drawdown');
     status.classList.toggle('valve-open', !!valveOpenShown);
     status.classList.toggle('free', freeStyle);
+    status.classList.toggle('shortage', !!shortTxt);
+    if (statusShort){
+      statusShort.textContent = shortTxt;
+      statusShort.classList.toggle('hidden', !shortTxt);
+    }
     if (!showStatus){
       status.dataset.countdown = '';
       if (statusMain){ statusMain.textContent = ''; statusMain.classList.remove('big'); }
       if (statusSub) statusSub.textContent = '';
     }
+  }
+  /* 다음 푸어 진입 시 직전 단계 부족 합산 안내 — 푸어 중 원 중앙 숨김 정책은 그대로 두고
+     무게 숫자 아래 전용 배지로 보여 준다 (무게·목표를 가리지 않는다) */
+  const shortMsgEl = $('#pourShortageMsg');
+  if (shortMsgEl){
+    const pourShort = (showAnim && ph && brew.running && pourState.kind === 'pour' && pourState.shortage && pourState.shortage.type === 'pour')
+      ? pourShortageText(pourState.shortage) : '';
+    shortMsgEl.textContent = pourShort;
+    shortMsgEl.classList.toggle('hidden', !pourShort);
   }
 
   if (showAnim && anim && ph){
@@ -6313,7 +6385,7 @@ function renderPourUI(){
 function updatePourState(w){
   if (typeof w !== 'number') w = dispWeight();
   if (brewMode !== 'pour') return;
-  if (pourState.cutOpen){ renderPourUI(); return; }
+  if (pourState.cutOpen){ pourState.shortage = null; renderPourUI(); return; }
   const phases = pourState.phases;
   const active = !!(brew.running || brew.armed);
   if (!phases.length){
@@ -6323,6 +6395,7 @@ function updatePourState(w){
     pourState.alert = false;
     pourState.countdownSec = null;
     pourState.remaining = 0;
+    pourState.shortage = null;
     evaluateTargetSignal({ shown: false });
     renderPourUI();
     return;
@@ -6333,6 +6406,7 @@ function updatePourState(w){
     pourState.progress = 0;
     pourState.alert = false;
     pourState.countdownSec = null;
+    pourState.shortage = null;
     evaluateTargetSignal({ shown: false });
     renderPourUI();
     return;
@@ -6434,6 +6508,27 @@ function updatePourState(w){
     pourState.lastCountdownSec = -1;
   }
 
+  /* 푸어량 부족 판정 — 드로다운·대기(rest)·다음 푸어(pour) 공통 5.0g 기준 (1~4.9g 부족은 정상으로 둔다)
+     - 드로다운/대기: 현재 단계 목표(targetCumulativeG) - 무게 >= 5.0
+     - 다음 푸어(idx>0): 직전 단계 목표 - 무게 >= 5.0 → 이번에 부을 양(+needPour) = 이번 단계 푸어량 + 부족분 */
+  let shortage = null;
+  if (kind === 'drawdown' || kind === 'rest'){
+    const tgtG = num(ph.targetCumulativeG, 0);
+    const diff = tgtG - w;
+    if (tgtG > 0 && diff >= POUR_SHORT_G - 1e-6){
+      shortage = { type: kind, diff: diff, key: kind + '-' + idx };
+    }
+  } else if (kind === 'pour' && idx > 0 && ph){
+    const prevPh = phases[idx - 1];
+    if (prevPh && typeof prevPh.targetCumulativeG === 'number'){
+      const prevDiff = prevPh.targetCumulativeG - w;
+      if (prevDiff >= POUR_SHORT_G - 1e-6){
+        const addG = Math.max(0, num(ph.add, num(ph.targetCumulativeG, 0) - num(ph.startG, 0)));
+        shortage = { type: 'pour', diff: prevDiff, prevDiff: prevDiff, needPour: addG + prevDiff, key: 'pour-' + idx };
+      }
+    }
+  }
+
   if (idx !== prevIdx){
     /* 단계 완료 → 다음 단계·드로다운 전환: 깨끗한 중간 저장(체크포인트) (#7791) */
     if (prevIdx >= 0 && idx > prevIdx && brew.running){
@@ -6458,6 +6553,9 @@ function updatePourState(w){
   pourState.alert = alert;
   pourState.countdownSec = countdownSec;
   pourState.remaining = remaining;
+  pourState.shortage = shortage;
+  /* 부족 경고음은 단계 키마다 1회만 — 같은 단계에서 프레임이 반복돼도 다시 울리지 않는다 */
+  if (shortage && brew.running) warnPourShortage(shortage.key);
 
   if (brew.running && brew.targetDuration > 0 && t >= brew.targetDuration - 0.001){
     renderPourUI();
@@ -6482,6 +6580,8 @@ function startBrew(){
   pourState.earlyIdx = -1;
   pourState.pourQuietAt = -1;
   pourState.pourResumed = false;
+  pourState.shortage = null;
+  pourState.shortWarnKey = '';
   resetTargetSignal();
   pourState.lastCountdownSec = -1;
   pourState.activeIdx = -1;
@@ -6551,6 +6651,8 @@ function armPourStart(){
   pourState.earlyIdx = -1;
   pourState.pourQuietAt = -1;
   pourState.pourResumed = false;
+  pourState.shortage = null;
+  pourState.shortWarnKey = '';
   resetTargetSignal();
   pourState.lastCountdownSec = -1;
   pourState.activeIdx = -1;
@@ -6770,6 +6872,8 @@ function resetSessionKeepRecipe(){
   pourState.earlyIdx = -1;
   pourState.pourQuietAt = -1;
   pourState.pourResumed = false;
+  pourState.shortage = null;
+  pourState.shortWarnKey = '';
   resetTargetSignal();
   hideTargetSignalMessage();
   pourState.lastCountdownSec = -1;
