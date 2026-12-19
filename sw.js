@@ -11,7 +11,7 @@
 
 var CACHE_PREFIX = 'pour-archive-';
 var LEGACY_CACHE_PREFIXES = ['brew-studio-'];   /* 브랜드 변경 전 캐시도 activate 에서 정리한다 */
-var CACHE_NAME = CACHE_PREFIX + 'v21-2026-12-19';   /* 2026-12-19 DB 15건 + 보강 4건 + 추천 프로파일 10건(추천 엔진 전용) */
+var CACHE_NAME = CACHE_PREFIX + 'v22-2026-12-19';   /* 2026-12-19 브루잉 레시피 교차검증·중복 정리 + 스마트 추천 ↔ recommended_profiles.json 연결 */
 var CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './db/immersion_recipes.json', './db/gear_catalog.json', './db/recommended_profiles.json'];
 
 self.addEventListener('install', function (event) {

@@ -1522,6 +1522,7 @@ html[data-layout="tablet"] .dial-stage.esp-stage{width:min(100%,420px);height:au
 .rec-dripper-advice{margin-top:8px}
 .rda-head{font-size:12px;font-weight:800;color:#E4E4E7;margin-bottom:5px;line-height:1.45}
 .rda-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--cyan-soft);color:var(--teal);font-size:10px;font-weight:800;vertical-align:1px;white-space:nowrap}
+.rda-badge.prof{background:rgba(250,204,21,.16);color:#FDE68A}
 .rda-line{font-size:11.5px;line-height:1.55;color:var(--muted);margin:0 0 3px}
 .rda-line b{color:#E7E7EA}
 .rda-sub{margin:8px 0 3px;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
@@ -1710,12 +1711,21 @@ body.expert-dash #expertDash{display:flex}
 .ed-btn[disabled]{opacity:.32}
 .ed-btn.on{box-shadow:inset 0 0 0 2px rgba(245,158,11,.75)}
 
-/* ---- 초보자 스킨: 그래프·프로파일을 빼고 현재 무게를 화면 절반 크기로 ---- */
+/* ---- 초보자 스킨: 그래프·프로파일을 빼고 현재 무게·단계·목표·시간·유속을 화면 가로 정중앙 축 기준으로 좌우 대칭 ----
+   2026-12-19 마스터 지시: 한쪽 쏠림 정리 — 왼쪽 절반은 오른쪽 끝(중앙)으로, 오른쪽 절반은 왼쪽 끝(중앙)으로 붙여
+   무게 | 단계·목표 쌍과 경과 시간 | 유속 쌍이 모두 화면 가로 정중앙 축을 기준으로 마주 본다.
+   간격·글자 크기는 고정 px 가 아니라 --edw/--edh(계기판 상자 실측) · vw/dvh · clamp() 로 해상도·비율마다 자동 축소
+   (21:9 폰 ~ 16:9 폰 ~ 태블릿). 무게 글자는 가운데 칸 칼럼 폭 안에 3자리(250.0g)까지 들어가게 비율로 제한한다. */
+#expertDash[data-skin="beginner"]{--edb-gap:clamp(16px,min(calc(var(--edw) * 0.045),5.5vw,5.5dvh),64px)}
 #expertDash[data-skin="beginner"] .ed-main{grid-template-columns:minmax(0,1fr)}
 #expertDash[data-skin="beginner"] .ed-left{display:none}
-#expertDash[data-skin="beginner"] .ed-bigtop{grid-template-columns:minmax(0,66fr) minmax(0,34fr)}
-#expertDash[data-skin="beginner"] .ed-sub{grid-template-columns:minmax(0,66fr) minmax(0,34fr)}
-#expertDash[data-skin="beginner"] .ed-wline{justify-self:start;--edwf:clamp(72px,min(calc(var(--edw) * 0.258 - 8px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc(var(--edh) * 0.455 - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))),300px)}
+#expertDash[data-skin="beginner"] .ed-bigtop{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--edb-gap);align-items:center}
+#expertDash[data-skin="beginner"] .ed-sub{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--edb-gap);align-items:end}
+#expertDash[data-skin="beginner"] .ed-sub .ed-cell:first-child{align-items:flex-end;text-align:right}
+#expertDash[data-skin="beginner"] .ed-sub .ed-cell:last-child{align-items:flex-start;text-align:left}
+#expertDash[data-skin="beginner"] .ed-wline{justify-self:end;min-width:0;max-width:100%;--edwf:clamp(56px,min(calc((var(--edw) - 24px - var(--edb-gap) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) * 0.196),calc(var(--edh) * 0.455 - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))),300px)}
+#expertDash[data-skin="beginner"] .ed-side{justify-self:start;min-width:0;max-width:min(calc(var(--edw) * 0.30),clamp(110px,24vw,320px))}
+#expertDash[data-skin="beginner"] .ed-sub .ed-k,.ed-flow{max-width:100%}
 #expertDash[data-skin="beginner"] .ed-wline b{font-size:var(--edwf);text-shadow:0 0 36px rgba(0,255,102,.45)}
 #expertDash[data-skin="beginner"] .ed-wline i{font-size:calc(var(--edwf) * 0.3)}
 #expertDash[data-skin="beginner"] .ed-stepname{font-size:clamp(17px,calc(var(--edh) * 0.068),60px)}
@@ -9608,7 +9618,7 @@ const RECIPE_LIBRARY = [
   {
     id:'lib-kasuya-46', tab:'special', name:'테츠 카스야 4:6 메소드', source:'2016 WBrC 챔피언',
     dripper:'하리오 V60', dose:20, water:300, temp:92, grind:'코어스 (약 950μm)', grindUm:950, totalTime:210,
-    memo:'첫 40%(120g)가 단맛·산미 밸런스, 뒤 60%(180g) 분할 횟수가 농도를 결정',
+    memo:'첫 40%(120g)가 단맛·산미 밸런스, 뒤 60%(180g) 분할 횟수가 농도를 결정 · ※ 윈튼 5-푸어와 같은 20g/300g·60g×5 골격이지만 45초 간격·앞 40% 비율 조절(4:6)이 다름',
     steps:[
       [0,8,50,'센터 푸어'],[8,45,50,'뜸들이기'],
       [45,57,120,'센터 푸어'],[57,90,120,'뜸들이기'],
@@ -9620,7 +9630,7 @@ const RECIPE_LIBRARY = [
   {
     id:'lib-winton-5pour', tab:'special', name:'매트 윈튼 5-푸어 (V60 메탈)', source:'2021 WBrC 챔피언',
     dripper:'하리오 V60 메탈', dose:20, water:300, temp:93, grind:'코어스 (하리오 핸드밀 약 12클릭)', grindUm:880, totalTime:210,
-    memo:'20g:300g(1:15) · 93℃ · 3:30 — 뜸 60g 30초 뒤 60g씩 네 번 더, 노-스터(케틀 물줄기 교반). 대회 때는 후반 두 번을 88℃ 물로 뽑았다',
+    memo:'20g:300g(1:15) · 93℃ · 3:30 — 뜸 60g 30초 뒤 60g씩 네 번 더, 노-스터(케틀 물줄기 교반). 대회 때는 후반 두 번을 88℃ 물로 뽑았다 · ※ 카스야 4:6과 같은 20g/300g·60g×5 골격 — 30초 간격·노스터(V60 메탈)로 구분',
     steps:[
       [0,30,60,'뜸들이기','',false,93],
       [30,55,120,'써클 푸어 (원두까지)','1차 120g',false,93],
@@ -9633,7 +9643,7 @@ const RECIPE_LIBRARY = [
   {
     id:'lib-winton-vector', tab:'special', name:'매트 윈튼 × 타임모어 백터', source:'2021 WBrC 챔피언 × TIMEMORE 공식',
     dripper:'타임모어 백터', dose:15, water:240, temp:93, grind:'미디엄 파인 (약 650μm)', grindUm:650, totalTime:150,
-    memo:'15g:240g(1:16) · 93℃ · 2:30 — 60° 원추 3구역 빠른 배수. 뜸 45g 35초 → 140g → 240g, 세 번의 푸어로 끝낸다',
+    memo:'15g:240g(1:16) · 93℃ · 2:30 — 60° 원추 3구역 빠른 배수. 뜸 45g 35초 → 140g → 240g, 세 번의 푸어로 끝낸다 · 타임모어 백터 스탠다드 기준 겸용(중복이던 밸런스 스탠다드 카드 병합)',
     steps:[
       [0,35,45,'뜸들이기','',false,93],
       [35,80,140,'써클 푸어 (원두까지)','1차 140g',false,93],
@@ -9687,7 +9697,7 @@ const RECIPE_LIBRARY = [
   {
     id:'lib-martin-2024', tab:'special', name:'마틴 뵐플 (Martin Wölfl) 오레아 V4', source:'2024 WBrC 챔피언',
     dripper:'오레아 V4', dose:17, water:270, temp:93, grind:'약 630μm', grindUm:630, totalTime:145,
-    memo:'2024 WBrC — 오레아 V4 · 17g/270g · 93℃ · 630μm · 2:25. 60 → 120 → 170 → 270g.',
+    memo:'2024 WBrC — 오레아 V4 · 17g/270g · 93℃ · 630μm · 2:25. 60 → 120 → 170 → 270g. · 추천 프로파일(orea-martin-woelfl-wbrc-2024)과 같은 레시피 — 중복 추가 대신 링크',
     steps:[
       [0,40,60,'센터 푸어','1차 60g',false,93],
       [40,80,120,'센터 푸어','2차 120g',false,93],
@@ -9725,15 +9735,51 @@ const RECIPE_LIBRARY = [
       [160,230,306,'드로다운']
     ]
   },
+  {
+    id:'lib-hoffmann-1cup', tab:'special', name:'제임스 호프만 1잔 V60 베터 테크닉', source:'유튜버 (James Hoffmann · Better 1 Cup V60)',
+    dripper:'하리오 V60', dose:15, water:250, temp:100, grind:'중세분쇄 (medium-fine)', grindUm:null, totalTime:180,
+    memo:'15g:250g(1:16.7) · 100℃(라이트 중심) · 3:00 — 50g(20%) 다섯 블록, 뜸 45초 뒤 10초 붓기·10초 쉼 반복. 원저자: 2:50 전에 끝나면 가늘게, 4:10 넘으면 굵게',
+    steps:[
+      [0,10,50,'써클 푸어 (원두까지)','뜸 50g'],[10,45,50,'뜸들이기','가볍게 스월 · 45초까지'],
+      [45,60,100,'써클 푸어 (원두까지)','1차 → 100g'],[60,70,100,'뜸들이기','쉼'],
+      [70,80,150,'써클 푸어 (원두까지)','2차 → 150g'],[80,90,150,'뜸들이기','쉼'],
+      [90,100,200,'써클 푸어 (원두까지)','3차 → 200g'],[100,110,200,'뜸들이기','쉼'],
+      [110,120,250,'써클 푸어 (원두까지)','4차 → 250g + 스월'],
+      [120,180,250,'드로다운','드로다운']
+    ]
+  },
+  {
+    id:'lib-april-2019', tab:'special', name:'파트리크 롤프 April 브루어 3푸어 (WBrC 2019 파이널)', source:'2019 WBrC 준우승 (April Coffee)',
+    dripper:'April 브루어', dose:12, water:200, temp:92, grind:'중굵은 분쇄 (C40 30~34클릭)', grindUm:null, totalTime:160,
+    memo:'12g:200g(1:16.7) · 92℃ · 2:40 — 원형 50g → 0:30 센터 100g → 1:20 원형 50g. 플랫바텀 · 얇고 깨끗한 티 라이크 컵',
+    steps:[
+      [0,9,50,'써클 푸어 (원두까지)','1차 원형 50g'],[9,30,50,'뜸들이기'],
+      [30,47,150,'센터 푸어','2차 센터 100g'],[47,80,150,'뜸들이기'],
+      [80,89,200,'써클 푸어 (원두까지)','3차 원형 50g'],
+      [89,160,200,'드로다운','드로다운']
+    ]
+  },
   /* -------- 스탠다드 : 드리퍼별 공식/스탠다드 -------- */
   {
     id:'lib-std-v60neo', tab:'standard', name:'하리오 V60 네오 · 기본 스탠다드', source:'스탠다드',
     dripper:'하리오 V60 네오', dose:15, water:250, temp:92, grind:'약 650μm', grindUm:650, totalTime:150,
-    memo:'원뿔 1~2인분 기본형 — 뜸 30초 후 두 번에 나누어 붓고 물이 내려간 뒤 마무리',
+    memo:'원뿔 1~2인분 기본형 — 뜸 30초 후 두 번에 나누어 붓고 물이 내려간 뒤 마무리 · ※ 하리오 V60 공식 기본(15g/210g·뜸 2배+4배×3)과 별개 — 이 카드는 V60 네오 15g/250g 3푸어 스탠다드',
     steps:[
       [0,10,45,'써클 푸어 (원두까지)'],[10,40,45,'뜸들이기'],
       [40,65,140,'써클 푸어 (원두까지)'],[65,80,140,'뜸들이기'],
       [80,105,250,'써클 푸어 (원두까지)'],[105,150,250,'드로다운']
+    ]
+  },
+  {
+    id:'lib-std-v60official', tab:'standard', name:'하리오 V60 · 공식 기본 (15g/210g)', source:'하리오 공식',
+    dripper:'하리오 V60', dose:15, water:210, temp:null, grind:'중간 분쇄 (medium)', grindUm:null, totalTime:180,
+    memo:'15g:210g(1:14) · 3:00 이내 — 뜸은 커피의 2배(30g) 30초 → 커피의 4배(60g)씩 3회 나선으로. 제조사 원문 온도·μm 미표기(Hario UK 가이드 92~96℃)',
+    steps:[
+      [0,10,30,'써클 푸어 (원두까지)','뜸 30g'],[10,30,30,'뜸들이기','30초 대기'],
+      [30,50,90,'써클 푸어 (원두까지)','1차 +60g'],[50,90,90,'뜸들이기'],
+      [90,110,150,'써클 푸어 (원두까지)','2차 +60g'],[110,135,150,'뜸들이기'],
+      [135,155,210,'써클 푸어 (원두까지)','3차 +60g'],
+      [155,180,210,'드로다운','드로다운']
     ]
   },
   {
@@ -9779,16 +9825,6 @@ const RECIPE_LIBRARY = [
       [90,98,150,'써클 푸어 (3cm)'],[98,120,150,'뜸들이기'],
       [120,136,250,'써클 푸어 (원두까지)','써클(원두까지)→센터'],
       [136,195,250,'드로다운']
-    ]
-  },
-  {
-    id:'lib-std-vector', tab:'standard', name:'타임모어 백터 · 밸런스 스탠다드', source:'스탠다드',
-    dripper:'타임모어 백터', dose:15, water:240, temp:91, grind:'약 680μm', grindUm:680, totalTime:150,
-    memo:'60° 원추 + 델타 스위치 기본형 — 3cm 써클로 단맛·바디를 고르게, 스위치로 배수 조절',
-    steps:[
-      [0,10,45,'써클 푸어 (원두까지)'],[10,40,45,'뜸들이기'],
-      [40,65,140,'써클 푸어 (3cm)'],[65,80,140,'뜸들이기'],
-      [80,105,240,'써클 푸어 (원두까지)'],[105,150,240,'드로다운']
     ]
   }
 ];
@@ -15357,6 +15393,7 @@ function recDripperAdviceHtml(roastKey, processKey, selectedName, opts){
   const esc = escapeHtml;
   const out = [];
   if (opts.title) out.push('<div class="rda-sub" style="margin-top:0">' + esc(opts.title) + '</div>');
+  if (opts.basisHtml) out.push(opts.basisHtml);
   out.push('<div class="rda-head">✨ 선택한 드리퍼 <b>' + esc(a.sel) + '</b>' +
     '<span class="rda-badge">' + esc(a.fit.info.structure) + ' · ' + esc(a.fit.info.drain) + '</span></div>');
   if (opts.bestNote && a.best && !recSameDripperName(a.best.name, a.sel)){
@@ -15750,6 +15787,140 @@ function recGrindTableRows(chart){
   return rows;
 }
 
+/* =====================================================================
+   추천 엔진 전용 프로파일 DB — db/recommended_profiles.json (2026-12-19 연결)
+   · 브루잉 5종(각 badge · library_id) · 에스프레소 샷 프로파일 5종
+   · 스마트 추천이 이 파일을 읽어 조건에 가장 가까운 프로파일을 골라
+     근거·출처 배지(예: 'WBrC 2024 우승 기반', 'CERA+ 공식 10초 PI')를 표시하고,
+     에스프레소는 매칭된 샷 프로파일의 도징·수율·온도·PI·목표 시간을 채운다.
+   · 파일을 못 불러와도 추천 계산은 기존 로직 그대로 동작한다(근거 배지만 생략).
+   ===================================================================== */
+const RECOMMENDED_PROFILES_PATH = 'db/recommended_profiles.json';
+const RecProfileDB = { state:'idle', error:'', brews:[], shots:[], promise:null };
+function loadRecommendedProfiles(){
+  if (RecProfileDB.state === 'ready') return Promise.resolve(RecProfileDB.brews);
+  if (RecProfileDB.promise) return RecProfileDB.promise;
+  if (typeof fetch !== 'function'){ RecProfileDB.state = 'error'; RecProfileDB.error = 'fetch 없음'; return Promise.resolve([]); }
+  RecProfileDB.state = 'loading';
+  RecProfileDB.promise = fetch(RECOMMENDED_PROFILES_PATH).then(function(res){
+    if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+    return res.json();
+  }).then(function(data){
+    RecProfileDB.brews = (data && Array.isArray(data.recommended_brews)) ? data.recommended_brews : [];
+    RecProfileDB.shots = (data && Array.isArray(data.espresso_shot_profiles)) ? data.espresso_shot_profiles : [];
+    RecProfileDB.state = (RecProfileDB.brews.length || RecProfileDB.shots.length) ? 'ready' : 'error';
+    if (RecProfileDB.state === 'error') RecProfileDB.error = '항목 없음';
+    return RecProfileDB.brews;
+  }).catch(function(e){
+    RecProfileDB.state = 'error';
+    RecProfileDB.error = (e && e.message) ? e.message : '불러오기 실패';
+    RecProfileDB.promise = null;
+    return [];
+  });
+  return RecProfileDB.promise;
+}
+function recProfileBadgeOf(p){
+  if (!p) return '';
+  return String(p.badge || p.name_ko || p.name || p.id || '');
+}
+/* 선두 숫자 하나만 있는 값(예 '92℃ 기본…', '10 (기본 자동)')을 꺼낸다. 범위('5~10')·'미확인'은 null */
+function recProfileSingleNumber(v){
+  const s = String(v == null ? '' : v).trim();
+  const m = s.match(/^(\d+(?:\.\d+)?)(?:\s|℃|$|\()/);
+  return m ? Number(m[1]) : null;
+}
+/* 브루잉: 지금 추천 조건(드리퍼 구조·도징·비율·온도·배전도)에 가장 가까운 프로파일 선택 */
+function recMatchBrewProfile(rec){
+  if (!rec || typeof RecProfileDB === 'undefined' || RecProfileDB.state !== 'ready' || !RecProfileDB.brews.length) return null;
+  const d = rec.dripper || {};
+  if (d.type === 'immersion' || d.soak) return null;   /* 침출·하이브리드는 검증 침출 DB 패턴이 근거 */
+  const family = (d.type === 'flat') ? 'flat-bottom' : 'hario-v60-neo';
+  const roster = RecProfileDB.brews.filter(function(p){ return p && p.dripper_family === family; });
+  if (!roster.length) return null;
+  const roastKey = String((rec.roast && rec.roast.key) || '');
+  let best = null;
+  roster.forEach(function(p){
+    const pd = num(p.dose_g, 15);
+    const pw = num(p.water_g, 250);
+    let score = -Math.min(40, Math.abs(pd - rec.dose) * 4.5);
+    score -= Math.min(20, Math.abs((pw / Math.max(1, pd)) - rec.ratio) * 8);
+    const pt = recProfileSingleNumber((p.temp_start_c != null && p.temp_start_c !== '') ? p.temp_start_c : p.temp_c);
+    if (pt != null) score -= Math.min(12, Math.abs(pt - rec.temp) * 0.6);
+    const fit = String(p.roast_fit || '');
+    if (/라이트/.test(roastKey) && /라이트/.test(fit)) score += 5;
+    if (/미디엄|시티/.test(roastKey) && /미디엄|중배전|구분 없음/.test(fit)) score += 3;
+    if (/다크|풀시티/.test(roastKey) && /라이트~다크|전\s*로스트|구분 없음/.test(fit)) score += 3;
+    if (!best || score > best.score) best = { p:p, score:score };
+  });
+  return best ? best.p : null;
+}
+/* 에스프레소: 머신 이름으로 공식·검증 샷 프로파일 선택 */
+const REC_SHOT_MATCHERS = [
+  { id:'cafelat-robot-shokunin-1-3', test:/쇼쿠닌|shokunin/i },
+  { id:'flair-58-official-start', test:/flair\s*58|플레어\s*58/i },
+  { id:'cafelat-robot-official-1-2', test:/(카페랫|cafelat).*(로봇|robot)|(로봇|robot).*(카페랫|cafelat)/i },
+  { id:'ikape-alkaid-i9-official', test:/알카이드|alkaid|\bi9\b/i },
+  { id:'cera-pcm03s-max-official', test:/cera|세라|pcm03|k2\s*pro|카포\s*k2|\bkapo\b/i }
+];
+function recMatchEspressoShot(machineName){
+  if (typeof RecProfileDB === 'undefined' || RecProfileDB.state !== 'ready' || !RecProfileDB.shots.length) return null;
+  const s = String(machineName || '').trim();
+  if (!s) return null;
+  for (let i = 0; i < REC_SHOT_MATCHERS.length; i++){
+    if (!REC_SHOT_MATCHERS[i].test.test(s)) continue;
+    const hit = RecProfileDB.shots.filter(function(p){ return p && p.id === REC_SHOT_MATCHERS[i].id; })[0];
+    if (hit) return hit;
+  }
+  /* 기타 머신: machine_names 문구가 장비 이름과 직접 맞으면 채택 */
+  const low = s.toLowerCase();
+  return RecProfileDB.shots.filter(function(p){
+    if (!p) return false;
+    const names = String(p.machine_names || '').toLowerCase().split(/[\/·,()]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    return names.some(function(n){ return n.length >= 3 && low.indexOf(n) >= 0; });
+  })[0] || null;
+}
+function recLibraryNameOf(id){
+  try { const e = libraryById(id); return e ? e.name : ''; } catch(e){ return ''; }
+}
+function recProfileMetaLine(p, kind){
+  if (!p) return '';
+  const bits = [];
+  if (kind === 'espresso'){
+    bits.push(fmtTargetWeight(num(p.dose_g, 0)) + 'g → ' + fmtTargetWeight(num(p.yield_g, 0)) + 'g (' + (p.ratio || '') + ')');
+    if (p.temp_c) bits.push(String(p.temp_c));
+    if (p.pre_infusion_sec) bits.push('PI ' + String(p.pre_infusion_sec));
+    if (p.pre_infusion_bar) bits.push('PI 압 ' + String(p.pre_infusion_bar) + ' bar');
+    if (p.peak_pressure_bar) bits.push('피크 ' + String(p.peak_pressure_bar) + ' bar');
+    if (p.total_sec) bits.push('총 ' + String(p.total_sec) + '초');
+  } else {
+    bits.push(fmtTargetWeight(num(p.dose_g, 0)) + 'g → ' + fmtTargetWeight(num(p.water_g, 0)) + 'g (' + (p.ratio || '') + ')');
+    if (p.temp_c) bits.push(String(p.temp_c) + (/^\d/.test(String(p.temp_c)) ? '℃' : ''));
+    if (p.total_sec) bits.push(fmtClock(p.total_sec));
+  }
+  return bits.join(' · ');
+}
+function recProfileBasisHtml(match, kind, immersionStyle){
+  const esc = escapeHtml;
+  const out = [];
+  if (match){
+    out.push('<div class="rda-sub" style="margin-top:8px">📚 추천 근거 프로파일</div>');
+    out.push('<div class="rda-line"><b>' + esc(match.name_ko || match.name || '') + '</b> <span class="rda-badge prof">' + esc(recProfileBadgeOf(match)) + '</span></div>');
+    out.push('<div class="rda-line">' + esc(recProfileMetaLine(match, kind)) + '</div>');
+    if (match.source) out.push('<div class="rda-line">출처: ' + esc(String(match.source)) + (match.verified ? ' · 검증 ' + esc(String(match.verified)) : '') + '</div>');
+    if (kind === 'brew' && match.library_id){
+      out.push('<div class="rda-line">레시피북에 같은 레시피가 <b>' + esc(recLibraryNameOf(match.library_id) || match.library_id) + '</b>(으)로 수록되어 있습니다.</div>');
+    }
+    out.push('<div class="rda-line">' + (kind === 'espresso'
+      ? '이 머신에 맞는 공식·검증 샷 프로파일을 기준으로 도징·수율·온도·PI를 채웠습니다.'
+      : '지금 조건(배전도·드리퍼 구조·도징)과 가장 가까운 추천 프로파일을 근거로 표시했습니다.') + '</div>');
+  }
+  if (kind === 'brew' && immersionStyle && immersionStyle.refName){
+    out.push('<div class="rda-sub" style="margin-top:8px">🔒 침지·하이브리드 근거 (검증 DB)</div>');
+    out.push('<div class="rda-line"><b>' + esc(immersionStyle.refName) + '</b> <span class="rda-badge">' + esc(immersionStyle.label) + '</span></div>');
+  }
+  return out.join('');
+}
+
 /* 검증 침출 DB(db/immersion_recipes.json)의 밸브 구조를 그대로 따르는 추천 패턴.
    · half-half  : 투과→침지→투과 50:50 — 단맛·균형(커피 크로니클러 50/50 · 하리오 공식 하이브리드)
    · steep-first: 침지→투과 — 깔끔한 데일리 바디(호프만 스위치 데일리 · 하리오 공식 침출)
@@ -16013,7 +16184,10 @@ function buildRecommendation(input){
     ratio:ratio, totalLiquid:totalLiquid, water:water, ice:ice,
     bypassG: dripper.bypassG || 0, drawdownSec:drawdownSec, totalTime:totalTime, steps:steps,
     immersionStyle: immersionStyle || null, tempDrop: tempDrop || null,
-    dripperName: input.dripper || '', immersionName: immersionName, immersionSameFamily: !!dripper.immersionSameFamily, grinderName: input.grinder || ''
+    dripperName: input.dripper || '', immersionName: immersionName, immersionSameFamily: !!dripper.immersionSameFamily, grinderName: input.grinder || '',
+    profileMatch: (typeof recMatchBrewProfile === 'function') ? recMatchBrewProfile({
+      dripper:dripper, dose:dose, ratio:ratio, temp:temp, roast:roast, process:proc
+    }) : null
   };
 }
 
@@ -16241,6 +16415,7 @@ function recMemo(rec){
     : '침출 장비 ' + rec.immersionName + ' → '
       + (rec.dripper.type === 'immersion' ? '전량 담갔다 내림' : '밸브 닫아 ' + (rec.dripper.steepSec || 45) + '초 담갔다 열어 배수'));
   if (rec.grinder.known) parts.push('그라인더 ' + rec.grinderName + ' ' + rec.grinder.recipeText);
+  if (rec.profileMatch) parts.push('근거 프로파일 ' + (rec.profileMatch.name_ko || '') + ' (' + recProfileBadgeOf(rec.profileMatch) + ')');
   if (rec.waterAdvice && rec.waterAdvice.pick) parts.push('물 ' + rec.waterAdvice.pick.name + ' (GH ' + rec.waterAdvice.pick.ghText + ' · KH ' + rec.waterAdvice.pick.khText + ')');
   if (rec.mode === 'ice') parts.push('아이스: 온수 ' + rec.water + 'g + 얼음 ' + rec.ice + 'g (총 ' + rec.totalLiquid + 'g)');
   if (rec.bypassG) parts.push('바이패스 ' + rec.bypassG + 'g (드로다운 후 서버에)');
@@ -16292,7 +16467,7 @@ function cleanRecipeSheetImmersionForDripper(){
   resetRecipeStepImmersionChecks();
   return true;
 }
-function fillRecipeSheetFromRecommendation(dbReady){
+function fillRecipeSheetFromRecommendation(dbReady, profReady){
   /* ✨ 프리스타일 자동 보정으로 연 시트에서 추천을 누르면 프리스타일 안내·원본은 내린다 — 추천값이 시트를 대신한다 */
   if (freestyleDraftSource){
     freestyleDraftSource = null;
@@ -16307,8 +16482,14 @@ function fillRecipeSheetFromRecommendation(dbReady){
     toast('분쇄도표(장비 DB) 불러오는 중…');
     loadGearCatalog().then(function(){
       if (btn) btn.disabled = false;
-      fillRecipeSheetFromRecommendation(true);
+      fillRecipeSheetFromRecommendation(true, profReady);
     });
+    return;
+  }
+  /* 추천 프로파일 DB(db/recommended_profiles.json) — 근거·출처 배지·에스프레소 샷 프로파일 참조용.
+     처음 한 번만 불러오고, 못 불러와도(state=error) 아래 기존 추천 계산은 그대로 진행한다. */
+  if (profReady !== true && typeof RecProfileDB !== 'undefined' && RecProfileDB.state === 'idle' && typeof loadRecommendedProfiles === 'function'){
+    loadRecommendedProfiles().then(function(){ fillRecipeSheetFromRecommendation(true, true); });
     return;
   }
   const isEsp = $('#recipeModal').classList.contains('espresso');
@@ -16401,10 +16582,27 @@ function fillRecipeSheetFromRecommendation(dbReady){
   if (!roastTxt) setv('#rRoast', rec.roast.key);
   if (isEsp){
     /* 에스프레소는 푸어 단계 모델이 없으므로 온도·비율만 앱 기준으로 채우고
-       분쇄·샷 시간은 지금 값을 그대로 둔다 (기기마다 다름). */
-    const temp = recEspressoTemp(rec.roast.key);
-    const dose = (isFinite(doseNow) && doseNow > 0) ? doseNow : 18.5;
-    const water = Math.round(dose * 2 * 10) / 10;
+       분쇄·샷 시간은 지금 값을 그대로 둔다 (기기마다 다름).
+       머신이 추천 프로파일 DB(db/recommended_profiles.json)의 machine_ids·machine_names 와 맞으면
+       그 공식·검증 샷 프로파일의 도징·수율·온도·PI·목표 시간을 기준으로 채운다. */
+    const machineName = ($('#rMachine') ? String($('#rMachine').value || '').trim() : '');
+    const shotP = recMatchEspressoShot(machineName);
+    rec.shotProfile = shotP;
+    let temp = recEspressoTemp(rec.roast.key);
+    let dose = (isFinite(doseNow) && doseNow > 0) ? doseNow : 18.5;
+    let water = Math.round(dose * 2 * 10) / 10;
+    if (shotP){
+      const pd = num(shotP.dose_g, 0);
+      const py = num(shotP.yield_g, 0);
+      if (pd > 0) dose = pd;
+      water = (pd > 0 && py > 0) ? Math.round(dose * (py / pd) * 10) / 10 : Math.round(dose * 2 * 10) / 10;
+      const pTemp = recProfileSingleNumber(shotP.temp_c);
+      if (pTemp != null) temp = Math.round(pTemp);
+      const pPi = recProfileSingleNumber(shotP.pre_infusion_sec);
+      if (pPi != null) setv('#rPiSec', pPi);
+      const pTotal = recProfileSingleNumber(shotP.total_sec);
+      if (pTotal != null) setv('#rDuration', pTotal);
+    }
     const iceEsp = (mode === 'ice');
     /* 아이스(에스프레소)는 얼음을 넣지 않고 🧊 칠링볼로 식힌다 — 희석이 없으므로 추출량은 1:2 그대로 */
     setv('#rTemp', temp);
@@ -16420,13 +16618,18 @@ function fillRecipeSheetFromRecommendation(dbReady){
       const cb = $('#rEspChillingBall'); if (cb) cb.checked = false;
       renderEspChillingBall();
     }
-    setv('#rMemo', '추천 · ' + rec.roast.label + ' → ' + temp + '℃ · 1:2 (' + dose + 'g → ' + water + 'g)'
+    const ratioTxt = '1:' + (Math.round((water / dose) * 10) / 10);
+    setv('#rMemo', '추천 · ' + rec.roast.label + ' → ' + temp + '℃ · ' + ratioTxt + ' (' + dose + 'g → ' + water + 'g)'
+      + (shotP ? ' · 근거 프로파일 ' + recProfileBadgeOf(shotP) : '')
       + (iceEsp ? ' · 🧊 칠링볼(얼음 0g, 추출량 유지)' : '')
       + (bean ? ' · ' + bean.name : ' · 원두 미선택 — 배전도 기준')
       + (wPickRec ? ' · 물 ' + wPickRec.name : ''));
-    if (explain){ explain.innerHTML = ''; explain.classList.add('hidden'); }
+    if (explain){
+      explain.innerHTML = recProfileBasisHtml(shotP, 'espresso');
+      explain.classList.toggle('hidden', !explain.innerHTML);
+    }
     updateRecipeSummary();
-    toast('추천 값 채움 · ' + temp + '℃ · ' + dose + 'g → ' + water + 'g' + (iceEsp ? ' · 🧊 칠링볼' : ''));
+    toast('추천 값 채움 · ' + temp + '℃ · ' + dose + 'g → ' + water + 'g' + (shotP ? ' · ' + recProfileBadgeOf(shotP) : '') + (iceEsp ? ' · 🧊 칠링볼' : ''));
     return;
   }
   setv('#rTemp', rec.temp);
@@ -16447,10 +16650,12 @@ function fillRecipeSheetFromRecommendation(dbReady){
     }));
   }
   setv('#rMemo', recMemo(rec));
-  /* 2) 왜 이 드리퍼인지 + 내 다른 드리퍼 비교 + 다른 성향 추천을 시트 안에 그대로 보여 준다 */
+  /* 2) 왜 이 드리퍼인지 + 내 다른 드리퍼 비교 + 다른 성향 추천을 시트 안에 그대로 보여 준다.
+     제목 바로 아래에 추천 프로파일 DB(recommended_profiles.json) 매칭 근거·출처 배지(또는 침지 DB 근거)를 붙인다 */
   if (explain){
     explain.innerHTML = recDripperAdviceHtml(rec.roast.key, rec.process.key, rec.dripperName,
-      { title:'스마트 추천 · 왜 이 드리퍼인가', bestNote:true, immersionName: rec.immersionName });
+      { title:'스마트 추천 · 왜 이 드리퍼인가', bestNote:true, immersionName: rec.immersionName,
+        basisHtml: recProfileBasisHtml(rec.profileMatch, 'brew', rec.immersionStyle) });
     explain.classList.toggle('hidden', !explain.innerHTML);
   }
   updateRecipeSummary();
